@@ -10,6 +10,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import credits from "../line/credits.json";
+import { LOAN } from "./episode";
 import "../line/fonts";
 import { GraphView } from "./Graphs";
 import { EN, t, voiceDir, voiceSeconds } from "./lang";
@@ -558,6 +559,7 @@ const EndCard: React.FC<{ shotStart: number; first: string }> = ({
     .join(EN ? " / " : "　／　");
   return (
     <AbsoluteFill style={{ color: INK, textShadow: SHADOW }}>
+      {LOAN ? null : (
       <div
         style={{ position: "absolute", left: 7 * U, top: 12 * U, opacity: p }}
       >
@@ -588,6 +590,7 @@ const EndCard: React.FC<{ shotStart: number; first: string }> = ({
           {t("バラバラのニュースを、1本の線に。")}
         </div>
       </div>
+      )}
       <div
         style={{
           position: "absolute",
@@ -602,12 +605,16 @@ const EndCard: React.FC<{ shotStart: number; first: string }> = ({
         }}
       >
         <div style={{ fontSize: 20, color: "rgba(255,255,255,0.9)" }}>
-          {t(
-            "※この動画は特定の金融商品の売買を勧めるものではありません。　※写真は資料写真で、ニュースの現場を写したものではありません。",
-          )}
+          {LOAN
+            ? "※この動画は特定の金融商品をすすめるものではありません。　※計算はすべて仮の条件です。銀行や契約によって決まりは違います。　※写真は資料写真です。"
+            : t(
+                "※この動画は特定の金融商品の売買を勧めるものではありません。　※写真は資料写真で、ニュースの現場を写したものではありません。",
+              )}
         </div>
         <div style={{ marginTop: 6 }}>
-          {EN
+          {LOAN
+            ? "音声：" + HOST.credit + "　／　写真："
+            : EN
             ? "Voice: Kokoro TTS / Map: Natural Earth / Photos: "
             : "音声：" +
               HOST.credit +

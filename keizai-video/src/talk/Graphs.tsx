@@ -55,6 +55,8 @@ export type Graph =
   | {
       /** A side note: a term explained, or another point of view */
       kind: "note";
+      /** Wider card when a body line would otherwise wrap by one character */
+      width?: number;
       at: string;
       delay?: number;
       /** Pill above the title ("ちなみに" unless given) */
@@ -427,7 +429,7 @@ const Note: React.FC<{
   return (
     <Panel
       at={at}
-      width={900}
+      width={g.width ?? 900}
       title={g.title}
       source={g.source}
       label={g.label ?? "ちなみに"}

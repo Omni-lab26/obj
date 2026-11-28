@@ -1,6 +1,8 @@
 import enyasu from "./enyasu.lines.json";
 import enyasuVoice from "./enyasu.voice-manifest.json";
-import { ENYASU } from "./episode";
+import { ENYASU, LOAN } from "./episode";
+import loan from "./loan.lines.json";
+import loanVoice from "./loan.voice-manifest.json";
 import en from "./lines.en.json";
 import ja from "./lines.json";
 import enVoice from "./voice-manifest.en.json";
@@ -12,19 +14,23 @@ import jaVoice from "./voice-manifest.json";
  */
 export const EN = process.env.REMOTION_LANG === "en";
 
-if (EN && ENYASU) {
+if (EN && (ENYASU || LOAN)) {
   throw new Error("The enyasu episode has no English version yet");
 }
 
 type Line = { id: string; text: string; say?: string; voice?: string };
 type Script = { host: string; palette?: string; lines: Line[] };
-export const script: Script = ENYASU ? enyasu : EN ? en : ja;
-export const voiceSeconds: Record<string, number> = ENYASU
+export const script: Script = LOAN ? loan : ENYASU ? enyasu : EN ? en : ja;
+export const voiceSeconds: Record<string, number> = LOAN
+  ? loanVoice
+  : ENYASU
   ? enyasuVoice
   : EN
     ? enVoice
     : jaVoice;
-export const voiceDir = ENYASU
+export const voiceDir = LOAN
+  ? "talk/voice-loan"
+  : ENYASU
   ? "talk/voice-enyasu"
   : EN
     ? "talk/voice-en"

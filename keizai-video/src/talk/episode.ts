@@ -5,3 +5,5 @@
  */
 export const EPISODE = process.env.REMOTION_EPISODE ?? "denkidai";
 export const ENYASU = EPISODE === "enyasu";
+/** Home-loan episode: no show name, no host introduction, AI (Gemini) voice. */
+export const LOAN = EPISODE === "loan";

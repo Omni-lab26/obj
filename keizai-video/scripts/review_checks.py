@@ -26,6 +26,11 @@ EPISODES = {
         manifest="src/talk/enyasu.voice-manifest.json", voice="public/talk/voice-enyasu",
         video="release/enyasu-talk.mp4", factcheck="FACTCHECK-enyasu.md",
     ),
+    "loan": dict(
+        lines="src/talk/loan.lines.json", shots="src/talk/loan.shots.ts", pacing="src/talk/loan.pacing.ts",
+        manifest="src/talk/loan.voice-manifest.json", voice="public/talk/voice-loan",
+        video="out/loan-talk.mp4", factcheck="FACTCHECK-loan.md",
+    ),
 }
 results = []
 

@@ -20,6 +20,8 @@ const HOSTS: Record<string, Host> = {
     accent: "#FFC53D",
     credit: "VOICEVOX:春日部つむぎ",
   },
+  // AI narration (Google Gemini), unnamed: the home-loan episode
+  gemini: { name: "", accent: "#7EE08F", credit: "AI（Google Gemini）" },
   // English version: an unnamed narrator and a second voice for quotations
   narrator: { name: "", accent: "#9BEA3F", credit: "Kokoro TTS" },
   reader: { name: "a narrator", accent: "#FFC53D", credit: "Kokoro TTS" },

@@ -5,3 +5,8 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Raw narration before it is cut into lines, voice trials, Python caches
+public/talk/voice-loan/_groups/
+public/talk/try-*/
+__pycache__/
