@@ -133,7 +133,7 @@ const buffettRow = (at: When, endAt: When): Item[] => [
   rowName(ROW.buffett, "バフェット", at),
   { kind: "rule", from: [yr(2026.54), ROW.buffett], to: [yr(2035), ROW.buffett], color: GIVE_DARK, width: 6, dashed: true, draw: 18, ...at, delay: (at.delay ?? 0) + 6 },
   stop(yr(2035), ROW.buffett, endAt),
-  { kind: "rule", from: [yr(2035) + 12, ROW.buffett], to: [yr(2046), ROW.buffett], color: "grey", width: 3, dashed: true, draw: 14, ...endAt, delay: (endAt.delay ?? 0) + 14 },
+  { kind: "rule", from: [yr(2035) + 12, ROW.buffett], to: [yr(2042), ROW.buffett], color: "grey", width: 3, dashed: true, draw: 14, ...endAt, delay: (endAt.delay ?? 0) + 14 },
   { kind: "text", x: yr(2031), y: ROW.buffett + 30, text: "2034年末までに財団へ", size: 30, align: "center", ...endAt, delay: (endAt.delay ?? 0) + 4 },
 ];
 
