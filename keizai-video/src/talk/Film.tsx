@@ -10,12 +10,20 @@ import {
   useCurrentFrame,
 } from "remotion";
 import credits from "../line/credits.json";
-import { LOAN } from "./episode";
+import { LOAN, NO_SHOW, NO_SUBS, SCENEDEMO, TALKY } from "./episode";
 import "../line/fonts";
 import { GraphView } from "./Graphs";
-import { EN, t, voiceDir, voiceSeconds } from "./lang";
+import { EN, script, t, voiceDir, voiceSeconds } from "./lang";
 import { MapView } from "./Maps";
 import { SHOTS } from "./episodes";
+import {
+  SceneSpec,
+  SceneView,
+  sceneCornerIsLight,
+  sceneIsLight,
+  scenePhotos,
+  scenePhotoWindows,
+} from "./Scene";
 import { Overlay, Shot } from "./shots";
 import {
   ACCENT,
@@ -49,7 +57,8 @@ const bigSize = (o: { text: string; size?: number }) => {
   const size = (o.size ?? 15) * U;
   return EN ? Math.min(size, 1050 / (t(o.text).length * 0.56)) : size;
 };
-const hasAudio = voiceSeconds;
+// The scene demo is silent: its manifest only estimates line lengths.
+const hasAudio: Record<string, number> = SCENEDEMO ? {} : voiceSeconds;
 const SHADOW = "0 2px 24px rgba(0,0,0,0.7), 0 0 4px rgba(0,0,0,0.55)";
 
 /** Full-bleed photograph that drifts slowly for the whole shot. */
@@ -165,6 +174,42 @@ const Credit: React.FC<{ photo: string }> = ({ photo }) =>
       {t("写真：") + credit(photo)}
     </div>
   ) : null;
+
+/** Credits of the photos on screen in a scene, top right, following the photos as they come and go. */
+const SceneCredits: React.FC<{ spec: SceneSpec; shotStart: number }> = ({
+  spec,
+  shotStart,
+}) => {
+  const frame = useCurrentFrame();
+  const names = Array.from(
+    new Set(
+      scenePhotoWindows(spec, shotStart)
+        .filter((w) => frame >= w.from && frame < w.to && photoCredits[w.photo])
+        .map((w) => credit(w.photo)),
+    ),
+  );
+  if (names.length === 0) return null;
+  const light = sceneCornerIsLight(spec);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: 34,
+        top: 24,
+        textAlign: "right",
+        fontFamily: SANS,
+        fontSize: 18,
+        lineHeight: 1.5,
+        color: light ? "rgba(60,48,36,0.62)" : "rgba(255,255,255,0.66)",
+        textShadow: light ? "none" : "0 1px 6px rgba(0,0,0,0.6)",
+      }}
+    >
+      {names.map((n) => (
+        <div key={n}>{t("写真：") + n}</div>
+      ))}
+    </div>
+  );
+};
 
 /** A single large word or number in colour, with the source underneath. */
 const Big: React.FC<{
@@ -542,24 +587,42 @@ const QuoteCard: React.FC<{
   );
 };
 
-/** Closing card. It comes up with the first line of the last shot. */
-const EndCard: React.FC<{ shotStart: number; first: string }> = ({
-  shotStart,
-  first,
-}) => {
+/** Closing card. It comes up with the first line of the last shot (in a scene shot, with its last line). */
+const EndCard: React.FC<{
+  shotStart: number;
+  first: string;
+  /** Over a paper scene: dark ink instead of white */
+  light?: boolean;
+  /** Over a photo scene: darken the bottom so the small print reads */
+  scrim?: boolean;
+}> = ({ shotStart, first, light, scrim }) => {
   const frame = useCurrentFrame();
   const at = lineTiming(first).start - shotStart;
   const p = interpolate(frame, [at, at + 30], [0, 1], {
     ...clamp,
     easing: EASE,
   });
-  const photos = SHOTS.flatMap((s) => (s.photo && !s.map ? [s.photo] : []));
+  const photos = SHOTS.flatMap((s) =>
+    s.scene ? scenePhotos(s.scene) : s.photo && !s.map ? [s.photo] : [],
+  );
+  const drawnMap = SHOTS.some((s) => s.map || s.scene?.bg === "map");
   const used = Array.from(new Set(photos.map((f) => credit(f))))
     .filter(Boolean)
     .join(EN ? " / " : "　／　");
   return (
-    <AbsoluteFill style={{ color: INK, textShadow: SHADOW }}>
-      {LOAN ? null : (
+    <AbsoluteFill
+      style={{ color: light ? "#27231F" : INK, textShadow: light ? "none" : SHADOW }}
+    >
+      {scrim ? (
+        <AbsoluteFill
+          style={{
+            opacity: p,
+            background:
+              "linear-gradient(to top, rgba(10,7,4,0.78) 0%, rgba(10,7,4,0.4) 14%, rgba(10,7,4,0) 30%)",
+          }}
+        />
+      ) : null}
+      {NO_SHOW ? null : (
       <div
         style={{ position: "absolute", left: 7 * U, top: 12 * U, opacity: p }}
       >
@@ -600,19 +663,32 @@ const EndCard: React.FC<{ shotStart: number; first: string }> = ({
           fontFamily: SANS,
           fontSize: 15,
           lineHeight: 1.55,
-          color: "rgba(255,255,255,0.72)",
+          color: light ? "rgba(39,35,31,0.72)" : "rgba(255,255,255,0.72)",
           opacity: p,
         }}
       >
-        <div style={{ fontSize: 20, color: "rgba(255,255,255,0.9)" }}>
-          {LOAN
+        <div
+          style={{
+            fontSize: 20,
+            color: light ? "rgba(39,35,31,0.9)" : "rgba(255,255,255,0.9)",
+          }}
+        >
+          {TALKY
+            ? (script.disclaimer ??
+              "※この動画は特定の金融商品の売買を勧めるものではありません。　※写真は資料写真です。")
+            : LOAN
             ? "※この動画は特定の金融商品をすすめるものではありません。　※計算はすべて仮の条件です。銀行や契約によって決まりは違います。　※写真は資料写真です。"
             : t(
                 "※この動画は特定の金融商品の売買を勧めるものではありません。　※写真は資料写真で、ニュースの現場を写したものではありません。",
               )}
         </div>
         <div style={{ marginTop: 6 }}>
-          {LOAN
+          {TALKY
+            ? "音声：" +
+              HOST.credit +
+              (drawnMap ? "　／　地図：Natural Earth" : "") +
+              (used ? "　／　写真：" : "")
+            : LOAN
             ? "音声：" + HOST.credit + "　／　写真："
             : EN
             ? "Voice: Kokoro TTS / Map: Natural Earth / Photos: "
@@ -638,6 +714,24 @@ const ShotView: React.FC<{ shot: Shot; timing: ShotTiming }> = ({
     timing.index === 0
       ? interpolate(frame, [0, 24], [0, 1], clamp)
       : interpolate(frame, [0, CROSS], [0, 1], clamp);
+  if (shot.scene) {
+    // A drawn scene replaces the photo, map, veil and overlays; only the end card stays.
+    const last = shot.lines[shot.lines.length - 1];
+    return (
+      <AbsoluteFill style={{ opacity }}>
+        <SceneView spec={shot.scene} shotStart={timing.start} />
+        <SceneCredits spec={shot.scene} shotStart={timing.start} />
+        {o?.kind === "end" ? (
+          <EndCard
+            shotStart={timing.start}
+            first={last}
+            light={sceneIsLight(shot.scene)}
+            scrim={!sceneIsLight(shot.scene)}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ opacity }}>
       {shot.map ? (
@@ -789,7 +883,8 @@ export const TalkFilm: React.FC = () => {
           <ShotView shot={SHOTS[timing.index]} timing={timing} />
         </Sequence>
       ))}
-      <Grain />
+      {/* Scene episodes grade their own photos; the moving grain would shimmer over still text. */}
+      {TALKY ? null : <Grain />}
       {allLines().map((line) => (
         <React.Fragment key={line.id}>
           {hasAudio[line.id] ? (
@@ -802,7 +897,7 @@ export const TalkFilm: React.FC = () => {
               <Audio src={staticFile(`${voiceDir}/${line.id}.m4a`)} />
             </Sequence>
           ) : null}
-          {silent.has(line.id)
+          {NO_SUBS || silent.has(line.id)
             ? null
             : line.chunks.map((chunk) => {
                 const to = handover.has(line.id)

@@ -34,9 +34,11 @@ export const READER: Host = EN
     ? HOSTS.zundamon
     : HOSTS.tsumugi;
 
-// A script may name a topic palette ("palette": "kawase"); see palettes/index.html.
+// A script may name a topic palette by id or name ("palette": "kawase" or "為替・円安円高"); see palettes/index.html.
 // Without one, the host colour leads, as in the first video.
-const PALETTE = palettes.find((p) => p.id === script.palette);
+const PALETTE = palettes.find(
+  (p) => p.id === script.palette || p.name === script.palette,
+);
 if (script.palette && !PALETTE) {
   throw new Error(`Unknown palette: ${script.palette}`);
 }

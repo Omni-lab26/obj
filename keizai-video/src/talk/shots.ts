@@ -1,6 +1,8 @@
 import { PLACES } from "./geo";
 import { Graph } from "./Graphs";
 import { MapSpec } from "./Maps";
+// Type only: Scene.tsx reads the timeline, which reads the shot lists.
+import type { SceneSpec } from "./Scene";
 import { Tone } from "./theme";
 
 export type Overlay =
@@ -38,6 +40,8 @@ export type Overlay =
   | { kind: "end" };
 
 export type Shot = {
+  /** A drawn scene (Scene.tsx). It replaces the photo, map and overlay, except the end card. */
+  scene?: SceneSpec;
   /** A photograph from public/line/photos … */
   photo?: string;
   /** … or a drawn map */

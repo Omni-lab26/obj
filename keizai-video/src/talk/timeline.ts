@@ -1,3 +1,4 @@
+import { TALKY } from "./episode";
 import { script, voiceSeconds } from "./lang";
 import { PACING, SHOTS } from "./episodes";
 
@@ -10,6 +11,12 @@ const SHOT_GAP = 5; // extra pause when the picture changes
 const CHAPTER_LEAD = 26; // a chapter card sits alone for a moment
 const LEAD = 20;
 const TAIL = 75;
+// Episodes told with scenes (TALKY) run tighter: no subtitles have to be read,
+// and the picture keeps building while the voice goes on.
+const TALKY_GAP = 6;
+const TALKY_COMMA_GAP = 2; // after a line that ends on 「、」, the sentence carries on
+/** A scene that opens a chapter holds a moment before its first line */
+const SCENE_CHAPTER_LEAD = 54;
 /** How long a new picture takes to fade in over the previous one */
 export const CROSS = 20;
 
@@ -37,6 +44,13 @@ for (const id of Object.keys(PACING)) {
 }
 
 const weight = (s: string) => s.replace(/[、。「」*\s]/g, "").length || 1;
+/** Pause after a line, before any pacing is added */
+const gapAfter = (raw: string) =>
+  !TALKY
+    ? GAP
+    : raw.replace(/[|*\s]+$/, "").endsWith("、")
+      ? TALKY_COMMA_GAP
+      : TALKY_GAP;
 
 const build = () => {
   const shots: ShotTiming[] = [];
@@ -45,6 +59,7 @@ const build = () => {
   SHOTS.forEach((shot, index) => {
     const start = index === 0 ? 0 : t;
     if (shot.overlay?.kind === "chapter") t += CHAPTER_LEAD;
+    if (shot.scene?.chapter) t += SCENE_CHAPTER_LEAD;
     const shotLines = shot.lines.map((id) => {
       const raw = text.get(id);
       if (raw === undefined) throw new Error(`Unknown line ${id}`);
@@ -52,7 +67,7 @@ const build = () => {
       const pace = PACING[id] ?? {};
       t += Math.round((pace.before ?? 0) * FPS);
       // The subtitle stays up through the pause, so a question can be read while thinking.
-      const gap = GAP + Math.round((pace.after ?? 0) * FPS);
+      const gap = gapAfter(raw) + Math.round((pace.after ?? 0) * FPS);
       const parts = raw.split("|");
       const total = parts.reduce((sum, p) => sum + weight(p), 0);
       let acc = 0;
@@ -70,7 +85,7 @@ const build = () => {
       t += duration + gap;
       return timing;
     });
-    t += SHOT_GAP;
+    if (!TALKY) t += SHOT_GAP;
     shots.push({ index, start, duration: t - start, lines: shotLines });
   });
   const total = t + TAIL;

@@ -1,6 +1,10 @@
+import buffett from "./buffett.lines.json";
+import buffettVoice from "./buffett.voice-manifest.json";
+import scenedemo from "./scenedemo.lines.json";
+import scenedemoVoice from "./scenedemo.voice-manifest.json";
 import enyasu from "./enyasu.lines.json";
 import enyasuVoice from "./enyasu.voice-manifest.json";
-import { ENYASU, LOAN } from "./episode";
+import { BUFFETT, ENYASU, LOAN, SCENEDEMO } from "./episode";
 import loan from "./loan.lines.json";
 import loanVoice from "./loan.voice-manifest.json";
 import en from "./lines.en.json";
@@ -14,21 +18,48 @@ import jaVoice from "./voice-manifest.json";
  */
 export const EN = process.env.REMOTION_LANG === "en";
 
-if (EN && (ENYASU || LOAN)) {
-  throw new Error("The enyasu episode has no English version yet");
+if (EN && (ENYASU || LOAN || BUFFETT || SCENEDEMO)) {
+  throw new Error("Only the first episode has an English version");
 }
 
 type Line = { id: string; text: string; say?: string; voice?: string };
-type Script = { host: string; palette?: string; lines: Line[] };
-export const script: Script = LOAN ? loan : ENYASU ? enyasu : EN ? en : ja;
-export const voiceSeconds: Record<string, number> = LOAN
+type Script = {
+  host: string;
+  /** Topic palette, by id or name (palettes.json) */
+  palette?: string;
+  title?: string;
+  /** End-card notice; episodes without one use the default text */
+  disclaimer?: string;
+  lines: Line[];
+};
+export const script: Script = BUFFETT
+  ? buffett
+  : SCENEDEMO
+    ? scenedemo
+    : LOAN
+    ? loan
+    : ENYASU
+      ? enyasu
+      : EN
+        ? en
+        : ja;
+// The demo's manifest holds estimated lengths only; it has no recordings.
+export const voiceSeconds: Record<string, number> = BUFFETT
+  ? buffettVoice
+  : SCENEDEMO
+    ? scenedemoVoice
+    : LOAN
   ? loanVoice
   : ENYASU
   ? enyasuVoice
   : EN
     ? enVoice
     : jaVoice;
-export const voiceDir = LOAN
+export const voiceDir = BUFFETT
+  ? "talk/voice-buffett"
+  : SCENEDEMO
+    ? "talk/voice-scenedemo"
+    : LOAN
   ? "talk/voice-loan"
   : ENYASU
   ? "talk/voice-enyasu"
