@@ -446,3 +446,221 @@ c02・c07（意図ではなく形の話にする）、c03（アンドリュー�
 ### 任意（判定は変えない）
 
 1. **c19 の灰色の点線の長さ。** いまは終わりが2046年の位置で、すぐ上のゲイツの「2045年末」の印とそろって見える。バフェットのお金も2045年ごろに終わると読まれないよう、カーネギー・ロックフェラーの「今も続く」の矢印と同じ2042年あたりで止めるか、先を薄く消していくと、より誤解がない。
+
+---
+
+## 15分版 第1回
+
+- 確認日: 2026-12-04（公開は2026年12月上旬として、時を表す言葉を確かめた）
+- 対象: `src/talk/buffett.lines.json`（184行、a01〜j19。commit 042fd11）。`research/buffett/script/台本_15分.md` と中身が同じことを確かめた。画面の文字（`buffett.shots.ts`）は、この確認に入っていない。
+- 確認役: 台本を書いていない別のエージェント。R1〜R4 は手がかりとしてだけ使った。表の ◎ は、元の資料を自分で開いて該当する文を読んだもの。前回◎ は、前の回（5分版）で◎になり、今回も同じ中身のもの。○ は、検索結果や要約だけで読んだもの。
+- 前の回の決まりを当てはめた。2034年は「4つの財団へ株を渡す期限」で、「使い切る期限」ではない。
+- 全184行を数え直した（`edit_lines.py` と同じ数え方）。どの文も40字以内で、「、」は2つ以内。「〜んです」が3行続く所はなく、下の直しを入れた後も同じ。ニュースの言い方は、e17 の「見られています」だけ（任意7）。2026年12月4日より後の情報は使われていない。
+- 表の中では、息継ぎの印 `|` を外して書いた。直し方の文は、`edit_lines.py` に入れれば印が付く。
+- 字数は4,825字（印を除く）。1分340字で約14分。
+
+### 表
+
+| 行 | 台本の文 | 判定 | 理由と出典 | 直し方 |
+| --- | --- | --- | --- | --- |
+| a01 | アメリカ時間の12月1日、ひとつの発表がありました。 | OK | ◎ Berkshire Hathaway 2026-12-01 https://www.berkshirehathaway.com/news/dec0126.pdf 「December 1, 2026」 | ― |
+| a02 | ウォーレン・バフェットさんが、96歳で亡くなりました。 | OK | ◎ 同上「passed away peacefully today at the age of 96」 | ― |
+| a03 | バークシャー・ハサウェイの発表では、安らかに亡くなった、とあります。 | OK | ◎ 同上「passed away peacefully」 | ― |
+| a04 | まずは、心からお悔やみを申し上げます。 | OK | 事実の主張なし。死を伝えたすぐ後に置いてあり、言い方も落ち着いている | ― |
+| a05 | フォーブスによると、亡くなった時点の財産は、約25兆円です。 | OK | 前回◎ Forbes https://www.forbes.com/profile/warren-buffett/ 「The $157.5 billion he still had at the time of his death」。12月1日の相場で約25兆円（前の回の a05） | ― |
+| a06 | 亡くなる2週間ほど前、本人はこう書いています。 | OK | ◎ https://www.berkshirehathaway.com/news/nov1626.pdf は2026-11-16付け。12月1日まで15日 | ― |
+| a07 | 「私のバークシャー株は、すべて4つの財団に寄付される」。 | OK | ◎ 同上「All my Berkshire shares will be donated to the four foundations」 | ― |
+| a08〜a10 | このニュースだと、投資の神様の稼ぎ方が、よく語られますよね。／稼ぎ方の話は飛ばします。／お金の終わらせ方です。 | OK | 一般的な見立てと、構成の宣言。事実の主張なし | ― |
+| a11 | 実はバフェットさん、自分のお金の終わり方まで、決めていたんです。 | OK | 下の b04〜b12、c05〜c10、f03〜f12 の一次資料で支えられる | ― |
+| a12〜a13 | 何を決めて、何を生きている人に任せたのか。／最後は、日本の僕たちの相続にも、戻ってきます。 | OK | 予告。事実の主張なし | ― |
+| b01 | じゃあ、約25兆円は、どこへ行くのか。 | OK | 問い | ― |
+| b02 | 答えから言うと、ほぼ全部が、期限つきで寄付に回る計画です。 | OK | 前の回の必須1で直した文と同じ。◎ https://www.berkshirehathaway.com/news/jul1426.pdf 「my remaining shares will be donated to the four foundations one way or the other by December 31, 2034」 | ― |
+| b03 | しかも、配り始めたのは、20年前なんです。 | OK（任意1） | ◎ 2006年6月26日の約束（b04）から20年で合う。ただ本人は、2021年に「妻の死後、75歳でアクセルを踏んだ」と書いている（◎ https://www.berkshirehathaway.com/donate/jun2321.pdf 「It was only after my wife's death that I, at 75, stepped on the accelerator.」）。それより前にも小さな寄付はあった | 任意1 |
+| b04 | 2006年に、生きているうちに毎年、株を贈っていく約束をしました。 | OK | ◎ https://www.berkshirehathaway.com/news/jun2506.html 「on June 26, 2006 that contain irrevocable pledges to make annual gifts … throughout his lifetime」 | ― |
+| b05 | いちばん大きな贈り先は、ゲイツ財団でした。 | OK | ◎ Fortune 2006-07-10「Warren Buffett gives it away」 https://www.berkshirehathaway.com/donate/fortune071006.pdf p.62。5つの財団のうち、ゲイツ財団への1,000万株（B株）がいちばん多い | ― |
+| b06 | 条件の1つは、贈ったお金を、財団がもともと使う分に上乗せして使うこと。 | OK | ◎ https://www.berkshirehathaway.com/donate/bmgfltr.pdf 「There are three conditions」「the value of my annual gift must be fully additive to the spending of at least 5% of the Foundation's net assets」 | ― |
+| b07 | 貯めずに使え、と最初から決めていたんですよね。 | OK | b06 の条件（毎年の贈与分を、資産の5%に上乗せしてその年に使う）の言い換え | ― |
+| b08 | 2010年には、財産の99%以上を寄付に回す、と書いています。 | OK | 前回◎ Giving Pledge https://givingpledge.org/pledger?pledgerId=177 「More than 99% of my wealth will go to philanthropy」。say の「パーセント」も合う | ― |
+| b09 | 基金に積み立てるのではなく、今の必要に使ってほしい、とも。 | OK | 前回◎ 同上「Nothing will go to endowments; I want the money spent on current needs.」 | ― |
+| b10 | 配る役は、3人の子どもたちです。 | OK | ◎ https://www.berkshirehathaway.com/news/nov2123.pdf 「In administering the testamentary trust, the three must act unanimously」。nov2524.pdf も同じ | ― |
+| b11 | 3人は、全員一致でないと、何も決められません。 | OK | ◎ 同上（nov2123「must act unanimously」、nov2524「the "unanimous decision" provision」） | ― |
+| b12 | 遺言も、誰でも読めるように、公開すると書いていました。 | OK | ◎ nov2123.pdf「a simple will available for inspection at the Douglas County Courthouse」。say「ゆいごん」も合う | ― |
+| b13 | 12月4日の時点では、まだ公開されたという報道は見つかっていません。 | OK（任意2） | ○ 12月4日までの検索で、遺言の提出や公開の報道は見つからなかった。日付をつけて言っているので正確 | 任意2 |
+| b14 | じゃあ、全員一致だと、何が困るのか。 | OK | 問い | ― |
+| b15 | いちばんは、1人でも反対すると、何も決まらないことです。 | OK | 全員一致の決まりから、そのまま言える | ― |
+| b16 | 3人きょうだいで、実家を売るかどうか決めるのと、同じですよね。 | OK | たとえ。全員の賛成が要る仕組みを正しく写している | ― |
+| b17 | でも、バフェットさんは、そこを強みと見ていました。 | OK | ◎ https://www.berkshirehathaway.com/news/nov2524.pdf 「That restriction enables an immediate and final reply to grant-seekers … And that answer will improve the lives of my children.」 | ― |
+| b18 | 2024年の手紙だと、頼みに来た人に、その場で断れるからです。 | OK | ◎ 同上 | ― |
+| b19 | 「それは、きょうだいが決して賛成しない話です」と言えばいい。 | OK | ◎ 同上「It's not something that would ever receive my brother's consent.」。答える人によって兄・弟・姉・妹が変わるので、「きょうだい」でよい | ― |
+| c01〜c02 | じゃあ、なぜわざわざ、期限までつけたのか。／理由は2つあります。 | OK | 問いと構成 | ― |
+| c03 | 1つは、配る子どもたちが、年をとっていくこと。 | OK | ◎ jul1426.pdf「my children are unfortunately growing older」 | ― |
+| c04 | もう1つは、生きている人が決めるほうがいい、と考えたからです。 | OK | ◎ nov2524.pdf「tomorrow's decisions are likely to be better made by three live and well-directed brains than by a dead hand」 | ― |
+| c05 | ことしの夏には、期限をはっきりさせました。 | OK | ◎ jul1426.pdf は2026-07-14付け。「ことし」も「夏」も合う | ― |
+| c06 | 残りの株は、2034年の年末までに、4つの家族の財団へ渡す計画です。 | OK | ◎ 同上「my remaining shares will be donated to the four foundations one way or the other by December 31, 2034」。「渡す」で前の回の決まりと合う | ― |
+| c07 | 本人いわく、子どもたちが、残念ながら年をとってきているから。 | OK | ◎ 同上「my children are unfortunately growing older」 | ― |
+| c08 | 2つ目の理由も、手紙に何度も出てきます。 | OK | ◎ 2023年（nov2123「wise trustees above ground are preferable to any strictures written by someone long gone」）、2024年（c09）、2025年（c10）の3通にある | ― |
+| c09 | 2024年は、「死んだ人の手より、生きている3人の頭」。 | OK | ◎ nov2524.pdf「three live and well-directed brains than by a dead hand」 | ― |
+| c10 | そして去年は、「墓の中から支配しても、うまくいった例は少ない」。 | OK | ◎ https://www.berkshirehathaway.com/news/nov1025.pdf 「Ruling from the grave does not have a great record」。去年＝2025年 | ― |
+| c11 | 期限をつけると、何か困ることはないのか。 | OK | 問い | ― |
+| c12 | いちばんは、急がされて、使い方が雑になるかもしれないことです。 | OK | 「かもしれない」で、見立てだと分かる | ― |
+| c13 | 夏休みの宿題を、最後の3日でまとめてやるようなものです。 | OK | たとえ。期限の困りごとを正しく写している | ― |
+| c14 | 急がされるのは確かですけど、子どもたちは、何十年も練習してきました。 | OK | ◎ nov1025.pdf「they each have had years of practice with very small sums initially」。nov1626.pdf「My children have given thoughtfully to worthy causes for decades」 | ― |
+| c15 | 去年の手紙の時点で、1年に5億ドルを超える額を配っていたそうです。 | OK | ◎ nov1025.pdf「…that have been irregularly increased to more than $500 million annually」。「そうです」で伝え聞きと分かる | ― |
+| c16 | 逆の心配もあります。 | OK | 構成 | ― |
+| c17 | 2034年は、財団へ「渡す」期限です。 | OK | 前の回の決まりそのもの | ― |
+| c18 | 財団がいつまでに使い切るかは、まだはっきりしないそうです。 | OK | 前の回（第1回-2）で合格した文と同じ。◎ c20 の記事 | ― |
+| c19 | 慈善を研究する、ボストン・カレッジのレイ・マドフさん。 | OK | ◎ Chronicle of Philanthropy 2026-07-15 https://www.philanthropy.com/news/after-cutting-off-gates-buffett-family-foundations-move-to-center-stage/ 「Ray Madoff, co-founder and director of the Boston College Forum on Philanthropy and the Public Good」 | ― |
+| c20 | ことし7月の業界紙で、実際にどれだけ使われるのか心配だ、と話しています。 | OK | ◎ 同上「I'm concerned about how much of this money will actually get spent」。2026年7月＝ことし | ― |
+| d01 | じゃあ逆に、期限をつけない財団は、どうなるのか。 | OK | 問い | ― |
+| d02 | 答えから言うと、100年以上続く財団が、いまもあります。 | OK | ◎ https://www.carnegie.org/about/ 1911年にできた。2026年で115年 | ― |
+| d03 | 代表が、アメリカの実業家、アンドリュー・カーネギーの財団です。 | OK | ◎ 同上 | ― |
+| d04 | カーネギーは1889年の文章で、こう書いています。 | OK | ◎ The North American Review 148巻391号（1889年6月）「Wealth」 https://en.wikisource.org/wiki/The_North_American_Review/Volume_148/Issue_391/Wealth | ― |
+| d05 | 金持ちのまま死ねば、世間は「恥ずべき死だ」と言うだろう。 | OK | ◎ 同上「the public verdict will then be: "The man who dies thus rich dies disgraced."」 | ― |
+| d06 | 実際、生きているうちに、財産の約9割を配りました。 | OK | ◎ NPS https://www.nps.gov/articles/carnegie-libraries-the-future-made-bright-teaching-with-historic-places.htm 「$350 million」「nearly 90 percent」 | ― |
+| d07 | そして1911年に、財団を作りました。 | OK | ◎ carnegie.org/about（1911年） | ― |
+| d08 | その寄付証書には、活動を永遠に続ける、と書いてあります。 | OK | ◎ 同上（取得ツールで本文を読んだ）。寄付証書（Deed of Gift）に「in perpetuity」 | ― |
+| d09 | ずっと続けられるのは、仕組みがあるからです。 | OK（任意3） | d10・d11 へつなぐ文。事実の誤りではない | 任意3 |
+| d10 | アメリカの民間の財団は、毎年、運用している資産の5%以上を使う決まりです。 | OK | ◎ 26 U.S.C. §4942 https://www.law.cornell.edu/uscode/text/26/4942 (e)(1) 事業に直接使っていない資産の時価の5%。(a) 配らなかった分には30%の税。「運用している資産」は正しい言い換え。say の「パーセント」も合う | ― |
+| d11 | フォード財団も、基金を大事に運用すれば、使命を長く保てると説明しています。 | OK | ◎ Ford Foundation「How our endowment works」2012-09-10 https://www.fordfoundation.org/news-and-stories/videos/how-our-endowment-works 「careful stewardship … keep our mission alive」 | ― |
+| d12 | じゃあ、ずっと続くと、何が困るのか。 | OK | 問い | ― |
+| **d13** | いちばんは、出した人がいなくなると、何のためのお金かがぼやけていくことです。 | **要修正** | 解釈（FACTCHECK.md の D）を、断りなしに言い切っている。「ぼやけていく」は永続の財団への批判の1つで、確かめられる事実ではない。すぐ前の d11 では、フォード財団が逆のこと（大事に運用すれば使命を保てる）を言っている。i02 より前なので、見立てだと分かる形が要る。同じ型の c12「雑になるかもしれない」にそろえる。中身は d15 の本人の言葉（Fortune 2006 p.66）で支えられるので、削らなくてよい | いちばんは、出した人がいなくなると、お金の目的がぼやけるかもしれないことです。（39字・「、」2） |
+| d14 | なぜそう決まっているのか、誰も説明できない校則みたいなものです。 | OK | たとえ。d13 を直しても、そのまま使える | ― |
+| d15 | バフェットさんも2006年に、死後に職員が仕切る組織は避けたい、と話しています。 | OK | ◎ Fortune 2006-07-10 p.66「rather than setting up something to be run after your death by a bunch of old business cronies or a staff that eventually comes to dictate the agenda」 | ― |
+| d16 | ただ、続いている財団にも、大きな仕事はあります。 | OK | 反対の見方への橋 | ― |
+| d17 | カーネギーの財団は1968年に、「セサミストリート」の立ち上げ資金を出しました。 | OK（任意4） | ◎ https://carnegie.org/article/carnegie-supports-between-the-lions-new-childrens-tv-program/ 「$1 million in start-up funds for Sesame Street in 1968」。◎ Cooney Center 2019-12-10 https://joanganzcooneycenter.org/2019/12/10/a-timely-experiment-in-television-and-education/ では、出し手はカーネギー財団・フォード財団・アメリカ連邦教育局の3つ | 任意4 |
+| d18 | それはそれで、すごいことじゃないですか。 | OK | 一緒に驚く言い方（SCRIPT_METHOD の型）。事実の主張ではない | ― |
+| d19 | 財団の業界団体の会長、キャスリーン・エンライトさん。 | OK | ◎ Council on Foundations の President and CEO（2026年も在任）。「会長」は R3 と同じ訳 | ― |
+| d20 | 去年、財団が永遠に続く権利を守る、と書いています。 | OK | ◎ Chronicle of Philanthropy の読者の手紙 2025-10-20 https://www.philanthropy.com/letters/call-to-increase-payout-mandate-is-misguided/ 「the Council will aggressively protect a foundation's right to exist in perpetuity」。去年＝2025年 | ― |
+| e01 | 今度は、期限を決めて使い切ったら、何が残るのか。 | OK | 問い | ― |
+| e02 | ある人の場合は、5,000近い学校と、そこで学んだ人たちでした。 | OK | ◎ Chicago Fed WP 2009-26 https://www.chicagofed.org/-/media/publications/working-papers/2009/wp2009-26-pdf.pdf 「4,977 schools」。◎ National Trust https://savingplaces.org/rosenwald-schools 「5,357 schools, shops, and teacher homes」 | ― |
+| e03 | アメリカの実業家、ジュリアス・ローゼンウォルドです。 | OK | ◎ NPS https://www.nps.gov/people/julius-rosenwald.htm （シアーズ・ローバックの経営者） | ― |
+| e04 | バフェットさんとほぼ同じことを、100年近く前に言っていた人です。 | OK | 1928年から2026年まで98年。中身は e05・e06 を c04・c10 と比べれば合う | ― |
+| e05 | 1928年に、基金を永遠に残すべきではない、と話しています。 | OK | 前回◎ Jewish Daily Bulletin 1928 https://www.jta.org/archive/julius-rosenwald-optimist-opposes-the-dead-hand-of-perpetual-endowments | ― |
+| e06 | 理由の1つは、死んだ人の手に縛られないため、でした。 | OK | 前回◎ 同上（前の回の第1回-2で合格した文と同じ） | ― |
+| e07 | そして彼の基金は、1948年に、本当に活動を終えたんです。 | OK | 前回◎ NPS「ceased operations in 1948」 | ― |
+| e08 | お金を出したのは、アメリカ南部の、黒人の子どものための学校です。 | OK（任意5） | ◎ NPS・National Trust。人種の言い方は落ち着いていて、問題ない | 任意5 |
+| e09 | 南部で、4,977校ができました。 | OK | ◎ WP 2009-26「4,977 schools in 883 counties」 | ― |
+| e10 | すごい数じゃないですか。 | OK | 驚きの型 | ― |
+| e11 | 1928年には、南部の農村の黒人の子どもの、約3人に1人が通っていたそうです。 | OK | ◎ National Trust「By 1928, one-third of the South's rural Black school children and teachers were served by Rosenwald Schools.」 | ― |
+| e12 | ただ、基金が出したのは、1校あたり平均で15%ほど。 | OK | ◎ WP 2009-26 Table A1。1校の平均の総額5,343ドルのうち、基金は815ドル。815÷5,343＝15.3%【計算】。say も合う | ― |
+| e13 | 残りは、地元の人たちと、行政が出しています。 | OK（任意6） | ◎ 同 Table A1（公費がいちばん多く、地元の黒人の人たちの寄付は約16.5%） | 任意6 |
+| e14 | じゃあ、使い切ると、何が困るのか。 | OK | 問い | ― |
+| e15 | いちばんは、終わったあと、見守る人がいなくなることです。 | OK | 基金が閉じたことから、そのまま言える困りごと | ― |
+| **e16** | 学校の多くは、1950年代からの人種統合のころに閉じて、放っておかれたそうです。 | **要修正** | e15 の続きで聞くと、「基金が終わったから、学校が放っておかれた」と聞こえる。資料では、学校を建てる助成は1932年に終わり、学校はその後も公立の学校として使われた。閉じたのは、人種統合で別の学校が要らなくなったため。◎ NPS https://home.nps.gov/articles/the-rosenwald-schools-progressive-era-philanthropy-in-the-segregated-south-teaching-with-historic-places.htm 「closed when the states desegregated public schools in the 1950s and 1960s」「Most Rosenwald schools were abandoned and left to fall apart」。◎ National Trust「When a 1954 Supreme Court ruling declared segregation in education unconstitutional, Rosenwald Schools became obsolete.」「many were abandoned or demolished」。「のころに」は時を言うだけで、理由にならない。理由を入れれば、基金の終わりのせいだという誤解が消える。人種統合が学校の役目を終わらせたことも、正しく伝わる | 学校の多くは、1950年代からの人種統合で役目を終え、放っておかれたそうです。（39字・「、」2） |
+| e17 | いま残っているのは、1割ほどと見られています。 | OK（任意7） | ◎ National Trust「only 10–12 percent are estimated to survive today」 | 任意7 |
+| e18 | 建てるお金はあったけれど、直す人がいない公民館みたいなものです。 | OK | たとえ。e16 を直した後もつながる | ― |
+| e19 | でも、建物が残らなくても、学んだ人は残ります。 | OK | e20 で支えられる | ― |
+| e20 | シカゴ連銀の経済学者の研究では、通えた子どもは、1年以上長く学べたそうです。 | OK | ◎ Aaronson・Mazumder, Chicago Fed WP 2009-26（2011年9月改訂）「rural Black students with access to Rosenwald schools completed over a full year more education than rural Black students with no access」 | ― |
+| f01〜f02 | じゃあ、バフェットさんは何を決めて、何を決めなかったのか。／答えから言うと、決めたのは4つです。 | OK | 問いと答え。4つの中身は、f03〜f09 のとおり本人の資料にある | ― |
+| f03 | 誰が配るか。どうやって決めるか。 | OK | ◎ nov2123・nov2524 | ― |
+| f04 | いつまでに渡すか。そして、人に見える形にすること。 | OK | ◎ jul1426・nov2123。「渡す」で前の回の決まりと合う | ― |
+| f05 | 決めなかったのは、何に使うか、です。 | OK | ◎ nov2123「The trust's charter will be broad.」 | ― |
+| f06 | 配るのは3人の子どもたちで、もしもの時の代わりも3人決めてあります。 | OK | ◎ nov1025「My children have three alternate trustees in case of any premature deaths or disabilities.」。nov2524「three potential successor trustees have been designated」 | ― |
+| f07 | 決め方は全員一致で、期限は2034年の年末。 | OK | ◎ nov2123・jul1426。f04 の「渡す」期限の続きとして聞こえる | ― |
+| f08 | 見える形というのは、人目を避ける信託や、外国の会社を使わないこと。 | OK（任意8） | ◎ nov2123「no "imaginative" trusts or foreign entities to avoid public scrutiny」 | 任意8 |
+| f09 | 遺言は、地元の裁判所で、誰でも見られるようにすることです。 | OK | ◎ 同上「a simple will available for inspection at the Douglas County Courthouse」（地元オマハの郡の裁判所）。say も合う | ― |
+| f10 | 一方で、使い道は、ほとんど縛っていません。 | OK | ◎ nov2123 の「broad」。「ほとんど」と言っているので、4つの財団にそれぞれの分野があることとも合う | ― |
+| f11 | 2023年の手紙には、信託の決まりは幅広くしておく、とあります。 | OK | ◎ nov2123「The trust's charter will be broad.」 | ― |
+| f12 | 慈善の法律は、時とともに変わるから、と。 | OK | ◎ 同上「Laws in respect to philanthropy will change from time to time」 | ― |
+| f13 | 使い道を任せると、何が困るのか。 | OK | 問い | ― |
+| f14 | いちばんは、父の考えと違う使い方をしても、もう止められないことです。 | OK | 亡くなった後のことなので、そのまま言える | ― |
+| f15 | 遠足のおやつで、金額と日にちだけ決めて、中身は子どもに任せるようなものです。 | OK | たとえ。決めたこと（量と期限）と、任せたこと（使い道）を正しく写している | ― |
+| f16 | でも、バフェットさんは、それでいいと書いています。 | OK | ◎ nov1025（f17） | ― |
+| f17 | 子どもたちが、まずまずの仕事をしてくれれば、母親も私も喜ぶ。 | OK | ◎ nov1025「If my children simply do a decent job, they can be certain that their mother and I would be pleased.」 | ― |
+| g01〜g03 | ここまでは、25兆円の話でした。／じゃあ、日本はどうなのか。／日本では、お金は、誰から誰へ渡っているのか。 | OK | 構成と問い | ― |
+| g04 | 答えから言うと、高齢の人から高齢の人へ、が多いんです。 | OK | 前の回の必須4で合格した中身と同じ。g06・g07 の数字で支えられる | ― |
+| g05 | 日本総研の試算だと、相続されるお金は、年に約46兆円だそうです。 | OK | 前回◎ 日本総研 https://www.jri.co.jp/MediaLibrary/file/report/researchfocus/pdf/14893.pdf 「足元の約46兆円」 | ― |
+| g06 | 渡す側は、相続税の申告があった人で見ると、2019年に約7割が80歳以上でした。 | OK | ◎ 税制調査会の資料（総22-6）https://www.cao.go.jp/zei-cho/content/4zen22kai6.pdf 2019年71.6%（1989年38.9%）、「主税局調べ」。前の回の推奨どおり、定義の断りが入っている | ― |
+| g07 | 受け取る側も、2022年には、半分以上が60歳以上でした。 | OK | 前回◎ 内閣府 令和6年度 年次経済財政報告 第3-1-6図 https://www5.cao.go.jp/j-j/wp/wp-je24/h06_hz030106.html 「60歳以上 52.1%」 | ― |
+| g08 | ここには、配偶者も入っています。 | OK | 前回◎ 同上 | ― |
+| g09 | それで困るのは、何なのか。 | OK | 問い | ― |
+| g10 | いちばんは、お金が、使われずに眠りやすいことです。 | OK | ◎ 同じ白書の本文 https://www5.cao.go.jp/j-j/wp/wp-je24/h03-01.html 「若年層への資産移転が進まず」「取り崩されず…有効に活用されていない」。白書の見立てと同じ中身 | ― |
+| g11 | 総務省の調査だと、預貯金の割合がいちばん高いのは、80歳以上の世帯です。 | OK | ◎ 総務省統計局「2024年全国家計構造調査」結果の要約（2026-08-28）https://www.stat.go.jp/data/zenkokukakei/2024/pdf/youyaku0828.pdf 「『預貯金』は80歳以上」 | ― |
+| g12 | リレーで、バトンを受け取る次の走者も、ゴールの近くにいるようなものです。 | OK（任意9） | たとえの中身（受け取る側も高齢）は g07 と合う | 任意9 |
+| g13 | もちろん、高齢の配偶者には、暮らしを守る大事なお金です。 | OK | 反対の見方。g08 と合う | ― |
+| g14 | 家族に残すのが、悪いわけではありません。 | OK | 反対の見方。片方に寄せないための文 | ― |
+| h01 | じゃあ日本で、終わらせ方を決めている人は、どれくらいいるのか。 | OK | 問い | ― |
+| h02 | 答えから言うと、ほとんどいません。 | OK（任意10） | h04 の3.5%から言える | 任意10 |
+| h03 | 日本財団が2022年に、60歳から79歳の人に聞いた調査があります。 | OK | ◎（12月3日に保存した写し）日本財団 2023-01-05 https://www.nippon-foundation.or.jp/app/uploads/2022/12/new_pr_20230105_01.pdf 「実施期間 2022年11月24日（木）～11月28日（金）」、60〜79歳の2,000人。say「にっぽんざいだん」も合う | ― |
+| h04 | 遺言書を作っている人は、3.5%でした。 | OK | ◎ 同上 3.5% | ― |
+| h05 | 遺言に寄付を書いている人は、0.3%です。 | OK | ◎ 同上 0.3% | ― |
+| h06 | じゃあ、遺言がないと、どうなるのか。 | OK | 問い | ― |
+| h07 | 遺産の分け方は、相続人どうしの話し合いで決めます。 | OK | ◎ 裁判所「遺産分割調停」https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_12/index.html | ― |
+| h08 | まとまらなければ、家庭裁判所の調停です。 | OK | ◎ 同上（調停か審判を申し立てられる。ふつうは調停から） | ― |
+| h09 | 調停では、全員が合意しないと、成立しません。 | OK | ◎ 福岡家庭裁判所の説明書 https://www.courts.go.jp/fukuoka/vc-files/fukuoka/2022/R0407_FC_kaji/R0407_FC_kaji_tyoutei/48_54/R0407_fc_48-4setsumei_isanbunkatsu.pdf 「調停では，全員が合意しないと『調停成立』となりません。」 | ― |
+| h10 | それでもだめなら、裁判官が決めます。 | OK | ◎ 裁判所の h07 のページ（調停が成り立たなければ、自動的に審判に移る） | ― |
+| h11 | じゃあ、全員の合意が要ると、何がまずいのか。 | OK | 問い | ― |
+| h12 | 1人が反対したり、連絡がつかなかったりすると、なかなか前に進みません。 | OK | h09 の決まりから、そのまま言える | ― |
+| h13 | 最初に話した、3人きょうだいの実家と同じです。 | OK | b16 を受けている | ― |
+| h14 | バフェットさんは、全員一致を、断るための道具として選びました。 | OK | ◎ nov2524（b17〜b19 と同じ） | ― |
+| h15 | 日本では、決めないでいると、全員一致が足かせになってしまうんです。 | OK | h09・h12 の言い換え。遺言がなければ全員の合意が要るのは、裁判所の説明どおり | ― |
+| h16 | たとえば、空き家です。 | OK | 構成 | ― |
+| h17 | 国の調査だと、空き家を持つ世帯の約6割は、相続で手に入れていました。 | OK | ◎ 国土交通省「令和6年 空き家所有者実態調査」https://www.mlit.go.jp/report/press/content/001907434.pdf 、https://www.mlit.go.jp/statistics/details/content/001907485.pdf 約58% | ― |
+| h18 | そのうち8割近くは、相続の前に、特に対策をしていなかったそうです。 | OK | ◎ 同上の「相続前の対策状況」で、対策をしていない 約77% | ― |
+| h19 | そして、相続人がいないと、お金は最後に国のものになります。 | OK | 民法第959条。h20 の資料の項目名も「相続人不存在により国庫に帰属した金銭等」（◎） | ― |
+| h20 | 最高裁の資料だと、2025年度に国に入ったのは、約1,287億円です。 | OK | ◎ 最高裁判所「令和9年度 一般会計歳入予算概算見積書」https://www.courts.go.jp/assets/R09sainyuyosan_gaisanmitsumorisho_541kb.pdf 5399-99「相続人不存在により国庫に帰属した金銭等」。令和7年度の決算額 128,747,199千円＝約1,287億円【計算】 | ― |
+| h21 | 遺言などで寄付されたお金は、寄付の団体のまとめだと、2023年度に約643億円。 | OK | ◎ 日本承継寄付協会 2026-01-26 https://www.izo.or.jp/news/press/research_20260126.html 1,142件・約643億円（図に【国税庁】）。say「ゆいごん」も合う | ― |
+| h22 | 同じ年に国に入ったお金は、約1,000億円を超えています。 | OK（任意11） | ◎ h20 と同じ見積書。令和5年度の決算額 102,130,584千円＝約1,021億円【計算】 | 任意11 |
+| **h23** | 行き先がないまま国に入ったお金のほうが、多かったんですよね。 | **要修正** | 比べている2つの数字は、範囲が違う。643億円は、国税庁の相続税の申告から分かる分だけ。申告をしない人の寄付は入っていない（◎ 日本ファンドレイジング協会 2016 https://jfra.jp/wp/wp-content/uploads/2016/07/20160722.pdf 「相続税の申告をしている人のみの統計」。R2・R4：協会の代表は、申告しない人も含めると「数倍の市場規模」との見方）。1,021億円のほうは、国に入った分の全部。643億円の1.59倍【計算】でしかないので、本当の寄付が数倍なら順番が逆になる。範囲を一言入れれば、事実として言える | 相続税の申告で分かる寄付より、行き先のないお金のほうが多かったんです。（35字・「、」1） |
+| **h24** | もちろん、ほとんどの家族は、話し合いでちゃんと決めています。 | **要修正** | 「ちゃんと決めている」を支える資料がない。台本のメモの根拠は、調停の新受件数と亡くなった人の数（◎ 司法統計年報 令和7年 家事編 https://www.courts.go.jp/saikosai/vc-files/saikosai/toukei/toukei-pdf-16677.pdf 遺産の分割の調停 新受17,297件。◎ 厚生労働省 2026-09-30 発表 2025年の死亡数1,589,533人。17,297÷1,589,533＝約1.1%【計算】）。ここから言えるのは「調停までいく家族は少ない」ことだけ。決めずに放ってある家もあり、h18 では空き家の8割近くが対策なしだった。言えることだけに絞る | もちろん、分け方で調停までいく家族は、ほんの一部です。（27字・「、」2） |
+| h25 | 家族で話して決めるのも、立派な終わらせ方です。 | OK（任意12） | 反対の見方。価値の言葉で、事実を曲げてはいない | 任意12 |
+| i01 | じゃあ、なぜ、こんなに決めないのか。 | OK | 問い | ― |
+| i02 | ここから先は、僕の見方です。 | OK | 事実と意見の境目。これより前で、断りのない見立ては d13 だけ（要修正） | ― |
+| i03 | バフェットさん自身が、2021年に、ヒントを書いています。 | OK | ◎ https://www.berkshirehathaway.com/donate/jun2321.pdf （2021-06-23）。「ヒント」と呼ぶのは i02 の後の見立て | ― |
+| i04 | お金をいつ手放すかには、めったに口にされない、手放したくない本能がからむ。 | OK | ◎ 同上「Deciding when to switch from building philanthropic-destined funds to depleting them involves … the seldom-confessed instinct to not "let go"」 | ― |
+| i05〜i07 | 決めないのは、ケチだからでも、冷たいからでもない。／人として、自然な気持ちなんだと思います。／まねできるのは、25兆円という金額ではありません。 | OK | i02 の後の見立て。i06 は「と思います」つき | ― |
+| **i08** | 誰が、いつまでに、見える形で配るか。 | **要修正** | 「いつまでに配る」と聞くと、2034年が配り終える期限に聞こえる。前の回の決まり（2034年は財団へ「渡す」期限で、使い切る期限ではない）に合わない。台本の中でも、「配る」は財団や子どもがお金を出すことに使っている（b10、c15）。f04 は正しく「いつまでに渡すか」と言っているので、それにそろえる | 誰が、いつまでに、見える形で渡すか。（18字・「、」2） |
+| i09 | そこだけは自分で決めて、使い道は、生きている人に任せる。 | OK | 見立て。f の一次資料と合う | ― |
+| i10 | 僕は、この分け方こそ、まねできると思います。 | OK | 「僕は〜と思います」 | ― |
+| i11 | でも、それってお金持ちの話でしょう、と思うかもしれません。 | OK | 問いかけ | ― |
+| i12 | 家庭裁判所で分け方が決まった事件のうち、約8割は、遺産が5,000万円以下です。 | OK（任意13） | ◎ 司法統計年報 令和7年 家事編 第53表。認容・調停成立 8,399件のうち、1,000万円以下 2,967件＋5,000万円以下 3,541件＝6,508件、77.5%【計算】 | 任意13 |
+| i13 | もめるのは、お金持ちの家だけではないんです。 | OK | i02 の後の見立て。i12 で支えられる | ― |
+| i14 | 遺言を、法務局に3,900円で預けられる制度もあります。 | OK（任意14） | ◎ 熊本地方法務局 https://houmukyoku.moj.go.jp/kumamoto/page000001_00331.html 保管の申請 1件3,900円。○ 法務省 https://www.moj.go.jp/MINJI/09.html （検索の要約）。制度があると言うだけで、すすめてはいない | 任意14 |
+| i15〜i17 | 寄付がえらい、家族に残すのが悪い、という話ではありません。／終わらせ方を決めないまま、お金や家が流れていく。／僕は、そこがいちばん気になっています。 | OK | i02 の後の見立て。片方に寄せない断り（i15）もある | ― |
+| j01〜j03 | 最初の問いに戻ります。／約25兆円は、どこへ行くのか。／答えは、寄付、だけではありませんでした。 | OK | 締めの構成 | ― |
+| **j04** | 誰が、いつまでに、見える形で配るかまで決めてあったんです。 | **要修正** | i08 と同じ。ここは「決めてあった」事実として言っているので、なおさら「渡す」でないと、前の回の決まりに合わない | 誰が、いつまでに、見える形で渡すかまで決めてあったんです。（29字・「、」2） |
+| j05 | そして、使い道は、生きている子どもたちに任せました。 | OK | ◎ nov2123・nov2524 | ― |
+| j06 | 2024年の手紙には、子どもに残すお金について、こうあります。 | OK | ◎ nov2524.pdf | ― |
+| j07〜j08 | 何でもできるだけのお金は残す。／でも、何もしなくていいほどのお金は、残さない。 | OK | ◎ 同上「hugely wealthy parents should leave their children enough so they can do anything but not enough that they can do nothing」。前の回（5分版の e02・e03）で合格した声の言い換えと同じ | ― |
+| j09 | 子どもが大人になったら、遺言に署名する前に読ませなさい、とも。 | OK | ◎ 同上「When your children are mature, have them read your will before you sign it.」。say も合う | ― |
+| j10 | 最初に読んだ、11月16日のメッセージ。 | OK | ◎ nov1626.pdf（2026-11-16）。a07 で読んだもの | ― |
+| j11 | バークシャーのエイベルさんが、最後の感謝祭のメッセージと呼んだものです。 | OK | ◎ dec0126.pdf の、最高経営責任者グレッグ・エイベルさんの追悼文「In his last Thanksgiving message」 | ― |
+| j12 | そこには、こうあります。 | OK | ― | ― |
+| j13〜j14 | 親切は、複利で増える。／チャーリーと私が買った、どんなものより高い利回りで。 | OK | ◎ nov1626.pdf「Last Thanksgiving I wrote that kindness is costless but also priceless. A year later, I would only add that it compounds, and at a better rate than anything Charlie and I ever bought.」 | ― |
+| j15 | お金の終わらせ方を決めた人が、最後の感謝祭で選んだのは、親切の話でした。 | OK（任意15） | ◎ dec0126.pdf（エイベルさんの追悼文）「In his last Thanksgiving message, Warren chose to emphasize just one thought: kindness」 | 任意15 |
+| j16 | 稼ぎ方を学ぶ人は多いですけど、終わらせ方を考える人は少ないと思うんです。 | OK | i02 の後の見立てで、「と思う」つき | ― |
+| j17〜j18 | あなたなら、子どもに残すお金の線を、どこに引きますか。／自分のお金の終わり方を、誰と話しておきますか。 | OK | 視聴者への問い。助言ではない | ― |
+| j19 | この動画は、特定の銘柄の売買を、すすめるものではありません。 | OK | 投資の助言の断り。台本には、銘柄・税・法律の手続きをすすめる文はない（i14 は制度があると言うだけ） | ― |
+
+総合判定：不合格（要修正 6件、未確認 0件）
+
+数字・日付・時を表す言葉・名前・肩書き・引用は、全部が元の資料で裏が取れた。誤りの数字はない。
+直すのは、言い過ぎや並び方で誤解を生む6行（d13・e16・h23・h24・i08・j04）。どれも上の「直し方」の文に替えれば、合格にできる。直した後は、その6行と前後のつながりだけ確かめ直す。
+
+要修正の6行（直し方の文をそのまま入れる）
+
+1. d13 → いちばんは、出した人がいなくなると、お金の目的がぼやけるかもしれないことです。
+2. e16 → 学校の多くは、1950年代からの人種統合で役目を終え、放っておかれたそうです。
+3. h23 → 相続税の申告で分かる寄付より、行き先のないお金のほうが多かったんです。
+4. h24 → もちろん、分け方で調停までいく家族は、ほんの一部です。
+5. i08 → 誰が、いつまでに、見える形で渡すか。
+6. j04 → 誰が、いつまでに、見える形で渡すかまで決めてあったんです。
+
+### 任意（判定は変えない）
+
+1. **b03** 本人が「75歳でアクセルを踏んだ」と書いており、それより前にも小さな寄付はあった。「しかも、本格的に配り始めたのは、20年前なんです。」（25字・「、」2）にすると、より正確。
+2. **b13** 公開の日に、遺言が裁判所に出された、または公開されたという報道がないか、もう一度調べる。出ていたら b12〜b13 を直す。
+3. **d09** 5%の決まり（d10）は「最低これだけは使う」決まりで、財団を続けさせるための決まりではない。「ずっと続けられる仕組みも、あります。」（18字・「、」1）にすると、決まりが永続のためにあるとは聞こえにくい。
+4. **d17** 立ち上げのお金は、カーネギー財団のほかに、フォード財団とアメリカ連邦教育局も出した。声に入れると40字を超えるので、画面の出典で3つの出し手を見せるとよい。
+5. **e08** 「お金を出したのは、人種で学校が分けられていた南部の、黒人の子どもの学校です。」（38字・「、」2）。分けられていた背景を一言入れると、e16 の人種統合とつながる。
+6. **e13** 地元の黒人の人たちの出したお金（平均約16.5%）は、基金（15.3%）より多かった（WP 2009-26 Table A1）。「残りは、地元の黒人の人たちや、行政が出しています。」（25字・「、」2）。
+7. **e17** 「見られています」は、前の回（第1回-2）でニュースの言い方として数えた言葉。「いま残っているのは、1割ほどだそうです。」（20字・「、」1）。
+8. **f08** 「foreign entities」は会社に限らないので、「外国の法人」のほうが近い。「見える形というのは、人目を避ける信託や、外国の法人を使わないこと。」（33字・「、」2）。
+9. **g12** 「ゴールの近く」は人生の終わりを思わせ、高齢の視聴者には重く聞こえるかもしれない。気になるなら「バトンが、若い走者に届かないまま、年の近い人どうしで回るようなものです。」（36字・「、」2）。
+10. **h02** 3.5%（h04）なので誤りではない。ただ「答えから言うと、ごくわずかです。」（16字・「、」1）のほうが、数字に合う。
+11. **h22** 「約」と「超えて」が重なっていて、時も過去のこと。「同じ年度に国に入ったお金は、1,000億円を超えていました。」（30字・「、」1）。なお、協会の「2023年度」が国税庁の「年分」か「年度」かは分からない（R4）。h23 を直せば、大きな問題にはならない。
+12. **h25** 「立派な終わらせ方です」は価値の言葉。反対の見方として必要な文で、事実を曲げてはいない。型をそろえるなら「家族で話して決めるのも、立派な終わらせ方だと思います。」（27字・「、」1）。
+13. **i12** 画面に出すなら、母数を「認容・調停成立 8,399件」と書く。調停に代わる審判（5,306件、第44表）は入っていない。算定できない339件を除くと80.7%で、どちらでも「約8割」。
+14. **i14** 法務局に預けられるのは、自分で書いた遺言（自筆証書遺言）だけ。「自分で書いた遺言を、法務局に3,900円で預けられる制度もあります。」（34字・「、」1。say は「ゆいごん」）。
+15. **j15** 「最後の感謝祭で」は、感謝祭の日の出来事にも聞こえる。「お金の終わらせ方を決めた人が、最後の感謝祭のメッセージで選んだのは、親切でした。」（40字・「、」2）。
+16. **画面** 15分版の画面の文字は、まだ確かめていない。j07〜j08 の画面の訳には、前の回の要修正3のとおり、主語（莫大な富を持つ親は）と「べき」を入れる。i08・j04 を直したら、画面の文字も「渡す」にそろえる。
