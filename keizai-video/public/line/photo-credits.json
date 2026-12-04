@@ -827,6 +827,13 @@
   "url": "https://commons.wikimedia.org/wiki/File:170927-FS-Superior-SAR-leaves_on_ground_(37325046602).jpg"
  },
  {
+  "file": "bf_autumn_porch_leaves.jpg",
+  "title": "Fall has arrived, and the leaves are drifting from the trees at this home in Holly, Michigan",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2020722800/"
+ },
+ {
   "file": "bf_book_apple.jpg",
   "title": "Teachers Pet",
   "creator": "Matthew",
@@ -856,11 +863,34 @@
   "url": "https://commons.wikimedia.org/wiki/File:Candle_wick_and_flame_closeup.jpg"
  },
  {
+  "file": "bf_card_catalog.jpg",
+  "title": "Cleveland Public Library (15852209184)",
+  "creator": "Erik Drost",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cleveland_Public_Library_(15852209184).jpg"
+ },
+ {
+  "file": "bf_carnegie_atlanta_arch.jpg",
+  "title": "Carnegie Library of Atlanta, 126 Carnegie Way, Atlanta, Fulton County, GA",
+  "creator": "Historic American Buildings Survey (Library of Congress)",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/ga0119/",
+  "note": "フィルムの縁と記録番号の文字を切り落とした"
+ },
+ {
   "file": "bf_carnegie_bryan.jpg",
   "title": "The Carnegie Public Library in Bryan, the oldest existing Carnegie Library in Texas. A Carnegie library is one built with money donated by Scottish-American businessman and philanthropist Andrew LCCN2014633924",
   "creator": "Carol M. Highsmith",
   "license": "Public Domain",
   "url": "https://commons.wikimedia.org/wiki/File:The_Carnegie_Public_Library_in_Bryan,_the_oldest_existing_Carnegie_Library_in_Texas._A_Carnegie_library_is_one_built_with_money_donated_by_Scottish-American_businessman_and_philanthropist_Andrew_LCCN2014633924.tif"
+ },
+ {
+  "file": "bf_carnegie_dome_glass.jpg",
+  "title": "Carnegie Free Library, 300 East South Street, Union, Union County, SC (stained glass dome)",
+  "creator": "Historic American Buildings Survey (Library of Congress)",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/sc0767/",
+  "note": "フィルムの縁（KODAK の文字を含む）を切り落とした"
  },
  {
   "file": "bf_carnegie_edgartown.jpg",
@@ -870,11 +900,50 @@
   "url": "https://commons.wikimedia.org/wiki/File:A_small_Carnegie_Library_in_Edgartown_on_Martha%27s_Vineyard_Island,_by_Carol_M._Highsmith,_2019,_from_the_Library_of_Congress_-_master-pnp-highsm-57400-57461a.tif"
  },
  {
+  "file": "bf_carnegie_guthrie.jpg",
+  "title": "Carnegie Library, 402 East Oklahoma Avenue, Guthrie, Logan County, OK",
+  "creator": "Historic American Buildings Survey (Library of Congress)",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/ok0012/",
+  "note": "フィルムの縁と記録番号の文字を切り落とした"
+ },
+ {
+  "file": "bf_carnegie_institution.jpg",
+  "title": "Carnegie Institution of Washington, 16th St. at intersection with P St., NW, Washington, D.C.",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2010641451/",
+  "note": "街灯の柱の交通標識をぼかした"
+ },
+ {
+  "file": "bf_carnegie_union_sc.jpg",
+  "title": "Carnegie Free Library, 300 East South Street, Union, Union County, SC",
+  "creator": "Historic American Buildings Survey (Library of Congress)",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/sc0767/",
+  "note": "フィルムの縁を切り落とし、小さな案内板（MAIN ENTRANCE AROUND CORNER）をぼかした"
+ },
+ {
   "file": "bf_clock_face.jpg",
   "title": "Church of St Mary, Yatton, clock face",
   "creator": "Matt Neale",
   "license": "CC BY-SA 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Mary,_Yatton,_clock_face.jpg"
+ },
+ {
+  "file": "bf_coin_stacks.jpg",
+  "title": "Stacks of Canadian Coins (16269886909)",
+  "creator": "KMR Photography",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Stacks_of_Canadian_Coins_(16269886909).jpg"
+ },
+ {
+  "file": "bf_cornerstone_1892.jpg",
+  "title": "Cornerstone, Episcopal Church Home, Lawrenceville, 2024-10-04",
+  "creator": "Cbaile19",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cornerstone,_Episcopal_Church_Home,_Lawrenceville,_2024-10-04.jpg",
+  "note": "左端に写っていた車を切り落とした"
  },
  {
   "file": "bf_courthouse_omaha.jpg",
@@ -889,6 +958,14 @@
   "creator": ".mlee.dee.",
   "license": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:%C4%8Cerv%C3%A1nky_na_obloze.jpg"
+ },
+ {
+  "file": "bf_edison_lab.jpg",
+  "title": "The chemical laboratory where Edison's teams worked on chemicals that were used in batteries, phonograph records and other inventions, at The Thomas Edison National Historical Park in West Orange, New Jersey",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2017882242/",
+  "note": "上の端の小さな非常口の表示を切り落とした"
  },
  {
   "file": "bf_elderly_hands.jpg",
@@ -976,6 +1053,35 @@
   "url": "https://commons.wikimedia.org/wiki/File:Akiya_in_Yanai_2026.jpg"
  },
  {
+  "file": "bf_jp_akiya_overgrown.jpg",
+  "title": "コトコト横邸 - Flickr - m-louis",
+  "creator": "m-louis .®",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%E3%82%B3%E3%83%88%E3%82%B3%E3%83%88%E6%A8%AA%E9%82%B8_-_Flickr_-_m-louis.jpg",
+  "note": "右側の白い像と庭の草の下半分を切り落とした"
+ },
+ {
+  "file": "bf_jp_akiya_shed.jpg",
+  "title": "千倉の空き家 - panoramio",
+  "creator": "heriheri",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%E5%8D%83%E5%80%89%E3%81%AE%E7%A9%BA%E3%81%8D%E5%AE%B6_-_panoramio.jpg"
+ },
+ {
+  "file": "bf_jp_akiya_snow.jpg",
+  "title": "Abandoned house in Mikasa, Hokkaido, April 2023",
+  "creator": "Calistemon",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Abandoned_house_in_Mikasa,_Hokkaido,_April_2023.jpg"
+ },
+ {
+  "file": "bf_jp_akiya_tiles.jpg",
+  "title": "An abandoned house (7385274366)",
+  "creator": "Su--May",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:An_abandoned_house_(7385274366).jpg"
+ },
+ {
   "file": "bf_jp_autumn_maple.jpg",
   "title": "Hida Folk Village - HidaFolkVillage6445",
   "creator": "lumoplank",
@@ -989,6 +1095,14 @@
   "license": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:2016-11-03_Shirakawa-go.jpg",
   "note": "右端の観光客を切り落とした"
+ },
+ {
+  "file": "bf_jp_boj.jpg",
+  "title": "春の日本銀行",
+  "creator": "Souka Kinmei",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:%E6%98%A5%E3%81%AE%E6%97%A5%E6%9C%AC%E9%8A%80%E8%A1%8C.jpg",
+  "note": "下の歩行者とタクシーを切り落とした"
  },
  {
   "file": "bf_jp_butsudan.jpg",
@@ -1006,11 +1120,57 @@
   "url": "https://commons.wikimedia.org/wiki/File:View_from_%E7%8B%AD%E5%B1%B1%E6%B9%96%E7%95%94%E9%9C%8A%E5%9C%92.jpg"
  },
  {
+  "file": "bf_jp_chabudai.jpg",
+  "title": "Tokyo - Tatemonoen (28131625701)",
+  "creator": "franck injapan",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tokyo_-_Tatemonoen_(28131625701).jpg",
+  "note": "壁の小さな貼り紙をぼかし、左下の機材を切り落とした"
+ },
+ {
+  "file": "bf_jp_diet.jpg",
+  "title": "National Diet Building(in 2025)",
+  "creator": "緑さん",
+  "license": "Public Domain",
+  "url": "https://commons.wikimedia.org/wiki/File:National_Diet_Building(in_2025).jpg",
+  "note": "右奥のビルの企業ロゴ（Prudential）をぼかした"
+ },
+ {
+  "file": "bf_jp_family_court.jpg",
+  "title": "Nagoya Family Court 20150124",
+  "creator": "そらみみ",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Nagoya_Family_Court_20150124.JPG"
+ },
+ {
   "file": "bf_jp_hanko.jpg",
   "title": "Hanko, japanese seal",
   "creator": "Culture Japon",
   "license": "CC BY-SA 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Hanko,_japanese_seal.jpg"
+ },
+ {
+  "file": "bf_jp_houmukyoku.jpg",
+  "title": "Fukuoka Legal Affairs Bureau Building 20170721",
+  "creator": "そらみみ",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fukuoka_Legal_Affairs_Bureau_Building_20170721.jpg",
+  "note": "手前の車と警備の人を切り落とした"
+ },
+ {
+  "file": "bf_jp_marunouchi.jpg",
+  "title": "Marunouchi 2chome Building 2012-10-08",
+  "creator": "Asanagi",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Marunouchi_2chome_Building_2012-10-08.JPG",
+  "note": "下の歩道（通行人と店の看板）を切り落とした"
+ },
+ {
+  "file": "bf_jp_mof.jpg",
+  "title": "Ministry of Finance Building (Japan)",
+  "creator": "Kakidai",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ministry_of_Finance_Building_(Japan).jpg"
  },
  {
   "file": "bf_jp_old_bank.jpg",
@@ -1021,11 +1181,42 @@
   "note": "奥のビルの社名、歩行者、車のナンバーをぼかした"
  },
  {
+  "file": "bf_jp_old_letter.jpg",
+  "title": "Letter with envelope from Bakufu to Minister Pruyn, Japanese text, July 1863 - Robert Hewson Pruyn collection - Albany Institute of History and Art - DSC08303",
+  "creator": "Daderot",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Letter_with_envelope_from_Bakufu_to_Minister_Pruyn,_Japanese_text,_July_1863_-_Robert_Hewson_Pruyn_collection_-_Albany_Institute_of_History_and_Art_-_DSC08303.JPG",
+  "note": "展示ケース上の展示タイトル、下の説明パネル、左の別の資料を切り落とした"
+ },
+ {
+  "file": "bf_jp_paddy_apartments.jpg",
+  "title": "Paddy fields and Sanyo Shinkansen near Doi Station",
+  "creator": "そらみみ",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Paddy_fields_and_Sanyo_Shinkansen_near_Doi_Station.JPG"
+ },
+ {
   "file": "bf_jp_rice_terraces.jpg",
   "title": "Rice terraces by ASAKAWA KOHJI",
   "creator": "ASAKAWA KOHJI",
   "license": "CC0",
   "url": "https://commons.wikimedia.org/wiki/File:Rice_terraces_by_ASAKAWA_KOHJI.jpg"
+ },
+ {
+  "file": "bf_jp_shinkansen_fields.jpg",
+  "title": "文殊山（福井県）と北陸新幹線",
+  "creator": "KoheiU",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:%E6%96%87%E6%AE%8A%E5%B1%B1%EF%BC%88%E7%A6%8F%E4%BA%95%E7%9C%8C%EF%BC%89%E3%81%A8%E5%8C%97%E9%99%B8%E6%96%B0%E5%B9%B9%E7%B7%9A.jpg",
+  "note": "空の上の部分を切り落として横長にした"
+ },
+ {
+  "file": "bf_jp_shutter_street.jpg",
+  "title": "Ise Ginza Shinmichi Shopping Street ac (6)",
+  "creator": "Asturio Cantabrio",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ise_Ginza_Shinmichi_Shopping_Street_ac_(6).jpg",
+  "note": "上の寿司屋の看板を切り落とし、小さな店の看板・のぼりと、シャッター画に書かれた学校名と日付をぼかした"
  },
  {
   "file": "bf_jp_station_platform.jpg",
@@ -1071,11 +1262,27 @@
   "note": "ビル頂部の社名ロゴをぼかした"
  },
  {
+  "file": "bf_jp_tokyo_dense.jpg",
+  "title": "2016-10-10 View from Tokyo Skytree 01",
+  "creator": "ume-y",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2016-10-10_View_from_Tokyo_Skytree_01.jpg",
+  "note": "屋上の企業看板（クレーン会社・運送会社・携帯電話会社など）が入る右側と上下を切り落とした"
+ },
+ {
   "file": "bf_jp_tokyo_dusk.jpg",
   "title": "Tokyo Tower At Dusk (223572511)",
   "creator": "Foooomio",
   "license": "CC BY 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_At_Dusk_(223572511).jpeg"
+ },
+ {
+  "file": "bf_jp_tokyo_sprawl.jpg",
+  "title": "Looking west-southwest from Tokyo Skytree 2017-03-15",
+  "creator": "Radek Kucharski",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Looking_west-southwest_from_Tokyo_Skytree_2017-03-15.jpg",
+  "note": "右下の企業のビルと屋上のオブジェ、看板を切り落とした"
  },
  {
   "file": "bf_jp_vegetables.jpg",
@@ -1085,6 +1292,21 @@
   "url": "https://commons.wikimedia.org/wiki/File:%E9%87%8E%E8%8F%9C%E6%96%99%E7%90%86%E3%81%AE%E3%82%B9%E3%83%8A%E3%83%83%E3%83%97.JPG"
  },
  {
+  "file": "bf_late_autumn_farm.jpg",
+  "title": "A Monroe County, West Virginia farm scene after most autumn leaves have fallen",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2015634324/"
+ },
+ {
+  "file": "bf_ledger_blur.jpg",
+  "title": "Account Book Ledger MET DP214203",
+  "creator": "The Metropolitan Museum of Art",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Account_Book_Ledger_MET_DP214203.jpg",
+  "note": "手書きの人名が読めないよう、全体を軽くぼかした"
+ },
+ {
   "file": "bf_lighthouse_dusk.jpg",
   "title": "Cape May Lighthouse September 2020 002",
   "creator": "King of Hearts",
@@ -1092,11 +1314,25 @@
   "url": "https://commons.wikimedia.org/wiki/File:Cape_May_Lighthouse_September_2020_002.jpg"
  },
  {
+  "file": "bf_long_corridor.jpg",
+  "title": "Corridor at the Federal Building, Tulsa, Oklahoma",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2013634260/"
+ },
+ {
   "file": "bf_missouri_bridge.jpg",
   "title": "Union Pacific Missouri River Bridge at Omaha",
   "creator": "Courtney \"Coco\" Mault",
   "license": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Union_Pacific_Missouri_River_Bridge_at_Omaha.jpg"
+ },
+ {
+  "file": "bf_missouri_ice.jpg",
+  "title": "An ice floe, or massive array of waterborne ice, hurries down the Missouri River in late December, past Nebraska City, Nebraska",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2021757672/"
  },
  {
   "file": "bf_nebraska_farmhouse.jpg",
@@ -1136,12 +1372,35 @@
   "url": "https://commons.wikimedia.org/wiki/File:New_York_Stock_Exchange_Broad_Street_facade,_20231002_1720_1842.jpg"
  },
  {
+  "file": "bf_old_laboratory.jpg",
+  "title": "[Scientific laboratory]",
+  "creator": "Sergei Mikhailovich Prokudin-Gorskii (Library of Congress)",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2018681234/",
+  "note": "縦長の写真を横長に切り抜いた。色は3色分解ガラス乾板から作ったデジタル合成版（米議会図書館の記録では、色の再現と修整は Walt Frankhauser）"
+ },
+ {
+  "file": "bf_old_tv.jpg",
+  "title": "Old TV set (3804053850)",
+  "creator": "tomislav medak",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Old_TV_set_(3804053850).jpg",
+  "note": "前面の小さなメーカー銘板と、壁の説明パネルの文字をぼかした"
+ },
+ {
   "file": "bf_omaha_bricks.jpg",
   "title": "Old Market Omaha 2025d",
   "creator": "Antony-22",
   "license": "CC BY-SA 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Old_Market_Omaha_2025d.jpg",
   "note": "車のナンバーと店の看板をぼかした"
+ },
+ {
+  "file": "bf_omaha_central_high.jpg",
+  "title": "Central High School, completed in 1872 on Capitol Square in Omaha, Nebraska's largest city",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2021757734/"
  },
  {
   "file": "bf_omaha_dusk.jpg",
@@ -1160,6 +1419,14 @@
   "note": "ビル頂部の社名を周りの色でならして消した"
  },
  {
+  "file": "bf_omaha_old_market.jpg",
+  "title": "View of the Old Market Neighborhood of Omaha, Nebraska's largest city",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2021757753/",
+  "note": "左の店の垂れ幕と新聞箱を切り落とした"
+ },
+ {
   "file": "bf_open_door.jpg",
   "title": "Interior of kitchen showing open door, Rush Creek hydroelectric system (HAER CA-166-B)",
   "creator": "Gregory L. O'Loughlin (HAER, Library of Congress)",
@@ -1168,12 +1435,34 @@
   "note": "フィルムの縁と記録番号の文字を切り落とした"
  },
  {
+  "file": "bf_open_palm.jpg",
+  "title": "Open Palm of the Left Hand, Fingers",
+  "creator": "Eyefive45",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Open_Palm_of_the_Left_Hand,_Fingers.jpg"
+ },
+ {
   "file": "bf_paper_bundles.jpg",
   "title": "Piles of abandoned historical papers",
   "creator": "Ralf Steinberger",
   "license": "CC BY 2.0",
   "url": "https://www.flickr.com/photos/145472109@N04/32929137350",
   "note": "右下の撮影者名（透かし）を切り落とした"
+ },
+ {
+  "file": "bf_pen_blank_paper.jpg",
+  "title": "Pennaecalamaio",
+  "creator": "66colpi",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pennaecalamaio.jpg",
+  "note": "ブランド名のラベルが付いたインク瓶を切り落とした"
+ },
+ {
+  "file": "bf_planting_sapling.jpg",
+  "title": "Plant a Sapling for Better Future",
+  "creator": "Robbieross123",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Plant_a_Sapling_for_Better_Future.jpg"
  },
  {
   "file": "bf_public_garden.jpg",
@@ -1190,6 +1479,20 @@
   "url": "https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg"
  },
  {
+  "file": "bf_relay_batons.jpg",
+  "title": "Relay batons at the sports day of Baozhong Junior High School 2015-11-13",
+  "creator": "褒忠國中 雲端網",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Relay_batons_at_the_sports_day_of_Baozhong_Junior_High_School_2015-11-13.jpg"
+ },
+ {
+  "file": "bf_river_delta.jpg",
+  "title": "Aerial view of the Lower Paraná Delta, 2009-03-25",
+  "creator": "Martin Terber",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Lower_Paran%C3%A1_Delta,_2009-03-25.jpg"
+ },
+ {
   "file": "bf_rockefeller.jpg",
   "title": "Rockefeller Center 2024 069",
   "creator": "Kidfly182",
@@ -1204,11 +1507,41 @@
   "url": "https://commons.wikimedia.org/wiki/File:Bigelow_Rosenwald_School.JPG"
  },
  {
+  "file": "bf_rosenwald_cadentown.jpg",
+  "title": "Cadentown Rosenwald School, Caden Lane, Lexington, Fayette County, KY",
+  "creator": "Historic American Buildings Survey (Library of Congress)",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/ky0414/",
+  "note": "フィルムの縁と記録番号の文字を切り落とした"
+ },
+ {
+  "file": "bf_rosenwald_classroom_light.jpg",
+  "title": "Cadentown Rosenwald School, Caden Lane, Lexington, Fayette County, KY (interior)",
+  "creator": "Historic American Buildings Survey (Library of Congress)",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/ky0414/",
+  "note": "フィルムの縁と記録番号の文字を切り落とした"
+ },
+ {
   "file": "bf_rosenwald_interior.jpg",
   "title": "Pine Grove Rosenwald School Interior",
   "creator": "Bigskybill",
   "license": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Pine_Grove_Rosenwald_School_Interior.jpg"
+ },
+ {
+  "file": "bf_rosenwald_mayslick.jpg",
+  "title": "The restored Rosenwald's Mays Lick Negro School in Mays Lick, a tiny community in Mason County, Kentucky",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2020722376/"
+ },
+ {
+  "file": "bf_rosenwald_stpauls.jpg",
+  "title": "St. Paul's School near Meredithville",
+  "creator": "Nyttend",
+  "license": "Public Domain",
+  "url": "https://commons.wikimedia.org/wiki/File:St._Paul%27s_School_near_Meredithville.jpg"
  },
  {
   "file": "bf_school.jpg",
@@ -1223,6 +1556,13 @@
   "creator": "Petter Ulleland",
   "license": "CC BY-SA 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Snowy_field_Ris%C3%B8r_dec.22.jpg"
+ },
+ {
+  "file": "bf_stump_sapling.jpg",
+  "title": "Tree stump with oak sapling at Myrstigen 1",
+  "creator": "W.carter",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tree_stump_with_oak_sapling_at_Myrstigen_1.jpg"
  },
  {
   "file": "bf_ticker_apparatus.jpg",
@@ -1275,5 +1615,13 @@
   "creator": "Donald Olszewski",
   "license": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Winter_snowy_field_in_Pennsylvania.jpg"
+ },
+ {
+  "file": "bf_writing_desk.jpg",
+  "title": "Writing desk at the Oakley Plantation, constructed in 1815 at the Audubon Memorial State Park in Louisiana's West Feliciana Parish",
+  "creator": "Carol M. Highsmith",
+  "license": "Public Domain",
+  "url": "https://www.loc.gov/item/2020744354/",
+  "note": "左の部屋に掛かった肖像画を切り落とした"
  }
 ]
