@@ -2024,9 +2024,385 @@ export const BUFFETT_SHOTS: Shot[] = [
       ],
     },
   },
-  // ================================================================ placeholders (replaced chapter by chapter)
-  { lines: ["i01", "i02", "i03", "i04", "i05", "i06", "i07", "i08", "i09", "i10", "i11", "i12", "i13", "i14", "i15", "i16", "i17"], scene: { chapter: "i", bg: "dark", items: [] } },
-  { lines: ["j01", "j02", "j03", "j04", "j05", "j06", "j07", "j08", "j09", "j10", "j11", "j12", "j13", "j14", "j15", "j16", "j17", "j18", "j19"], overlay: { kind: "end" }, scene: { chapter: "j", bg: "dark", items: [] } },
+  // ================================================================ i 見立て
+  // i1 question (still), then "from here on, my view"
+  {
+    lines: ["i01", "i02"],
+    scene: {
+      chapter: "i",
+      bg: "photo",
+      photo: "bf_calm_water.jpg",
+      motion: "still",
+      dim: 0.3,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.75, size: 0.7 },
+        { kind: "text", x: 140, y: 330, text: "なぜ、こんなに\n決めないのか。", size: 92, lineHeight: 1.35, type: true, scrim: true, cue: "i01" },
+        { kind: "text", x: 146, y: 640, text: "ここから先は、僕の見方です", size: 40, color: "brass", scrim: true, cue: "i02" },
+      ],
+    },
+  },
+
+  // i2 his own hint, 2021: the seldom-confessed instinct not to "let go"
+  {
+    lines: ["i03", "i04"],
+    scene: {
+      bg: "photo",
+      photo: "bf_open_palm.jpg",
+      motion: "in",
+      dim: 0.6,
+      items: [
+        {
+          kind: "letter",
+          x: 120,
+          y: 90,
+          w: 1380,
+          size: 34,
+          head: "2021年6月23日　バフェットの声明",
+          text: 'Deciding when to switch from building philanthropic-destined funds to depleting them involves a complicated calculation based on the nature of the assets involved, family matters, the seldom-confessed instinct to not "let go" and a host of other variables.',
+          underline: 'the seldom-confessed instinct to not "let go"',
+          sign: "ウォーレン・バフェット",
+          speed: 0.6,
+          cue: "i03",
+          word: "2021年",
+        },
+        ...translation(130, 630, "慈善に回すお金を、ためる段階から減らす段階へ、いつ切り替えるか。\nそれは複雑な計算で、資産の性質、家族の事情、\nめったに口にされない「手放したくない」本能、ほか多くの要素がからむ。", "i04", { word: "手放したくない", size: 32 }),
+      ],
+    },
+  },
+
+  // i3 not stinginess, not coldness — a natural human feeling
+  {
+    lines: ["i05", "i06"],
+    scene: {
+      bg: "photo",
+      photo: "bf_field_sunset.jpg",
+      motion: "in",
+      dim: 0.35,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.7, size: 0.72 },
+        { kind: "text", x: 140, y: 240, text: "ケチだからでも、\n冷たいからでもない", size: 68, lineHeight: 1.4, scrim: true, cue: "i05", word: "ケチ", until: "i06" },
+        { kind: "text", x: 140, y: 240, text: "人として、\n自然な気持ち", size: 76, lineHeight: 1.4, scrim: true, cue: "i06", word: "自然な" },
+      ],
+    },
+  },
+
+  // i4 home, pulled back: not the 25 trillion — the split is what can be copied
+  {
+    lines: ["i07", "i08", "i09", "i10"],
+    scene: {
+      bg: "dark",
+      moves: [
+        { x: 1340, y: 660, s: 1.7, dur: 1 },
+        { cue: "i07", delay: 80, x: 960, y: 540, s: 1, dur: 72 },
+      ],
+      items: [
+        ...axis({ cue: "i07", delay: -20 }),
+        ...lastingRows({ cue: "i07", delay: -20 }),
+        ...rosenwaldRow({ cue: "i07", delay: -20 }, { cue: "i07", delay: -20 }),
+        ...gatesRow({ cue: "i07", delay: -20 }),
+        ...buffettRow({ cue: "i07", delay: -20 }),
+        { kind: "text", x: 175, y: 70, text: "25兆円という金額", size: 60, fixed: true, cue: "i07", word: "25兆円", until: "i08" },
+        { kind: "rule", from: [160, 112], to: [690, 104], color: "shu", width: 8, draw: 14, fixed: true, cue: "i07", word: "ありません", until: "i08" },
+        { ...note(NOTE_X[0], "誰が", "3人の子ども", { cue: "i08", word: "誰が" }), fixed: true },
+        { ...note(NOTE_X[1], "いつまでに", "2034年末までに渡す", { cue: "i08", word: "いつまでに" }), fixed: true },
+        { ...note(NOTE_X[2], "見える形で", "公開の遺言", { cue: "i08", word: "見える形" }), fixed: true },
+        { kind: "box", x: 1210, y: 60, w: 610, h: 120, text: "使い道は、", sub: "生きている人に任せる", size: 42, radius: 6, outline: true, dashed: true, color: "grey", fixed: true, cue: "i09", word: "使い道" },
+        { kind: "ring", x: 640, y: 120, w: 1070, h: 200, color: "yellow", width: 4, draw: 24, fixed: true, cue: "i10", word: "分け方" },
+        { kind: "source", text: GATES_SOURCE, fixed: true, cue: "i07" },
+      ],
+    },
+  },
+
+  // i5 "only for the rich?" — about 8 in 10 of the settled cases had an estate of 50 million yen or less
+  {
+    lines: ["i11", "i12", "i13"],
+    scene: {
+      bg: "split",
+      side: "left",
+      width: 760,
+      ground: "paper",
+      photo: "bf_jp_suburb_rows.jpg",
+      motion: "in",
+      items: [
+        { kind: "text", x: 880, y: 300, text: "それって、\nお金持ちの話でしょう？", size: 64, lineHeight: 1.4, cue: "i11", word: "お金持ち", until: "i12" },
+        { kind: "text", x: 880, y: 96, text: "家庭裁判所で分け方が決まった事件\n（認容・調停成立 8,399件）のうち", size: 36, lineHeight: 1.45, cue: "i12", word: "家庭裁判所" },
+        {
+          kind: "grid",
+          x: 880,
+          y: 250,
+          cell: 40,
+          gap: 6,
+          color: "#DCD4C4",
+          stagger: 0.15,
+          cue: "i12",
+          word: "家庭裁判所",
+          steps: [{ from: 0, n: 78, color: "ink", cue: "i12", word: "約8割", stagger: 0.5 }],
+        },
+        small(882, 724, "1マス＝1%（2025年）", { cue: "i12", word: "約8割", delay: 30, color: "soft" }),
+        { kind: "text", x: 1380, y: 300, text: "遺産5,000万円以下", size: 40, cue: "i12", word: "5,000万円" },
+        { kind: "text", x: 1380, y: 360, text: "約8割", size: 104, cue: "i12", word: "約8割" },
+        small(1384, 500, "77.5%", { cue: "i12", word: "約8割", delay: 16, color: "soft", size: 30 }),
+        { kind: "text", x: 880, y: 800, text: "もめるのは、お金持ちの家だけではない", size: 48, cue: "i13" },
+        { kind: "source", text: "最高裁判所「司法統計年報 令和7年 家事編」第53表", cue: "i12" },
+      ],
+    },
+  },
+
+  // i6 the Legal Affairs Bureau keeps a handwritten will for 3,900 yen
+  {
+    lines: ["i14"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_houmukyoku.jpg",
+      motion: "right",
+      dim: 0.45,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.75 },
+        kicker(146, 180, "法務局の自筆証書遺言書保管制度（2020年7月10日から）", { cue: "i14", word: "法務局" }),
+        { kind: "text", x: 140, y: 240, text: "自分で書いた遺言を、\n法務局に預けられる", size: 60, lineHeight: 1.4, scrim: true, cue: "i14", word: "自分で書いた" },
+        { kind: "text", x: 140, y: 440, text: "1件 3,900円", size: 96, scrim: true, cue: "i14", word: "3,900円" },
+        { kind: "source", text: "法務省（熊本地方法務局「自筆証書遺言書保管制度について」）", cue: "i14" },
+      ],
+    },
+  },
+
+  // i7 not "giving is noble", not "leaving it to family is wrong"
+  {
+    lines: ["i15"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_paddy_apartments.jpg",
+      motion: "left",
+      dim: 0.4,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.8, size: 0.72 },
+        { kind: "text", x: 140, y: 220, text: "寄付がえらい", size: 72, scrim: true, cue: "i15", word: "寄付" },
+        { kind: "rule", from: [124, 272], to: [590, 262], color: "shu", width: 8, draw: 12, cue: "i15", word: "寄付", delay: 14 },
+        { kind: "text", x: 140, y: 350, text: "家族に残すのが悪い", size: 72, scrim: true, cue: "i15", word: "家族" },
+        { kind: "rule", from: [124, 402], to: [800, 392], color: "shu", width: 8, draw: 12, cue: "i15", word: "家族", delay: 14 },
+        { kind: "text", x: 146, y: 500, text: "という話ではない", size: 48, scrim: true, cue: "i15", word: "話ではありません" },
+      ],
+    },
+  },
+
+  // i8 what worries me: money and houses drifting on with no ending decided
+  {
+    lines: ["i16", "i17"],
+    scene: {
+      bg: "photo",
+      photo: "bf_missouri_bridge.jpg",
+      motion: "right",
+      dim: 0.3,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.8, size: 0.6 },
+        { kind: "text", x: 140, y: 640, text: "終わらせ方を決めないまま、\nお金や家が流れていく", size: 68, lineHeight: 1.4, scrim: true, cue: "i16", word: "終わらせ方" },
+      ],
+    },
+  },
+
+  // ================================================================ j 締め
+  // j1 back to the first question
+  {
+    lines: ["j01", "j02", "j03"],
+    scene: {
+      chapter: "j",
+      bg: "photo",
+      photo: "bf_dusk_sky.jpg",
+      motion: "still",
+      dim: 0.25,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.7, size: 0.7 },
+        kicker(146, 260, "最初の問いに戻る", { cue: "j01" }),
+        { kind: "text", x: 140, y: 320, text: "約25兆円は、\nどこへ行くのか。", size: 92, lineHeight: 1.35, type: true, scrim: true, cue: "j02" },
+        { kind: "text", x: 146, y: 620, text: "寄付、だけではなかった", size: 56, color: GIVE_DARK, scrim: true, cue: "j03", word: "寄付" },
+      ],
+    },
+  },
+
+  // j2 he decided who, by when, in plain sight — and left the use to his living children
+  {
+    lines: ["j04", "j05"],
+    scene: {
+      bg: "photo",
+      photo: "bf_nebraska_straightroad.jpg",
+      motion: "in",
+      dim: 0.45,
+      items: [
+        { kind: "scrim", side: "top", strength: 0.6, size: 0.45 },
+        note(NOTE_X[0], "誰が", "3人の子ども", { cue: "j04", word: "誰が" }, 160),
+        note(NOTE_X[1], "いつまでに", "2034年末までに渡す", { cue: "j04", word: "いつまでに" }, 160),
+        note(NOTE_X[2], "見える形で", "公開の遺言", { cue: "j04", word: "見える形" }, 160),
+        { kind: "box", x: NOTE_X[3], y: 160, w: 610, h: 120, text: "使い道は、", sub: "生きている子どもたちに任せた", size: 42, radius: 6, outline: true, dashed: true, color: "cream", cue: "j05", word: "使い道" },
+      ],
+    },
+  },
+
+  // j3 the 2024 letter: enough to do anything, not enough to do nothing
+  {
+    lines: ["j06", "j07", "j08"],
+    scene: {
+      bg: "split",
+      side: "right",
+      width: 680,
+      photo: "bf_public_garden.jpg",
+      motion: "left",
+      items: [
+        {
+          kind: "letter",
+          x: 130,
+          y: 100,
+          w: 1000,
+          size: 42,
+          head: "2024年11月25日の手紙",
+          text: "hugely wealthy parents should leave their children enough so they can do anything but not enough that they can do nothing",
+          sign: "ウォーレン・バフェット",
+          cue: "j06",
+          word: "2024年",
+        },
+        { kind: "text", x: 130, y: 600, text: "番組の訳", font: "sans", size: 21, weight: 700, tracking: 0.2, color: BRASS_PAPER, cue: "j07" },
+        { kind: "text", x: 130, y: 634, text: "莫大な富を持つ親は、子どもに、", size: 42, cue: "j07" },
+        { kind: "mark", x: 128, y: 741, w: 336, h: 22, cue: "j07", word: "何でも", delay: 2 },
+        { kind: "text", x: 130, y: 706, text: "何でもできるだけのお金は、残すべきだ。", size: 42, cue: "j07", delay: 4 },
+        { kind: "mark", x: 254, y: 813, w: 840, h: 22, cue: "j08", word: "何もしなくていい", delay: 2 },
+        { kind: "text", x: 130, y: 778, text: "でも、何もしなくていいほどは、残すべきではない。", size: 42, cue: "j08" },
+      ],
+    },
+  },
+
+  // j4 and: have your children read your will before you sign it
+  {
+    lines: ["j09"],
+    scene: {
+      bg: "photo",
+      photo: "bf_wax_seal.jpg",
+      motion: "out",
+      focus: "50% 0%",
+      dim: 0.2,
+      items: [
+        { kind: "scrim", side: "top", strength: 0.6, size: 0.55 },
+        {
+          kind: "letter",
+          x: 160,
+          y: 90,
+          w: 1100,
+          size: 44,
+          head: "2024年11月25日の手紙",
+          text: "When your children are mature, have them read your will before you sign it.",
+          underline: "have them read your will before you sign it",
+          sign: "ウォーレン・バフェット",
+          speed: 0.9,
+          cue: "j09",
+        },
+        ...translation(170, 470, "子どもが成人したら、遺言に署名する前に読ませなさい。", "j09", { word: "遺言", size: 38 }),
+      ],
+    },
+  },
+
+  // j5 back to the first letter (11/16), the one Abel called his last Thanksgiving message
+  {
+    lines: ["j10", "j11"],
+    scene: {
+      bg: "photo",
+      photo: "bf_pen_blank_paper.jpg",
+      motion: "in",
+      dim: 0.45,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.55, size: 0.75 },
+        { ...THANKSGIVING, cue: "j10", speed: 0.5, until: "j11" },
+        ...translation(160, 620, THANKSGIVING_JA, "j10", { word: "メッセージ", delay: 20, size: 36, until: "j11" }),
+        {
+          kind: "clip",
+          x: 140,
+          y: 200,
+          w: 1200,
+          kicker: "バークシャー・ハサウェイ CEO グレッグ・エイベルの追悼文　2026年12月1日",
+          text: "In his last Thanksgiving message, Warren chose to emphasize just one thought: kindness",
+          size: 44,
+          color: "brass",
+          mark: "kindness",
+          markDelay: 40,
+          cue: "j11",
+          word: "エイベル",
+        },
+        ...translation(152, 500, "最後の感謝祭のメッセージで、ウォーレンは\nただ一つの考えを強調することを選んだ。親切だ", "j11", { word: "最後の", size: 36 }),
+      ],
+    },
+  },
+
+  // j6 the kindness passage: it compounds, at a better rate than anything Charlie and I ever bought
+  {
+    lines: ["j12", "j13", "j14", "j15"],
+    scene: {
+      bg: "paper",
+      items: [
+        {
+          kind: "letter",
+          x: 160,
+          y: 90,
+          w: 1200,
+          size: 42,
+          head: "2026年11月16日　感謝祭のメッセージ",
+          text: "Last Thanksgiving I wrote that kindness is costless but also priceless. A year later, I would only add that it compounds, and at a better rate than anything Charlie and I ever bought.",
+          underline: "it compounds, and at a better rate than anything Charlie and I ever bought",
+          sign: "ウォーレン・バフェット",
+          speed: 0.45,
+          cue: "j12",
+        },
+        { kind: "text", x: 170, y: 626, text: "番組の訳", font: "sans", size: 21, weight: 700, tracking: 0.2, color: BRASS_PAPER, cue: "j13" },
+        { kind: "text", x: 170, y: 660, text: "去年の感謝祭に、親切はお金がかからないが、値がつけられないほど尊いと書いた。", size: 34, cue: "j13" },
+        { kind: "text", x: 170, y: 716, text: "1年たって付け加えるなら、親切は複利で増える。", size: 40, cue: "j13", word: "複利" },
+        { kind: "text", x: 170, y: 778, text: "チャーリーと私が買ったどんなものより、高い利回りで。", size: 40, cue: "j14", word: "チャーリー" },
+        { kind: "text", x: 170, y: 890, text: "終わらせ方を決めた人が、最後に選んだのは、親切の話", size: 40, color: BRASS_PAPER, cue: "j15", word: "親切" },
+      ],
+    },
+  },
+
+  // j7 many learn how to make money; few think about how to end it (the 1863 letter is texture only)
+  {
+    lines: ["j16"],
+    scene: {
+      bg: "paper",
+      photo: "bf_jp_old_letter.jpg",
+      wash: 0.9,
+      items: [
+        { kind: "text", x: 160, y: 300, text: "稼ぎ方を学ぶ人は多い", size: 54, color: "soft", cue: "j16", word: "稼ぎ方" },
+        { kind: "text", x: 156, y: 430, text: "終わらせ方を考える人は、少ない", size: 84, cue: "j16", word: "終わらせ方" },
+      ],
+    },
+  },
+
+  // j8 two questions for you (still)
+  {
+    lines: ["j17", "j18"],
+    scene: {
+      bg: "photo",
+      photo: "bf_missouri_ice.jpg",
+      motion: "still",
+      dim: 0.35,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.8, size: 0.62 },
+        { kind: "text", x: 140, y: 640, text: "あなたなら、子どもに残すお金の線を、\nどこに引きますか。", size: 72, lineHeight: 1.4, type: true, scrim: true, cue: "j17", until: "j18" },
+        { kind: "text", x: 140, y: 640, text: "自分のお金の終わり方を、\n誰と話しておきますか。", size: 72, lineHeight: 1.4, type: true, scrim: true, cue: "j18" },
+      ],
+    },
+  },
+
+  // j9 the first letter card again, then the end card
+  {
+    lines: ["j19"],
+    overlay: { kind: "end" },
+    scene: {
+      bg: "dark",
+      items: [
+        { ...THANKSGIVING, x: 440, y: 70, w: 1040, size: 40, cue: "j19", speed: 0.3 },
+      ],
+    },
+  },
 ];
 
 // At a cut the old picture fades out while the new one fades in (20 frames). So that two
