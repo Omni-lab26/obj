@@ -1539,7 +1539,7 @@ export const BUFFETT_SHOTS: Shot[] = [
           w: 1100,
           size: 44,
           head: "2023年11月21日の手紙",
-          text: "The trust's charter will be broad. Laws in respect to philanthropy will change from time to time…",
+          text: "The trust's charter will be broad. Laws in respect to philanthropy will change from time to time...",
           underline: "will be broad",
           sign: "ウォーレン・バフェット",
           speed: 1.0,
