@@ -1610,9 +1610,421 @@ export const BUFFETT_SHOTS: Shot[] = [
       ],
     },
   },
+  // ================================================================ g 第6段 日本では、お金は誰から誰へ
+  // g1 the turn to Japan (question, still)
+  {
+    lines: ["g01", "g02"],
+    scene: {
+      chapter: "g",
+      bg: "photo",
+      photo: "bf_jp_tokyo_dusk.jpg",
+      motion: "still",
+      dim: 0.2,
+      items: [
+        { kind: "scrim", side: "top", strength: 0.6, size: 0.5 },
+        { kind: "text", x: 140, y: 170, text: "ここまでは、25兆円の話", size: 48, color: FAINT, scrim: true, cue: "g01", until: "g02" },
+        { kind: "text", x: 140, y: 170, text: "日本は、どうなのか。", size: 96, type: true, scrim: true, cue: "g02" },
+      ],
+    },
+  },
+
+  // g2 from whom to whom: mostly from older people to older people
+  {
+    lines: ["g03", "g04"],
+    scene: {
+      bg: "photo",
+      photo: "bf_elderly_hands.jpg",
+      motion: "in",
+      dim: 0.35,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.75, size: 0.7 },
+        { kind: "text", x: 140, y: 200, text: "お金は、誰から誰へ", size: 64, scrim: true, cue: "g03", word: "誰から", until: "g04" },
+        { kind: "text", x: 140, y: 200, text: "高齢の人から、\n高齢の人へ", size: 84, lineHeight: 1.4, scrim: true, cue: "g04", word: "高齢" },
+      ],
+    },
+  },
+
+  // g3 how much is inherited a year: about 46 trillion yen (an estimate)
+  {
+    lines: ["g05"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_tokyo_sprawl.jpg",
+      motion: "out",
+      dim: 0.35,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.6, size: 0.18 },
+        { kind: "scrim", side: "left", strength: 0.75, size: 0.72 },
+        kicker(146, 200, "日本総研の試算", { cue: "g05", word: "日本総研" }),
+        { kind: "text", x: 140, y: 260, text: "相続されるお金は", size: 52, scrim: true, cue: "g05", word: "相続" },
+        { kind: "text", x: 140, y: 340, text: "年に約46兆円", size: 104, scrim: true, cue: "g05", word: "約46兆円" },
+        small(146, 500, "いまの水準の推計", { cue: "g05", word: "約46兆円", delay: 16 }),
+        { kind: "source", text: "日本総研「多死社会で増加する相続をめぐる課題」（2024年3月）", cue: "g05" },
+      ],
+    },
+  },
+
+  // g4 both sides old: the givers (80+, about 7 in 10) and the receivers (60+, over half; spouses included)
+  {
+    lines: ["g06", "g07", "g08"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 160, y: 110, text: "渡す側（亡くなった人）", size: 44, cue: "g06" },
+        small(162, 176, "相続税の申告があった人のうち", { cue: "g06", word: "相続税", color: "soft" }),
+        {
+          kind: "grid",
+          x: 160,
+          y: 240,
+          cell: 38,
+          gap: 6,
+          color: "#DCD4C4",
+          stagger: 0.15,
+          cue: "g06",
+          steps: [{ from: 0, n: 72, color: "navy", cue: "g06", word: "約7割", stagger: 0.5 }],
+        },
+        { kind: "text", x: 160, y: 700, text: "80歳以上　約7割（71.6%）", size: 40, color: "navy", cue: "g06", word: "約7割", delay: 20 },
+        small(162, 760, "2019年。30年前の1989年は38.9%", { cue: "g06", word: "約7割", delay: 30, color: "soft" }),
+        { kind: "text", x: 1000, y: 110, text: "受け取る側（相続した人）", size: 44, cue: "g07" },
+        {
+          kind: "grid",
+          x: 1000,
+          y: 240,
+          cell: 38,
+          gap: 6,
+          color: "#DCD4C4",
+          stagger: 0.15,
+          cue: "g07",
+          steps: [{ from: 0, n: 52, color: "navy", cue: "g07", word: "半分以上", stagger: 0.5 }],
+        },
+        { kind: "text", x: 1000, y: 700, text: "60歳以上　半分以上（52.1%）", size: 40, color: "navy", cue: "g07", word: "60歳以上", delay: 10 },
+        small(1002, 760, "2022年", { cue: "g07", word: "60歳以上", delay: 20, color: "soft" }),
+        { kind: "text", x: 1000, y: 806, text: "配偶者も入っている", size: 36, cue: "g08", word: "配偶者" },
+        small(162, 870, "1マス＝1%", { cue: "g06", word: "約7割", delay: 40, color: "soft" }),
+        { kind: "source", text: "財務省の資料（政府税制調査会 2022年11月8日）、内閣府「令和6年度 年次経済財政報告」", cue: "g06" },
+      ],
+    },
+  },
+
+  // g5 question (still): so what's the trouble?
+  {
+    lines: ["g09"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_tokyo_bluehour.jpg",
+      motion: "still",
+      dim: 0.3,
+      items: [
+        { kind: "scrim", side: "bottom", strength: 0.8, size: 0.6 },
+        { kind: "text", x: 140, y: 700, text: "それで困るのは、\n何なのか。", size: 84, lineHeight: 1.35, scrim: true, cue: "g09" },
+      ],
+    },
+  },
+
+  // g6 the money tends to sit unused: savings make up the biggest share for households aged 80+
+  {
+    lines: ["g10", "g11"],
+    scene: {
+      bg: "split",
+      side: "left",
+      width: 860,
+      ground: "paper",
+      photo: "bf_coin_stacks.jpg",
+      motion: "in",
+      focus: "60% 70%",
+      items: [
+        { kind: "text", x: 1000, y: 170, text: "お金が、使われずに\n眠りやすい", size: 64, lineHeight: 1.4, cue: "g10", word: "使われずに" },
+        { kind: "text", x: 1000, y: 470, text: "「預貯金」の割合が\nいちばん高いのは", size: 44, lineHeight: 1.45, cue: "g11", word: "預貯金" },
+        { kind: "text", x: 1000, y: 620, text: "80歳以上の世帯", size: 68, color: "navy", cue: "g11", word: "80歳以上" },
+        { kind: "source", text: "総務省統計局「2024年全国家計構造調査」結果の要約（2026年8月28日）", cue: "g11" },
+      ],
+    },
+  },
+
+  // g7 like a baton going round the same generation
+  {
+    lines: ["g12"],
+    scene: {
+      bg: "photo",
+      photo: "bf_relay_batons.jpg",
+      motion: "left",
+      dim: 0.3,
+      items: [
+        { kind: "scrim", side: "top", strength: 0.75, size: 0.5 },
+        kicker(146, 150, "たとえば、リレーのバトン", { cue: "g12" }),
+        { kind: "text", x: 140, y: 210, text: "若い走者に届く前に、\n同じ世代の中を回っている", size: 60, lineHeight: 1.4, scrim: true, cue: "g12", word: "若い走者" },
+      ],
+    },
+  },
+
+  // g8 the other side: for an elderly spouse it is money to live on; leaving it to family isn't wrong
+  {
+    lines: ["g13", "g14"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_temple_path.jpg",
+      motion: "in",
+      dim: 0.35,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.75, size: 0.72 },
+        { kind: "text", x: 140, y: 220, text: "高齢の配偶者には、\n暮らしを守る大事なお金", size: 60, lineHeight: 1.4, scrim: true, cue: "g13", word: "高齢の配偶者", until: "g14" },
+        { kind: "text", x: 140, y: 220, text: "家族に残すのが、\n悪いわけではない", size: 60, lineHeight: 1.4, scrim: true, cue: "g14" },
+      ],
+    },
+  },
+
+  // ================================================================ h 第7段 日本で決めている人は
+  // h1 question (still)
+  {
+    lines: ["h01"],
+    scene: {
+      chapter: "h",
+      bg: "photo",
+      photo: "bf_jp_station_platform.jpg",
+      motion: "still",
+      dim: 0.4,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.8, size: 0.75 },
+        { kind: "text", x: 140, y: 380, text: "終わらせ方を決めている人は、\nどれくらいいるのか。", size: 80, lineHeight: 1.35, type: true, scrim: true, cue: "h01" },
+      ],
+    },
+  },
+
+  // h2 very few; the Nippon Foundation asked 2,000 people aged 60–79
+  {
+    lines: ["h02", "h03"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_hanko.jpg",
+      motion: "in",
+      dim: 0.45,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.75, size: 0.7 },
+        { kind: "text", x: 140, y: 200, text: "ごくわずか", size: 104, scrim: true, cue: "h02", word: "ごくわずか" },
+        kicker(146, 400, "日本財団の調査（2022年11月）", { cue: "h03", word: "日本財団" }),
+        { kind: "text", x: 140, y: 460, text: "60〜79歳の2,000人に聞いた", size: 48, scrim: true, cue: "h03", word: "60歳" },
+      ],
+    },
+  },
+
+  // h3 1,000 squares: 3.5% have made a will; 0.3% wrote a donation into it
+  {
+    lines: ["h04", "h05"],
+    scene: {
+      bg: "paper",
+      items: [
+        {
+          kind: "grid",
+          x: 160,
+          y: 200,
+          cols: 40,
+          rows: 25,
+          cell: 13,
+          gap: 6,
+          color: "#DCD4C4",
+          stagger: 0.04,
+          cue: "h04",
+          steps: [
+            { from: 0, n: 35, color: "ink", cue: "h04", word: "3.5%", stagger: 1 },
+            { from: 0, n: 3, color: "green", cue: "h05", word: "0.3%", stagger: 4 },
+          ],
+        },
+        small(162, 690, "1マス＝0.1%（60〜79歳の2,000人）", { cue: "h04", delay: 30, color: "soft" }),
+        { kind: "text", x: 1010, y: 200, text: "遺言書を作っている", size: 44, cue: "h04", word: "遺言書" },
+        { kind: "text", x: 1010, y: 262, text: "3.5%", size: 110, cue: "h04", word: "3.5%" },
+        small(1014, 400, "公正証書1.5%＋自筆2.0%", { cue: "h04", word: "3.5%", delay: 20, color: "soft" }),
+        { kind: "text", x: 1010, y: 500, text: "遺言に寄付を書いている", size: 44, color: "green", cue: "h05", word: "寄付" },
+        { kind: "text", x: 1010, y: 562, text: "0.3%", size: 110, color: "green", cue: "h05", word: "0.3%" },
+        small(1014, 700, "2,000人のうち約6人。誤差が大きい", { cue: "h05", word: "0.3%", delay: 20, color: "soft" }),
+        { kind: "source", text: "日本財団「遺言・遺贈に関する意識・実態把握調査」（2023年1月）", cue: "h04" },
+      ],
+    },
+  },
+
+  // h4 question (still): and with no will?
+  {
+    lines: ["h06"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_autumn_village.jpg",
+      motion: "still",
+      dim: 0.35,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.85, size: 0.6 },
+        { kind: "text", x: 140, y: 700, text: "遺言がないと、\nどうなるのか。", size: 84, lineHeight: 1.35, scrim: true, cue: "h06" },
+      ],
+    },
+  },
+
+  // h5 the steps: talk it through → family-court mediation (everyone must agree) → the judge decides
+  {
+    lines: ["h07", "h08", "h09", "h10"],
+    scene: {
+      bg: "split",
+      side: "right",
+      width: 700,
+      ground: "dark",
+      photo: "bf_jp_family_court.jpg",
+      motion: "in",
+      items: [
+        { kind: "box", x: 160, y: 110, w: 560, h: 150, text: "話し合い", sub: "相続人どうし", size: 52, color: "cream", outline: true, cue: "h07", word: "話し合い" },
+        { kind: "arrow", from: [440, 274], to: [440, 360], color: "cream", width: 3, cue: "h08" },
+        { kind: "box", x: 160, y: 370, w: 560, h: 150, text: "家庭裁判所の調停", sub: "まとまらなければ", size: 52, color: "cream", outline: true, cue: "h08", word: "家庭裁判所" },
+        { kind: "text", x: 760, y: 400, text: "全員が合意しないと、\n成立しない", size: 40, lineHeight: 1.4, color: "shu", cue: "h09", word: "全員" },
+        { kind: "arrow", from: [440, 534], to: [440, 620], color: "cream", width: 3, cue: "h10" },
+        { kind: "box", x: 160, y: 630, w: 560, h: 150, text: "審判", sub: "裁判官が決める", size: 52, color: "cream", outline: true, cue: "h10", word: "裁判官" },
+        { kind: "source", text: "裁判所「遺産分割調停」、福岡家庭裁判所の説明書", cue: "h07" },
+      ],
+    },
+  },
+
+  // h6 question (still): what's wrong with needing everyone?
+  {
+    lines: ["h11"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_station_snow.jpg",
+      motion: "still",
+      dim: 0.4,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.72 },
+        { kind: "text", x: 140, y: 400, text: "全員の合意が要ると、\n何がまずいのか。", size: 80, lineHeight: 1.35, scrim: true, cue: "h11" },
+      ],
+    },
+  },
+
+  // h7 one says no, one can't be reached: it stalls — the same as the three siblings' family home
+  {
+    lines: ["h12", "h13"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "box", x: 520, y: 170, w: 240, h: 240, radius: 120, outline: true, color: BRASS_PAPER, text: "賛成", size: 42, cue: "h12" },
+        { kind: "box", x: 840, y: 170, w: 240, h: 240, radius: 120, outline: true, color: "shu", text: "反対", size: 42, cue: "h12", word: "反対" },
+        { kind: "box", x: 1160, y: 170, w: 240, h: 240, radius: 120, outline: true, dashed: true, color: "grey", text: "連絡が\nつかない", size: 36, cue: "h12", word: "連絡" },
+        { kind: "text", x: 960, y: 500, text: "なかなか前に進まない", size: 68, align: "center", cue: "h12", word: "なかなか" },
+        { kind: "rule", from: [560, 670], to: [1360, 670], color: BRASS_PAPER, width: 2, cue: "h13" },
+        { kind: "text", x: 960, y: 720, text: "最初の、3人きょうだいの実家と同じ", size: 52, align: "center", cue: "h13", word: "3人きょうだい" },
+      ],
+    },
+  },
+
+  // h8 Buffett chose unanimity as a way to say no; in Japan, undecided, it becomes a shackle
+  {
+    lines: ["h14", "h15"],
+    scene: {
+      bg: "split",
+      side: "right",
+      width: 820,
+      ground: "dark",
+      photo: "bf_jp_shutter_street.jpg",
+      motion: "in",
+      focus: "85% 50%",
+      items: [
+        kicker(166, 200, "バフェット", { cue: "h14" }),
+        { kind: "text", x: 160, y: 250, text: "全員一致は、\n断るための道具", size: 60, lineHeight: 1.4, cue: "h14", word: "断る" },
+        kicker(166, 540, "日本で、決めないでいると", { cue: "h15", word: "決めないで" }),
+        { kind: "text", x: 160, y: 590, text: "全員一致が、\n足かせになる", size: 60, lineHeight: 1.4, cue: "h15", word: "足かせ" },
+      ],
+    },
+  },
+
+  // h9 for example, empty houses: about 6 in 10 were inherited; nearly 8 in 10 of those did nothing beforehand
+  {
+    lines: ["h16", "h17", "h18"],
+    scene: {
+      bg: "photo",
+      photos: [
+        { photo: "bf_jp_akiya.jpg", motion: "in" },
+        { photo: "bf_jp_akiya_bamboo.jpg", motion: "in", cue: "h18", delay: -8 },
+      ],
+      dim: 0.35,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.8, size: 0.72 },
+        { kind: "text", x: 140, y: 200, text: "たとえば、空き家", size: 72, scrim: true, cue: "h16", until: "h17" },
+        { kind: "text", x: 140, y: 190, text: "空き家を持つ世帯の", size: 48, scrim: true, cue: "h17", word: "空き家", until: "h18" },
+        { kind: "text", x: 140, y: 260, text: "約6割（57.9%）", size: 96, scrim: true, cue: "h17", word: "約6割", until: "h18" },
+        { kind: "text", x: 140, y: 400, text: "は、相続で手に入れた", size: 48, scrim: true, cue: "h17", word: "相続", until: "h18" },
+        { kind: "text", x: 140, y: 190, text: "そのうち", size: 48, scrim: true, cue: "h18" },
+        { kind: "text", x: 140, y: 260, text: "8割近く（約77%）", size: 96, scrim: true, cue: "h18", word: "8割近く" },
+        { kind: "text", x: 140, y: 400, text: "は、相続の前に\n特に対策をしていなかった", size: 48, lineHeight: 1.4, scrim: true, cue: "h18", word: "対策" },
+        { kind: "source", text: "国土交通省「令和6年 空き家所有者実態調査」（2025年8月）", cue: "h17" },
+      ],
+    },
+  },
+
+  // h10 with no heir it goes to the state in the end: 2022–2025 fiscal years
+  {
+    lines: ["h19", "h20"],
+    scene: {
+      bg: "split",
+      side: "right",
+      width: 620,
+      ground: "dark",
+      photo: "bf_jp_mof.jpg",
+      motion: "in",
+      focus: "40% 50%",
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.6, size: 0.18 },
+        { kind: "text", x: 140, y: 100, text: "相続人がいないと、\nお金は最後に国のものに", size: 52, lineHeight: 1.4, cue: "h19", word: "相続人" },
+        small(142, 266, "項目名「相続人不存在により国庫に帰属した金銭等」", { cue: "h20", word: "最高裁" }),
+        { kind: "rule", from: [180, 800], to: [1220, 800], color: FAINT, width: 2, cue: "h20" },
+        { kind: "bar", x: 220, y: 800, w: 140, h: 250, color: "grey", label: "2022年度", value: "約770億円", cue: "h20", word: "最高裁" },
+        { kind: "bar", x: 480, y: 800, w: 140, h: 332, color: "grey", label: "2023年度", value: "約1,021億円", cue: "h20", word: "最高裁", delay: 8 },
+        { kind: "bar", x: 740, y: 800, w: 140, h: 420, color: "grey", label: "2024年度", value: "約1,292億円", cue: "h20", word: "最高裁", delay: 16 },
+        { kind: "bar", x: 1000, y: 800, w: 140, h: 418, color: "grey", label: "2025年度", value: "約1,287億円", cue: "h20", word: "1,287" },
+        { kind: "source", text: "最高裁判所「令和9年度 一般会計歳入予算概算見積書」（決算額）", cue: "h20" },
+      ],
+    },
+  },
+
+  // h11 same year, 2023: bequest giving (as seen in inheritance-tax returns) vs money with nowhere to go
+  {
+    lines: ["h21", "h22", "h23"],
+    scene: {
+      bg: "dark",
+      items: [
+        kicker(166, 120, "2023年度", { cue: "h21" }),
+        { kind: "text", x: 160, y: 190, text: "遺言などで寄付されたお金", size: 44, color: GIVE_DARK, cue: "h21", word: "遺言" },
+        small(162, 252, "日本承継寄付協会のまとめ（相続税の申告で分かる分。国税庁のデータから）", { cue: "h21", word: "団体" }),
+        { kind: "bar", dir: "right", x: 160, y: 310, w: 110, h: 693, color: GIVE_DARK, cue: "h21", word: "約643億円" },
+        { kind: "text", x: 880, y: 330, text: "約643億円", size: 56, cue: "h21", word: "約643億円", delay: 14 },
+        small(884, 400, "1,142件", { cue: "h21", word: "約643億円", delay: 20 }),
+        { kind: "text", x: 160, y: 500, text: "相続人がいないまま、国に入ったお金", size: 44, cue: "h22" },
+        small(162, 562, "最高裁判所の資料（決算額 約1,021億円）", { cue: "h22", word: "国" }),
+        { kind: "bar", dir: "right", x: 160, y: 620, w: 110, h: 1100, color: "grey", cue: "h22", word: "1,000億円" },
+        { kind: "bar", dir: "right", x: 853, y: 620, w: 110, h: 407, color: "orange", hatch: true, grow: 20, cue: "h23", word: "多かった" },
+        { kind: "text", x: 1290, y: 640, text: "1,000億円超", size: 56, cue: "h22", word: "1,000億円", delay: 16 },
+        { kind: "text", x: 160, y: 800, text: "寄付の全体ではない。比べられるのは、相続税の申告で分かる分だけ", size: 28, color: FAINT, cue: "h23", word: "相続税" },
+        { kind: "source", text: "日本承継寄付協会（2026年1月26日）、最高裁判所「令和9年度 一般会計歳入予算概算見積書」", cue: "h21" },
+      ],
+    },
+  },
+
+  // h12 the other side: few families go as far as mediation; deciding together is a fine way to finish too
+  {
+    lines: ["h24", "h25"],
+    scene: {
+      bg: "photo",
+      photo: "bf_jp_autumn_maple.jpg",
+      motion: "in",
+      dim: 0.4,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.8, size: 0.75 },
+        { kind: "text", x: 140, y: 190, text: "分け方で調停までいく家族は、\nほんの一部", size: 56, lineHeight: 1.4, scrim: true, cue: "h24", word: "調停", until: "h25" },
+        small(146, 370, "遺産分割の調停を新しく受けた件数　17,297件（2025年）\n2025年に亡くなった人　158万9,533人", { cue: "h24", word: "ほんの一部", until: "h25" }),
+        { kind: "source", text: "最高裁判所「司法統計年報 令和7年 家事編」、厚生労働省「人口動態統計（確定数）」（2026年9月30日）", cue: "h24", until: "h25" },
+        { kind: "text", x: 140, y: 190, text: "家族で話して決めるのも、\n立派な終わらせ方", size: 64, lineHeight: 1.4, scrim: true, cue: "h25", word: "家族" },
+      ],
+    },
+  },
   // ================================================================ placeholders (replaced chapter by chapter)
-  { lines: ["g01", "g02", "g03", "g04", "g05", "g06", "g07", "g08", "g09", "g10", "g11", "g12", "g13", "g14"], scene: { chapter: "g", bg: "dark", items: [] } },
-  { lines: ["h01", "h02", "h03", "h04", "h05", "h06", "h07", "h08", "h09", "h10", "h11", "h12", "h13", "h14", "h15", "h16", "h17", "h18", "h19", "h20", "h21", "h22", "h23", "h24", "h25"], scene: { chapter: "h", bg: "dark", items: [] } },
   { lines: ["i01", "i02", "i03", "i04", "i05", "i06", "i07", "i08", "i09", "i10", "i11", "i12", "i13", "i14", "i15", "i16", "i17"], scene: { chapter: "i", bg: "dark", items: [] } },
   { lines: ["j01", "j02", "j03", "j04", "j05", "j06", "j07", "j08", "j09", "j10", "j11", "j12", "j13", "j14", "j15", "j16", "j17", "j18", "j19"], overlay: { kind: "end" }, scene: { chapter: "j", bg: "dark", items: [] } },
 ];
