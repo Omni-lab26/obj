@@ -842,3 +842,616 @@ c02・c07（意図ではなく形の話にする）、c03（アンドリュー�
 
 1. **f11** 「…」が、和文の字形（行の真ん中の3点）で出ている。英文の中なので、気になるなら下にそろう「...」（ピリオド3つ）にする。意味は変わらない。
 2. **h20** 出典が長くなり、右の写真（財務省の庁舎）の上に出る部分が増えた。写真の道路の白い線が、文字の後ろを横切っている。拡大すると全部読めるが、気になるなら下の暗い帯を少し濃くするか、出典を写真の左で2行に分ける。
+
+---
+
+## 第3版（行き先と使い道）台本 第1回
+
+- 確認日: 2026-12-04（公開は2026年12月上旬として、「ことし」「去年」を確かめた）
+- 対象: `research/buffett/script/台本_第3版_行き先.md` の語り176行（a01〜k15）と、題名「バフェットの遺産25兆円はどこへ？　3人の子どもと4つの財団」。画面の文字と写真はまだできていないので、見ていない（「写真の案」は判定しない）。
+- 確認役: 台本を書いていない別のエージェント。台本の「> 出典：」と R1・R3・R5 のノートは、手がかりとしてだけ使った。
+- 印: ◎＝元の資料を自分で開いて、該当する文を読んだ。○＝検索結果の要約でしか見ていない（証拠に数えない）。×＝開けなかった。
+- 円の計算: 1ドル＝159.62円。三菱UFJリサーチ&コンサルティングの2026年12月1日の値で、TTS 160.62円と TTB 158.62円の中値（◎ https://www.murc-kawasesouba.jp/fx/past/index.php?id=261201 「As of December 1, 2026 … US Dollar USD 160.62 158.62」）。
+- 財団の数字: IRS の公開データの索引（◎ https://apps.irs.gov/pub/epostcard/990/xml/2026/index_2026.csv ）で提出を確かめた。そのうえで、ProPublica が出している申告書の全文（990-PF）を読んだ。URL は `https://projects.propublica.org/nonprofits/full_text/{ObjectId}/IRS990PF`。
+  - STBF（スーザン・トンプソン・バフェット財団）: 2025年度、202641319349100634（2026-05-11 提出）
+  - シャーウッド財団: 2025年度、202601139349100600
+  - HGBF（ハワード・G・バフェット財団）: 2025年度、202611329349100526（2026-05-12 提出）
+  - ノボ財団: 2024年度、202533009349100313
+  - 4つとも暦年の年度。ノボの2025年度の申告は、index_2026 に入っていない。
+- 前の回の決まり: 3つとも守られている。
+  - 2034年は財団へ「渡す」期限で、使い切る期限ではない（a10・g02・k05）。
+  - 11月16日の文は、エイベルさんの呼び方どおり「最後の感謝祭のメッセージ」（k10）。
+  - 遺言は「12月4日の時点では、公開されたという報道は見つかっていません」（f12）。
+- 亡くなった後（12月1〜4日）の報道: 次のことを伝えた記事は見つからなかった。
+  - 遺言が提出された、または公開された
+  - 後継の受託者の名前
+  - 株を財団へどの道すじで渡すか
+  - 見た記事: Fortune 12/1、Al Jazeera 12/2、CNBC 12/3、Business Insider 12/4。
+- 字数と読点: 下の「直した文の案」は、全部 `edit_lines.py` と同じ数え方で数えた。どれも1文40字以内で、「、」は2つまで。「〜んです」が3行続く所もない。
+
+### 1. 総合判定：**不合格**
+
+本人の文や申告書と合わない「誤り（G）」が6行ある（g03・c08・h03・d07・f05・b15）。
+いちばん重いのは g03 で、本人は2010年の寄付の誓約に「遺産の整理から10年以内に、株の代金をすべて慈善に使う」と書いている。
+このほか、次のものも残っている。
+- 基準や年度がずれたままの数字（g16・g05・e37）
+- 出どころの時期を取り違えた行（f04）
+- 裏が取れない言い方（e26・g09）
+- 省いたせいで誤解を生む行（i07・題名）
+
+財団の支出や助成の額、円への換算など、数字そのものは申告書と一次資料で全部合った。
+
+### 2. 直す必要があるもの
+
+並びは、重いもの（G → E → F → 断り書きの足りない C・D）の順。「案」の字数は `edit_lines.py` の数え方による。
+
+1. **g03**（G 誤り）
+   - いまの文: 財団が「使い切る」期限は、本人の文には書かれていません。
+   - 問題: 本人は使い切る期限を書いている。
+     - 2010年の寄付の誓約: 遅くとも、遺産の整理が済んでから10年以内に、バークシャー株の代金をすべて慈善に使う。基金としては残さない。
+     - 2023年の発表: 信託は「10年ほどで自らを清算する」。
+     - 書いていないのは、ことしの2つの発表（7月・11月）だけ。
+     - 「本人の文には書かれていません」は誤りで、g22（10年くらいで使ってほしい）とも食い違う。
+     - 2034年を「渡す」期限とする前の回の決まりは、この直しでも変わらない。
+   - 案（2行にする）:
+     - 財団が使い切る期限は、ことしの発表には書かれていません。（28字・「、」1）
+     - ただ2010年には、遺産の整理から10年以内に使う、と書いていました。（35字・「、」2）
+   - 根拠:
+     - ◎ Giving Pledge（2010年）https://givingpledge.org/pledger?pledgerId=177 「At the latest, the proceeds from all of my Berkshire shares will be expended for philanthropic purposes by 10 years after my estate is settled. Nothing will go to endowments; I want the money spent on current needs.」
+     - ◎ 2023-11-21 https://www.berkshirehathaway.com/news/nov2123.pdf 「The testamentary trust will be self-liquidating after a decade or so」
+     - ◎ Chronicle of Philanthropy 2026-07-15（2010年の手紙は10年以内に使い切ると求め、ことし7月の文はあいまいになった、と書いている）
+     - ◎ Al Jazeera 2026-12-02（2010年の手紙では、遺産の整理から10年以内に使う）
+     - ◎ CNBC 2026-01-18（「within 10 years after his estate is settled」）
+
+2. **c08**（G 誤り：途中の経過を省いている）
+   - いまの文: 生きているあいだの約束は、死んだ時点で終わる、と決めていたからです。
+   - 問題: 最初からそう決めていたように聞こえるが、そうではない。
+     - 2006年のゲイツ財団あての手紙には、死後もこの約束を続ける遺言を書く、とある（ほかの4財団あての手紙も同じ文）。
+     - その後に考えを変え、2024年と2025年の発表で「生涯の約束は死で終わる」とした。
+   - 案: 2006年には、死後も続けると書いていましたが、のちに考えを変えたんです。（37字・「、」2。前の c07 と後の c09 は「んです」で終わらない）
+   - 根拠:
+     - ◎ 2006-06-26 https://www.berkshirehathaway.com/donate/bmgfltr.pdf 「I will soon write a new will that will provide for a continuance of this commitment – by distribution of the remaining earmarked shares or in some other manner – after my death.」（hgbltr・stbfltr・sabltr・pabltr も同じ文）
+     - ◎ https://www.berkshirehathaway.com/news/jun2824.pdf ・jun2725.pdf 「The lifetime commitments expire upon my death」
+
+3. **h03**（G 誤り）
+   - いまの文: これまでは、受け取った株を、数日から数週間で売ってきました。
+   - 問題: 申告書で「数日〜数週間」と確かめられるのは、次の2つだけ。
+     - HGBF の2025年分: 6月30日に受け取り、6月30日と7月1日に売った。11月10日に受け取り、11月12日に売った。
+     - ノボの2024年分: 6月28日に受け取り、7月30日〜8月9日に売った。11月25日に受け取り、12月2〜3日に売った。
+   - 反対の例もある。
+     - HGBF は、2004年に取得した B株97万5,000株を、2025年1〜4月に売るまで約20年持っていた。
+     - STBF の2025年度にも、寄付で受け取った株に「2023-06-21 取得」と書いた行がある。
+     - シャーウッドと STBF は売却をまとめて書いていて、日付が分からない。
+   - だから「これまでは」と全部に広げるのは誤り。R5 のノートも「全部がそうとは言えない」と書いている。
+   - 案: 最近は、受け取った株を、数日から数週間で売った例があります。（30字・「、」2）
+   - 根拠:
+     - ◎ HGBF 2025年度の売却明細 https://projects.propublica.org/nonprofits/full_text/202611329349100526/IRS990PF 「171,858 BRKB | P | 2004-01-06 | 2025-01-23」「263,142 BRKB | P | 2004-12-13 | 2025-01-23」「99,250 BRKB | P | 2004-12-13 | 2025-04-21」「440,750 BRKB | P | 2004-12-13 | 2025-04-22」「400,000 BRKB | P | 2025-11-10 | 2025-11-12」
+     - ◎ STBF 2025年度 https://projects.propublica.org/nonprofits/full_text/202641319349100634/IRS990PF 「2,932,700 SHS BERKSHIRE HATHAWAY INC CL B | D | 2023-06-21 | 2025-12-31」
+     - ◎ ノボ 2024年度 https://projects.propublica.org/nonprofits/full_text/202533009349100313/IRS990PF 「DONATED STOCK 173,800 SHS BERKSHIRE HATHAWAY | 2024-06-28 | 2024-07-30」「DONATED STOCK 283,257 SHS BERKSHIRE HATHAWAY | 2024-11-25 | 2024-12-02」
+
+4. **d07**（G 誤り）
+   - いまの文: ルールは1つ。3人が全員一致でないと、何も決められません。
+   - 問題: 本人が書いた決まりは1つではない。
+     - 同じ2023年の発表に、ほかの決まりが並んでいる。後継者をいつも決めておく、定款は幅広くする、信託は10年ほどで清算する、少ない職員で運営する、なるべくバークシャー株で賄う。
+     - ことし7月には、2034年末までに財団へ渡す、が加わった。
+     - 全員一致は「信託の運営」の決まり。株が財団へ直接行くときに、この決まりが使われるかは分からない（Al Jazeera）。
+   - 案: 信託のルールでは、3人が全員一致でないと、何も決められません。（31字・「、」2）
+   - 根拠:
+     - ◎ nov2123.pdf 「In administering the testamentary trust, the three must act unanimously. Because of the random nature of mortality, successors must always be designated. The trust's charter will be broad.」「The testamentary trust will be self-liquidating after a decade or so and operate with a lean staff. To the extent possible, it will be funded by Berkshire shares.」
+     - ◎ Al Jazeera 2026-12-02 https://www.aljazeera.com/news/2026/12/2/what-happens-to-warren-buffetts-160bn-fortune-after-his-death 「It is unclear whether the shares will pass through the trust first, or whether the unanimity rule still applies.」
+
+5. **f05**（G 誤り）
+   - いまの文: 実際、ことし2回の寄付でいちばん多くもらったのも、この財団でした。
+   - 問題: ことしの寄付は2回ではない。
+     - 3月17日にも、A株2株を「慈善団体へ」贈った届け出がある（相手の名前は書かれていない）。
+     - 4財団への寄付が2回（7月と11月）なのは正しい。2回とも STBF がいちばん多い。
+     - 7月は STBF 900万株、ほかは100万株ずつ。11月は STBF 369万株、ほかは184.5万株ずつ。
+   - 案: 実際、ことし7月と11月の寄付でいちばん多くもらったのも、この財団でした。（37字・「、」2）
+   - 根拠:
+     - ◎ SEC Form 4（2026-03-17）https://www.sec.gov/Archives/edgar/data/1067983/000119312526116315/ 「The reported transaction was a gift from Warren E. Buffett to a charitable organization.」（2株）
+     - ◎ https://www.berkshirehathaway.com/news/jul1426.pdf 「9,000,000 shares to the Susan Thompson Buffett Foundation and 1,000,000 shares to each of the Sherwood Foundation, Howard G. Buffett Foundation and Novo Foundation」
+     - ◎ https://www.berkshirehathaway.com/news/nov1626.pdf 「3,690,000 shares to The Susan Thompson Buffett Foundation and 1,845,000 shares to each of」
+
+6. **b15**（G 誤り）
+   - いまの文: 家族は張り紙で、花の代わりに、地元の慈善団体や病院への寄付を求めたそうです。
+   - 問題: 紙を張ったのではない。庭に立てた小さな看板が2つ。
+   - 案: 家族は看板で、花の代わりに、地元の慈善団体や病院への寄付を求めたそうです。（37字・「、」2）
+   - 根拠:
+     - ◎ Business Insider（Yahoo の転載）2026-12-04、Brent D. Griffiths https://www.yahoo.com/lifestyle/food-drink/articles/visited-warren-buffetts-old-omaha-093901008.html 「two small yard signs」「In lieu of flowers, please consider making a donation to a local charity or hospital」
+     - ◎ WOWT 2026-12-02 https://www.wowt.com/2026/12/02/remembering-warren-buffett-family-encourages-charitable-donations-lieu-flowers/ 「a sign appeared in the same spot」
+
+7. **g16**（E 食い違い：基準で倍率が変わる）
+   - いまの文: 4つの財団は、この最低ラインの5倍から13倍を、すでに使っています。
+   - 問題: 「5倍から13倍」は、g14 で説明した「資産の5%」で割った数ではない。
+     - 割っているのは、5%から税を引き、払い戻しなどを足した「配るべき額」（申告書の Part X）。
+     - g14 の5%（Part IX の最低投資収益）で割ると、約7倍から16倍になる。
+     - HGBF は「配るべき額」に払い戻しなど約7,520万ドルが入っている。そのため、5.1倍と16.0倍で大きく違う。
+     - ノボだけ2024年度の数字。
+     - 計算は下の「4. 計算の確かめ」に書いた。
+   - 案: 4つの財団は、この最低ラインの5倍以上を、すでに使っています。（31字・「、」2。どちらの基準でも正しい）
+   - 根拠:
+     - ◎ 4財団の 990-PF の Part IX・X・XI
+     - ◎ 26 U.S.C. §4942(e)(1) https://www.law.cornell.edu/uscode/text/26/4942 「the minimum investment return for any private foundation for any taxable year is 5 percent of the excess of」
+
+8. **g05・e37**（E 食い違い：年度がそろっていない）
+   - いまの文:
+     - g05: 4つの財団が最近の1年に使ったのは、4,000億円あまり。
+     - e37: 4つを合わせると、最近の1年で、4,000億円を超えます。
+   - 問題: 3つの財団は2025年、ノボは2024年の数字。「最近の1年」と言うと、同じ1年の合計に聞こえる。画面の注だけでは、声だけで聞く人に伝わらない。
+   - 案:
+     - g05: 4つの財団が、それぞれ最新の1年に使ったのは、4,000億円あまり。（34字・「、」2）
+     - e37: 4つを、それぞれ最新の1年分で合わせると、4,000億円を超えます。（34字・「、」2）
+   - 根拠: ◎ 4財団の 990-PF Part I 第26行 (d)（計算は下の4）
+
+9. **k04**（E 食い違い）
+   - いまの文: 配るのは3人の子どもで、全員一致で決めます。
+   - 問題: d07 と同じ。
+     - 全員一致は、信託の決まりとして書かれている。
+     - 株が信託を通らずに財団へ直接行けば、それぞれの財団の理事会が決めることになる。
+     - 台本は f06〜f09 で「道すじは分からない」と言ったあとに、ここで言い切っている。
+   - 案: 配るのは3人の子どもで、信託では、全員一致で決めます。（27字・「、」2）
+   - 根拠:
+     - ◎ nov2123.pdf（4 と同じ文）
+     - ◎ CNBC 2026-12-03 https://www.cnbc.com/2026/12/03/what-will-happen-to-warren-buffetts-158-billion-fortune.html 「It's unclear whether the shares will pass through the single family trust first or go directly to the four foundations.」
+     - ◎ Al Jazeera 2026-12-02（4 と同じ文）
+
+10. **f04**（E 食い違い：出どころの時期と、「母親」が誰か）
+    - いまの文: 母親の名前の財団の分は、少し速いペースで増やす、とあります。
+    - 問題:
+      - (1) f03「本人が最後に書いたのは」に続けて「とあります」と言うので、11月16日の文にあるように聞こえる。この一文があるのは7月14日の発表で、11月16日の文にはない（11月は「毎年の寄付を増やす目標」だけ）。
+      - (2) f03 の主語はバフェットさんなので、「母親」がバフェットさん本人の母親に聞こえる。e04 の言い方（最初の妻）にそろえる。
+    - 案: 7月の発表では、最初の妻の名前の財団を少し速く増やす、とあります。（33字・「、」2）
+    - 根拠:
+      - ◎ jul1426.pdf 「the annual grant to the Susan Thompson Buffett Foundation grow at a somewhat greater rate」
+      - ◎ nov1626.pdf 「with the goal of growing the grants each year」
+
+11. **e16**（E 食い違い）
+    - いまの文: 中心は、幼い子どもの教育です。
+    - 問題: シャーウッド財団の「中心」は、資料によって違う。
+      - Chronicle: ネブラスカの慈善団体、オマハの福祉の団体など
+      - AP: 幼児教育の大きな出し手
+      - CNBC: スージーさんの関心は、幼児教育と社会正義
+      - 2025年度の助成のうち、幼児教育の基金あては約10%。いちばん大きい相手ではある。
+    - 案: 柱の1つは、幼い子どもの教育です。（17字・「、」1）
+    - 根拠:
+      - ◎ Chronicle 2026-07-15 https://www.philanthropy.com/news/after-cutting-off-gates-buffett-family-foundations-move-to-center-stage/ 「Susie Buffett's Sherwood Foundation focuses on Nebraska charities, including human-service groups in Omaha.」
+      - ◎ AP（WRAL の転載）2026-12-01、Thalia Beaty https://www.wral.com/news/ap/6ee93-warren-buffetts-children-already-have-decades-of-experience-running-their-familys-foundations/ 「Susie Buffett's foundation has been a significant funder of early childhood education in the U.S.」
+      - ◎ シャーウッド 990-PF 2025年度（幼児教育の基金あて 30,189,706ドル ÷ 助成の合計 296,341,131ドル ＝ 10.2%）
+
+12. **i05**（E 食い違い：手紙の呼び方）
+    - いまの文: 2014年の株主への手紙では、妻のために、現金を残すと書いていました。
+    - 問題: 呼び方がほかとそろっていない。
+      - バークシャーは、この手紙を「2013年の手紙」（2013ltr.pdf）として出している。署名は2014年2月28日。
+      - 台本は b12 の出どころを「2010年の手紙」（2011年2月署名）と呼んでいて、数え方がそろわない。
+      - 「2014年の手紙」で探すと、別の手紙（2015年2月署名）に行き当たる。
+    - 案: 2014年2月の株主への手紙では、妻のために、現金を残すと書いていました。（37字・「、」2）
+    - 根拠: ◎ https://www.berkshirehathaway.com/letters/2013ltr.pdf 「One bequest provides that cash will be delivered to a trustee for my wife's benefit.」
+
+13. **d16〜d17・g20**（E 食い違い：話した時期）
+    - いまの文:
+      - d17: ピーターさんは、ことし1月、「私は望んでいなかった」。
+      - g20: ハワードさんも、ことし1月に、こう話していました。
+    - 問題: いつ話したかが、資料によって違う。
+      - CNBC の記事は2026年1月15日。特番は1月18日の週に放送された（CNBC 1/18）。Al Jazeera は「2026年1月」と書く。
+      - 一方、CNBC 12/3 は同じハワードさんの言葉を「去年（2025年）のインタビュー」と書く。
+      - 収録した日は分からない。確かなのは「ことし1月に放送・公開された」こと。
+    - 案:
+      - d16: 3人の気持ちも、ことし1月放送のインタビューで語られています。（31字・「、」1）
+      - d17: ピーターさんは、「私は望んでいなかった」。（21字・「、」1）
+      - g20: ハワードさんも、ことし1月放送のインタビューで、こう話していました。（34字・「、」2）
+    - 根拠:
+      - ◎ CNBC 2026-01-15、Robert Frank https://www.cnbc.com/2026/01/15/buffett-family-fortune-philanthropy.html 「"I did not want it," Peter Buffett told CNBC.」
+      - ◎ CNBC 2026-01-18、Yun Li https://www.cnbc.com/2026/01/18/buffetts-pledge-to-give-away-99percent-of-his-wealth-could-later-test-berkshire.html （特番は記事の週に放送）
+      - ◎ CNBC 2026-12-03 「Howard Buffett told CNBC's Becky Quick last year in an interview」
+      - ◎ Al Jazeera 2026-12-02 「Howard told CNBC in January 2026」
+
+14. **e34**（E 食い違い）
+    - いまの文: 農家を育てる農場や、地元の小麦をひく製粉所を、自分たちで運営しています。
+    - 問題: 「いま自分たちで運営している」は確かめられない。
+      - 2024年度の申告書で、農場（ハドソンバレー・ファームハブ）の費用は「運営の費用」で、財団の直接の事業になっている。
+      - 製粉所（マイルストーン・ミル）の費用は「開発の費用」。
+      - いま製粉所は、別の団体 Community Food Works が自分のサイトで「運営している」と書いている。ノボとの法的な関係は分からない。
+      - AP は「農場や製粉所に資金を出している」と書く。
+    - 案: 農家を育てる農場や、地元の小麦をひく製粉所を、手がけてきました。（32字・「、」2）
+    - 根拠:
+      - ◎ ノボ 990-PF 2024年度 Part VIII-A 「HUDSON VALLEY FARM HUB: COSTS ASSOCIATED WITH THE OPERATIONS OF A FARM THAT PROVIDES … PROFESSIONAL FARMER TRAINING」「MILESTONE MILL: EXPENSES RELATED TO THE DEVELOPMENT OF A FOOD MILL DESIGNED TO CRAFT AND DISTRIBUTE HIGH QUALITY WHEAT, RYE, AND CORN PRODUCTS」
+      - ◎ Community Food Works https://www.communityfoodworks.org 「We operate Milestone Mill and Crop Shop facilities in Kingston.」
+      - ◎ AP（WRAL）「His foundation now also funds projects like a community farm, grain mill and radio station near Kingston, New York」
+
+15. **e26**（F 確認できず）
+    - いまの文: 食料の支援、発電所の修理、地雷の除去などです。
+    - 問題: 記事に「発電所の修理」はない。「戦略インフラ」2億4,400万ドルの中に「発電所4か所」が並ぶだけで、修理か新しく建てたのかは書かれていない。記事で建て直しの話が出てくるのは、印刷工場だけ。
+    - 案: 食料の支援、発電所を含むインフラ、地雷の除去などです。（27字・「、」2）
+    - 根拠: ◎ Forbes（Forbes Ukraine 2026-09-17 の記事を転載したもの）、Yahoo 2026-11-21、Liubov Petrushko https://www.yahoo.com/news/world/articles/warren-buffett-son-howard-buffett-113000202.html
+      - 「Another $244 million has gone to strategic infrastructure.」
+      - 「nine bridges, four power plants, school shelters, over 2,500 generators」
+      - 「The foundation's total spending on food assistance has reached $351 million.」
+      - 「the foundation's $167 million」（地雷の除去の額）
+
+16. **g09**（F 確認できず）
+    - いまの文: しかも、家族の財団には、受け取った年に使い切る条件がありません。
+    - 問題:
+      - (1) 裏が取れるのは、2006年の「生きているあいだの約束」の手紙だけ。死後に渡す分の条件は、遺言が公開されていないので分からない。いまの形で言い切れない。
+      - (2) ゲイツ財団の条件も「受け取った年」ではない。2009年からは「毎年、前の年の寄付の額＋純資産の5%以上を使う」だった。Chronicle は「受け取って1年以内に使う」と書く。
+    - 案: 生きているあいだの寄付では、家族の財団に、1年以内に使う条件はありませんでした。（40字・「、」2）
+    - 根拠:
+      - ◎ hgbltr.pdf・sabltr.pdf・pabltr.pdf（2006-06-26）「does not necessarily need to spend each annual inflow in the year in which it is received」
+      - ◎ stbfltr.pdf 「The only condition to this commitment is that STB must continue to satisfy legal requirements」
+      - ◎ bmgfltr.pdf 「beginning in calendar 2009, BMG's annual giving must be at least equal to the value of my previous year's gift plus 5% of BMG's net assets」
+      - ◎ Chronicle 2026-07-15（ゲイツ財団の取り決めでは、受け取って1年以内に使う）
+
+17. **e15**（D 解釈：断り書きが足りない）
+    - いまの文: お金を出す先は、地元のネブラスカです。
+    - 問題: 言い切りすぎ。
+      - 2025年度の助成のうち、ネブラスカの住所あては90.0%。
+      - 残りの約1割はほかの州で、アイオワ州が1,314万ドル（4.4%）。
+      - Flatwater Free Press も「ネブラスカと西アイオワ」と書く。
+    - 案: お金を出す先は、主に地元のネブラスカです。（21字・「、」1）
+    - 根拠:
+      - ◎ シャーウッド 990-PF 2025年度（NE あて 266,842,577ドル ÷ 296,341,131ドル ＝ 90.0%）
+      - ◎ Flatwater Free Press（2024年12月）、Jeremy Turley https://flatwaterfreepress.org/donating-buffetts-billions-susie-siblings-tasked-with-giving-away-fortune-omaha-may-benefit 「has centered her giving on Nebraska and western Iowa」
+
+18. **i07**（D 解釈：省いたせいで誤解を生む）
+    - いまの文: 子どもたちには、若いころに、それぞれ約9万ドル分の株を渡しています。
+    - 問題: この行だけだと、子どもたちが受け取ったのは約9万ドルだけに聞こえる。
+      - 2004年に母親（最初の妻）が亡くなったとき、1人1,000万ドルずつ受け取っている。
+      - i08〜i10 の「何でもできるだけのお金は残す」は、本人の手紙ではこの1,000万ドルの説明として書かれた文。
+      - 2010年の誓約にも、子どもたちは「すでに個人用にかなりの額を受け取り、これからも受け取る」とある。
+    - 案（i07 のあとに1行足す）: 母親の遺産からも、1人1,000万ドルずつ受け取っています。（30字・「、」1）
+    - 根拠:
+      - ◎ https://www.berkshirehathaway.com/news/nov2524.pdf 「she left $10 million to each of our three children, the first large gift we had given to any of them. These bequests reflected our belief that hugely wealthy parents should leave their children enough so they can do anything but not enough that they can do nothing.」
+      - ◎ Giving Pledge 「They have already received significant sums for their personal use and will receive more in the future.」
+
+19. **d19〜d20**（C 報道1本のみ：断り書きがない）
+    - いまの文:
+      - d19: そして亡くなった2日後、ピーターさんは新聞に文章を寄せました。
+      - d20: 父は、自分の成功は返すべき贈り物だと分かっていた、と。
+    - 問題:
+      - 確かめられたのは People（Yahoo の転載）の1本だけ。ニューヨーク・タイムズの原文は読めていない。
+      - 同じ寄稿を伝えたほかの記事も、見つからなかった。
+      - 訳は、原文の「a gift on loan; it needed to be returned」（貸してもらった贈り物で、返す必要がある）と合う。
+    - 案:
+      - 公開の前に、人がニューヨーク・タイムズの原文を読む。読めて文が合えば A になる。そのときの d19 は「亡くなった2日後、ピーターさんはニューヨーク・タイムズに文章を寄せました。」（37字・「、」1）。
+      - 原文が読めなければ、d19 を「ピープル誌によると、ピーターさんは亡くなった2日後、新聞に文章を寄せました。」（38字・「、」2）にする。
+    - 根拠: ◎ People（Yahoo の転載）2026-12-03、Sam Gillette https://www.yahoo.com/entertainment/celebrity/deaths-obituaries/articles/warren-buffett-son-once-tried-191405313.html 「"My father, Warren, knew his success was a gift on loan; it needed to be returned," wrote Peter Buffett.」
+
+20. **d03 の後半**（C 報道1本のみ：断り書きがない）
+    - いまの文: 長女のスージーさんは、73歳。オマハに住んでいます。
+    - 問題:
+      - 73歳は一次資料で確かめられた（下の表）。
+      - 「オマハに住んでいる」と書いた資料は、CNBC の1本だけ。
+      - 申告書から言えるのは、オマハにある2つの財団の会長で、シャーウッドで週40時間働いていること。
+    - 案: 長女のスージーさんは、73歳。オマハで財団を率いています。（29字・「、」1）。または「CNBC によると」を入れる。
+    - 根拠:
+      - ◎ CNBC 2026-01-15 「Susie Buffett lives in Omaha, Nebraska」
+      - ◎ シャーウッド 990-PF 2025年度 「SUSAN A BUFFETT | CHAIRMAN | 40.00 … OMAHA」
+      - ◎ DEF 14A 2026-03-13 「each of which is a private grant-making foundation based in Omaha, NE」
+
+21. **題名**（D 解釈：誤解のおそれ）
+    - いまの題名: バフェットの遺産25兆円はどこへ？　3人の子どもと4つの財団
+    - 問題: 「どこへ？」の答えとして「3人の子どもと4つの財団」が並ぶので、子どもたちが25兆円の一部を受け取るように読める。台本の中身は、株は4つの財団へ行き、子どもは配る役で、家族の分は公表されていない（i02）。
+    - 案: バフェットの遺産25兆円はどこへ？　4つの財団と、配る3人の子ども
+    - 根拠:
+      - ◎ nov1626.pdf 「All my Berkshire shares will be donated to the four foundations」
+      - ◎ nov2123.pdf 「My three children are the executors of my current will as well as the named trustees of the charitable trust」
+
+#### 任意（判定は変えない）
+
+1. **e17** 「オマハの幼児教育の基金」は、オマハだけで幼児教育をする基金にも聞こえる。基金の本部はオマハだが、活動はネブラスカ州全体と全米（Educare の網）に広がっている。案は「2025年には、オマハに本部がある幼児教育の基金に、約48億円を出しました。」（38字・「、」2）。
+2. **e05・e14** 同じ「Chair」を、e05 は「理事長」、e14 は「こちらも、会長は」と訳している。「こちらも」なのに肩書きが変わるので、別の役に聞こえる。どちらかにそろえる。
+3. **e24** 「いちばん大きいのは、ウクライナです」の裏は Forbes Ukraine の1本だけ。すぐ後の e25 で出どころを言うので許せる範囲。気になるなら e24 を「フォーブス・ウクライナによると、いちばん大きいのはウクライナです。」（33字・「、」1）にし、e25 を「ことし9月までで、推定2,000億円を超えます。」（24字・「、」1）にする。
+4. **e11** 「合わせて約120億円」は、家族計画連盟の本部（PPFA）あての7件の合計（75,186,048ドル）。各地の家族計画連盟あてを足すと78,943,489ドルで、約126億円。画面に出すなら「本部あて」と書く。
+5. **j08** d07・k04 を直したら、ここも「3つ目は、3人が何を選ぶかです。」（16字・「、」1）にそろえる。
+6. **b14** 「近所の人たち」と書いたのは KETV の見出しだけ。本文と、ほかの局の記事は「人々」「見舞いの人」。「花を置きに来ました」の主語を「たくさんの人が」にすると、より正確。
+
+### 3. 全部の主張の表
+
+| 行 | 主張 | 判定 | 証拠（発行元・日付・URL・該当する文） | 読んだか |
+| --- | --- | --- | --- | --- |
+| 題名 | 遺産は約25兆円 | A | a05 と同じ（Forbes の推計。出どころは a05 で言う） | ◎ |
+| 題名 | 行き先は「3人の子どもと4つの財団」 | D（要修正21） | nov1626「All my Berkshire shares will be donated to the four foundations」 | ◎ |
+| a01 | 12月1日（アメリカ時間）に発表 | A | Berkshire Hathaway 2026-12-01 https://www.berkshirehathaway.com/news/dec0126.pdf 「December 1, 2026」 | ◎ |
+| a02 | 96歳で亡くなった | A | 同「passed away peacefully today at the age of 96」 | ◎ |
+| a03 | 発表に「安らかに亡くなった」とある | A | 同上 | ◎ |
+| a04 | （お悔やみ） | ― | 事実の主張なし | ― |
+| a05 | フォーブスによると、亡くなった時点の財産は約25兆円 | A | Forbes https://www.forbes.com/profile/warren-buffett/ 「The $157.5 billion he still had at the time of his death」。×159.62＝25.14兆円。Al Jazeera 12/2 は1,600億ドル、CNBC 12/3 は1,580億ドルで、どれでも約25兆円 | ◎ |
+| a06 | （問い） | ― | ― | ― |
+| a07 | 亡くなる2週間ほど前に本人が書いた | A | https://www.berkshirehathaway.com/news/nov1626.pdf は2026-11-16付け。12月1日まで15日 | ◎ |
+| a08 | 「私のバークシャー株は、すべて4つの財団に寄付される」 | A | 同「All my Berkshire shares will be donated to the four foundations」 | ◎ |
+| a09 | 配る役は3人の子ども | A | nov2123「My three children are the executors of my current will as well as the named trustees of the charitable trust」。nov2524「I hope Susie, Howie and Peter themselves disburse all of my assets.」 | ◎ |
+| a10 | 財団へ渡す期限は2034年の年末 | A | https://www.berkshirehathaway.com/news/jul1426.pdf 「my remaining shares will be donated to the four foundations one way or the other by December 31, 2034」。前の回の決まり（渡す期限）どおり | ◎ |
+| a11〜a13 | （予告） | ― | 事実の主張なし | ― |
+| b01 | （つなぎ） | ― | ― | ― |
+| b02 | ほぼ全部がバークシャー株 | A | https://www.berkshirehathaway.com/news/jun2824.pdf 「roughly 99½% of my net worth」。jun2725「well over 99% of my net worth」 | ◎ |
+| b03 | 2024年の本人の説明では、株が財産の約99.5% | A | jun2824（2024-06-28）「my remaining A shares are worth about $127 billion, roughly 99½% of my net worth」 | ◎ |
+| b04 | 現金が銀行にあるわけではない | A | b02・b03 の言い換え | ◎ |
+| b05 | 株はほとんど売っていない | A | jun2725「neither bought nor sold」（1株も売っていないので、「ほとんど」は控えめな言い方） | ◎ |
+| b06 | 去年の説明では、19年間1株も売り買いしていない | A | https://www.berkshirehathaway.com/news/jun2725.pdf （2025-06-27）「During the following 19 years, I have neither bought nor sold any A or B shares」 | ◎ |
+| b07 | 減ったのは寄付で手放した分だけ | A | 同「I have converted A shares into B shares before making contributions.」 | ◎ |
+| b08 | 2006年に持っていた株の約6割を、もう寄付していた | A【計算】 | jun2725「I owned 474,998 Berkshire A shares」。nov1626「182,140 Class A shares and 1,162 Class B shares」。手放したのは株数で61.7% | ◎ |
+| b09 | 25兆円は残りの約4割 | A【計算】 | 株数で38.3%（値段の割合ではない） | ◎ |
+| b10 | オマハのふつうの家に住んでいた | A | dec0126 のエイベルさんの追悼文「the modest Omaha house he would never leave」（「ふつう」は言い方） | ◎ |
+| b11 | 1958年に3万1,500ドルで買った | A | https://www.berkshirehathaway.com/letters/2010ltr.pdf 「For the $31,500 I paid for our house」。nov1025「In 1958, I bought my first and only home.」 | ◎ |
+| b12 | 人生で3番目にいい投資だと書いた | A | 2010ltr「the third best investment I ever made was the purchase of my home」 | ◎ |
+| b13 | 1番と2番は結婚指輪 | A | 同「(The two best investments were wedding rings.)」 | ◎ |
+| b14 | 亡くなったあと、近所の人たちが花を置きに来た | B（任意6） | KETV 2026-12-02 https://www.ketv.com/article/warren-buffett-omaha-house-flower-tributes/74582782 「People are placing flowers outside Warren Buffett's home」。WOWT 2026-12-02「people leave flowers near the gate」。Business Insider 12/4「Well-wishers dropped off flowers and Cherry Cokes」 | ◎ |
+| b15 | 家族が張り紙で、地元の慈善団体や病院への寄付を求めた | G（要修正6） | 寄付先の言い回しは合う。「張り紙」が看板と合わない | ◎ |
+| c01 | （問い） | ― | ― | ― |
+| c02 | いちばん大きな贈り先はゲイツ財団 | A | jun2725「9,433,839 to the Bill & Melinda Gates Foundation Trust, 943,384 shares to the Susan Thompson Buffett Foundation」。Fortune（Yahoo 転載）2026-12-01、Nick Lichtenberg https://finance.yahoo.com/small-business/articles/warren-buffett-changed-giving-plan-004838505.html 「For 20 years, the Gates Foundation was Buffett's largest recipient.」 | ◎ |
+| c03 | 2006年に、生きているうちに毎年株を贈る約束をした | A | https://www.berkshirehathaway.com/news/jun2506.html 「irrevocable pledges to make annual gifts of Berkshire Hathaway Inc. Class B Common Stock」。bmgfltr「this lifetime pledge」 | ◎ |
+| c04 | ゲイツ財団によると、受け取った総額は470億ドル超 | A | Gates Foundation https://www.gatesfoundation.org/ideas/media-center/press-releases/2026/07/warren-buffett-giving 「His gifts, totaling more than $47 billion」。AP（PBS 2026-07-14）は「worth more than $61 billion」で、数え方が違う。台本は出どころを言っているので扱い済み | ◎ |
+| c05 | いまのレートで約7.5兆円 | A【計算】 | 470億ドル×159.62＝7.50兆円 | ― |
+| c06 | 亡くなったあとの分はゲイツ財団に行かない | A | Fortune 2024-06-28、Chris Morris https://fortune.com/2024/06/28/warren-buffett-previews-will-berkshire-hathaway-stock-bill-melinda-gates-foundation/ （WSJ の取材）「the Gates Foundation has no money coming after my death」。jun2824「The lifetime commitments expire upon my death」 | ◎（WSJ の原文は×） |
+| c07 | 2024年に本人がそう話した | B | Fortune 2024-06-28。Al Jazeera 2026-12-02「Buffett told The Wall Street Journal in 2024」 | ◎ |
+| c08 | 死んだ時点で終わると決めていたから | G（要修正2） | bmgfltr 2006「a continuance of this commitment … after my death」 | ◎ |
+| c09 | ことし7月からは、生きているうちの寄付も4財団だけ | A | jul1426・nov1626 の受け取り手は4財団だけ。Form 4 で、ことしの寄付は3/17・7/14・11/16 の3回で、3月17日の2株は7月より前 | ◎ |
+| c10 | （問い） | ― | ― | ― |
+| c11 | 2023年の手紙に答えがある | A | nov2123（2023-11-21） | ◎ |
+| c12〜c13 | 2006年には準備が十分でなかったが、今はできている | A | nov2123「They were not fully prepared for this awesome responsibility in 2006, but they are now.」。CNBC 2026-07-15、Yun Li https://www.cnbc.com/2026/07/15/warren-buffett-calls-bill-gates-actions-with-epstein-distasteful-but-people-make-mistakes.html 「I did not think my kids were in any way ready to give away vast sums of money」 | ◎ |
+| d01〜d02 | 配るのは3人の子ども | A | a09 と同じ | ◎ |
+| d03 | スージーさんは73歳 | A | nov1025（2025-11-10）「having reached 72, 70 and 67」。DEF 14A（2026-03-13）https://www.sec.gov/Archives/edgar/data/1067983/000119312526106253/d882687ddef14a.htm 「SUSAN A. BUFFETT , age 72」。2つの時点の両方で72歳なので、誕生日は3月中旬〜11月上旬にある。12月4日には73歳 | ◎ |
+| d03 | オマハに住んでいる | C（要修正20） | CNBC 2026-01-15「Susie Buffett lives in Omaha, Nebraska」だけ | ◎ |
+| d04 | ハワードさんは71歳 | B | nov1025 で70歳、DEF 14A で「HOWARD G. BUFFETT , age 71」、nov2524（2024-11-25）で69歳。ここから、12月4日に72歳になっているのは、誕生日が11月26日〜12月4日の場合だけ。12月16日生まれは Wikipedia 系の資料だけ（○） | ◎（誕生日は○） |
+| d04 | ことし9月から、バークシャーの会長 | A | https://www.berkshirehathaway.com/news/sep1826.pdf （2026-09-18）「the Board has elected Howard G. Buffett … as Chairman of the Board」。dec0126「Howard Buffett, Chairman of Berkshire's Board of Directors」 | ◎ |
+| d05 | ピーターさんは68歳 | B | nov1025 で67歳、nov2524 で66歳。12月4日に69歳になっているのは、誕生日が11月26日〜12月4日の場合だけ | ◎ |
+| d05 | ニューヨーク州に住む作曲家 | B | CNBC 2026-01-15「Peter Buffett, who lives in upstate New York」。Hudson Valley One 2024-11-27 http://hudsonvalleyone.com/2024/11/26/peter-buffe/ の写真の説明「moving to Ulster County」「established a successful career as a composer and musician」。People 2026-12-03「a composer and philanthropist」 | ◎ |
+| d06 | 3人は遺言の執行者で、信託の管理役 | A | nov2123「My three children are the executors of my current will as well as the named trustees of the charitable trust that will receive 99%-plus of my wealth」 | ◎ |
+| d07 | ルールは1つ、全員一致 | G（要修正4） | nov2123 に、ほかの決まりも並んでいる | ◎ |
+| d08 | もしものときの代わりも3人決めてある | A | nov2524「three potential successor trustees」。nov1025「The alternates are not ranked」 | ◎ |
+| d09 | 名前は公表されておらず、子どもより少し若い | A | nov2524「somewhat younger than my children」。手紙に名前はない。12月4日までの報道にも、名前は見つからなかった | ◎ |
+| d10〜d11 | 全員一致だと、1人でも反対すれば決まらない | D | 全員一致の決まりから出てくる当然の結果。nov2524「How can this be workable?」「not a panacea」 | ◎ |
+| d12〜d13 | 本人は強みと見ていた。その場で断れる | A | nov2524「That restriction enables an immediate and final reply to grant-seekers」 | ◎ |
+| d14 | 「それは、きょうだいが決して賛成しない話です」 | A | 同「"It's not something that would ever receive my brother's consent."」（「my brother」を「きょうだい」と訳した。意味は変わらない） | ◎ |
+| d15 | スージーさんも、断るのがとても簡単になると話した | A | CNBC 2026-01-15「"It makes it really easy to say no," Susie Buffett said.」 | ◎ |
+| d16〜d17 | ピーターさんは、ことし1月「私は望んでいなかった」 | E（要修正13） | 言葉は CNBC 1/15「I did not want it」と合う。時期の言い方が資料によって違う | ◎ |
+| d18 | ハワードさん「誰もやったことがない。家族としてはなおさらだ」 | A | CNBC 1/15・12/3「It's something nobody has done, certainly not as a family」 | ◎ |
+| d19〜d20 | 亡くなった2日後に新聞へ寄稿。成功は返すべき贈り物 | C（要修正19） | People（Yahoo）2026-12-03 だけ。NYT の原文は× | ◎（NYT は×） |
+| e01〜e02 | （つなぎ） | ― | ― | ― |
+| e03 | 1つ目は STBF | A | nov1626 の4財団の名前 | ◎ |
+| e04 | 2004年に亡くなった最初の妻の名前 | A | nov2524「In 2004, before Susie, my first wife, died」 | ◎ |
+| e05 | 理事長は長女のスージーさん | A | DEF 14A「the Chair of The Susan Thompson Buffett Foundation」。STBF 990-PF「SUSAN A BUFFETT | BOARD CHAIR」（日々の運営をする社長は Allen Greenberg） | ◎ |
+| e06 | 4つの中でいちばん大きい | A | 990-PF：支出が4つの中で最大。資産の時価は2,723,259,744ドル（HGBF は737,675,908ドル） | ◎ |
+| e06 | 2025年に使ったのは約2,500億円 | A【計算】 | STBF 990-PF Part I 第26行 (d) 1,589,256,196ドル → 2,536.8億円 | ◎ |
+| e07 | 柱の1つはネブラスカの大学生への奨学金 | B | Chronicle 2026-07-15「reproductive health, human rights, and education」。AP（WRAL）は奨学金を STBF の事業と書く | ◎ |
+| e08 | いまも3,000人を超える学生が州内の公立大学に | A | https://buffettscholarships.org/scholars 「There are over 3,000 current Buffett Scholars across Nebraska attending one of the 16 public colleges.」 | ◎ |
+| e09 | もう1つの柱は妊娠・出産・家族計画の医療 | B | AP（WRAL）「mainly to reproductive healthcare organizations」。Chronicle「reproductive health」 | ◎ |
+| e10 | 2025年にナイジェリアの保健省へ約130億円 | A【計算】 | STBF 990-PF「FEDERAL MINISTRY OF HEALTH AND SOCIAL WELFARE NIGERIA | PROGRAM SUPPORT | 80,536,284」→ 128.6億円。単独の相手で最大 | ◎ |
+| e11 | 家族計画連盟に合わせて約120億円 | A【計算】 | 「PLANNED PARENTHOOD FEDERATION OF AMERICA INC」あて7件、合計75,186,048ドル → 120.0億円（任意4） | ◎ |
+| e12 | 中絶の相談窓口の基金も大きな贈り先 | A | 「NAF HOTLINE FUND」67,322,157ドル＋5,464,955ドル＝72,787,112ドル（116.2億円）。単独の相手で2番目 | ◎ |
+| e13 | 住所で見ると、助成の額の約6割は海外 | A【計算】 | 米国外の住所あて 863,413,667ドル ÷ 助成の合計 1,460,871,411ドル ＝ 59.1%。世界銀行（6,000万ドル）は米国の住所なので国内に入っている | ◎ |
+| e14 | シャーウッド財団。会長はスージーさん | A（任意2） | DEF 14A「the Chair of The Sherwood Foundation」。990-PF「SUSAN A BUFFETT | CHAIRMAN」 | ◎ |
+| e15 | お金を出す先は地元のネブラスカ | D（要修正17） | 90.0%（残りの1割はアイオワ州などほかの州） | ◎ |
+| e16 | 中心は幼い子どもの教育 | E（要修正11） | Chronicle・AP・CNBC で言い方が違う | ◎ |
+| e17 | 2025年にオマハの幼児教育の基金へ約48億円 | A【計算】 | 990-PF「BUFFETT EARLY CHILDHOOD FUND | 2025 OPERATING GRANT」15,100,000ドル＋15,089,706ドル＝30,189,706ドル → 48.2億円（任意1） | ◎ |
+| e18 | オマハ北部の競技場とYMCAの整備に約24億円 | A【計算】 | 990-PF「OMAHA COMMUNITY FOUNDATION | OMAHA NORTH STADIUM/BUTLER GAST YMCA PROJECT | 15,106,582」→ 24.1億円（地域の財団を通した助成）。場所はオマハ・ノース高の競技場と新しい YMCA（WOWT 2025-10-24 の起工の記事。○ 検索の要約だけ） | ◎（申告書） |
+| e19 | 2025年に使ったのは約490億円 | A【計算】 | 309,169,349ドル → 493.5億円 | ◎ |
+| e20 | HGBF を率いるのはハワードさん | A | DEF 14A「Since 1999, Mr. Buffett has been the Chairman and Chief Executive Officer of the Howard G. Buffett Foundation」 | ◎ |
+| e21 | テーマは食べ物と紛争 | A | sep1826「a charitable foundation focused on global food security and conflict mitigation」。AP「The majority of Howard Buffett's grantmaking supports food security and conflict mitigation internationally.」 | ◎ |
+| e22 | ルワンダで、太陽光を使う灌漑の事業を政府と進めた | A | ルワンダ農業省 2020-03-11 https://www.minagri.gov.rw/updates/news-details/president-kagame-inaugurates-a-solar-powered-irrigation-scheme-in-kirehe-district 「in partnership with the Howard G. Buffet Foundation (HGBF)」「a solar power plant with a capacity of 3.3 megawatts to power the irrigation system」 | ◎ |
+| e23 | 2,000を超える小さな農家の畑に水が届いた | A | 同「1,173 hectares belonging to 2,099 smallholder farmers」 | ◎ |
+| e24 | いちばん大きいのはウクライナ | C（e25 で出どころを言う。任意3） | Forbes（Forbes Ukraine の転載）「By the end of 2022, the foundation had directed nearly half of its annual budget—$150 million—to Ukraine.」。HGBF の申告書の助成一覧は「SEE ATTACHED PDF」で、読めなかった | ◎ |
+| e25 | フォーブス・ウクライナによると、ことし9月までで推定2,000億円超 | C（出どころを言っている） | 同「has, as of September 2026, cost the foundation an estimated $1.33 billion」→ 2,122.9億円。同じ記事に、年末の見込み「approach $1.5 billion」と、写真の説明「surpass $1.6 billion」もある | ◎ |
+| e26 | 食料の支援、発電所の修理、地雷の除去 | F（要修正15） | 「修理」が記事にない | ◎ |
+| e27 | メキシコと接するアリゾナ州の郡にも出している | A | コチース郡 決議25-35（2025-11-18）https://public.destinyhosted.com/cochidocs/2025/BOS/20251118_3173/9000_9000_Buffett_Resolution_25-35_%28PC_signed_11.12.25%29.pdf 「along the US Southern Border」 | ◎ |
+| e28 | 保安官事務所に2013年から約160億円 | A【計算】 | 同「$100,357,570 from 2013 to 2025 to support the Sheriff's Office operations along the US Southern Border」→ 160.2億円 | ◎ |
+| e29 | 2025年に使ったのは約820億円 | A【計算】 | HGBF 990-PF Part I 第26行 (d) 513,476,002ドル → 819.6億円 | ◎ |
+| e30 | ノボの代表は、ピーターさんと妻のジェニファーさん | A | ノボ 990-PF 2024年度「JENNIFER BUFFETT | CO-PRESIDENT」「PETER BUFFETT | CO-PRESIDENT」 | ◎ |
+| e31 | もとは世界の少女や女性の支援が中心 | B | City & State NY 2020-05-20、Kay Dervishi https://www.cityandstateny.com/nyn-media/2020/05/backlash-emerges-as-novo-foundation-cuts-program-and-staff/369461/ （女性と少女の問題に出す、最大級の財団の1つ）。CNBC 1/15（シエラレオネ、リベリア、バングラデシュを訪ね、「Slowly we retracted.」） | ◎ |
+| e32 | 2020年に方針を変え、職員を大きく減らした | B | City & State「has laid off half its staff」。AP（WRAL）「In 2020, they changed their strategy, laying off a significant part of their staff」 | ◎ |
+| e33 | いまはキングストンの周りに力を入れている | B | AP「near Kingston, New York」。Chronicle「charities in Kingston, N.Y.」。申告書の住所はハーリー（ニューヨーク州） | ◎ |
+| e34 | 農場と製粉所を自分たちで運営している | E（要修正14） | 申告書・Community Food Works・AP で言い方が違う | ◎ |
+| e35 | 先住民の団体への支援を増やしてきた | B | AP「Since 2022, the foundation has increased its support for Native American organizations」。990-PF の助成一覧を団体名のキーワードで仕分けると、2021年度 約1,410万ドル（6.0%）→ 2024年度 約2,670万ドル（12.5%） | ◎ |
+| e36 | 最新の2024年度に約400億円 | A【計算】 | 252,480,574ドル → 403.0億円。2025年度の申告は index_2026 にない | ◎ |
+| e37 | 4つを合わせて、最近の1年で4,000億円超 | E（要修正8） | 年度がそろっていない（合計は下の4） | ◎ |
+| f01 | （問い） | ― | ― | ― |
+| f02 | 4つへの分け方は、まだはっきりしない | A | jul1426・nov1626 には目標しかなく、分ける割合はない | ◎ |
+| f03 | 本人が最後に書いたのは、毎年の寄付を増やす目標 | A | nov1626「with the goal of growing the grants each year」 | ◎ |
+| f04 | 母親の名前の財団の分は少し速く増やす、とある | E（要修正10） | この文は jul1426 にあり、nov1626 にはない | ◎ |
+| f05 | ことし2回の寄付で、いちばん多くもらった | G（要修正5） | Form 4（3/17）の寄付が抜けている | ◎ |
+| f06〜f09 | 道すじは分からない。アメリカの報道も、はっきりしないと書いている | B | CNBC 12/3（要修正9 の文）。Al Jazeera 12/2。Fortune 12/1「It didn't spell out the route.」 | ◎ |
+| f10 | 手がかりは遺言 | D | 見立てとして妥当（遺言は公開されると本人が書いている） | ◎ |
+| f11 | 遺言は死んだら公開される、と書いていた | A | jun2824・jun2725「My then-current will becomes public upon my death.」。nov2123「a simple will available for inspection at the Douglas County Courthouse」 | ◎ |
+| f12 | 12月4日の時点で、公開の報道は見つかっていない | B | 前の回の決まりどおり。12/1〜12/4 の Fortune・Al Jazeera・CNBC・Business Insider に、提出や公開の話はない。Fortune「As far as the public record shows, not much.」 | ◎ |
+| g01 | （問い） | ― | ― | ― |
+| g02 | 2034年は財団へ「渡す」期限 | A | jul1426（a10 と同じ） | ◎ |
+| g03 | 使い切る期限は、本人の文に書かれていない | G（要修正1） | Giving Pledge 2010、nov2123 | ◎ |
+| g04 | （つなぎ） | ― | ― | ― |
+| g05 | 4財団が最近の1年に使ったのは4,000億円あまり | E（要修正8） | 年度がそろっていない | ◎ |
+| g06 | これから受け取る株は、亡くなった時点で約25兆円分 | B | Forbes 1,575億ドル、Al Jazeera 1,600億ドル、CNBC 1,580億ドル。約99.5%が慈善へ（jun2725「about 99½% of my estate is destined for philanthropic usage」）。参考に、11月12日の B株の取引値（約594ドル。SEC Form 4、O'Sullivan 氏の届け出）で計算すると、株は約1,623億ドル（約25.9兆円）。株価の日で額は動く | ◎ |
+| g07 | いまの使い方の約60年分 | A【計算】 | 25.14兆円 ÷ 4,252.9億円 ＝ 59.1 | ― |
+| g08 | 8年ほどで受け取る | A | jul1426「My goal is to dispose of all of my Berkshire shares within about eight years」「by December 31, 2034」。12月4日から約8.1年 | ◎ |
+| g09 | 家族の財団には、受け取った年に使い切る条件がない | F（要修正16） | 2006年の生前の約束の手紙だけ | ◎ |
+| g10 | 2006年の約束で、使う条件がついていたのはゲイツ財団だけ | A | bmgfltr「the value of my annual gift must be fully additive to the spending of at least 5% of the Foundation's net assets」。ほかの4通には、使い方の条件がない | ◎ |
+| g11 | 子どもの財団あての手紙に、その年に使い切らなくてもいいとある | A | hgbltr・sabltr・pabltr「does not necessarily need to spend each annual inflow in the year in which it is received」 | ◎ |
+| g12 | 大きな蓄えを作る必要もない | A | 同「there is no need for you to build large reserves」 | ◎ |
+| g13 | （つなぎ） | ― | ― | ― |
+| g14 | 民間の財団は、毎年、運用資産の5%以上を使う決まり | A | 26 U.S.C. §4942(e)(1)「5 percent of the excess of— (A) the aggregate fair market value of all assets of the foundation other than those which are used … directly in carrying out the foundation's exempt purpose」（配るのは翌年の終わりまで） | ◎ |
+| g15 | 守らないと、配らなかった分に30%の税金 | A | §4942(a)「a tax equal to 30 percent of the amount of such income remaining undistributed」 | ◎ |
+| g16 | 最低ラインの5倍から13倍をすでに使っている | E（要修正7） | 基準で5.1〜12.9倍とも、7.0〜16.0倍ともなる | ◎ |
+| g17 | （つなぎ） | ― | ― | ― |
+| g18 | 慈善を研究する、ボストン・カレッジのレイ・マドフさん | A | Chronicle 2026-07-15「co-founder and director of the Boston College Forum on Philanthropy and the Public Good」 | ◎ |
+| g19 | ことし7月の業界紙で、どれだけ使われるか心配だと話した | A | 同「I'm concerned about how much of this money will actually get spent.」 | ◎ |
+| g20 | ハワードさんも、ことし1月にこう話していた | E（要修正13） | 時期の言い方が資料によって違う | ◎ |
+| g21〜g22 | いちばん難しいのは、10年くらいで使ってほしいという父の望みとの兼ね合い | B | CNBC 1/18「The biggest challenge will be ... that he wants to see this money spent in 10 years more or less」。Fortune 12/1・Al Jazeera 12/2 も同じ文 | ◎ |
+| h01 | （問い） | ― | ― | ― |
+| h02 | 財団が売って、そのお金を配る | A | 4財団の 990-PF にある売却の明細と助成。Fortune 12/1「Every share the foundations get and sell to fund grants shrinks it.」 | ◎ |
+| h03 | これまでは、数日から数週間で売ってきた | G（要修正3） | HGBF は約20年持っていた株もある | ◎ |
+| h04〜h05 | ハワードさんの財団は、去年11月10日に受け取った40万株を2日後に売った | A | HGBF 990-PF 2025年度「400,000 BRKB | P | 2025-11-10 | 2025-11-12」。nov1025 で、HGBF への寄付は40万株 | ◎ |
+| h06 | （つなぎ） | ― | ― | ― |
+| h07 | バフェットさんの株は、議決権の約3割を持っていた | A | Schedule 13D/A（2026-11-17）https://www.sec.gov/Archives/edgar/data/1067983/000119312526465884/xslSCHEDULE_13D_X02/primary_doc.xml 「29.6% of the aggregate voting power」。Al Jazeera「nearly 30 percent」 | ◎ |
+| h08 | 財団が売るたびに、この塊は小さくなる | B | Fortune 12/1（h02 と同じ文）。h07 から出てくる当然の結果 | ◎ |
+| h09 | ハワードさんも、ここが難しい兼ね合いだと話した | B | CNBC 1/18・Fortune 12/1・Al Jazeera 12/2「And then balancing that with how you lose control over Berkshire voting shares.」 | ◎ |
+| i01 | （問い） | ― | ― | ― |
+| i02 | 家族に残る分は、まだ公表されていない | B | Fortune 12/1「As far as the public record shows, not much.」。Al Jazeera 12/2 | ◎ |
+| i03 | 残り約0.5%の行き先は、本人も明かしていない | B | jun2725「about 99½%」。Fortune「Buffett didn't say publicly where the other 0.5%」。Al Jazeera「It is not publicly known where the 0.5 percent of his estate not earmarked for charity will go.」 | ◎ |
+| i04 | （つなぎ） | ― | ― | ― |
+| i05 | 2014年の株主への手紙で、妻のために現金を残すと書いた | E（要修正12） | 中身は合う。手紙の年の呼び方が合わない | ◎ |
+| i06 | 株は全部慈善に回るので、個人に残すのは現金だけ | A | 2013ltr「(I have to use cash for individual bequests, because all of my Berkshire shares will be fully distributed to certain philanthropic organizations over the ten years following the closing of my estate.)」 | ◎ |
+| i07 | 若いころに、それぞれ約9万ドル分の株を渡した | B／D（要修正18） | CNBC 12/3「Buffett gave each of his children shares of Berkshire worth about $90,000 when they were young.」。Fortune 12/1・Al Jazeera 12/2 も同じ。ただ、母親の遺産からの1,000万ドルずつが抜けている | ◎ |
+| i08〜i10 | 2024年の手紙：何でもできるだけは残すが、何もしなくていいほどは残さない | A | nov2524「leave their children enough so they can do anything but not enough that they can do nothing」 | ◎ |
+| j01〜j10 | 見立て | D（断りあり） | j01「僕の見方です」と断っている。事実の部分は合う：行き先は4財団（nov1626）、使い道は任された（nov2123「The trust's charter will be broad.」）、毎年の報告は公開される 990-PF。j08 は任意5 | ◎ |
+| k01〜k02 | （問い） | ― | ― | ― |
+| k03 | 答えは4つの家族の財団 | A | nov1626「four family foundations」 | ◎ |
+| k04 | 配るのは3人の子どもで、全員一致で決める | E（要修正9） | 全員一致は信託の決まり。道すじは分からない | ◎ |
+| k05 | 財団へ渡す期限は2034年の年末 | A | jul1426 | ◎ |
+| k06〜k08 | 使い道のまとめ（奨学金、妊娠・出産の医療、幼児教育、食べ物と紛争、地元の農業、先住民） | B | e の段と同じ資料 | ◎ |
+| k09 | 最初に読んだ11月16日のメッセージ | A | nov1626 | ◎ |
+| k10 | エイベルさんが「最後の感謝祭のメッセージ」と呼んだ | A | dec0126「In his last Thanksgiving message, Warren chose to emphasize just one thought: kindness」 | ◎ |
+| k11〜k13 | 親切は複利で増える。チャーリーと私が買った、どんなものより高い利回りで | A | nov1626「I would only add that it compounds, and at a better rate than anything Charlie and I ever bought.」 | ◎ |
+| k14〜k15 | 視聴者への問いと、投資をすすめない断り | ― | 事実の主張なし | ― |
+
+### 4. 計算の確かめ
+
+円はすべて1ドル＝159.62円で計算した。
+
+1. **財産（a05・題名・g06）** 1,575億ドル × 159.62 ＝ 25兆1,402億円 → 約25兆円
+   - 参考に株の値段からも計算した。死去前の最後の保有は A株182,140株＋B株1,162株で、A株に直すと 182,140 ＋ 1,162 ÷ 1,500 ＝ 182,140.77株。
+   - これに、11月12日の B株の取引値（約594ドル）× 1,500 を掛けると、約1,623億ドル（約25.9兆円）。
+   - 亡くなった日の株価では確かめていない（下の6）。
+2. **2006年からの減り方（b08・b09）** 182,140.77 ÷ 474,998 ＝ 38.3%（残り）、手放したのは 61.7%（株数で）。
+   - 2024年11月の手紙の「56.6% decrease」は、そのときの保有 206,363株での数字なので合う。
+3. **ゲイツ財団（c05）** 470億ドル × 159.62 ＝ 7兆5,021億円 → 約7.5兆円
+4. **STBF**
+   - 支出（e06）: 1,589,256,196ドル → 2,536.8億円 → 約2,500億円
+   - ナイジェリア（e10）: 80,536,284ドル → 128.6億円 → 約130億円
+   - 家族計画連盟の本部（e11）: 75,186,048ドル → 120.0億円。各地の連盟を含めると 78,943,489ドル → 126.0億円
+   - NAF Hotline（e12）: 72,787,112ドル → 116.2億円
+   - 海外の割合（e13）: 863,413,667 ÷ 1,460,871,411 ＝ 59.1%
+5. **シャーウッド**
+   - 幼児教育の基金（e17）: 30,189,706ドル → 48.2億円
+   - 競技場と YMCA（e18）: 15,106,582ドル → 24.1億円
+   - 支出（e19）: 309,169,349ドル → 493.5億円
+   - ネブラスカの割合: 266,842,577 ÷ 296,341,131 ＝ 90.0%
+   - アイオワの割合: 13,137,002 ÷ 296,341,131 ＝ 4.4%
+   - 幼児教育の基金の割合: 30,189,706 ÷ 296,341,131 ＝ 10.2%
+6. **HGBF**
+   - ウクライナ（e25）: 13.3億ドル → 2,122.9億円 → 推定2,000億円超
+   - コチース郡（e28）: 100,357,570ドル → 160.2億円
+   - 支出（e29）: 513,476,002ドル → 819.6億円
+7. **ノボ（e36）** 252,480,574ドル → 403.0億円
+8. **4財団の合計（e37・g05）** 1,589,256,196 ＋ 309,169,349 ＋ 513,476,002 ＋ 252,480,574 ＝ 2,664,382,121ドル → 4,252.9億円（3財団は2025年、ノボは2024年）
+9. **何年分か（g07）** 25兆1,402億円 ÷ 4,252.9億円 ＝ 59.1年分 → 約60年分
+10. **期限まで（g08）** 2026年12月4日 → 2034年12月31日で約8.1年
+11. **最低ラインの何倍か（g16）** 使った額は、申告書の「適格な支出」（Part XI 第4行）。
+
+| 財団 | 適格な支出 | 配るべき額（Part X 第7行） | 倍率 | 資産の5%（Part IX 第6行） | 倍率 |
+| --- | --- | --- | --- | --- | --- |
+| STBF（2025年） | 1,589,388,023 | 123,422,880 | 12.9倍 | 133,380,271 | 11.9倍 |
+| シャーウッド（2025年） | 316,062,342 | 32,106,195 | 9.8倍 | 37,826,966 | 8.4倍 |
+| HGBF（2025年） | 513,686,408 | 101,157,436（払い戻しなど 75,196,966 を含む） | 5.1倍 | 32,091,125 | 16.0倍 |
+| ノボ（2024年） | 252,480,574 | 29,245,484 | 8.6倍 | 35,819,617 | 7.0倍 |
+
+台本の「5倍から13倍」は「配るべき額」で割った場合の数。g14 の説明（資産の5%）で割ると、7.0〜16.0倍になる。どちらでも「5倍以上」は正しい。
+
+12. **年齢（d03〜d05）** 一次資料に出てくる年齢から、12月4日の年齢を絞った。
+    - 2024-11-25（nov2524）: 71・69・66歳
+    - 2025-11-10（nov1025）: 72・70・67歳
+    - 2026-03-13（DEF 14A）: スージーさん72歳、ハワードさん71歳
+    - スージーさんは、12月4日に73歳で確定する。
+    - ハワードさんは71歳か72歳で、72歳になるのは誕生日が11月26日〜12月4日のときだけ。
+    - ピーターさんは68歳か69歳で、69歳になるのは誕生日が11月26日〜12月4日のときだけ。
+
+### 5. 台本に足りない視点
+
+1. **使い切る時期についての、本人の前の言葉**。次のどれにも触れていない。ことしの文があいまいになったため、Chronicle は、お金が財団の基金に「閉じ込められる」おそれもある、と書いている。
+   - 2010年の誓約: 遺産の整理から10年以内に使い切る。基金には残さない。
+   - 2014年2月の株主への手紙: 遺産の整理から10年で、株を慈善団体に配り終える。
+   - 2023年の発表: 信託は10年ほどで清算する。
+2. **ゲイツ財団を外した背景**。c09 は「7月から4財団だけになった」と言うだけで、理由に触れていない。
+   - AP と Al Jazeera は、ゲイツ氏とエプスタイン氏の関係が明らかになったあとだったと伝えている。
+   - 本人は、関係を「distasteful」と言いながら、理由は子どもたちの準備と説明した（CNBC 7/15）。
+   - CNBC の動画の説明には、エプスタイン氏との関係が理由ではない、とある。
+   - 片方だけを言うのは避け、触れるなら両方を言う。
+3. **ゲイツ財団への総額の違い**。財団は「470億ドル超」、AP は「610億ドル超」と書く。数え方が違う。台本は財団の数字を出どころつきで使っているので、それでよい。
+4. **2006年の計画からの変更**。最初は「死後もゲイツ財団への約束を続ける」予定だった（要修正2）。Fortune 12/1 も「寄付の計画を2回変えた」と書いている。
+5. **家族が受け取ったもの**。母親の遺産から1,000万ドルずつ受け取り、2010年の誓約には「これからも受け取る」とある（要修正18）。
+6. **全員一致の決まりの範囲**。株が信託を通らずに財団へ直接行くなら、この決まりが使われるかは分からない（Al Jazeera）。
+7. **STBF の日々の運営**。日々の運営は社長の Allen Greenberg さんがしている。申告書では週40時間で、スージーさんの理事長は週1時間。
+8. **HGBF のほかの分野**。人身売買への対策（Chronicle）や、アメリカの治安機関への支援（AP「His foundation has also supported law enforcement groups in the U.S.」）もある。ハワードさん自身もイリノイ州の郡の保安官を務めた（AP）。e27〜e28 の国境の保安官事務所への支援は、この流れの一部。
+9. **期限を2034年にした理由**。本人は「子どもたちが年をとっていく」ことを挙げている（jul1426「my children are unfortunately growing older」）。スージーさんは2034年末に81歳になる（Fortune）。g の段の「速さ」の話につながる。
+10. **倍率の中身**。HGBF の「配るべき額」には、払い戻しなど約7,520万ドルが入っている（要修正7）。
+
+### 6. 人の目で確かめること（公開前）
+
+1. **NYT のピーターさんの寄稿（d19〜d20）** 原文を読めなかった。People の引用だけで確かめた。
+2. **AP の元の記事** apnews.com は開けなかった。WRAL の転載（12/1）と PBS の転載（7/14）で読んだ。
+3. **Forbes.com の記事** 403 で開けなかった。ハワードさんとウクライナの記事は Yahoo の転載で読んだ。Forbes Ukraine の原文（9/17）と、Conor Murray 氏の 12/3 の記事は読んでいない。
+4. **HGBF の助成一覧** 申告書は「SEE ATTACHED PDF」で、IRS の電子データには入っていない。e24（ウクライナがいちばん大きい）を一次資料で確かめるには、PDF の添付を取り寄せる必要がある。
+5. **ノボの2025年度の申告** 公開日までに出ていれば、e36 と e37・g05 を直す。
+6. **3月17日の A株2株の寄付先** Form 4 に名前がない。
+7. **Community Food Works とノボの関係**（e34）。
+8. **遺言** 公開日に、遺言が裁判所に出されたか、公開されたかを、もう一度調べる（f10〜f12・i02・j06）。
+9. **ハワードさんの誕生日** 12月16日は Wikipedia 系の資料でしか見ていない。公開日が12月16日以降なら「72歳」に直す（台本の公開前メモ2）。
+10. **亡くなった日の株価** 12月1日の株価に株数を掛けると、25兆円から大きく動くかもしれない（11月12日の値では約25.9兆円）。台本はフォーブスの推計と言っているので誤りではないが、画面に出す数字は確かめる。
+11. **WSJ の2024年の元の記事**（c06〜c07） Fortune の引用でしか確かめていない。
+12. **CNBC の特番の収録日**（d16〜d17・g20） 収録日が分かれば、時期の言い方を決められる。
+13. **e18 の場所** オマハ・ノース高の競技場と YMCA の場所は、検索の要約でしか見ていない（WOWT 2025-10-24）。画面に地図を出すなら、元の記事を開く。
+
+---
+
+## 第3版（行き先と使い道）台本 第1回-2
+
+- 確認日: 2026-12-04
+- 対象: 直したあとの `research/buffett/script/台本_第3版_行き先.md`。語りは179行で、c09・g04・i08 を足したため、行番号がずれた。
+- 差分の取り方: 第1回で読んだ台本（176行）と、今の台本の語りを1行ずつ機械で比べた。
+  - 変わったのは、下の表の行と、足した3行だけ。
+  - ほかの行は1字も変わっておらず、行番号がずれただけ。
+- 数え直し: 全179行を `edit_lines.py` と同じ数え方で数え直した。
+  - どの文も40字以内で、「、」は2つ以内。
+  - 「〜んです」が3行続く所はない。
+  - ニュースの言い方（述べ・伝えています・としています・といいます・配信・構え）も、ない。
+- g03 の「ことしの発表」を確かめるため、バークシャーの2026年の発表を全部開いた（https://www.berkshirehathaway.com/news/2026news.html にある15本）。
+  - 寄付にふれているのは、7月14日と11月16日の2本だけ。どちらにも、使い切る期限はない。
+  - 9月18日の発表には本人の手紙が付いているが、寄付の話はない。
+  - 2月28日の株主への手紙はエイベルさんの手紙で、「his shares will all go to philanthropy over the 10 years or so following his passing」とある。慈善に「渡す」ほうの話で、使い切る期限ではない。
+- 題名: オーナーが判断するのを待っている。今回の判定には入れていない。
+
+### 第1回の「直す必要があるもの」21件
+
+| 第1回の番号 | 行（新しい番号） | いまの文 | 判定 | 確かめたこと（前後のつながりを含む） |
+| --- | --- | --- | --- | --- |
+| 1 | g03・g04 | 財団が使い切る期限は、ことしの発表には書かれていません。／ただ2010年には、遺産の整理から10年以内に使う、と書いていました。 | OK（A） | 案のとおり。<br>・g03: ことしの発表15本に、使い切る期限はない（上に書いたとおり）。<br>・g04: ◎ Giving Pledge「the proceeds from all of my Berkshire shares will be expended for philanthropic purposes by 10 years after my estate is settled」と合う。<br>・つながり: g02（2034年は「渡す」期限）→ g03 → g04 の順で、前の回の決まりが保たれている。g23（10年くらいで使ってほしい）との食い違いもなくなった。 |
+| 2 | c08・c09 | 生きているあいだの約束は、死んだ時点で終わる、としたんです。／2006年には死後も続けると書いていたので、途中で考えを変えたことになります。 | OK（A。c09 の結びは D、「ことになります」で推論と分かる） | 案を2行に分けた形。<br>・c08: ◎ jun2824・jun2725「The lifetime commitments expire upon my death」<br>・c09: ◎ bmgfltr「a continuance of this commitment … after my death」<br>・いつ変えたかは書かれていないので、「途中で」は正しい。<br>・つながり: c06「死後の分は行かない」→ c07「2024年に本人が話した」→ c08「死で終わる、とした」→ c09「前は続けると書いていた」→ c10「7月から4財団だけ」。理由と経過が正しい順で並ぶ。c07〜c09 で「〜んです」は c08 だけ。 |
+| 3 | h03 | 最近は、受け取った株を、数日から数週間で売った例があります。 | OK（A） | 案のとおり。<br>・◎ HGBF 2025年度とノボ 2024年度の売却明細と合う。<br>・つながり: h04〜h05（ハワードさんの財団の40万株）が「例」になり、前後が合う。 |
+| 4 | d07 | 信託のルールでは、3人が全員一致でないと、何も決められません。 | OK（A） | 案のとおり。<br>・◎ nov2123「In administering the testamentary trust, the three must act unanimously.」<br>・つながり: d10「全員一致だと、何が困るのか」へ、そのままつながる。 |
+| 5 | f05 | 実際、ことし7月と11月の寄付でいちばん多くもらったのも、この財団でした。 | OK（A） | 案のとおり。<br>・◎ jul1426「9,000,000 shares to the Susan Thompson Buffett Foundation」<br>・◎ nov1626「3,690,000 shares to The Susan Thompson Buffett Foundation」 |
+| 6 | b15 | 家族は看板で、花の代わりに、地元の慈善団体や病院への寄付を求めたそうです。 | OK（B） | 案のとおり。<br>・◎ Business Insider 12/4「two small yard signs」<br>・◎ WOWT 12/2「a sign appeared」 |
+| 7 | g17 | 4つの財団は、この最低ラインの5倍以上を、すでに使っています。 | OK（A） | 案のとおり。<br>・「配るべき額」で割っても5.1倍以上、「資産の5%」で割っても7.0倍以上。<br>・g15 の説明（資産の5%）とも合う。 |
+| 8 | g06・e37 | 4つの財団が、それぞれ最新の1年に使ったのは、4,000億円あまり。／4つを、それぞれ最新の1年分で合わせると、4,000億円を超えます。 | OK（A） | 案のとおり。<br>・合計 4,252.9億円【計算】。年度がずれていることが、声でも分かる。<br>・g08「いまの使い方の、約60年分」も、この合計（59.1年分）で合う。 |
+| 9 | k04 | 配るのは3人の子どもで、信託では、全員一致で決めます。 | OK（A） | 案のとおり。<br>・d07 と同じ範囲になった。<br>・f06〜f09（道すじは分からない）とも食い違わない。 |
+| 10 | f04 | 7月の発表では、最初の妻の名前の財団を少し速く増やす、とあります。 | OK（A。任意1） | 案のとおり。<br>・◎ jul1426「the annual grant to the Susan Thompson Buffett Foundation grow at a somewhat greater rate」<br>・f03（最後に書いたのは11月）と時期が分かれた。「母親」の取り違えもなくなった。 |
+| 11 | e16 | 柱の1つは、幼い子どもの教育です。 | OK（B） | 案のとおり。<br>・◎ AP「significant funder of early childhood education」<br>・◎ 990-PF で、幼児教育の基金が最大の相手（10.2%）<br>・つながり: e15「主にネブラスカ」→ e17・e18 の例と合う。 |
+| 12 | i05 | 2014年2月の株主への手紙では、妻のために、現金を残すと書いていました。 | OK（A） | 案のとおり。<br>・◎ 2013ltr.pdf（2014-02-28 署名）「One bequest provides that cash will be delivered to a trustee for my wife's benefit.」<br>・i06（個人に残すのは現金だけ）とのつながりも変わらない。 |
+| 13 | d16・d17・g21 | 3人の気持ちも、ことし1月放送のインタビューで語られています。／ピーターさんは、「私は望んでいなかった」。／ハワードさんも、ことし1月放送のインタビューで、こう話していました。 | OK（B） | 案のとおり。<br>・◎ CNBC 1/15（記事）・1/18（その週に放送）・Al Jazeera（2026年1月）と合う。<br>・収録した日を言わない形になった。<br>・d15 のスージーさんの言葉も同じインタビューなので、d16 の前に置いてあっても誤りではない。 |
+| 14 | e34 | 農家を育てる農場や、地元の小麦をひく製粉所を、手がけてきました。 | OK（A） | 案のとおり。<br>・◎ ノボ 990-PF 2024年度の直接の事業（農場の運営、製粉所の開発）<br>・◎ AP「funds projects like a community farm, grain mill」 |
+| 15 | e26 | 食料の支援、発電所を含むインフラ、地雷の除去などです。 | OK（B） | 案のとおり。<br>・◎ Forbes（Forbes Ukraine の転載）「Another $244 million has gone to strategic infrastructure.」「four power plants」<br>・e25 で出どころを言っている。 |
+| 16 | g10・g11 | 生きているあいだの寄付では、家族の財団に、1年以内に使う条件はありませんでした。／2006年の約束で、その条件がついていたのは、ゲイツ財団だけでした。 | OK（A） | 案のとおり（40字）。<br>・◎ hgbltr・sabltr・pabltr・stbfltr には、使い方の条件がない。<br>・◎ bmgfltr は2009年から「前の年の寄付の額＋純資産の5%以上を使う」。<br>・◎ Chronicle（受け取って1年以内に使う）<br>・g11 の「その条件」は「1年以内に使う条件」を指していて、ゲイツ財団あての条件と合う。<br>・つながり: 冒頭の「しかも」が消えて、g09（8年ほどで受け取る）からの流れは少し唐突になったが、誤りではない。過去の形で、死後の条件は言っていない。 |
+| 17 | e15 | お金を出す先は、主に地元のネブラスカです。 | OK（A） | 案のとおり。<br>・ネブラスカあてが90.0%【計算】。 |
+| 18 | i07・i08 | 子どもたちには、若いころに、それぞれ約9万ドル分の株を渡しています。／母親の遺産からも、1人1,000万ドルずつ受け取っています。 | OK（A） | 案のとおり、i08 を足した。<br>・◎ nov2524「she left $10 million to each of our three children」<br>・i08 の主語は子どもたちなので、「母親」は子どもたちの母親と分かる（f04 のような取り違えは起きない）。<br>・つながり: すぐ後の i09〜i11「何でもできるだけのお金は残す」は、手紙ではこの1,000万ドルの説明そのもの。正しくつながるようになった。<br>・i02「まだ公表されていません」は、亡くなった後に残る分の話なので、i07・i08（受け取り済みの分）と食い違わない。 |
+| 19 | d19・d20 | ピープル誌によると、ピーターさんは亡くなった2日後、新聞に寄稿しました。／父は、自分の成功は返すべき贈り物だと分かっていた、と。 | OK（C。出どころを言っている） | 第1回の2つ目の案。<br>・◎ People（Yahoo 転載）12/3「"My father, Warren, knew his success was a gift on loan; it needed to be returned," wrote Peter Buffett.」<br>・ニューヨーク・タイムズの原文を確かめる作業は、台本の頭の「公開の前に確かめること」3 に入っている。 |
+| 20 | d03 | 長女のスージーさんは、73歳。オマハで財団を率いています。 | OK（A） | 案のとおり。<br>・◎ DEF 14A「the Chair of The Sherwood Foundation and the Chair of The Susan Thompson Buffett Foundation, each of which is a private grant-making foundation based in Omaha, NE」<br>・73歳は、第1回の表のとおり一次資料で確かめた。 |
+| 21 | 題名 | バフェットの遺産25兆円はどこへ？　3人の子どもと4つの財団 | オーナー判断待ち（判定外） | 直していない。台本の頭（4行目）に、指摘と案、オーナーに相談中であることが書いてある。 |
+
+直していない行は、第1回の判定のままにした。どれも A・B か、断り書きのある C・D。行番号がずれただけで、前後の意味が変わった所はない。
+
+### 総合判定：合格（題名はオーナー判断待ちで、判定に入れていない）
+
+第1回の20件は、すべて案のとおり（c08 は2行に分けた形、d19 は2つ目の案）に直っている。
+足した3行（c09・g04・i08）と、直した行には、新しい誤りも食い違いもない。
+残る C は、出どころを言っている d19〜d20・e25 と、e25 で出どころが分かる e24 だけ。D は、断り書きのある j の段と c09 の結びだけ。
+公開の前には、第1回の「人の目で確かめること」を人がやる。特に次の4つ。
+- NYT の原文（d19〜d20）
+- 遺言の提出や公開（f10〜f12）
+- ハワードさんの誕生日（d04）
+- ノボの2025年度の申告（e36・e37・g06）
+
+### 任意（判定は変えない）
+
+1. **f04** 「財団を少し速く増やす」は、第1回の案（確認役が書いた文）のまま。原文で速く増やすのは「財団への毎年の寄付」なので、厳密には「7月の発表では、最初の妻の名前の財団への寄付を少し速く増やす、とあります。」（36字・「、」2）のほうが正確。聞いて誤解するほどではない。
+2. **台本の頭（7行目）** 「全部直した」と書いてあるが、題名（21件目）はオーナーに相談中で、直していない。4行目と合わせて「20か所を直した。題名はオーナーに相談中」とする。
+3. **出典の注** 声には出ないが、画面の出典を作るときのもとになるので、合わせておく。
+   - b15 の注には、まだ「張り紙で」とある。
+   - g17 の注は「約5.1〜12.9倍」のまま（「資産の5%で割ると約7.0〜16.0倍」も書く）。
+   - c08〜c09 の注は、元の資料（https://www.berkshirehathaway.com/donate/bmgfltr.pdf の「a continuance of this commitment … after my death」）ではなく、このファイルを出典にしている。
+4. **j08** 「3人が全員一致で、何を選ぶかです」は意見の段なので、判定は変えない。d07・k04 と範囲をそろえるなら「3つ目は、3人が何を選ぶかです。」（16字・「、」1）。
+5. 第1回の任意のうち、e17・e05/e14・e24・e11・b14 は取り入れていない。事実の誤りではないので、判定は変わらない。
