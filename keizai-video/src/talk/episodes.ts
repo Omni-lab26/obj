@@ -1,0 +1,32 @@
+import { BUFFETT, ENYASU, LOAN, SCENEDEMO } from "./episode";
+import { BUFFETT_PACING } from "./buffett.pacing";
+import { BUFFETT_SHOTS } from "./buffett.shots";
+import { SCENEDEMO_PACING } from "./scenedemo.pacing";
+import { SCENEDEMO_SHOTS } from "./scenedemo.shots";
+import { LOAN_PACING } from "./loan.pacing";
+import { LOAN_SHOTS } from "./loan.shots";
+import { ENYASU_PACING } from "./enyasu.pacing";
+import { ENYASU_SHOTS } from "./enyasu.shots";
+import { PACING as DENKIDAI_PACING } from "./pacing";
+import { Shot, SHOTS as DENKIDAI_SHOTS } from "./shots";
+
+/** The shot list and pause table of the episode being built. */
+export const SHOTS: Shot[] = BUFFETT
+  ? BUFFETT_SHOTS
+  : SCENEDEMO
+    ? SCENEDEMO_SHOTS
+    : LOAN
+    ? LOAN_SHOTS
+    : ENYASU
+      ? ENYASU_SHOTS
+      : DENKIDAI_SHOTS;
+export const PACING: Record<string, { before?: number; after?: number }> =
+  BUFFETT
+    ? BUFFETT_PACING
+    : SCENEDEMO
+      ? SCENEDEMO_PACING
+      : LOAN
+      ? LOAN_PACING
+      : ENYASU
+        ? ENYASU_PACING
+        : DENKIDAI_PACING;
