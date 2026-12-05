@@ -1,10 +1,12 @@
 import buffett from "./buffett.lines.json";
 import buffettVoice from "./buffett.voice-manifest.json";
+import buffett3 from "./buffett3.lines.json";
+import buffett3Voice from "./buffett3.voice-manifest.json";
 import scenedemo from "./scenedemo.lines.json";
 import scenedemoVoice from "./scenedemo.voice-manifest.json";
 import enyasu from "./enyasu.lines.json";
 import enyasuVoice from "./enyasu.voice-manifest.json";
-import { BUFFETT, ENYASU, LOAN, SCENEDEMO } from "./episode";
+import { BUFFETT, BUFFETT3, ENYASU, LOAN, SCENEDEMO } from "./episode";
 import loan from "./loan.lines.json";
 import loanVoice from "./loan.voice-manifest.json";
 import en from "./lines.en.json";
@@ -18,7 +20,7 @@ import jaVoice from "./voice-manifest.json";
  */
 export const EN = process.env.REMOTION_LANG === "en";
 
-if (EN && (ENYASU || LOAN || BUFFETT || SCENEDEMO)) {
+if (EN && (ENYASU || LOAN || BUFFETT || BUFFETT3 || SCENEDEMO)) {
   throw new Error("Only the first episode has an English version");
 }
 
@@ -32,7 +34,9 @@ type Script = {
   disclaimer?: string;
   lines: Line[];
 };
-export const script: Script = BUFFETT
+export const script: Script = BUFFETT3
+  ? buffett3
+  : BUFFETT
   ? buffett
   : SCENEDEMO
     ? scenedemo
@@ -44,7 +48,9 @@ export const script: Script = BUFFETT
         ? en
         : ja;
 // The demo's manifest holds estimated lengths only; it has no recordings.
-export const voiceSeconds: Record<string, number> = BUFFETT
+export const voiceSeconds: Record<string, number> = BUFFETT3
+  ? buffett3Voice
+  : BUFFETT
   ? buffettVoice
   : SCENEDEMO
     ? scenedemoVoice
@@ -55,7 +61,9 @@ export const voiceSeconds: Record<string, number> = BUFFETT
   : EN
     ? enVoice
     : jaVoice;
-export const voiceDir = BUFFETT
+export const voiceDir = BUFFETT3
+  ? "talk/voice-buffett3"
+  : BUFFETT
   ? "talk/voice-buffett"
   : SCENEDEMO
     ? "talk/voice-scenedemo"
