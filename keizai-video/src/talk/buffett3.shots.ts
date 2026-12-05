@@ -435,7 +435,7 @@ export const BUFFETT3_SHOTS: Shot[] = [
         creditShade,
         { kind: "scrim", side: "bottom", strength: 0.8, size: 0.5 },
         { kind: "lower", label: "オマハ・ダンディー地区", text: "バフェットさんの自宅とされる家", rule: 600, cue: "b10", word: "オマハ", until: "b12" },
-        { kind: "text", x: 140, y: 830, text: "1958年に、3万1,500ドルで購入", size: 54, scrim: true, cue: "b11", until: "b12" },
+        { kind: "text", x: 140, y: 720, text: "1958年に、3万1,500ドルで購入", size: 54, scrim: true, cue: "b11", until: "b12" },
         { kind: "text", x: 140, y: 790, text: "人生で3番目にいい投資", size: 70, scrim: true, cue: "b12", word: "3番目", until: "b14" },
         { kind: "text", x: 146, y: 900, text: "1番と2番は、結婚指輪", size: 44, color: FAINT, scrim: true, cue: "b13", until: "b14" },
         { kind: "text", x: 140, y: 790, text: "家の前に、近所の人たちが花を", size: 60, scrim: true, cue: "b14", word: "花" },
