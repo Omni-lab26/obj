@@ -1248,7 +1248,9 @@ const BoxView: View<BoxItem> = ({ it, at }) => {
   const p = ramp(frame, at, 12);
   const color = paint(it.color, light ? NAVY : BRASS);
   const size = it.size ?? 40;
-  const text = it.outline ? (light ? color : CREAM) : light ? CREAM : DEEP;
+  // Dark fills (navy, green) keep light text in dark scenes too; dark text is only for brass/cream fills.
+  const darkFill = it.color === "navy" || it.color === "green";
+  const text = it.outline ? (light ? color : CREAM) : light || darkFill ? CREAM : DEEP;
   return (
     <div
       style={{
