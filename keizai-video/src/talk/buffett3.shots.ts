@@ -199,7 +199,7 @@ const FOUNDATIONS = [
 
 const RWANDA_KIREHE: LonLat = [30.65, -2.27];
 const ABUJA: LonLat = [7.49, 9.06];
-const US_MID: LonLat = [-98.5, 39.5];
+const NEW_YORK: LonLat = [-74.0, 40.71];
 const COCHISE: LonLat = [-109.75, 31.88];
 const OMAHA: LonLat = [-95.94, 41.26];
 
@@ -439,9 +439,9 @@ export const BUFFETT3_SHOTS: Shot[] = [
         { kind: "text", x: 140, y: 790, text: "人生で3番目にいい投資", size: 70, scrim: true, cue: "b12", word: "3番目", until: "b14" },
         { kind: "text", x: 146, y: 900, text: "1番と2番は、結婚指輪", size: 44, color: FAINT, scrim: true, cue: "b13", until: "b14" },
         { kind: "text", x: 140, y: 790, text: "家の前に、近所の人たちが花を", size: 60, scrim: true, cue: "b14", word: "花" },
-        { kind: "text", x: 146, y: 890, text: "家族は「花の代わりに、地元の慈善団体や病院へ寄付を」", size: 42, color: FAINT, scrim: true, cue: "b15", word: "花の代わり" },
+        { kind: "text", x: 146, y: 890, text: "家族は、花の代わりに、地元の慈善団体や病院への寄付を求めた", size: 42, color: FAINT, scrim: true, cue: "b15", word: "花の代わり" },
         taken("写真は2010年", { cue: "b10" }),
-        { kind: "source", text: "バフェットの株主への手紙（2010年）", cue: "b11", until: "b14" },
+        { kind: "source", text: "バフェットの株主への手紙（2011年2月）", cue: "b11", until: "b14" },
       ],
       moves: [{ cue: "b14", x: 960, y: 500, s: 1.08, dur: 80 }],
     },
@@ -606,7 +606,7 @@ export const BUFFETT3_SHOTS: Shot[] = [
           x: 120,
           y: 680,
           w: 1600,
-          kicker: "スージーさん　CNBC　2026年1月",
+          kicker: "スージーさん　CNBC のインタビュー（2026年1月放送）",
           text: "\"It makes it really easy to say no.\"",
           size: 40,
           color: "brass",
@@ -737,7 +737,7 @@ export const BUFFETT3_SHOTS: Shot[] = [
         { kind: "region", ids: [566], color: "green", cue: "e10", word: "ナイジェリア" },
         { kind: "pin", at: ABUJA, label: "ナイジェリアの保健省", sub: "約130億円（2025年）", side: "right", cue: "e10", word: "ナイジェリア" },
         { kind: "region", ids: [840], color: "green", opacity: 0.5, cue: "e11" },
-        { kind: "pin", at: US_MID, label: "アメリカの家族計画連盟", sub: "合わせて約120億円", side: "left", cue: "e11", word: "家族計画連盟" },
+        { kind: "pin", at: NEW_YORK, label: "アメリカの家族計画連盟（本部ニューヨーク）", sub: "合わせて約120億円", side: "left", cue: "e11", word: "家族計画連盟" },
         { kind: "source", text: "財団の税務申告（2025年度）から番組が計算。地図：Natural Earth", cue: "e09" },
       ],
     },
@@ -783,7 +783,7 @@ export const BUFFETT3_SHOTS: Shot[] = [
         { kind: "text", x: 190, y: 570, text: "オマハ北部の競技場とYMCAの整備　約24億円", size: 42, cue: "e18", word: "約24億円" },
         kicker(170, 700, "2025年に使った額", { cue: "e19", light: true }),
         { kind: "text", x: 164, y: 740, text: "約490億円", size: 120, color: "green", cue: "e19", word: "490億円" },
-        { kind: "card", photo: "bf3_omaha_preschool.jpg", x: 1240, y: 300, w: 540, h: 405, rotate: 2.5, caption: "オマハの保育施設（資料写真）", cue: "e16" },
+        { kind: "card", photo: "bf3_omaha_preschool.jpg", x: 1240, y: 300, w: 540, h: 405, rotate: 2.5, caption: "資料写真：オマハの保育施設（助成先ではない）", cue: "e16" },
         small(172, 920, "出典：財団の税務申告（2025年度）から番組が計算", { cue: "e17", light: true }),
       ],
     },
@@ -1191,7 +1191,7 @@ export const BUFFETT3_SHOTS: Shot[] = [
           x: 120,
           y: 220,
           w: 1300,
-          kicker: "ハワードさん　CNBC のインタビュー（2026年1月）",
+          kicker: "ハワードさん　CNBC のインタビュー（2026年1月放送）",
           text: "\"The biggest challenge will be balancing the fact that he wants to see this money spent in 10 years, more or less.\"",
           size: 42,
           color: "brass",
@@ -1264,7 +1264,7 @@ export const BUFFETT3_SHOTS: Shot[] = [
           x: 150,
           y: 660,
           w: 1640,
-          kicker: "ハワードさん　CNBC（2026年1月）",
+          kicker: "ハワードさん　CNBC のインタビュー（2026年1月放送）",
           text: "\"And then balancing that with how you lose control over Berkshire voting shares.\"",
           size: 34,
           color: "brass",
@@ -1375,8 +1375,8 @@ export const BUFFETT3_SHOTS: Shot[] = [
           cue: "i09",
           word: "手紙",
         },
-        ...translation(132, 560, "何でもできるだけのお金は残す。", "i10", { size: 52 }),
-        { kind: "text", x: 132, y: 690, text: "でも、何もしなくていいほどのお金は、残さない。", size: 52, scrim: true, cue: "i11" },
+        ...translation(132, 520, "莫大な富を持つ親は、子どもに、\n何でもできるだけのお金は、残すべきだ。", "i10", { size: 44 }),
+        { kind: "text", x: 132, y: 682, text: "でも、何もしなくていいほどは、残すべきではない。", size: 44, scrim: true, cue: "i11" },
         reader({ cue: "i10" }),
       ],
     },
@@ -1470,7 +1470,7 @@ export const BUFFETT3_SHOTS: Shot[] = [
       items: [
         { kind: "scrim", side: "left", strength: 0.6, size: 0.9 },
         { ...KINDNESS, cue: "k09", speed: 1.1 },
-        small(170, 600, "バークシャーCEO グレッグ・エイベルさんの追悼文（2026年12月1日）は「最後の感謝祭のメッセージ」と呼んだ", { cue: "k10", word: "最後" }),
+        small(170, 600, "バークシャーCEO グレッグ・エイベルさんは、追悼文（2026年12月1日）で「最後の感謝祭のメッセージ」と呼んだ", { cue: "k10", word: "最後" }),
         reader({ cue: "k12" }),
         ...translation(170, 680, "去年の感謝祭に、親切はただだが、値がつけられないと書いた。\n1年たって付け加えるなら、親切は複利で増える。\nチャーリーと私が買ったどんなものより、高い利回りで。", "k12", { size: 38 }),
       ],
