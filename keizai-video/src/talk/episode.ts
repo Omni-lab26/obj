@@ -9,11 +9,13 @@ export const ENYASU = EPISODE === "enyasu";
 export const LOAN = EPISODE === "loan";
 /** Warren Buffett episode: told with drawn scenes (Scene.tsx), AI (Gemini) voice. */
 export const BUFFETT = EPISODE === "buffett";
+/** Buffett, third version: where the money goes, told with real photos (buffett3.shots.ts). */
+export const BUFFETT3 = EPISODE === "buffett3";
 /** A silent demo of every scene item (scenedemo.shots.ts), on a placeholder script. */
 export const SCENEDEMO = EPISODE === "scenedemo";
 
 /** Episodes told with scenes: tighter line timing (timeline.ts), no grain over the picture. */
-export const TALKY = BUFFETT || SCENEDEMO;
+export const TALKY = BUFFETT || BUFFETT3 || SCENEDEMO;
 /** No show name on the end card. */
 export const NO_SHOW = LOAN || TALKY;
 /** No subtitles burned into the picture (they go to YouTube as a subtitle file). */
