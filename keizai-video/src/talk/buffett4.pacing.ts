@@ -11,6 +11,9 @@ const quiz = 2.6;
 
 export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }> = {
   // a つかみ
+  a04: { after: breath },
+  a02c: { after: breath },
+  a13c: { after: breath },
   a06: { after: breath },
   a10: { after: breath },
   a13: { after: breath },
@@ -19,10 +22,12 @@ export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }
   b02: { after: breath },
   b07: { after: turn },
   b11: { after: breath },
+  b11c: { after: breath },
   b13: { after: chapterEnd },
   // c 3人
   c02: { after: breath },
   c13: { after: question },
+  c10d: { after: breath },
   c20: { after: breath },
   d01: { after: question },
   c25: { after: breath },

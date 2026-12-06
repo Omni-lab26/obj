@@ -41,9 +41,11 @@ else
   aopts=(-af alimiter=limit=0.84:level=false -c:a aac -b:a 160k)
 fi
 
+# One tab only: with 2 or more tabs, Chromium sometimes drops an element for a few frames (a green box
+# blinked in buffett4, Dec 2026), while single stills look fine. One tab was as fast in a 300-frame test.
 render() {
   REMOTION_EPISODE=$ep npx remotion render Talk "$@" \
-    --browser-executable="$BROWSER" --concurrency=4 --log=error
+    --browser-executable="$BROWSER" --concurrency=1 --log=error
 }
 
 echo "$ep: $total frames ($((total / 30)) s), parts of $PART, $mode"

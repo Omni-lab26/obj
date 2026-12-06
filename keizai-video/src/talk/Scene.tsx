@@ -1753,7 +1753,8 @@ const ClipView: View<ClipItem> = ({ it, at }) => {
   const frame = useCurrentFrame();
   const p = ramp(frame, at, 16);
   const size = it.size ?? 40;
-  const rotate = it.rotate ?? -1;
+  // Quote cards lean only a little (owner, Dec 2026: tilted quote cards should be subtle).
+  const rotate = it.rotate ?? -0.3;
   return (
     <div
       style={{
@@ -1821,7 +1822,7 @@ const LetterView: View<LetterItem> = ({ it, at }) => {
   const { shotStart } = useScene();
   const size = it.size ?? 46;
   const lh = Math.round(size * 1.8);
-  const rotate = it.rotate ?? -1.2;
+  const rotate = it.rotate ?? -0.3;
   const p = ramp(frame, at, 22);
   const chars = Array.from(it.text);
   const typeAt = at + 16;
@@ -1852,7 +1853,7 @@ const LetterView: View<LetterItem> = ({ it, at }) => {
         top: it.y,
         width: it.w,
         opacity: p,
-        transform: `translateY(${(1 - p) * 150}px) rotate(${rotate + (1 - p) * 3}deg)`,
+        transform: `translateY(${(1 - p) * 150}px) rotate(${rotate + (1 - p) * 1}deg)`,
       }}
     >
       <div
