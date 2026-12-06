@@ -116,7 +116,7 @@ const taken = (text: string, at: When & { until?: string } = {}): Item => ({
 });
 
 /** On quote cards: the narration is the programme's voice, not the speaker's. */
-const reader = (at: When & { light?: boolean; y?: number }): Item => ({
+const reader = (at: When & { light?: boolean; y?: number; until?: string }): Item => ({
   kind: "text",
   x: 60,
   y: at.y ?? 1022,
@@ -130,6 +130,7 @@ const reader = (at: When & { light?: boolean; y?: number }): Item => ({
   cue: at.cue,
   word: at.word,
   delay: at.delay,
+  until: at.until,
 });
 
 /** A chapter question, typed (the only typed lines besides the opening date). */
@@ -216,7 +217,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
   // ================================================================ a つかみ
   // a1 Omaha at dusk, the date typed; then Buffett himself
   {
-    lines: ["a01", "a02"],
+    lines: ["a01", "a02", "a04"],
     scene: {
       bg: "photo",
       photos: [
@@ -231,13 +232,31 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "scrim", side: "bottom", strength: 0.7, size: 0.4, cue: "a02" },
         { kind: "lower", label: "バークシャー・ハサウェイ 名誉会長", text: "ウォーレン・バフェット（96歳）", rule: 520, cue: "a02", word: "ウォーレン" },
         taken("写真は2015年", { cue: "a02" }),
+        { kind: "text", x: 140, y: 140, text: "心から、お悔やみを申し上げます", size: 60, scrim: true, cue: "a04", word: "お悔やみ" },
+      ],
+    },
+  },
+
+  // a1b who he was: the company he ran for 60 years, and what it owns
+  {
+    lines: ["a02b", "a02c"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(170, 150, "バークシャー・ハサウェイ", { cue: "a02b", light: true }),
+        { kind: "text", x: 164, y: 200, text: "1965年から60年、バフェットさんが率いた会社", size: 56, cue: "a02b", word: "1965年" },
+        { kind: "box", x: 170, y: 400, w: 440, h: 220, text: "保険", size: 64, color: "navy", cue: "a02c", word: "保険" },
+        { kind: "box", x: 690, y: 400, w: 440, h: 220, text: "鉄道", size: 64, color: "navy", cue: "a02c", word: "鉄道" },
+        { kind: "box", x: 1210, y: 400, w: 440, h: 220, text: "電力", size: 64, color: "navy", cue: "a02c", word: "電力" },
+        { kind: "text", x: 170, y: 680, text: "などの会社を、まるごと持つ、アメリカの大きな会社", size: 46, color: BRASS_PAPER, cue: "a02c", word: "まるごと" },
+        small(172, 880, "例：保険のガイコ、鉄道の BNSF、電力のバークシャー・ハサウェイ・エナジー", { cue: "a02c", word: "まるごと", light: true }),
       ],
     },
   },
 
   // a2 the announcement, as a clipping on a dark ground
   {
-    lines: ["a03", "a04"],
+    lines: ["a03"],
     scene: {
       bg: "dark",
       items: [
@@ -250,9 +269,8 @@ export const BUFFETT4_SHOTS: Shot[] = [
           text: "passed away peacefully today at the age of 96",
           size: 50,
           color: "brass",
-          rotate: -1,
+          rotate: -0.3,
           cue: "a03",
-          word: "バークシャー",
         },
         ...translation(150, 600, "本日、96歳で安らかに亡くなった", "a03", { word: "安らか", size: 44 }),
       ],
@@ -267,7 +285,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         kicker(146, 250, "フォーブスの推計（亡くなった時点）", { cue: "a05", word: "フォーブス" }),
         { kind: "text", x: 140, y: 400, text: "約", size: 76, cue: "a05", word: "約25兆円" },
-        { kind: "count", x: 226, y: 320, to: 25, size: 170, suffix: "兆円", cue: "a05", word: "約25兆円", dur: 30 },
+        { kind: "count", x: 226, y: 320, from: 25, to: 25, size: 170, suffix: "兆円", cue: "a05", word: "約25兆円", dur: 30 },
         { kind: "text", x: 146, y: 560, text: "1,575億ドル", size: 40, color: FAINT, cue: "a05", word: "約25兆円", delay: 20 },
         small(148, 620, "1ドル＝159.62円で換算（2026年12月1日）", { cue: "a05", word: "約25兆円", delay: 26 }),
         { kind: "rule", from: [146, 720], to: [1100, 720], color: "brass", width: 2, cue: "a06" },
@@ -286,6 +304,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       dim: 0.45,
       items: [
         { kind: "scrim", side: "left", strength: 0.6, size: 0.8 },
+        { kind: "text", x: 140, y: 200, text: "行き先は、本人がもう書いていた", size: 60, scrim: true, cue: "a07", until: "a08" },
         { ...THANKSGIVING, cue: "a08", word: "感謝祭", speed: 1.0 },
         ...translation(160, 640, "私のバークシャー株は、すべて4つの財団に寄付される", "a09", { size: 40 }),
         reader({ cue: "a09" }),
@@ -331,7 +350,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // a7 today's real question, over the Missouri at Omaha
   {
-    lines: ["a14", "a15"],
+    lines: ["a13b", "a13c", "a14", "a15"],
     scene: {
       bg: "photo",
       photo: "bf_missouri_bridge.jpg",
@@ -340,7 +359,24 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         creditShade,
         { kind: "scrim", side: "left", strength: 0.85, size: 0.75 },
-        kicker(146, 230, "きょういちばん話したいこと", { cue: "a14" }),
+        kicker(146, 170, "本人の考え", { cue: "a13b", until: "a14" }),
+        {
+          kind: "clip",
+          x: 140,
+          y: 220,
+          w: 1150,
+          kicker: "ギビング・プレッジへのバフェットの手紙　2010年",
+          text: "Nothing will go to endowments; I want the money spent on current needs.",
+          size: 38,
+          color: "brass",
+          cue: "a13b",
+          until: "a14",
+        },
+        ...translation(150, 430, "基金にはしない。お金は、いまの必要のために使ってほしい", "a13b", { word: "いま必要", size: 36, until: "a14" }),
+        reader({ cue: "a13b", until: "a14" }),
+        { kind: "text", x: 140, y: 600, text: "でも25兆円は、いまの4つの財団が使う額の", size: 44, scrim: true, cue: "a13c", until: "a14" },
+        { kind: "text", x: 140, y: 680, text: "何十年分", size: 110, color: GIVE_DARK, scrim: true, cue: "a13c", word: "何十年分", until: "a14" },
+        kicker(146, 230, "だから、きょういちばん話したいこと", { cue: "a14" }),
         { kind: "text", x: 140, y: 300, text: "「どこへ」より、", size: 64, color: FAINT, scrim: true, cue: "a14", word: "どこへ" },
         { kind: "text", x: 140, y: 400, text: "いつまでに、使い切れるか", size: 88, scrim: true, cue: "a14", word: "いつまでに" },
         { kind: "text", x: 146, y: 640, text: "本人　→　3人の子ども　→　4つの財団　→　売られる株", size: 40, color: GIVE_DARK, scrim: true, cue: "a15", word: "順に" },
@@ -403,9 +439,9 @@ export const BUFFETT4_SHOTS: Shot[] = [
       dim: 0.4,
       items: [
         { kind: "scrim", side: "left", strength: 0.8, size: 0.72 },
-        { kind: "text", x: 140, y: 200, text: "しかも、ほとんど売っていない", size: 60, scrim: true, cue: "b05", word: "売って" },
+        { kind: "text", x: 140, y: 200, text: "しかも、ほとんど売っていない", size: 60, scrim: true, cue: "b05" },
         kicker(146, 350, "去年の本人の説明", { cue: "b06" }),
-        { kind: "count", x: 140, y: 390, to: 19, size: 170, suffix: "年間", cue: "b06", word: "19年間", dur: 24 },
+        { kind: "count", x: 140, y: 390, from: 19, to: 19, size: 170, suffix: "年間", cue: "b06", word: "19年間", dur: 24 },
         { kind: "text", x: 146, y: 610, text: "1株も売り買いしていない", size: 56, scrim: true, cue: "b06", word: "1株" },
         { kind: "box", x: 140, y: 740, w: 760, h: 110, text: "あとで大事になる", size: 46, outline: true, color: "yellow", cue: "b07" },
         { kind: "source", text: "バフェットの発表（2025年6月27日）", cue: "b06" },
@@ -426,7 +462,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         creditShade,
         { kind: "scrim", side: "bottom", strength: 0.8, size: 0.5 },
-        { kind: "lower", label: "オマハ・ダンディー地区", text: "バフェットさんの自宅とされる家", rule: 600, cue: "b08", word: "オマハ" },
+        { kind: "lower", label: "オマハ・ダンディー地区", text: "バフェットさんの自宅とされる家", rule: 600, cue: "b08" },
         { kind: "text", x: 140, y: 600, text: "1958年に、3万1,500ドルで購入", size: 60, scrim: true, cue: "b09", word: "1958年" },
         taken("写真は2010年", { cue: "b08" }),
         { kind: "source", text: "バフェットの株主への手紙（2011年2月）", cue: "b09" },
@@ -436,7 +472,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // b5 after his death: flowers, a small burial, and "donate instead"
   {
-    lines: ["b10", "b11b", "b11"],
+    lines: ["b10", "b11b", "b11", "b11c"],
     scene: {
       bg: "photo",
       photo: "bf_omaha_old_market.jpg",
@@ -444,10 +480,11 @@ export const BUFFETT4_SHOTS: Shot[] = [
       dim: 0.4,
       items: [
         { kind: "scrim", side: "bottom", strength: 0.85, size: 0.62 },
-        { kind: "text", x: 140, y: 600, text: "家の前に、近所の人たちが花を", size: 60, scrim: true, cue: "b10", word: "花", until: "b11" },
+        { kind: "text", x: 140, y: 600, text: "家の前に、近所の人たちが花を", size: 60, scrim: true, cue: "b10", until: "b11" },
         { kind: "text", x: 146, y: 700, text: "12月3日　3人の子どもと妹が立ち会い、小さな式で埋葬", size: 42, color: FAINT, scrim: true, cue: "b11b", word: "埋葬", until: "b11" },
         { kind: "text", x: 140, y: 640, text: "家族は、花の代わりに", size: 60, scrim: true, cue: "b11", word: "花の代わり" },
         { kind: "text", x: 140, y: 740, text: "地元の慈善団体や病院への寄付を求めた", size: 56, color: GIVE_DARK, scrim: true, cue: "b11", word: "寄付" },
+        { kind: "text", x: 146, y: 850, text: "ただ、寄付に回る25兆円は、いまはまだ株のまま", size: 46, color: FAINT, scrim: true, cue: "b11c", word: "株のまま" },
         taken("オマハの街（オールド・マーケット）", { cue: "b10" }),
         { kind: "source", text: "WOWT（12月2日）、AP（12月5日）", cue: "b10" },
       ],
@@ -456,7 +493,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // b6 the metaphor: shares are frozen food
   {
-    lines: ["b12", "b13"],
+    lines: ["b11d", "b12", "b13"],
     scene: {
       bg: "photo",
       photo: P.freezer,
@@ -464,7 +501,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       dim: 0.35,
       items: [
         { kind: "scrim", side: "left", strength: 0.8, size: 0.75 },
-        kicker(146, 230, "たとえるなら", { cue: "b12" }),
+        { kind: "text", x: 140, y: 200, text: "株を、台所の食材にたとえると", size: 46, color: FAINT, scrim: true, cue: "b11d" },
         { kind: "text", x: 140, y: 290, text: "株は、凍った食材", size: 90, scrim: true, cue: "b12", word: "凍った" },
         { kind: "text", x: 146, y: 440, text: "売って解かすまで、配るお金にはならない", size: 46, color: FAINT, scrim: true, cue: "b12", word: "解かす" },
         { kind: "text", x: 140, y: 640, text: "凍ったままの25兆円を、", size: 56, scrim: true, cue: "b13" },
@@ -476,7 +513,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
   // ================================================================ c 3人
   // c1 the three children, one by one
   {
-    lines: ["c01", "c02", "c03", "c04", "c05", "c06", "c07"],
+    lines: ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c07b"],
     scene: {
       chapter: "c",
       bg: "paper",
@@ -489,14 +526,15 @@ export const BUFFETT4_SHOTS: Shot[] = [
         small(720, 790, "ことし9月から、バークシャーの会長\n写真は2016年", { cue: "c05", word: "会長", light: true }),
         { kind: "card", photo: "bf3_peter_2009.jpg", x: 1330, y: 250, w: 440, h: 520, rotate: -1.5, caption: "次男　ピーターさん（68歳）", focus: "50% 30%", cue: "c06", word: "ピーター" },
         small(1350, 830, "ニューヨーク州に住む作曲家\n写真は2009年", { cue: "c06", word: "作曲家", light: true }),
-        { kind: "text", x: 150, y: 930, text: "3人は、遺言を実行する役で、遺産を受け取る信託の管理役", size: 38, color: BRASS_PAPER, cue: "c07", word: "遺言" },
+        { kind: "text", x: 150, y: 930, text: "3人は、遺言を実行する役で、遺産を受け取る信託の管理役", size: 38, color: BRASS_PAPER, cue: "c07", word: "遺言", until: "c07b" },
+        { kind: "text", x: 150, y: 930, text: "信託：財産を預かって、決められた目的のために管理する仕組み", size: 38, color: BRASS_PAPER, cue: "c07b", word: "財産" },
       ],
     },
   },
 
   // c3 not the children at first: the Gates Foundation while he lived, not after
   {
-    lines: ["c08", "c09", "c10", "c11", "c12", "c12b"],
+    lines: ["c08", "c09", "c10"],
     scene: {
       bg: "paper",
       items: [
@@ -505,6 +543,40 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "arrow", from: [650, 305], to: [930, 305], color: "green", cue: "c09", delay: 6 },
         { kind: "box", x: 950, y: 240, w: 560, h: 130, text: "ゲイツ財団", size: 48, color: "green", cue: "c09", word: "ゲイツ財団" },
         { kind: "text", x: 950, y: 395, text: "2006年　生きているうちに毎年、株を贈る約束", size: 34, color: "soft", cue: "c10" },
+      ],
+    },
+  },
+
+  // c3b how much the Gates Foundation received each year
+  {
+    lines: ["c10b", "c10c", "c10d"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(170, 140, "ゲイツ財団が受け取った株", { cue: "c10b", light: true }),
+        { kind: "text", x: 164, y: 190, text: "取り分けた株の残りの5%を、毎年", size: 54, cue: "c10b", word: "5%" },
+        { kind: "text", x: 170, y: 280, text: "株の数は、年ごとに少しずつ減る仕組み", size: 40, color: "soft", cue: "c10b", word: "減って" },
+        kicker(170, 400, "最後になった去年（2025年）", { cue: "c10c", light: true }),
+        { kind: "text", x: 164, y: 440, text: "約943万株", size: 110, color: "green", cue: "c10c", word: "943万株" },
+        kicker(170, 630, "2006〜2025年の20年で、合わせて", { cue: "c10d", light: true }),
+        { kind: "text", x: 164, y: 670, text: "479億ドル", size: 110, color: "green", cue: "c10d", word: "479億ドル" },
+        { kind: "text", x: 760, y: 720, text: "約7.6兆円", size: 64, color: "soft", cue: "c10d", word: "7.6兆円" },
+        small(172, 900, "出典：バフェットの手紙（2006年6月26日）、バークシャー・ハサウェイの発表（2025年6月）、ゲイツ財団の資料。円は1ドル159.62円で番組が計算", { cue: "c10b", light: true, size: 20 }),
+      ],
+    },
+  },
+
+  // c3c not after his death
+  {
+    lines: ["c11", "c12", "c12b"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 100, text: "亡くなったあとの分は、どうなるのか", size: 50, cue: "c11" },
+        { kind: "box", x: 170, y: 240, w: 460, h: 130, text: "生きているあいだ", size: 44, outline: true, color: BRASS_PAPER, cue: "c11" },
+        { kind: "arrow", from: [650, 305], to: [930, 305], color: "green", cue: "c11" },
+        { kind: "box", x: 950, y: 240, w: 560, h: 130, text: "ゲイツ財団", size: 48, color: "green", cue: "c11" },
+        { kind: "text", x: 950, y: 395, text: "2006〜2025年　毎年、株を贈った", size: 34, color: "soft", cue: "c11" },
         { kind: "box", x: 170, y: 500, w: 460, h: 130, text: "亡くなったあと", size: 44, outline: true, color: BRASS_PAPER, cue: "c11", word: "亡くなった" },
         { kind: "arrow", from: [650, 565], to: [930, 565], color: "grey", dashed: true, cue: "c11", word: "亡くなった", delay: 6 },
         { kind: "box", x: 950, y: 500, w: 560, h: 130, text: "ゲイツ財団", size: 48, outline: true, color: "grey", cue: "c11", word: "亡くなった", delay: 10 },
@@ -553,7 +625,8 @@ export const BUFFETT4_SHOTS: Shot[] = [
       dim: 0.4,
       items: [
         { kind: "scrim", side: "left", strength: 0.82, size: 0.75 },
-        kicker(146, 230, "3人の決まり", { cue: "c17" }),
+        { kind: "text", x: 140, y: 200, text: "3人には、1つ決まりがある", size: 46, color: FAINT, scrim: true, cue: "c17" },
+        kicker(146, 410, "さっきの台所で言えば", { cue: "c19", word: "台所" }),
         { kind: "text", x: 140, y: 290, text: "信託は、全員一致でないと決められない", size: 56, scrim: true, cue: "c18", word: "全員一致" },
         { kind: "text", x: 140, y: 460, text: "鍵が3本そろわないと", size: 70, scrim: true, cue: "c19", word: "鍵" },
         { kind: "text", x: 140, y: 560, text: "開かない冷凍庫", size: 90, color: "#9CC9E8", scrim: true, cue: "c19", word: "冷凍庫" },
@@ -663,7 +736,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         creditShade,
         { kind: "scrim", side: "left", strength: 0.88, size: 0.78 },
         kicker(146, 150, "財団へ渡す期限", { cue: "d04" }),
-        { kind: "text", x: 140, y: 200, text: "2034年の年末", size: 110, color: "#F0A08E", scrim: true, cue: "d04", word: "2034年" },
+        { kind: "text", x: 140, y: 200, text: "2034年の年末", size: 110, color: "#F0A08E", scrim: true, cue: "d04" },
         { kind: "text", x: 146, y: 400, text: "4つにどう分けるかは、まだはっきりしない", size: 46, scrim: true, cue: "d05", word: "はっきり" },
         { kind: "text", x: 146, y: 500, text: "遺言：12月6日の時点で、公開の報道なし", size: 46, scrim: true, cue: "d06", word: "遺言" },
         { kind: "text", x: 146, y: 590, text: "バークシャーからも、手続きの発表はまだ", size: 46, scrim: true, cue: "d06b", word: "発表" },
@@ -682,7 +755,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         kicker(170, 160, "1つ目", { cue: "d08", light: true }),
         { kind: "text", x: 164, y: 210, text: "スーザン・トンプソン・バフェット財団", size: 70, color: "green", cue: "d08" },
-        { kind: "text", x: 170, y: 360, text: "2004年に亡くなった、最初の妻の名前", size: 46, cue: "d09" },
+        { kind: "text", x: 170, y: 360, text: "2004年に亡くなった、最初の妻の名前がついた財団", size: 46, cue: "d09" },
         { kind: "text", x: 170, y: 450, text: "率いるのは、長女のスージーさん", size: 46, cue: "d10", word: "スージー" },
         kicker(170, 580, "2025年に使った額", { cue: "d10", word: "いちばん", light: true }),
         { kind: "text", x: 164, y: 630, text: "約2,500億円", size: 150, color: "green", cue: "d10", word: "いちばん" },
@@ -704,7 +777,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         creditShade,
         { kind: "scrim", side: "bottom", strength: 0.85, size: 0.62 },
         kicker(146, 560, "柱の1つ　ネブラスカの大学生への奨学金", { cue: "d11" }),
-        { kind: "count", x: 140, y: 610, to: 3000, size: 150, suffix: "人超", cue: "d12", word: "3,000人", dur: 30 },
+        { kind: "count", x: 140, y: 610, from: 3000, to: 3000, size: 150, suffix: "人超", cue: "d12", word: "3,000人", dur: 30 },
         { kind: "text", x: 146, y: 810, text: "この奨学金で、州内の公立大学に通っている", size: 46, scrim: true, cue: "d12", word: "州内" },
         taken("ネブラスカ大学リンカーン校（2023年）", { cue: "d11" }),
         { kind: "source", text: "バフェット奨学金のサイト", cue: "d12" },
@@ -744,7 +817,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "scrim", side: "left", strength: 0.88, size: 0.75 },
         kicker(146, 180, "2つ目", { cue: "d16" }),
         { kind: "text", x: 140, y: 230, text: "シャーウッド財団", size: 84, color: GIVE_DARK, scrim: true, cue: "d16", word: "シャーウッド" },
-        { kind: "text", x: 146, y: 370, text: "こちらもスージーさんが率いる", size: 44, scrim: true, cue: "d16", word: "率いて" },
+        { kind: "text", x: 146, y: 370, text: "こちらも、スージーさんが率いる財団", size: 44, scrim: true, cue: "d16", word: "率いる" },
         { kind: "text", x: 146, y: 470, text: "地元ネブラスカの、幼い子どもの教育", size: 50, scrim: true, cue: "d17", word: "幼い" },
         kicker(146, 610, "オマハの幼児教育の基金へ（2025年）", { cue: "d18" }),
         { kind: "text", x: 140, y: 660, text: "約48億円", size: 130, color: GIVE_DARK, scrim: true, cue: "d18", word: "約48億円" },
@@ -756,7 +829,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // d7 the third: Howard — food and conflict; Rwanda's fields
   {
-    lines: ["d19", "d20", "d21"],
+    lines: ["d19", "d19b", "d20", "d21"],
     scene: {
       bg: "photo",
       photo: P.rwanda,
@@ -765,10 +838,11 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         creditShade,
         { kind: "scrim", side: "left", strength: 0.85, size: 0.75 },
-        kicker(146, 170, "3つ目　ハワード・G・バフェット財団", { cue: "d19" }),
-        { kind: "text", x: 140, y: 220, text: "テーマは、食べ物と、紛争", size: 70, scrim: true, cue: "d19", word: "食べ物" },
+        kicker(146, 170, "3つ目", { cue: "d19" }),
+        { kind: "text", x: 140, y: 215, text: "ハワード・G・バフェット財団", size: 64, color: GIVE_DARK, scrim: true, cue: "d19", word: "ハワード" },
+        { kind: "text", x: 146, y: 320, text: "長男のハワードさんが率いる、食べ物と紛争の財団", size: 42, scrim: true, cue: "d19b", word: "食べ物" },
         { kind: "text", x: 146, y: 400, text: "アフリカのルワンダ　太陽光を使う灌漑を、政府と", size: 44, scrim: true, cue: "d20", word: "ルワンダ" },
-        { kind: "count", x: 140, y: 500, to: 2000, size: 140, suffix: "人超", cue: "d21", word: "2,000", dur: 26 },
+        { kind: "count", x: 140, y: 500, from: 2000, to: 2000, size: 140, suffix: "人超", cue: "d21", word: "2,000", dur: 26 },
         { kind: "text", x: 146, y: 690, text: "小さな農家の畑に、水が届いた", size: 50, color: GIVE_DARK, scrim: true, cue: "d21", word: "水" },
         taken("ルワンダの谷の水田（写真は事業の現場とは限らない）", { cue: "d20" }),
         { kind: "source", text: "ルワンダ農業省（2020年3月）", cue: "d20" },
@@ -798,7 +872,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // d9 the fourth: NoVo — Kingston's farms and a mill
   {
-    lines: ["d24", "d25", "d26"],
+    lines: ["d24", "d24b", "d25", "d26"],
     scene: {
       bg: "photo",
       photo: "bf3_kingston_rondout.jpg",
@@ -808,8 +882,8 @@ export const BUFFETT4_SHOTS: Shot[] = [
         creditShade,
         { kind: "scrim", side: "left", strength: 0.85, size: 0.68 },
         kicker(146, 150, "4つ目", { cue: "d24" }),
-        { kind: "text", x: 140, y: 200, text: "ノボ財団", size: 84, color: GIVE_DARK, scrim: true, cue: "d24", word: "ノボ" },
-        { kind: "text", x: 146, y: 330, text: "ピーターさんと、妻のジェニファーさん", size: 44, scrim: true, cue: "d24", word: "ジェニファー" },
+        { kind: "text", x: 140, y: 200, text: "ノボ財団", size: 84, color: GIVE_DARK, scrim: true, cue: "d24" },
+        { kind: "text", x: 146, y: 330, text: "次男のピーターさんが、妻のジェニファーさんと率いる財団", size: 40, scrim: true, cue: "d24b", word: "ピーター" },
         { kind: "lower", label: "いま力を入れているのは", text: "ニューヨーク州キングストンの周り", rule: 620, x: 140, y: 430, cue: "d25", word: "キングストン" },
         { kind: "text", x: 140, y: 640, text: "農家を育てる農場", size: 52, scrim: true, cue: "d26", word: "農場" },
         { kind: "text", x: 140, y: 730, text: "地元の小麦をひく製粉所", size: 52, scrim: true, cue: "d26", word: "製粉所" },
@@ -988,7 +1062,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 144, y: 200, text: "毎年、運用している資産の", size: 50, cue: "e17", word: "運用" },
         { kind: "text", x: 144, y: 270, text: "5%以上を使う", size: 110, color: "green", cue: "e17", word: "5%" },
         { kind: "text", x: 150, y: 440, text: "守らないと、配らなかった分に30%の税金", size: 42, color: "shu", cue: "e18", word: "30%" },
-        { kind: "card", photo: P.kitchen, x: 150, y: 560, w: 460, h: 300, rotate: -1.5, caption: "最低限は料理しないと、罰金", cue: "e19", word: "台所" },
+        { kind: "card", photo: P.kitchen, x: 150, y: 560, w: 460, h: 300, rotate: -0.5, caption: "台所で言えば：最低限は料理しないと、罰金", cue: "e19", word: "台所" },
         small(152, 920, "出典：アメリカ国税庁の説明書（990-PF）。右は財団が毎年出す申告書の様式", { cue: "e17", light: true, size: 20 }),
       ],
     },
@@ -1017,7 +1091,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         ...translation(152, 500, "このお金のうち、実際にどれだけが使われるのか、心配している", "e21b", { word: "心配", size: 36, light: true }),
         { kind: "bar", x: 470, y: 650, w: 64, h: 220, dir: "right", color: "grey", label: "最低ライン", cue: "e22" },
         { kind: "bar", x: 470, y: 740, w: 64, h: 1120, dir: "right", color: "green", label: "4つの財団", value: "5倍以上", cue: "e22", word: "5倍以上" },
-        { kind: "text", x: 150, y: 860, text: "でも、使うには、まず凍った株を解かさないと", size: 46, color: "navy", cue: "e23", word: "凍った" },
+        { kind: "text", x: 150, y: 860, text: "でも台所で言えば：使う前に、まず凍った株を解かす", size: 46, color: "navy", cue: "e23", word: "凍った" },
         reader({ cue: "e21b", light: true }),
       ],
     },
@@ -1069,12 +1143,13 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // f3 voting power: about 3 in 10 votes, and the block shrinks
   {
-    lines: ["f07", "f08", "f09", "f10"],
+    lines: ["f07", "f08", "f08b", "f09", "f10"],
     scene: {
       bg: "paper",
       items: [
         { kind: "text", x: 150, y: 100, text: "株を売ると、もう1つ変わること", size: 52, cue: "f07" },
         kicker(170, 230, "バークシャーの議決権", { cue: "f08", word: "議決権", light: true }),
+        { kind: "text", x: 520, y: 218, text: "＝会社の大事なことを決める、株主の投票の権利", size: 30, color: "soft", cue: "f08b", word: "投票" },
         {
           kind: "grid",
           x: 170,
@@ -1122,9 +1197,9 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         creditShade,
         { kind: "scrim", side: "left", strength: 0.85, size: 0.8 },
-        { kind: "text", x: 140, y: 220, text: "株を受け取っては売って、配ってきた財団が", size: 52, scrim: true, cue: "f11" },
-        { kind: "text", x: 140, y: 310, text: "ほかにもある", size: 90, scrim: true, cue: "f11", word: "ほかにも" },
-        { kind: "text", x: 146, y: 460, text: "→ その話は、もう少しあとで", size: 50, color: FAINT, scrim: true, cue: "f12" },
+        { kind: "text", x: 140, y: 220, text: "さっきのゲイツ財団も", size: 52, scrim: true, cue: "f11" },
+        { kind: "text", x: 140, y: 310, text: "受け取った株を売って、配ってきた", size: 72, scrim: true, cue: "f11", word: "受け取った" },
+        { kind: "text", x: 146, y: 460, text: "→ そのやり方は、もう少しあとで", size: 50, color: FAINT, scrim: true, cue: "f12" },
         { kind: "text", x: 140, y: 680, text: "その前に、家族には何が残るのか", size: 60, scrim: true, cue: "f13", word: "家族" },
         taken("米証券取引委員会（SEC）の本部　株の届け出はここに出す", { cue: "f11" }),
       ],
@@ -1210,7 +1285,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         },
         ...translation(152, 600, "莫大な富を持つ親は、子どもに、\n何でもできるだけのお金は、残すべきだ。", "g08", { size: 42, light: true }),
         { kind: "text", x: 152, y: 760, text: "でも、何もしなくていいほどは、残すべきではない。", size: 42, cue: "g09" },
-        { kind: "text", x: 1250, y: 900, text: "→ 後回しにした財団の話へ", size: 38, color: BRASS_PAPER, cue: "g10" },
+        { kind: "text", x: 1250, y: 900, text: "→ ゲイツ財団のやり方へ", size: 38, color: BRASS_PAPER, cue: "g10" },
         reader({ cue: "g08", light: true }),
       ],
     },
@@ -1229,7 +1304,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         creditShade,
         { kind: "scrim", side: "left", strength: 0.9, size: 0.78 },
-        kicker(146, 150, "株を受け取っては売って、配ってきた財団", { cue: "h01" }),
+        kicker(146, 150, "受け取った株を、どう使ってきたのか", { cue: "h01" }),
         { kind: "text", x: 140, y: 200, text: "ゲイツ財団", size: 100, color: GIVE_DARK, scrim: true, cue: "h01", word: "ゲイツ財団" },
         {
           kind: "clip",
@@ -1323,7 +1398,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       items: [
         creditShade,
         { kind: "scrim", side: "bottom", strength: 0.85, size: 0.62 },
-        { kind: "text", x: 140, y: 600, text: "売らずに持ち続けたから、25兆円になった（僕の見方）", size: 58, scrim: true, cue: "h12", word: "25兆円" },
+        { kind: "text", x: 140, y: 600, text: "売らずに持ち続けたから、25兆円になった（僕の見方）", size: 58, scrim: true, cue: "h12" },
         { kind: "text", x: 140, y: 720, text: "そして、売られて、初めて使われる", size: 80, color: GIVE_DARK, scrim: true, cue: "h13", word: "使われる" },
         taken("バークシャーの株主総会（2025年、オマハ）", { cue: "h12" }),
       ],
