@@ -271,7 +271,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 146, y: 560, text: "1,575億ドル", size: 40, color: FAINT, cue: "a05", word: "約25兆円", delay: 20 },
         small(148, 620, "1ドル＝159.62円で換算（2026年12月1日）", { cue: "a05", word: "約25兆円", delay: 26 }),
         { kind: "rule", from: [146, 720], to: [1100, 720], color: "brass", width: 2, cue: "a06" },
-        { kind: "text", x: 140, y: 760, text: "子どもは、いくらもらう？", size: 84, type: true, cue: "a06", word: "子ども" },
+        { kind: "text", x: 140, y: 760, text: "子どもは、いくら受け取る？", size: 84, type: true, cue: "a06", word: "子ども" },
       ],
     },
   },
@@ -372,7 +372,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
     scene: {
       bg: "paper",
       items: [
-        { kind: "text", x: 170, y: 110, text: "違います。ほぼ全部が、バークシャーの株", size: 52, cue: "b03", word: "株" },
+        { kind: "text", x: 170, y: 110, text: "実際は、ほぼ全部が、バークシャーの株", size: 52, cue: "b03", word: "株" },
         {
           kind: "grid",
           x: 170,
@@ -407,7 +407,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         kicker(146, 350, "去年の本人の説明", { cue: "b06" }),
         { kind: "count", x: 140, y: 390, to: 19, size: 170, suffix: "年間", cue: "b06", word: "19年間", dur: 24 },
         { kind: "text", x: 146, y: 610, text: "1株も売り買いしていない", size: 56, scrim: true, cue: "b06", word: "1株" },
-        { kind: "box", x: 140, y: 740, w: 760, h: 110, text: "覚えておいてください", size: 46, outline: true, color: "yellow", cue: "b07" },
+        { kind: "box", x: 140, y: 740, w: 760, h: 110, text: "あとで大事になる", size: 46, outline: true, color: "yellow", cue: "b07" },
         { kind: "source", text: "バフェットの発表（2025年6月27日）", cue: "b06" },
         taken("写真は古い株券の一例（1885年、鉄道会社）", { cue: "b05" }),
       ],
@@ -482,7 +482,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       bg: "paper",
       items: [
         { kind: "text", x: 150, y: 90, text: "動かすのは、3人の子どもたち", size: 56, cue: "c01" },
-        { kind: "text", x: 150, y: 170, text: "役目は、受け取ることではなく、配ること", size: 44, color: "green", cue: "c03", word: "配る" },
+        { kind: "text", x: 150, y: 170, text: "いちばんの役目は、配ること", size: 44, color: "green", cue: "c03", word: "配る" },
         { kind: "card", photo: "bf3_susie_2015.jpg", x: 130, y: 270, w: 500, h: 470, rotate: -2, caption: "長女　スージーさん（73歳）", focus: "50% 30%", cue: "c04", word: "スージー" },
         small(150, 790, "オマハで財団を率いる\n写真は2015年、海軍の艦の命名式", { cue: "c04", word: "オマハ", light: true }),
         { kind: "card", photo: "bf3_howard_2016_stage.jpg", x: 700, y: 290, w: 560, h: 450, rotate: 1.5, caption: "長男　ハワードさん（71歳）", focus: "45% 35%", cue: "c05", word: "ハワード" },
@@ -522,7 +522,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
     scene: {
       bg: "dark",
       items: [
-        { kind: "text", x: 150, y: 120, text: "ここ、面白いところ", size: 52, color: "brass", cue: "c13" },
+        { kind: "text", x: 150, y: 120, text: "なぜ、子どもたちに任せたのか", size: 52, color: "brass", cue: "c13" },
         {
           kind: "clip",
           x: 140,
@@ -568,8 +568,8 @@ export const BUFFETT4_SHOTS: Shot[] = [
     scene: {
       bg: "paper",
       items: [
-        { kind: "text", x: 150, y: 100, text: "全員一致だと、何が困るのか", size: 54, cue: "c20" },
-        { kind: "text", x: 150, y: 190, text: "1人でも反対すると、何も決まらない", size: 46, color: "shu", cue: "c21", word: "反対" },
+        { kind: "text", x: 150, y: 100, text: "全員一致の、困るところ", size: 54, cue: "c20" },
+        { kind: "text", x: 150, y: 190, text: "1人が反対するだけで、話が止まる", size: 46, color: "shu", cue: "c21", word: "首を" },
         { kind: "text", x: 150, y: 310, text: "でも本人は、強みと見ていた　頼みに来た人を、その場で断れる", size: 40, color: "green", cue: "c22", word: "強み" },
         {
           kind: "clip",
@@ -667,7 +667,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 146, y: 400, text: "4つにどう分けるかは、まだはっきりしない", size: 46, scrim: true, cue: "d05", word: "はっきり" },
         { kind: "text", x: 146, y: 500, text: "遺言：12月6日の時点で、公開の報道なし", size: 46, scrim: true, cue: "d06", word: "遺言" },
         { kind: "text", x: 146, y: 590, text: "バークシャーからも、手続きの発表はまだ", size: 46, scrim: true, cue: "d06b", word: "発表" },
-        { kind: "text", x: 146, y: 720, text: "→ 今日は深追いしない", size: 46, color: FAINT, scrim: true, cue: "d07" },
+        { kind: "text", x: 146, y: 720, text: "→ 分け方はここまで。次は、4つの財団の中身", size: 46, color: FAINT, scrim: true, cue: "d07" },
         taken("オマハのダグラス郡裁判所（2018年）", { cue: "d04" }),
         { kind: "source", text: "バフェットの発表（2026年7月14日）、SEC EDGAR（12月6日に確認）", cue: "d04" },
       ],
@@ -850,7 +850,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       chapter: "e",
       bg: "dark",
       items: [
-        kicker(146, 230, "ちょっと考えてみてください", { cue: "e01" }),
+        kicker(146, 230, "日割りで比べる", { cue: "e01" }),
         { kind: "text", x: 140, y: 320, text: "25兆円を、10年で使い切るなら", size: 76, cue: "e02" },
         { kind: "text", x: 140, y: 470, text: "1日あたり、いくら？", size: 120, color: "brass", type: true, cue: "e02", word: "1日あたり" },
       ],
@@ -1124,7 +1124,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "scrim", side: "left", strength: 0.85, size: 0.8 },
         { kind: "text", x: 140, y: 220, text: "株を受け取っては売って、配ってきた財団が", size: 52, scrim: true, cue: "f11" },
         { kind: "text", x: 140, y: 310, text: "ほかにもある", size: 90, scrim: true, cue: "f11", word: "ほかにも" },
-        { kind: "text", x: 146, y: 460, text: "→ それは、最後に", size: 50, color: FAINT, scrim: true, cue: "f12" },
+        { kind: "text", x: 146, y: 460, text: "→ その話は、もう少しあとで", size: 50, color: FAINT, scrim: true, cue: "f12" },
         { kind: "text", x: 140, y: 680, text: "その前に、家族には何が残るのか", size: 60, scrim: true, cue: "f13", word: "家族" },
         taken("米証券取引委員会（SEC）の本部　株の届け出はここに出す", { cue: "f11" }),
       ],
@@ -1139,8 +1139,8 @@ export const BUFFETT4_SHOTS: Shot[] = [
       chapter: "g",
       bg: "paper",
       items: [
-        { kind: "text", x: 150, y: 110, text: "家族にも、たくさん残る？", size: 60, cue: "g01" },
-        { kind: "text", x: 150, y: 210, text: "まだ公表されていない", size: 52, color: "shu", cue: "g02", word: "公表" },
+        { kind: "text", x: 150, y: 110, text: "株は、すべて財団へ", size: 60, cue: "g01" },
+        { kind: "text", x: 150, y: 210, text: "家族にいくら残るかは、まだ公表されていない", size: 52, color: "shu", cue: "g02", word: "公表" },
         {
           kind: "grid",
           x: 170,
@@ -1210,7 +1210,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         },
         ...translation(152, 600, "莫大な富を持つ親は、子どもに、\n何でもできるだけのお金は、残すべきだ。", "g08", { size: 42, light: true }),
         { kind: "text", x: 152, y: 760, text: "でも、何もしなくていいほどは、残すべきではない。", size: 42, cue: "g09" },
-        { kind: "text", x: 1250, y: 900, text: "→ さっきの話に戻ります", size: 38, color: BRASS_PAPER, cue: "g10" },
+        { kind: "text", x: 1250, y: 900, text: "→ 後回しにした財団の話へ", size: 38, color: BRASS_PAPER, cue: "g10" },
         reader({ cue: "g08", light: true }),
       ],
     },
