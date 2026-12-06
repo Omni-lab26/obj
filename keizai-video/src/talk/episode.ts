@@ -11,11 +11,13 @@ export const LOAN = EPISODE === "loan";
 export const BUFFETT = EPISODE === "buffett";
 /** Buffett, third version: where the money goes, told with real photos (buffett3.shots.ts). */
 export const BUFFETT3 = EPISODE === "buffett3";
+/** Buffett, fourth version: the same money told as one wave (buffett4.shots.ts). */
+export const BUFFETT4 = EPISODE === "buffett4";
 /** A silent demo of every scene item (scenedemo.shots.ts), on a placeholder script. */
 export const SCENEDEMO = EPISODE === "scenedemo";
 
 /** Episodes told with scenes: tighter line timing (timeline.ts), no grain over the picture. */
-export const TALKY = BUFFETT || BUFFETT3 || SCENEDEMO;
+export const TALKY = BUFFETT || BUFFETT3 || BUFFETT4 || SCENEDEMO;
 /** No show name on the end card. */
 export const NO_SHOW = LOAN || TALKY;
 /** No subtitles burned into the picture (they go to YouTube as a subtitle file). */

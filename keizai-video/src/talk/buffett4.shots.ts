@@ -1,0 +1,1447 @@
+import type { Item, LetterItem } from "./Scene";
+import type { LonLat } from "./sceneGeo";
+import { Shot } from "./shots";
+
+// Episode "buffett4": the same money as buffett3, told as one wave (台本_第4版_波.md).
+// Callbacks (19 years vs 2 days; flowers vs "kindness compounds"), one running metaphor
+// (frozen food, a freezer with three keys, four kitchens), and photos of mixed kinds
+// (people, places, documents, the work on the ground, old pictures, maps, figures, a quiz).
+// No speaker photo while a quote card is on screen (the voice is not theirs). Every photo once.
+//   node scripts/talk_stills.mjs buffett4 out/<dir> 0.5 <frames…>
+//
+// Colours, one per meaning for the whole video:
+//   green  寄付・財団・使う         navy   バークシャーの株
+//   shu    期限・打ち消し・注意     grey   まだ決まっていない
+//   yellow マーカー                 brass  house accent: rules, small labels, 「番組の訳」
+
+const GIVE_DARK = "#5DB487"; // green, a shade lighter on dark grounds and photos
+const BRASS_PAPER = "#8C6A2C"; // brass label on paper
+const FAINT = "rgba(251,246,236,0.72)";
+
+type When = { cue?: string; word?: string; delay?: number };
+
+/** The programme's Japanese line under a quoted sentence: small brass label, then the line. */
+const translation = (
+  x: number,
+  y: number,
+  text: string,
+  cue: string,
+  more: { word?: string; delay?: number; until?: string; size?: number; light?: boolean } = {},
+): Item[] => [
+  {
+    kind: "text",
+    x,
+    y,
+    text: "番組の訳",
+    font: "sans",
+    size: 21,
+    weight: 700,
+    tracking: 0.2,
+    color: more.light ? BRASS_PAPER : "brass",
+    cue,
+    word: more.word,
+    delay: more.delay,
+    until: more.until,
+  },
+  {
+    kind: "text",
+    x,
+    y: y + 34,
+    text,
+    size: more.size ?? 38,
+    weight: 800,
+    lineHeight: 1.45,
+    color: more.light ? "ink" : "cream",
+    scrim: !more.light,
+    cue,
+    word: more.word,
+    delay: (more.delay ?? 0) + 4,
+    until: more.until,
+  },
+];
+
+/** A small sans note (who counted, what is included). */
+const small = (
+  x: number,
+  y: number,
+  text: string,
+  at: When & { until?: string; color?: string; size?: number; light?: boolean },
+): Item => ({
+  kind: "text",
+  x,
+  y,
+  text,
+  font: "sans",
+  size: at.size ?? 24,
+  weight: 500,
+  lineHeight: 1.5,
+  color: at.color ?? (at.light ? "soft" : FAINT),
+  cue: at.cue,
+  word: at.word,
+  delay: at.delay,
+  until: at.until,
+});
+
+/** A small brass caption in capitals spacing, above a figure. */
+const kicker = (x: number, y: number, text: string, at: When & { until?: string; light?: boolean }): Item => ({
+  kind: "text",
+  x,
+  y,
+  text,
+  font: "sans",
+  size: 28,
+  weight: 700,
+  tracking: 0.14,
+  color: at.light ? BRASS_PAPER : "brass",
+  scrim: !at.light,
+  cue: at.cue,
+  word: at.word,
+  delay: at.delay,
+  until: at.until,
+});
+
+/** When the photo was taken, small, bottom left (the credit sits top right). */
+const taken = (text: string, at: When & { until?: string } = {}): Item => ({
+  kind: "text",
+  x: 60,
+  y: 1022,
+  text,
+  font: "sans",
+  size: 22,
+  weight: 500,
+  color: "rgba(251,246,236,0.8)",
+  scrim: true,
+  fixed: true,
+  ...at,
+});
+
+/** On quote cards: the narration is the programme's voice, not the speaker's. */
+const reader = (at: When & { light?: boolean; y?: number }): Item => ({
+  kind: "text",
+  x: 60,
+  y: at.y ?? 1022,
+  text: "読み上げは番組の声で、本人の声ではありません",
+  font: "sans",
+  size: 22,
+  weight: 500,
+  color: at.light ? "soft" : "rgba(251,246,236,0.8)",
+  scrim: !at.light,
+  fixed: true,
+  cue: at.cue,
+  word: at.word,
+  delay: at.delay,
+});
+
+/** A chapter question, typed (the only typed lines besides the opening date). */
+const question = (x: number, y: number, text: string, cue: string, more: { size?: number; light?: boolean; until?: string } = {}): Item => ({
+  kind: "text",
+  x,
+  y,
+  text,
+  size: more.size ?? 88,
+  lineHeight: 1.35,
+  type: true,
+  scrim: !more.light,
+  cue,
+  until: more.until,
+});
+
+/** A light shade along the top, so the photo credit (top right) reads on a bright sky. */
+const creditShade: Item = { kind: "scrim", side: "top", strength: 0.5, size: 0.16 };
+
+// ---------------------------------------------------------------- the letters
+
+const THANKSGIVING: Omit<LetterItem, "cue" | "word" | "delay" | "speed" | "until"> = {
+  kind: "letter",
+  x: 150,
+  y: 130,
+  w: 1040,
+  size: 46,
+  head: "2026年11月16日　感謝祭のメッセージ",
+  text: "All my Berkshire shares will be donated to the four foundations, …",
+  underline: "the four foundations",
+  sign: "ウォーレン・バフェット",
+};
+
+const KINDNESS: Omit<LetterItem, "cue" | "word" | "delay" | "speed" | "until"> = {
+  kind: "letter",
+  x: 150,
+  y: 80,
+  w: 1560,
+  size: 38,
+  head: "2026年11月16日　感謝祭のメッセージ",
+  text: "Last Thanksgiving I wrote that kindness is costless but also priceless. A year later, I would only add that it compounds, and at a better rate than anything Charlie and I ever bought.",
+  underline: "it compounds",
+  sign: "ウォーレン・バフェット",
+};
+
+// ---------------------------------------------------------------- the four foundations
+
+const FOUNDATIONS = [
+  { name: "スーザン・トンプソン・\nバフェット財団", who: "スージーさん", spend: 2500, label: "約2,500億円" },
+  { name: "シャーウッド財団", who: "スージーさん", spend: 490, label: "約490億円" },
+  { name: "ハワード・G・\nバフェット財団", who: "ハワードさん", spend: 820, label: "約820億円" },
+  { name: "ノボ財団", who: "ピーターさん・\nジェニファーさん", spend: 400, label: "約400億円" },
+];
+
+// ---------------------------------------------------------------- places
+
+const ABUJA: LonLat = [7.49, 9.06];
+const NEW_YORK: LonLat = [-74.0, 40.71];
+
+// ---------------------------------------------------------------- photos new in this version
+// (bf4_*: copied in from the candidate lists; credits in src/line/credits.json)
+const P = {
+  thanksgiving: "bf4_thanksgiving_table.jpg",
+  kiewit: "bf4_kiewit_plaza.jpg",
+  yearbook: "bf4_buffett_1947.jpg",
+  certificate: "bf4_stock_certificate.jpg",
+  oldOmaha: "bf4_omaha_1952.jpg",
+  freezer: "bf4_freezer.jpg",
+  keys: "bf4_three_keys.jpg",
+  courthouse: "bf3_courthouse.jpg",
+  graduation: "bf4_graduation.jpg",
+  nigeria: "bf4_nigeria_midwives.jpg",
+  rwanda: "bf4_rwanda_field.jpg",
+  harvest: "bf4_ukraine_harvest.jpg",
+  mill: "bf4_grain_mill.jpg",
+  form990: "bf4_form990pf.jpg",
+  kitchen: "bf4_kitchen.jpg",
+  sec: "bf4_sec_hq.jpg",
+  meeting: "bf3_bh_meeting_2025.jpg",
+  munger: "bf4_munger.jpg",
+};
+
+const LETTER_2023 = "They were not fully prepared for this awesome responsibility in 2006, but they are now.";
+
+export const BUFFETT4_SHOTS: Shot[] = [
+  // ================================================================ a つかみ
+  // a1 Omaha at dusk, the date typed; then Buffett himself
+  {
+    lines: ["a01", "a02"],
+    scene: {
+      bg: "photo",
+      photos: [
+        { photo: "bf_omaha_dusk.jpg", motion: "in" },
+        { photo: "bf3_buffett_2015.jpg", motion: "in", focus: "50% 30%", cue: "a02" },
+      ],
+      dim: 0.1,
+      items: [
+        { kind: "scrim", side: "top", strength: 0.6, size: 0.45, until: "a02" },
+        { kind: "text", x: 140, y: 140, text: "2026年12月1日（アメリカ時間）", size: 62, type: true, scrim: true, cue: "a01", until: "a02" },
+        kicker(146, 232, "ネブラスカ州オマハ", { cue: "a01", delay: 50, until: "a02" }),
+        { kind: "scrim", side: "bottom", strength: 0.7, size: 0.4, cue: "a02" },
+        { kind: "lower", label: "バークシャー・ハサウェイ 名誉会長", text: "ウォーレン・バフェット（96歳）", rule: 520, cue: "a02", word: "ウォーレン" },
+        taken("写真は2015年", { cue: "a02" }),
+      ],
+    },
+  },
+
+  // a2 the announcement, as a clipping on a dark ground
+  {
+    lines: ["a03", "a04"],
+    scene: {
+      bg: "dark",
+      items: [
+        {
+          kind: "clip",
+          x: 140,
+          y: 300,
+          w: 1300,
+          kicker: "バークシャー・ハサウェイの発表　2026年12月1日",
+          text: "passed away peacefully today at the age of 96",
+          size: 50,
+          color: "brass",
+          rotate: -1,
+          cue: "a03",
+          word: "バークシャー",
+        },
+        ...translation(150, 600, "本日、96歳で安らかに亡くなった", "a03", { word: "安らか", size: 44 }),
+      ],
+    },
+  },
+
+  // a3 the fortune, and the question everyone asks first
+  {
+    lines: ["a05", "a06"],
+    scene: {
+      bg: "dark",
+      items: [
+        kicker(146, 250, "フォーブスの推計（亡くなった時点）", { cue: "a05", word: "フォーブス" }),
+        { kind: "text", x: 140, y: 400, text: "約", size: 76, cue: "a05", word: "約25兆円" },
+        { kind: "count", x: 226, y: 320, to: 25, size: 170, suffix: "兆円", cue: "a05", word: "約25兆円", dur: 30 },
+        { kind: "text", x: 146, y: 560, text: "1,575億ドル", size: 40, color: FAINT, cue: "a05", word: "約25兆円", delay: 20 },
+        small(148, 620, "1ドル＝159.62円で換算（2026年12月1日）", { cue: "a05", word: "約25兆円", delay: 26 }),
+        { kind: "rule", from: [146, 720], to: [1100, 720], color: "brass", width: 2, cue: "a06" },
+        { kind: "text", x: 140, y: 760, text: "子どもは、いくらもらう？", size: 84, type: true, cue: "a06", word: "子ども" },
+      ],
+    },
+  },
+
+  // a4 two weeks before: his own sentence, over a Thanksgiving table (quote card: no photo of him)
+  {
+    lines: ["a07", "a08", "a09"],
+    scene: {
+      bg: "photo",
+      photo: P.thanksgiving,
+      motion: "in",
+      dim: 0.45,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.6, size: 0.8 },
+        { ...THANKSGIVING, cue: "a08", word: "感謝祭", speed: 1.0 },
+        ...translation(160, 640, "私のバークシャー株は、すべて4つの財団に寄付される", "a09", { size: 40 }),
+        reader({ cue: "a09" }),
+      ],
+    },
+  },
+
+  // a5 the answer: the family's four foundations
+  {
+    lines: ["a10"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(150, 170, "答え", { cue: "a10", light: true }),
+        { kind: "text", x: 144, y: 220, text: "家族の4つの財団", size: 96, color: "green", cue: "a10", word: "4つ" },
+        ...FOUNDATIONS.map((f, i): Item => ({ kind: "box", x: 150 + i * 420, y: 480, w: 380, h: 240, text: f.name, size: 30, outline: true, color: "green", cue: "a10", delay: 16 + i * 6 })),
+      ],
+    },
+  },
+
+  // a6 the catch: a man who hardly sold — his office building, and the young man in 1947
+  {
+    lines: ["a11", "a12", "a13"],
+    scene: {
+      bg: "photo",
+      photo: P.kiewit,
+      focus: "60% 30%",
+      motion: "up",
+      dim: 0.3,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.75 },
+        kicker(146, 200, "ひとつ、引っかかること", { cue: "a11" }),
+        { kind: "text", x: 140, y: 270, text: "株を、ほとんど売らない人", size: 72, scrim: true, cue: "a12", word: "売らない" },
+        { kind: "card", photo: P.yearbook, x: 1380, y: 220, w: 360, h: 460, rotate: 2, caption: "卒業アルバム（1947年）", cue: "a12", delay: 10 },
+        { kind: "box", x: 140, y: 520, w: 260, h: 110, text: "株", size: 46, color: "navy", cue: "a13" },
+        { kind: "arrow", from: [410, 575], to: [600, 575], color: "cream", label: "売る", cue: "a13", word: "売られて" },
+        { kind: "box", x: 610, y: 520, w: 300, h: 110, text: "財団が使う", size: 40, color: "green", cue: "a13", word: "使われて" },
+        taken("当時の本社ビル　キーウィット・プラザ（オマハ、2010年）", { cue: "a11" }),
+      ],
+    },
+  },
+
+  // a7 today's real question, over the Missouri at Omaha
+  {
+    lines: ["a14", "a15"],
+    scene: {
+      bg: "photo",
+      photo: "bf_missouri_bridge.jpg",
+      motion: "left",
+      dim: 0.3,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.75 },
+        kicker(146, 230, "きょういちばん話したいこと", { cue: "a14" }),
+        { kind: "text", x: 140, y: 300, text: "「どこへ」より、", size: 64, color: FAINT, scrim: true, cue: "a14", word: "どこへ" },
+        { kind: "text", x: 140, y: 400, text: "いつまでに、使い切れるか", size: 88, scrim: true, cue: "a14", word: "いつまでに" },
+        { kind: "text", x: 146, y: 640, text: "本人　→　3人の子ども　→　4つの財団　→　売られる株", size: 40, color: GIVE_DARK, scrim: true, cue: "a15", word: "順に" },
+      ],
+    },
+  },
+
+  // ================================================================ b 本人
+  // b1 a bank vault: you'd think it is cash
+  {
+    lines: ["b01", "b02"],
+    scene: {
+      chapter: "b",
+      bg: "photo",
+      photo: "bf_vault_door.jpg",
+      motion: "in",
+      dim: 0.4,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.8, size: 0.75 },
+        kicker(146, 260, "まずは、本人から", { cue: "b01" }),
+        question(140, 330, "25兆円の現金が、\n銀行に？", "b02", { size: 80 }),
+      ],
+    },
+  },
+
+  // b2 99.5% in shares: 200 squares, one of them not
+  {
+    lines: ["b03", "b04"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 170, y: 110, text: "違います。ほぼ全部が、バークシャーの株", size: 52, cue: "b03", word: "株" },
+        {
+          kind: "grid",
+          x: 170,
+          y: 250,
+          cols: 20,
+          rows: 10,
+          cell: 34,
+          gap: 6,
+          color: "navy",
+          cue: "b04",
+          steps: [{ list: [199], color: "grey", cue: "b04", word: "99.5%", delay: 20 }],
+        },
+        kicker(1000, 260, "本人の説明（2024年6月）", { cue: "b04", light: true }),
+        { kind: "text", x: 1000, y: 310, text: "株が", size: 56, cue: "b04", word: "株が" },
+        { kind: "text", x: 990, y: 380, text: "約99.5%", size: 150, color: "navy", cue: "b04", word: "99.5%" },
+        small(172, 860, "出典：バークシャー・ハサウェイの発表（2024年6月28日）", { cue: "b04", light: true }),
+      ],
+    },
+  },
+
+  // b3 he hardly sold: 19 years without a trade, over an old share certificate
+  {
+    lines: ["b05", "b06", "b07"],
+    scene: {
+      bg: "photo",
+      photo: P.certificate,
+      motion: "right",
+      dim: 0.4,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.8, size: 0.72 },
+        { kind: "text", x: 140, y: 200, text: "しかも、ほとんど売っていない", size: 60, scrim: true, cue: "b05", word: "売って" },
+        kicker(146, 350, "去年の本人の説明", { cue: "b06" }),
+        { kind: "count", x: 140, y: 390, to: 19, size: 170, suffix: "年間", cue: "b06", word: "19年間", dur: 24 },
+        { kind: "text", x: 146, y: 610, text: "1株も売り買いしていない", size: 56, scrim: true, cue: "b06", word: "1株" },
+        { kind: "box", x: 140, y: 740, w: 760, h: 110, text: "覚えておいてください", size: 46, outline: true, color: "yellow", cue: "b07" },
+        { kind: "source", text: "バフェットの発表（2025年6月27日）", cue: "b06" },
+        taken("写真は古い株券の一例（1885年、鉄道会社）", { cue: "b05" }),
+      ],
+    },
+  },
+
+  // b4 the house: bought in 1958
+  {
+    lines: ["b08", "b09"],
+    scene: {
+      bg: "photo",
+      photo: "bf3_house.jpg",
+      motion: "in",
+      focus: "50% 45%",
+      dim: 0.1,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.8, size: 0.5 },
+        { kind: "lower", label: "オマハ・ダンディー地区", text: "バフェットさんの自宅とされる家", rule: 600, cue: "b08", word: "オマハ" },
+        { kind: "text", x: 140, y: 600, text: "1958年に、3万1,500ドルで購入", size: 60, scrim: true, cue: "b09", word: "1958年" },
+        taken("写真は2010年", { cue: "b08" }),
+        { kind: "source", text: "バフェットの株主への手紙（2011年2月）", cue: "b09" },
+      ],
+    },
+  },
+
+  // b5 after his death: flowers, a small burial, and "donate instead"
+  {
+    lines: ["b10", "b11b", "b11"],
+    scene: {
+      bg: "photo",
+      photo: "bf_omaha_old_market.jpg",
+      motion: "in",
+      dim: 0.4,
+      items: [
+        { kind: "scrim", side: "bottom", strength: 0.85, size: 0.62 },
+        { kind: "text", x: 140, y: 600, text: "家の前に、近所の人たちが花を", size: 60, scrim: true, cue: "b10", word: "花", until: "b11" },
+        { kind: "text", x: 146, y: 700, text: "12月3日　3人の子どもと妹が立ち会い、小さな式で埋葬", size: 42, color: FAINT, scrim: true, cue: "b11b", word: "埋葬", until: "b11" },
+        { kind: "text", x: 140, y: 640, text: "家族は、花の代わりに", size: 60, scrim: true, cue: "b11", word: "花の代わり" },
+        { kind: "text", x: 140, y: 740, text: "地元の慈善団体や病院への寄付を求めた", size: 56, color: GIVE_DARK, scrim: true, cue: "b11", word: "寄付" },
+        taken("オマハの街（オールド・マーケット）", { cue: "b10" }),
+        { kind: "source", text: "WOWT（12月2日）、AP（12月5日）", cue: "b10" },
+      ],
+    },
+  },
+
+  // b6 the metaphor: shares are frozen food
+  {
+    lines: ["b12", "b13"],
+    scene: {
+      bg: "photo",
+      photo: P.freezer,
+      motion: "in",
+      dim: 0.35,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.8, size: 0.75 },
+        kicker(146, 230, "たとえるなら", { cue: "b12" }),
+        { kind: "text", x: 140, y: 290, text: "株は、凍った食材", size: 90, scrim: true, cue: "b12", word: "凍った" },
+        { kind: "text", x: 146, y: 440, text: "売って解かすまで、配るお金にはならない", size: 46, color: FAINT, scrim: true, cue: "b12", word: "解かす" },
+        { kind: "text", x: 140, y: 640, text: "凍ったままの25兆円を、", size: 56, scrim: true, cue: "b13" },
+        { kind: "text", x: 140, y: 730, text: "誰が動かすのか。", size: 80, type: true, scrim: true, cue: "b13", word: "誰が" },
+      ],
+    },
+  },
+
+  // ================================================================ c 3人
+  // c1 the three children, one by one
+  {
+    lines: ["c01", "c02", "c03", "c04", "c05", "c06", "c07"],
+    scene: {
+      chapter: "c",
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 90, text: "動かすのは、3人の子どもたち", size: 56, cue: "c01" },
+        { kind: "text", x: 150, y: 170, text: "役目は、受け取ることではなく、配ること", size: 44, color: "green", cue: "c03", word: "配る" },
+        { kind: "card", photo: "bf3_susie_2015.jpg", x: 130, y: 270, w: 500, h: 470, rotate: -2, caption: "長女　スージーさん（73歳）", focus: "50% 30%", cue: "c04", word: "スージー" },
+        small(150, 790, "オマハで財団を率いる\n写真は2015年、海軍の艦の命名式", { cue: "c04", word: "オマハ", light: true }),
+        { kind: "card", photo: "bf3_howard_2016_stage.jpg", x: 700, y: 290, w: 560, h: 450, rotate: 1.5, caption: "長男　ハワードさん（71歳）", focus: "45% 35%", cue: "c05", word: "ハワード" },
+        small(720, 790, "ことし9月から、バークシャーの会長\n写真は2016年", { cue: "c05", word: "会長", light: true }),
+        { kind: "card", photo: "bf3_peter_2009.jpg", x: 1330, y: 250, w: 440, h: 520, rotate: -1.5, caption: "次男　ピーターさん（68歳）", focus: "50% 30%", cue: "c06", word: "ピーター" },
+        small(1350, 830, "ニューヨーク州に住む作曲家\n写真は2009年", { cue: "c06", word: "作曲家", light: true }),
+        { kind: "text", x: 150, y: 930, text: "3人は、遺言を実行する役で、遺産を受け取る信託の管理役", size: 38, color: BRASS_PAPER, cue: "c07", word: "遺言" },
+      ],
+    },
+  },
+
+  // c3 not the children at first: the Gates Foundation while he lived, not after
+  {
+    lines: ["c08", "c09", "c10", "c11", "c12", "c12b"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 100, text: "最初から、子どもに任せるつもりではなかった", size: 50, cue: "c08" },
+        { kind: "box", x: 170, y: 240, w: 460, h: 130, text: "生きているあいだ", size: 44, outline: true, color: BRASS_PAPER, cue: "c09" },
+        { kind: "arrow", from: [650, 305], to: [930, 305], color: "green", cue: "c09", delay: 6 },
+        { kind: "box", x: 950, y: 240, w: 560, h: 130, text: "ゲイツ財団", size: 48, color: "green", cue: "c09", word: "ゲイツ財団" },
+        { kind: "text", x: 950, y: 395, text: "2006年　生きているうちに毎年、株を贈る約束", size: 34, color: "soft", cue: "c10" },
+        { kind: "box", x: 170, y: 500, w: 460, h: 130, text: "亡くなったあと", size: 44, outline: true, color: BRASS_PAPER, cue: "c11", word: "亡くなった" },
+        { kind: "arrow", from: [650, 565], to: [930, 565], color: "grey", dashed: true, cue: "c11", word: "亡くなった", delay: 6 },
+        { kind: "box", x: 950, y: 500, w: 560, h: 130, text: "ゲイツ財団", size: 48, outline: true, color: "grey", cue: "c11", word: "亡くなった", delay: 10 },
+        { kind: "rule", from: [930, 570], to: [1530, 560], color: "shu", width: 8, draw: 14, cue: "c11", word: "行きません" },
+        kicker(170, 700, "2024年の本人の説明", { cue: "c12", light: true }),
+        { kind: "text", x: 170, y: 750, text: "2006年には「死後も続ける」と書いていた　→　途中で考えを変えた", size: 40, cue: "c12b", word: "考えを" },
+        small(172, 880, "出典：バフェットの手紙（2006年6月26日）、バークシャー・ハサウェイの発表（2024年6月28日）", { cue: "c12", light: true }),
+      ],
+    },
+  },
+
+  // c4 the clue: the 2023 letter (quote card: no photo of him)
+  {
+    lines: ["c13", "c14", "c15", "c16"],
+    scene: {
+      bg: "dark",
+      items: [
+        { kind: "text", x: 150, y: 120, text: "ここ、面白いところ", size: 52, color: "brass", cue: "c13" },
+        {
+          kind: "clip",
+          x: 140,
+          y: 260,
+          w: 1500,
+          kicker: "バフェットの手紙　2023年11月21日",
+          text: LETTER_2023,
+          size: 46,
+          color: "brass",
+          mark: "but they are now",
+          markDelay: 60,
+          cue: "c14",
+          word: "手紙",
+        },
+        ...translation(152, 600, "（子どもたちは）2006年の時点では、この重い責任への準備が十分ではなかった。\nでも、今はできている。", "c15", { size: 40 }),
+        reader({ cue: "c15" }),
+      ],
+    },
+  },
+
+  // c5 one rule: all three must agree — a lock that needs three keys
+  {
+    lines: ["c17", "c18", "c19"],
+    scene: {
+      bg: "photo",
+      photo: P.keys,
+      motion: "in",
+      dim: 0.4,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.82, size: 0.75 },
+        kicker(146, 230, "3人の決まり", { cue: "c17" }),
+        { kind: "text", x: 140, y: 290, text: "信託は、全員一致でないと決められない", size: 56, scrim: true, cue: "c18", word: "全員一致" },
+        { kind: "text", x: 140, y: 460, text: "鍵が3本そろわないと", size: 70, scrim: true, cue: "c19", word: "鍵" },
+        { kind: "text", x: 140, y: 560, text: "開かない冷凍庫", size: 90, color: "#9CC9E8", scrim: true, cue: "c19", word: "冷凍庫" },
+        small(146, 720, "出典：バフェットの手紙（2024年11月25日）", { cue: "c18" }),
+      ],
+    },
+  },
+
+  // c6 the trouble with "all must agree" — and why he saw a strength (quote card: no photo of him)
+  {
+    lines: ["c20", "c21", "c22", "c23", "c24", "c25"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 100, text: "全員一致だと、何が困るのか", size: 54, cue: "c20" },
+        { kind: "text", x: 150, y: 190, text: "1人でも反対すると、何も決まらない", size: 46, color: "shu", cue: "c21", word: "反対" },
+        { kind: "text", x: 150, y: 310, text: "でも本人は、強みと見ていた　頼みに来た人を、その場で断れる", size: 40, color: "green", cue: "c22", word: "強み" },
+        {
+          kind: "clip",
+          x: 140,
+          y: 420,
+          w: 1600,
+          kicker: "バフェットの手紙　2024年11月25日",
+          text: "\"It's not something that would ever receive my brother's consent.\"",
+          size: 40,
+          color: "brass",
+          cue: "c24",
+        },
+        ...translation(152, 620, "「それは、きょうだいが決して賛成しない話です」", "c24", { word: "きょうだい", size: 38, light: true }),
+        { kind: "rule", from: [150, 780], to: [1750, 780], color: BRASS_PAPER, width: 2, cue: "c25" },
+        kicker(150, 810, "僕の見方", { cue: "c25", light: true }),
+        { kind: "text", x: 150, y: 860, text: "うまくいくかは、人柄より仕組みで決まる", size: 50, cue: "c25", word: "仕組み" },
+        reader({ cue: "c24", light: true }),
+      ],
+    },
+  },
+
+  // c7 how the children feel (quote cards: no photos of them), and Peter's piece after the death
+  {
+    lines: ["c26", "c27", "c28", "c28b"],
+    scene: {
+      bg: "dark",
+      items: [
+        kicker(146, 110, "CNBC のインタビュー　2026年1月放送", { cue: "c26", word: "インタビュー", until: "c28b" }),
+        {
+          kind: "clip",
+          x: 120,
+          y: 180,
+          w: 1100,
+          kicker: "ピーターさん",
+          text: "\"I did not want it.\"",
+          size: 46,
+          color: "brass",
+          cue: "c27",
+          until: "c28b",
+        },
+        ...translation(132, 370, "私は望んでいなかった", "c27", { size: 38, until: "c28b" }),
+        {
+          kind: "clip",
+          x: 120,
+          y: 520,
+          w: 1640,
+          kicker: "ハワードさん",
+          text: "\"It's something nobody has done, certainly not as a family.\"",
+          size: 46,
+          color: "brass",
+          cue: "c28",
+          until: "c28b",
+        },
+        ...translation(132, 730, "誰もやったことがない。家族としてはなおさらだ", "c28", { size: 38, until: "c28b" }),
+        reader({ cue: "c27", until: "c28b" } as When & { until?: string }),
+        kicker(146, 300, "ピーターさんの新聞への寄稿（2026年12月3日）", { cue: "c28b" }),
+        { kind: "text", x: 140, y: 380, text: "父の遺産のほぼ全部が、", size: 70, cue: "c28b", word: "遺産" },
+        { kind: "text", x: 140, y: 490, text: "社会に返る", size: 110, color: GIVE_DARK, cue: "c28b", word: "社会" },
+        small(146, 680, "CNBC（12月5日）が伝えた寄稿の内容。番組の要約", { cue: "c28b" }),
+      ],
+    },
+  },
+
+  // ================================================================ d 4つの財団
+  // d1 four kitchens, each cooking something different
+  {
+    lines: ["d01", "d02", "d03"],
+    scene: {
+      chapter: "d",
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 110, text: "3人は、この株をどこへ運ぶのか", size: 54, cue: "d01" },
+        ...FOUNDATIONS.flatMap((f, i): Item[] => [
+          { kind: "box", x: 150 + i * 420, y: 330, w: 380, h: 260, text: f.name, size: 30, color: "green", cue: "d02", word: "4つ", delay: 10 + i * 8 },
+          { kind: "text", x: 150 + i * 420 + 190, y: 630, text: f.who, size: 34, align: "center", color: "soft", cue: "d02", delay: 20 + i * 8 },
+        ]),
+        { kind: "text", x: 150, y: 820, text: "それぞれ、力を入れる分野が違う", size: 50, color: BRASS_PAPER, cue: "d03", word: "分野" },
+      ],
+    },
+  },
+
+  // d2 the deadline to hand over; the split and the will still unclear
+  {
+    lines: ["d04", "d05", "d06", "d06b", "d07"],
+    scene: {
+      bg: "photo",
+      photo: P.courthouse,
+      motion: "up",
+      dim: 0.35,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.88, size: 0.78 },
+        kicker(146, 150, "財団へ渡す期限", { cue: "d04" }),
+        { kind: "text", x: 140, y: 200, text: "2034年の年末", size: 110, color: "#F0A08E", scrim: true, cue: "d04", word: "2034年" },
+        { kind: "text", x: 146, y: 400, text: "4つにどう分けるかは、まだはっきりしない", size: 46, scrim: true, cue: "d05", word: "はっきり" },
+        { kind: "text", x: 146, y: 500, text: "遺言：12月6日の時点で、公開の報道なし", size: 46, scrim: true, cue: "d06", word: "遺言" },
+        { kind: "text", x: 146, y: 590, text: "バークシャーからも、手続きの発表はまだ", size: 46, scrim: true, cue: "d06b", word: "発表" },
+        { kind: "text", x: 146, y: 720, text: "→ 今日は深追いしない", size: 46, color: FAINT, scrim: true, cue: "d07" },
+        taken("オマハのダグラス郡裁判所（2018年）", { cue: "d04" }),
+        { kind: "source", text: "バフェットの発表（2026年7月14日）、SEC EDGAR（12月6日に確認）", cue: "d04" },
+      ],
+    },
+  },
+
+  // d3 the first: named after his first wife, chaired by Susie, the biggest
+  {
+    lines: ["d08", "d09", "d10"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(170, 160, "1つ目", { cue: "d08", light: true }),
+        { kind: "text", x: 164, y: 210, text: "スーザン・トンプソン・バフェット財団", size: 70, color: "green", cue: "d08" },
+        { kind: "text", x: 170, y: 360, text: "2004年に亡くなった、最初の妻の名前", size: 46, cue: "d09" },
+        { kind: "text", x: 170, y: 450, text: "率いるのは、長女のスージーさん", size: 46, cue: "d10", word: "スージー" },
+        kicker(170, 580, "2025年に使った額", { cue: "d10", word: "いちばん", light: true }),
+        { kind: "text", x: 164, y: 630, text: "約2,500億円", size: 150, color: "green", cue: "d10", word: "いちばん" },
+        { kind: "text", x: 1250, y: 700, text: "4つの中でいちばん大きい", size: 40, color: "soft", cue: "d10", word: "大きな" },
+        small(172, 880, "出典：財団の税務申告（2025年度）から番組が計算", { cue: "d10", light: true }),
+      ],
+    },
+  },
+
+  // d4 scholarships: students
+  {
+    lines: ["d11", "d12"],
+    scene: {
+      bg: "photo",
+      photo: P.graduation,
+      motion: "right",
+      dim: 0.25,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.85, size: 0.62 },
+        kicker(146, 560, "柱の1つ　ネブラスカの大学生への奨学金", { cue: "d11" }),
+        { kind: "count", x: 140, y: 610, to: 3000, size: 150, suffix: "人超", cue: "d12", word: "3,000人", dur: 30 },
+        { kind: "text", x: 146, y: 810, text: "この奨学金で、州内の公立大学に通っている", size: 46, scrim: true, cue: "d12", word: "州内" },
+        { kind: "source", text: "バフェット奨学金のサイト", cue: "d12" },
+      ],
+    },
+  },
+
+  // d5 the other pillar: pregnancy, childbirth, family planning (map, then a clinic)
+  {
+    lines: ["d13", "d14", "d15"],
+    scene: {
+      bg: "map",
+      map: { center: [-40, 22], scale: 330, proj: "natural" },
+      items: [
+        { kind: "text", x: 120, y: 64, text: "もう1つの柱　妊娠・出産・家族計画の医療", size: 50, fixed: true, cue: "d13" },
+        { kind: "region", ids: [566], color: "green", cue: "d14", word: "ナイジェリア" },
+        { kind: "pin", at: ABUJA, label: "ナイジェリアの保健省", sub: "約130億円（2025年）", side: "right", cue: "d14", word: "ナイジェリア" },
+        { kind: "card", photo: P.nigeria, x: 130, y: 560, w: 500, h: 330, rotate: -2, caption: "ナイジェリアの助産師学校", fixed: true, cue: "d14", delay: 30 },
+        small(150, 950, "写真は助成先とは限らない", { cue: "d14", delay: 30, light: true, size: 20 }),
+        { kind: "region", ids: [840], color: "green", opacity: 0.5, cue: "d15" },
+        { kind: "pin", at: NEW_YORK, label: "アメリカの家族計画連盟", sub: "本部ニューヨーク　合わせて約120億円", side: "left", cue: "d15", word: "家族計画連盟" },
+        { kind: "source", text: "財団の税務申告（2025年度）から番組が計算。地図：Natural Earth", cue: "d13" },
+      ],
+    },
+  },
+
+  // d6 the second: Sherwood — young children's education in Omaha
+  {
+    lines: ["d16", "d17", "d18"],
+    scene: {
+      bg: "photo",
+      photo: "bf3_omaha_preschool.jpg",
+      motion: "in",
+      dim: 0.3,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.88, size: 0.75 },
+        kicker(146, 180, "2つ目", { cue: "d16" }),
+        { kind: "text", x: 140, y: 230, text: "シャーウッド財団", size: 84, color: GIVE_DARK, scrim: true, cue: "d16", word: "シャーウッド" },
+        { kind: "text", x: 146, y: 370, text: "こちらもスージーさんが率いる", size: 44, scrim: true, cue: "d16", word: "率いて" },
+        { kind: "text", x: 146, y: 470, text: "地元ネブラスカの、幼い子どもの教育", size: 50, scrim: true, cue: "d17", word: "幼い" },
+        kicker(146, 610, "オマハの幼児教育の基金へ（2025年）", { cue: "d18" }),
+        { kind: "text", x: 140, y: 660, text: "約48億円", size: 130, color: GIVE_DARK, scrim: true, cue: "d18", word: "約48億円" },
+        taken("オマハの保育施設（助成先ではない）", { cue: "d16" }),
+        { kind: "source", text: "財団の税務申告（2025年度）", cue: "d18" },
+      ],
+    },
+  },
+
+  // d7 the third: Howard — food and conflict; Rwanda's fields
+  {
+    lines: ["d19", "d20", "d21"],
+    scene: {
+      bg: "photo",
+      photo: P.rwanda,
+      motion: "left",
+      dim: 0.3,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.75 },
+        kicker(146, 170, "3つ目　ハワード・G・バフェット財団", { cue: "d19" }),
+        { kind: "text", x: 140, y: 220, text: "テーマは、食べ物と、紛争", size: 70, scrim: true, cue: "d19", word: "食べ物" },
+        { kind: "text", x: 146, y: 400, text: "アフリカのルワンダ　太陽光を使う灌漑を、政府と", size: 44, scrim: true, cue: "d20", word: "ルワンダ" },
+        { kind: "count", x: 140, y: 500, to: 2000, size: 140, suffix: "超", cue: "d21", word: "2,000", dur: 26 },
+        { kind: "text", x: 146, y: 690, text: "小さな農家の畑に、水が届いた", size: 50, color: GIVE_DARK, scrim: true, cue: "d21", word: "水" },
+        taken("ルワンダの谷の水田（写真は事業の現場ではない）", { cue: "d20" }),
+        { kind: "source", text: "ルワンダ農業省（2020年3月）", cue: "d20" },
+      ],
+    },
+  },
+
+  // d8 Ukraine: the biggest — Howard with President Zelensky, then the harvest
+  {
+    lines: ["d22", "d23"],
+    scene: {
+      bg: "photo",
+      photo: "bf3_howard_zelensky.jpg",
+      motion: "in",
+      focus: "45% 40%",
+      dim: 0.2,
+      items: [
+        { kind: "scrim", side: "bottom", strength: 0.85, size: 0.55 },
+        { kind: "text", x: 140, y: 640, text: "いちばん大きいのは、ウクライナ", size: 64, scrim: true, cue: "d22" },
+        kicker(146, 740, "フォーブス・ウクライナの推定（2026年9月まで）", { cue: "d23" }),
+        { kind: "text", x: 140, y: 790, text: "2,000億円超", size: 120, color: GIVE_DARK, scrim: true, cue: "d23", word: "2,000億円" },
+        { kind: "card", photo: P.harvest, x: 1200, y: 170, w: 580, h: 400, rotate: 2, caption: "キーウの農業会議で（2024年）", focus: "30% 40%", cue: "d23", delay: 20 },
+        taken("キーウで、ゼレンスキー大統領と（2023年）", { cue: "d22" }),
+      ],
+    },
+  },
+
+  // d9 the fourth: NoVo — Kingston's farms and a mill
+  {
+    lines: ["d24", "d25", "d26"],
+    scene: {
+      bg: "photo",
+      photo: "bf3_kingston_rondout.jpg",
+      motion: "left",
+      dim: 0.2,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.68 },
+        kicker(146, 150, "4つ目", { cue: "d24" }),
+        { kind: "text", x: 140, y: 200, text: "ノボ財団", size: 84, color: GIVE_DARK, scrim: true, cue: "d24", word: "ノボ" },
+        { kind: "text", x: 146, y: 330, text: "ピーターさんと、妻のジェニファーさん", size: 44, scrim: true, cue: "d24", word: "ジェニファー" },
+        { kind: "lower", label: "いま力を入れているのは", text: "ニューヨーク州キングストンの周り", rule: 620, x: 140, y: 430, cue: "d25", word: "キングストン" },
+        { kind: "text", x: 140, y: 640, text: "農家を育てる農場", size: 52, scrim: true, cue: "d26", word: "農場" },
+        { kind: "text", x: 140, y: 730, text: "地元の小麦をひく製粉所", size: 52, scrim: true, cue: "d26", word: "製粉所" },
+        { kind: "card", photo: P.mill, x: 1300, y: 240, w: 460, h: 560, rotate: 2, caption: "ハドソン渓谷の製粉所（別の施設）", cue: "d26", word: "製粉所" },
+        taken("キングストンのロンダウト地区（2021年）", { cue: "d25" }),
+      ],
+    },
+  },
+
+  // d10 the four, side by side: a year of spending, more than 400 billion yen
+  {
+    lines: ["d27", "d28"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(170, 120, "それぞれ最新の1年に使った額", { cue: "d27", light: true }),
+        ...FOUNDATIONS.flatMap((f, i): Item[] => {
+          const at: When = { cue: "d27", delay: i * 6 };
+          return [
+            { kind: "text", x: 170, y: 214 + i * 140, text: f.name.replace("\n", ""), size: 34, font: "sans", weight: 700, color: "ink", ...at },
+            { kind: "bar", x: 170, y: 262 + i * 140, w: 56, h: Math.max(60, (f.spend / 2500) * 1200), dir: "right", color: "green", value: f.label, ...at },
+          ];
+        }),
+        { kind: "rule", from: [170, 800], to: [1750, 800], color: BRASS_PAPER, width: 2, cue: "d27", word: "4,000億円" },
+        { kind: "text", x: 170, y: 830, text: "合わせて", size: 50, cue: "d27", word: "4,000億円" },
+        { kind: "text", x: 400, y: 800, text: "4,000億円超", size: 110, color: "green", cue: "d27", word: "4,000億円" },
+        { kind: "text", x: 1180, y: 830, text: "でも、25兆円と比べると？", size: 50, color: "navy", cue: "d28" },
+        small(1180, 920, "3財団は2025年度、ノボ財団は2024年度。各財団の税務申告から番組が計算", { cue: "d27", light: true, size: 20 }),
+      ],
+    },
+  },
+
+  // ================================================================ e 速さ
+  // e1 the quiz
+  {
+    lines: ["e01", "e02"],
+    scene: {
+      chapter: "e",
+      bg: "dark",
+      items: [
+        kicker(146, 230, "ちょっと考えてみてください", { cue: "e01" }),
+        { kind: "text", x: 140, y: 320, text: "25兆円を、10年で使い切るなら", size: 76, cue: "e02" },
+        { kind: "text", x: 140, y: 470, text: "1日あたり、いくら？", size: 120, color: "brass", type: true, cue: "e02", word: "1日あたり" },
+      ],
+    },
+  },
+
+  // e2 the answer: every day 69 billion yen, against 12 billion now
+  {
+    lines: ["e03", "e04", "e05"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(170, 120, "番組の計算", { cue: "e03", light: true }),
+        { kind: "text", x: 164, y: 170, text: "約69億円", size: 170, color: "navy", cue: "e03", word: "約69億円" },
+        { kind: "text", x: 900, y: 290, text: "毎日", size: 80, color: "shu", cue: "e03", word: "毎日" },
+        { kind: "bar", x: 520, y: 500, w: 80, h: 1000, dir: "right", color: "navy", label: "10年で使い切る", value: "1日 約69億円", cue: "e03", word: "毎日" },
+        { kind: "bar", x: 520, y: 640, w: 80, h: 174, dir: "right", color: "green", label: "いまの4つの財団", value: "1日 約12億円", cue: "e04", word: "約12億円" },
+        { kind: "text", x: 170, y: 780, text: "いまの約6倍のペースが要る", size: 64, color: "shu", cue: "e05", word: "6倍" },
+        small(172, 900, "25兆円÷10年÷365日。いまの額は、4財団の最新の1年分÷365日", { cue: "e03", light: true }),
+      ],
+    },
+  },
+
+  // e3 the size: about 60 years' worth, in 8 years
+  {
+    lines: ["e06", "e07"],
+    scene: {
+      bg: "paper",
+      items: [
+        {
+          kind: "grid",
+          x: 160,
+          y: 200,
+          cols: 15,
+          rows: 4,
+          cell: 64,
+          gap: 12,
+          color: "navy",
+          cue: "e06",
+          slots: false,
+          steps: [{ list: [0], color: "green", cue: "e06", delay: 20 }],
+        },
+        { kind: "text", x: 1330, y: 200, text: "1マス＝いまの1年分", size: 32, font: "sans", color: "soft", cue: "e06" },
+        { kind: "text", x: 160, y: 560, text: "約60年分", size: 140, color: "navy", cue: "e06", word: "60年分" },
+        { kind: "text", x: 900, y: 620, text: "それを、8年ほどで受け取る", size: 60, color: "shu", cue: "e07", word: "8年" },
+        small(162, 880, "運用益は入れていない、量の比べ。番組の計算", { cue: "e06", light: true }),
+      ],
+    },
+  },
+
+  // e4 2034 is the deadline to hand over; what he wrote in 2010
+  {
+    lines: ["e08", "e09", "e10", "e11"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 100, text: "いつまでに、使い切らないといけないのか", size: 52, cue: "e08" },
+        {
+          kind: "timeline",
+          x: 220,
+          y: 380,
+          w: 1460,
+          from: 2026,
+          to: 2046,
+          ticks: [2026, 2034, 2046],
+          minor: 1,
+          color: "soft",
+          events: [{ at: 2034.99, label: "財団へ「渡す」期限", sub: "2034年の年末", color: "shu", cue: "e09", word: "渡す" }],
+          spans: [
+            { from: 2026.9, to: 2034.99, color: "green", label: "財団へ渡す", cue: "e09", word: "渡す" },
+            { from: 2034.99, to: 2046, color: "grey", hatch: true, label: "使い切る期限は？", cue: "e10" },
+          ],
+          cue: "e08",
+        },
+        {
+          kind: "clip",
+          x: 150,
+          y: 600,
+          w: 1500,
+          kicker: "ギビング・プレッジへのバフェットの手紙　2010年",
+          text: "… will be expended for philanthropic purposes by 10 years after my estate is settled.",
+          size: 36,
+          color: "brass",
+          mark: "by 10 years",
+          markDelay: 40,
+          cue: "e11",
+        },
+        ...translation(162, 800, "遺産の整理から10年以内に、慈善に使われる", "e11", { word: "10年以内", size: 36, light: true }),
+      ],
+    },
+  },
+
+  // e5 Howard says "10 years" too (quote card: no photo of him)
+  {
+    lines: ["e12", "e13", "e14", "e15"],
+    scene: {
+      bg: "dark",
+      items: [
+        {
+          kind: "clip",
+          x: 120,
+          y: 160,
+          w: 1500,
+          kicker: "ハワードさん　CNBC のインタビュー（2026年1月放送）",
+          text: "\"The biggest challenge will be balancing the fact that he wants to see this money spent in 10 years, more or less.\"",
+          size: 42,
+          color: "brass",
+          mark: "spent in 10 years, more or less",
+          markDelay: 60,
+          cue: "e12",
+        },
+        ...translation(132, 520, "いちばん難しいのは、父の望みとの兼ね合いだ。\nこのお金を、10年くらいで使ってほしい、という望みだ", "e13", { size: 40 }),
+        { kind: "box", x: 130, y: 740, w: 360, h: 110, text: "父　2010年", size: 40, outline: true, color: "brass", cue: "e15" },
+        { kind: "box", x: 540, y: 740, w: 360, h: 110, text: "息子　2026年", size: 40, outline: true, color: "brass", cue: "e15", delay: 8 },
+        { kind: "text", x: 960, y: 750, text: "＝「10年」", size: 70, color: GIVE_DARK, cue: "e15", word: "10年" },
+        small(134, 900, "Al Jazeera（2026年12月2日）の引用から", { cue: "e12" }),
+        reader({ cue: "e12" }),
+      ],
+    },
+  },
+
+  // e6 the law: 5% a year, or a 30% tax — a kitchen that must cook a minimum
+  {
+    lines: ["e16", "e17", "e18", "e19"],
+    scene: {
+      bg: "split",
+      side: "right",
+      width: 760,
+      ground: "paper",
+      photo: P.form990,
+      motion: "up",
+      items: [
+        kicker(150, 140, "法律の決まり　アメリカの民間の財団", { cue: "e16", light: true }),
+        { kind: "text", x: 144, y: 200, text: "毎年、運用している資産の", size: 50, cue: "e17", word: "運用" },
+        { kind: "text", x: 144, y: 270, text: "5%以上を使う", size: 110, color: "green", cue: "e17", word: "5%" },
+        { kind: "text", x: 150, y: 440, text: "守らないと、配らなかった分に30%の税金", size: 42, color: "shu", cue: "e18", word: "30%" },
+        { kind: "card", photo: P.kitchen, x: 150, y: 560, w: 460, h: 300, rotate: -1.5, caption: "最低限は料理しないと、罰金", cue: "e19", word: "台所" },
+        small(152, 920, "出典：アメリカ国税庁の説明書（990-PF）。右は財団が毎年出す申告書の様式", { cue: "e17", light: true, size: 20 }),
+      ],
+    },
+  },
+
+  // e7 a worry, and the fair brake; then: first, thaw the shares
+  {
+    lines: ["e20", "e21", "e21b", "e22", "e23"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 100, text: "それでも、心配する声はある", size: 54, cue: "e20" },
+        { kind: "text", x: 150, y: 190, text: "レイ・マドフさん", size: 50, cue: "e21", word: "レイ" },
+        small(152, 260, "ボストン・カレッジ「慈善と公共の利益フォーラム」共同創設者・ディレクター", { cue: "e21", word: "レイ", light: true }),
+        {
+          kind: "clip",
+          x: 140,
+          y: 330,
+          w: 1500,
+          kicker: "Chronicle of Philanthropy　2026年7月15日",
+          text: "I'm concerned about how much of this money will actually get spent",
+          size: 40,
+          color: "brass",
+          cue: "e21b",
+        },
+        ...translation(152, 500, "このお金のうち、実際にどれだけが使われるのか、心配している", "e21b", { word: "心配", size: 36, light: true }),
+        { kind: "bar", x: 470, y: 650, w: 64, h: 220, dir: "right", color: "grey", label: "最低ライン", cue: "e22" },
+        { kind: "bar", x: 470, y: 740, w: 64, h: 1120, dir: "right", color: "green", label: "4つの財団", value: "5倍以上", cue: "e22", word: "5倍以上" },
+        { kind: "text", x: 150, y: 860, text: "でも、使うには、まず凍った株を解かさないと", size: 46, color: "navy", cue: "e23", word: "凍った" },
+        reader({ cue: "e21b", light: true }),
+      ],
+    },
+  },
+
+  // ================================================================ f 売られる株
+  // f1 the foundations sell, then give the cash
+  {
+    lines: ["f01", "f02"],
+    scene: {
+      chapter: "f",
+      bg: "photo",
+      photo: "bf_nyse_facade.jpg",
+      motion: "up",
+      dim: 0.4,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.85 },
+        { kind: "box", x: 140, y: 260, w: 260, h: 120, text: "株", size: 48, color: "navy", cue: "f01" },
+        { kind: "arrow", from: [410, 320], to: [560, 320], color: "cream", label: "売る", cue: "f01", word: "売って" },
+        { kind: "box", x: 570, y: 260, w: 260, h: 120, text: "お金", size: 48, color: "green", cue: "f01", word: "お金" },
+        { kind: "arrow", from: [840, 320], to: [990, 320], color: "cream", label: "配る", cue: "f01", word: "配ります" },
+        { kind: "text", x: 140, y: 500, text: "最近は、数日から数週間で売った例がある", size: 50, scrim: true, cue: "f02", word: "数日" },
+        taken("ニューヨーク証券取引所", { cue: "f01" }),
+      ],
+    },
+  },
+
+  // f2 the callback: 19 years, and 2 days
+  {
+    lines: ["f03", "f04", "f05", "f06"],
+    scene: {
+      bg: "dark",
+      items: [
+        kicker(146, 150, "最初に言ったこと", { cue: "f03" }),
+        { kind: "text", x: 140, y: 200, text: "19年間", size: 150, color: "#9DB6E0", cue: "f03", word: "19年間" },
+        { kind: "text", x: 146, y: 380, text: "1株も売り買いしていない", size: 46, color: FAINT, cue: "f03", word: "1株" },
+        kicker(1000, 150, "ハワード・G・バフェット財団", { cue: "f04" }),
+        { kind: "text", x: 994, y: 200, text: "2日", size: 150, color: GIVE_DARK, cue: "f04", word: "2日後" },
+        { kind: "text", x: 1000, y: 380, text: "受け取って2日後に売った", size: 46, color: FAINT, cue: "f04", word: "売って" },
+        { kind: "text", x: 1000, y: 450, text: "去年11月10日に受け取った40万株", size: 40, color: FAINT, cue: "f05", word: "40万株" },
+        { kind: "rule", from: [146, 600], to: [1750, 600], color: "brass", width: 2, cue: "f06" },
+        { kind: "text", x: 140, y: 640, text: "財団が売ったところで、", size: 60, cue: "f06", word: "財団" },
+        { kind: "text", x: 140, y: 740, text: "株は、やっとお金に変わる", size: 84, color: "brass", cue: "f06", word: "お金" },
+        small(146, 900, "出典：バフェットの発表（2025年6月27日）、財団の税務申告（2025年度）の売却明細", { cue: "f04" }),
+      ],
+    },
+  },
+
+  // f3 voting power: about 3 in 10 votes, and the block shrinks
+  {
+    lines: ["f07", "f08", "f09", "f10"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 100, text: "株を売ると、もう1つ変わること", size: 52, cue: "f07" },
+        kicker(170, 230, "バークシャーの議決権", { cue: "f08", word: "議決権", light: true }),
+        {
+          kind: "grid",
+          x: 170,
+          y: 290,
+          cols: 10,
+          rows: 1,
+          cell: 110,
+          gap: 12,
+          color: "grey",
+          cue: "f08",
+          steps: [
+            { from: 0, n: 3, color: "navy", cue: "f08", word: "約3割", stagger: 4 },
+            { list: [2], out: [0, 60], cue: "f09", word: "売る", delay: 10 },
+            { list: [1], out: [0, 60], cue: "f09", word: "小さく", delay: 6 },
+          ],
+        },
+        { kind: "text", x: 170, y: 440, text: "バフェットさんの株　約3割", size: 56, color: "navy", cue: "f08", word: "約3割" },
+        { kind: "text", x: 170, y: 540, text: "財団が売るたびに、この塊は小さくなる", size: 44, cue: "f09" },
+        {
+          kind: "clip",
+          x: 150,
+          y: 660,
+          w: 1640,
+          kicker: "ハワードさん　CNBC のインタビュー（2026年1月放送）",
+          text: "\"And then balancing that with how you lose control over Berkshire voting shares.\"",
+          size: 34,
+          color: "brass",
+          cue: "f10",
+        },
+        ...translation(162, 850, "それと、バークシャーの議決権をどう手放していくか、との兼ね合いだ", "f10", { word: "兼ね合い", size: 34, light: true }),
+        small(1100, 470, "出典：バフェットの届け出\n（2026年11月17日、米証券取引委員会）", { cue: "f08", word: "約3割", light: true, size: 20 }),
+        reader({ cue: "f10", light: true }),
+      ],
+    },
+  },
+
+  // f4 a hint left for later
+  {
+    lines: ["f11", "f12", "f13"],
+    scene: {
+      bg: "photo",
+      photo: P.sec,
+      motion: "in",
+      dim: 0.45,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.85, size: 0.8 },
+        { kind: "text", x: 140, y: 220, text: "株を受け取っては売って、配ってきた財団が", size: 52, scrim: true, cue: "f11" },
+        { kind: "text", x: 140, y: 310, text: "ほかにもある", size: 90, scrim: true, cue: "f11", word: "ほかにも" },
+        { kind: "text", x: 146, y: 460, text: "→ それは、最後に", size: 50, color: FAINT, scrim: true, cue: "f12" },
+        { kind: "text", x: 140, y: 680, text: "その前に、家族には何が残るのか", size: 60, scrim: true, cue: "f13", word: "家族" },
+        taken("米証券取引委員会（SEC）の本部　株の届け出はここに出す", { cue: "f11" }),
+      ],
+    },
+  },
+
+  // ================================================================ g 家族
+  // g1 not public yet: the other 0.5%
+  {
+    lines: ["g01", "g02", "g03", "g04"],
+    scene: {
+      chapter: "g",
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 110, text: "家族にも、たくさん残る？", size: 60, cue: "g01" },
+        { kind: "text", x: 150, y: 210, text: "まだ公表されていない", size: 52, color: "shu", cue: "g02", word: "公表" },
+        {
+          kind: "grid",
+          x: 170,
+          y: 340,
+          cols: 20,
+          rows: 10,
+          cell: 30,
+          gap: 6,
+          color: "green",
+          cue: "g03",
+          steps: [{ list: [199], color: "grey", cue: "g03", word: "約0.5%" }],
+        },
+        { kind: "text", x: 940, y: 360, text: "慈善に回らない", size: 44, cue: "g03", word: "回らない" },
+        { kind: "text", x: 934, y: 420, text: "残り約0.5%", size: 100, color: "soft", cue: "g03", word: "約0.5%" },
+        { kind: "text", x: 940, y: 560, text: "行き先は、本人も明かしていない", size: 40, cue: "g03", word: "明かして" },
+        { kind: "text", x: 940, y: 650, text: "ただ、手がかりはある", size: 48, color: BRASS_PAPER, cue: "g04" },
+        small(172, 760, "出典：バフェットの発表（2025年6月27日）、Fortune（2026年12月1日）", { cue: "g03", light: true }),
+      ],
+    },
+  },
+
+  // g2 the 2014 letter: cash for his wife (quote card)
+  {
+    lines: ["g05", "g06"],
+    scene: {
+      bg: "dark",
+      items: [
+        {
+          kind: "clip",
+          x: 120,
+          y: 200,
+          w: 1400,
+          kicker: "株主への手紙　2014年2月",
+          text: "One bequest provides that cash will be delivered to a trustee for my wife's benefit.",
+          size: 44,
+          color: "brass",
+          mark: "cash",
+          markDelay: 40,
+          cue: "g05",
+        },
+        ...translation(132, 470, "遺贈の1つで、妻のために、現金を管理人に渡すと定めている", "g05", { word: "現金", size: 38 }),
+        { kind: "text", x: 140, y: 700, text: "株は全部、慈善へ", size: 54, color: GIVE_DARK, cue: "g06" },
+        { kind: "text", x: 140, y: 790, text: "個人に残すのは、現金だけ", size: 54, cue: "g06", word: "現金だけ" },
+        reader({ cue: "g05" }),
+      ],
+    },
+  },
+
+  // g3 what the children received from their mother, and the rule (quote card)
+  {
+    lines: ["g06b", "g07", "g08", "g09", "g10"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "box", x: 170, y: 110, w: 820, h: 150, text: "1人1,000万ドル", sub: "母親の遺産から", size: 56, outline: true, color: "navy", cue: "g06b", word: "1,000万ドル" },
+        {
+          kind: "clip",
+          x: 140,
+          y: 330,
+          w: 1500,
+          kicker: "バフェットの手紙　2024年11月25日",
+          text: "hugely wealthy parents should leave their children enough so they can do anything but not enough that they can do nothing",
+          size: 40,
+          color: "brass",
+          cue: "g07",
+          word: "手紙",
+        },
+        ...translation(152, 600, "莫大な富を持つ親は、子どもに、\n何でもできるだけのお金は、残すべきだ。", "g08", { size: 42, light: true }),
+        { kind: "text", x: 152, y: 760, text: "でも、何もしなくていいほどは、残すべきではない。", size: 42, cue: "g09" },
+        { kind: "text", x: 1250, y: 900, text: "→ さっきの話に戻ります", size: 38, color: BRASS_PAPER, cue: "g10" },
+        reader({ cue: "g08", light: true }),
+      ],
+    },
+  },
+
+  // ================================================================ h ゲイツ財団と、僕の見方
+  // h1 the Gates Foundation: received, sold, gave — and its statement
+  {
+    lines: ["h01", "h01b", "h02", "h03"],
+    scene: {
+      chapter: "h",
+      bg: "photo",
+      photo: "bf3_gates_fdn_hq.jpg",
+      motion: "in",
+      dim: 0.35,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.9, size: 0.78 },
+        kicker(146, 150, "株を受け取っては売って、配ってきた財団", { cue: "h01" }),
+        { kind: "text", x: 140, y: 200, text: "ゲイツ財団", size: 100, color: GIVE_DARK, scrim: true, cue: "h01", word: "ゲイツ財団" },
+        {
+          kind: "clip",
+          x: 130,
+          y: 360,
+          w: 1100,
+          kicker: "ゲイツ財団の声明　2026年12月1日",
+          text: "has lost a dear friend",
+          size: 40,
+          color: "brass",
+          cue: "h01b",
+          until: "h02",
+        },
+        ...translation(142, 520, "大切な友人を失った", "h01b", { size: 36, until: "h02" }),
+        { kind: "text", x: 146, y: 380, text: "2006年から毎年、バークシャー株を受け取り", size: 46, scrim: true, cue: "h02" },
+        { kind: "text", x: 146, y: 460, text: "売って、配る額を増やしてきた", size: 46, scrim: true, cue: "h02", word: "売って" },
+        { kind: "text", x: 146, y: 600, text: "受け取った額を、次の年の支出に上乗せする約束", size: 44, color: GIVE_DARK, scrim: true, cue: "h03", word: "上乗せ" },
+        small(148, 690, "2009年から。前年に受け取った額＋純資産の5%以上を毎年使う（2006年の手紙）", { cue: "h03" }),
+        taken("シアトルのゲイツ財団本部（2022年）", { cue: "h01" }),
+      ],
+    },
+  },
+
+  // h2 the Gates Foundation closes in 2045; the family's pace would be nearly twice as fast
+  {
+    lines: ["h04", "h05", "h06"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(170, 110, "ゲイツ財団の発表（2025年5月）", { cue: "h04", light: true }),
+        { kind: "text", x: 164, y: 160, text: "2045年に閉じる", size: 100, color: "shu", cue: "h04", word: "2045年" },
+        { kind: "text", x: 170, y: 320, text: "これから20年で、約2,000億ドルを使う見込み", size: 46, cue: "h05", word: "2,000億ドル" },
+        kicker(170, 480, "1年に使う額で比べると（番組の計算）", { cue: "h06", light: true }),
+        { kind: "bar", x: 560, y: 540, w: 70, h: 538, dir: "right", color: "green", label: "ゲイツ財団（2025年）", value: "84.7億ドル", cue: "h06" },
+        { kind: "bar", x: 560, y: 680, w: 70, h: 1000, dir: "right", color: "navy", label: "25兆円を10年で", value: "157.5億ドル", cue: "h06", word: "2倍近い" },
+        { kind: "text", x: 170, y: 800, text: "2倍近い速さ", size: 80, color: "navy", cue: "h06", word: "2倍近い" },
+        small(172, 920, "出典：ゲイツ財団の発表（2025年5月8日）、年次報告（2025年）。1,575億ドル÷10年", { cue: "h04", light: true }),
+      ],
+    },
+  },
+
+  // h3 but the 2006 letter to the children's foundations (quote card)
+  {
+    lines: ["h07", "h07b"],
+    scene: {
+      bg: "dark",
+      items: [
+        {
+          kind: "clip",
+          x: 120,
+          y: 220,
+          w: 1500,
+          kicker: "2006年　子どもの財団あての手紙",
+          text: "HGB does not necessarily need to spend each annual inflow in the year in which it is received. … there is no need for you to build large reserves.",
+          size: 40,
+          color: "brass",
+          cue: "h07",
+          word: "手紙",
+        },
+        ...translation(132, 560, "その年に使い切らなくてもいい。\nただ、大きな蓄えを作る必要もない。", "h07b", { size: 46 }),
+        small(134, 800, "ハワードさんの財団あて。3つの財団あての手紙は同じ内容", { cue: "h07" }),
+        reader({ cue: "h07b" }),
+      ],
+    },
+  },
+
+  // h4 my view: it was all about the mechanism of spending
+  {
+    lines: ["h08", "h09", "h10", "h11"],
+    scene: {
+      bg: "paper",
+      items: [
+        kicker(150, 110, "ここから先は、僕の見方", { cue: "h08", light: true }),
+        { kind: "text", x: 144, y: 160, text: "今日の話は全部、どう使い切るかの仕組み", size: 56, cue: "h09", word: "仕組み" },
+        { kind: "box", x: 150, y: 340, w: 760, h: 150, text: "株のままの財産", sub: "凍った食材", size: 44, color: "navy", cue: "h10" },
+        { kind: "box", x: 990, y: 340, w: 760, h: 150, text: "鍵が3本の、3人", sub: "全員一致", size: 44, outline: true, color: BRASS_PAPER, cue: "h10", word: "鍵" },
+        { kind: "box", x: 150, y: 560, w: 760, h: 150, text: "分野の違う、4つの財団", sub: "4つの台所", size: 44, color: "green", cue: "h11" },
+        { kind: "box", x: 990, y: 560, w: 760, h: 150, text: "早ければ2日で解かされる株", sub: "売って、お金に", size: 40, outline: true, color: "green", cue: "h11", word: "2日" },
+      ],
+    },
+  },
+
+  // h5 kept, then sold: the crowd at the meeting
+  {
+    lines: ["h12", "h13"],
+    scene: {
+      bg: "photo",
+      photo: P.meeting,
+      motion: "in",
+      dim: 0.45,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.85, size: 0.62 },
+        { kind: "text", x: 140, y: 600, text: "売らずに持ち続けたから、25兆円になった", size: 62, scrim: true, cue: "h12", word: "25兆円" },
+        { kind: "text", x: 140, y: 720, text: "そして、売られて、初めて使われる", size: 80, color: GIVE_DARK, scrim: true, cue: "h13", word: "使われる" },
+        taken("バークシャーの株主総会（2025年、オマハ）", { cue: "h12" }),
+      ],
+    },
+  },
+
+  // h6 what to watch: the foundations' annual returns
+  {
+    lines: ["h14", "h15", "h16", "h17"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 110, text: "これから見るところ", size: 60, cue: "h14" },
+        { kind: "text", x: 150, y: 210, text: "財団の毎年の報告", size: 90, color: "green", cue: "h14", word: "報告" },
+        { kind: "text", x: 156, y: 360, text: "使うペースが、本当に上がるか", size: 50, cue: "h15" },
+        { kind: "text", x: 156, y: 450, text: "遺言の公開や、3人の選び方より、ここがいちばん大事（僕の見方）", size: 36, color: "soft", cue: "h16", word: "大事" },
+        { kind: "bar", x: 520, y: 590, w: 70, h: 1100, dir: "right", color: "navy", label: "受け取る速さ", cue: "h17", word: "受け取る" },
+        { kind: "bar", x: 520, y: 720, w: 70, h: 500, dir: "right", color: "green", label: "使う速さ", value: "追いつくか？", cue: "h17", word: "使う速さ" },
+      ],
+    },
+  },
+
+  // ================================================================ i 締め
+  // i1 back to the first question
+  {
+    lines: ["i01", "i02", "i03", "i04", "i05", "i06"],
+    scene: {
+      chapter: "i",
+      bg: "paper",
+      items: [
+        kicker(170, 100, "最初の問い", { cue: "i01", light: true }),
+        { kind: "text", x: 164, y: 150, text: "約25兆円は、どこへ行くのか", size: 64, cue: "i02" },
+        { kind: "rule", from: [170, 270], to: [1750, 270], color: BRASS_PAPER, width: 2, cue: "i03" },
+        { kind: "text", x: 170, y: 310, text: "行き先", size: 36, font: "sans", weight: 700, color: BRASS_PAPER, cue: "i03" },
+        { kind: "text", x: 420, y: 296, text: "4つの家族の財団", size: 56, color: "green", cue: "i03", word: "4つ" },
+        { kind: "text", x: 170, y: 420, text: "配る人", size: 36, font: "sans", weight: 700, color: BRASS_PAPER, cue: "i03", word: "配る" },
+        { kind: "text", x: 420, y: 406, text: "3人の子ども", size: 56, cue: "i03", word: "配る" },
+        { kind: "text", x: 170, y: 530, text: "期限", size: 36, font: "sans", weight: 700, color: BRASS_PAPER, cue: "i04" },
+        { kind: "text", x: 420, y: 516, text: "2034年の年末（財団へ渡す）", size: 56, color: "shu", cue: "i04" },
+        { kind: "text", x: 170, y: 640, text: "使い道", size: 36, font: "sans", weight: 700, color: BRASS_PAPER, cue: "i05" },
+        { kind: "text", x: 420, y: 626, text: "奨学金、妊娠や出産の医療、幼い子どもの教育", size: 44, cue: "i05" },
+        { kind: "text", x: 420, y: 710, text: "食べ物や紛争の支援、地元の農業", size: 44, cue: "i06" },
+      ],
+    },
+  },
+
+  // i2 the Thanksgiving message: kindness compounds (quote card: no photo of him; Munger beside "Charlie")
+  {
+    lines: ["i07", "i08", "i09"],
+    scene: {
+      bg: "photo",
+      photo: "bf_calm_water.jpg",
+      motion: "in",
+      dim: 0.5,
+      items: [
+        { kind: "scrim", side: "left", strength: 0.6, size: 0.9 },
+        { ...KINDNESS, cue: "i07", speed: 1.1 },
+        ...translation(170, 620, "親切は、複利で増える。\nチャーリーと私が買ったどんなものより、高い利回りで。", "i08", { size: 40 }),
+        { kind: "card", photo: P.munger, x: 1450, y: 600, w: 340, h: 400, rotate: 2, caption: "チャーリー・マンガーさん", cue: "i09", word: "チャーリー" },
+        reader({ cue: "i08" }),
+      ],
+    },
+  },
+
+  // i3 the flowers, again; and the meeting next May
+  {
+    lines: ["i10", "i10b"],
+    scene: {
+      bg: "photo",
+      photo: P.oldOmaha,
+      motion: "in",
+      dim: 0.4,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.85, size: 0.6 },
+        { kind: "text", x: 140, y: 620, text: "花の代わりに、寄付を", size: 72, color: GIVE_DARK, scrim: true, cue: "i10", word: "花" },
+        { kind: "text", x: 146, y: 740, text: "このメッセージどおりだったのかもしれない（僕の見方）", size: 40, color: FAINT, scrim: true, cue: "i10", word: "メッセージ" },
+        { kind: "text", x: 146, y: 840, text: "2027年5月1日　株主総会で、会社と家族がしのぶ予定", size: 44, scrim: true, cue: "i10b", word: "5月1日" },
+        taken("オマハの街（1952年）", { cue: "i10" }),
+        { kind: "source", text: "バークシャー・ハサウェイの発表（2026年12月1日）", cue: "i10b" },
+      ],
+    },
+  },
+
+  // i4 the question to you (still)
+  {
+    lines: ["i11"],
+    scene: {
+      bg: "photo",
+      photo: "bf_nebraska_sky.jpg",
+      motion: "still",
+      dim: 0.35,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "bottom", strength: 0.8, size: 0.62 },
+        question(140, 660, "あなたなら、この25兆円、\n何に使ってほしいですか。", "i11", { size: 76 }),
+      ],
+    },
+  },
+
+  // i5 the end card
+  {
+    lines: ["i12"],
+    overlay: { kind: "end" },
+    scene: {
+      bg: "dark",
+      items: [],
+    },
+  },
+];
+
+// At a cut the old picture fades out while the new one fades in (20 frames). So that two
+// text-heavy pictures never sit on top of each other, every item without its own `until`
+// fades as the next shot's first line starts (scrims and veils stay with their photo).
+BUFFETT4_SHOTS.forEach((shot, i) => {
+  const next = BUFFETT4_SHOTS[i + 1];
+  if (!shot.scene || !next) return;
+  for (const it of shot.scene.items) {
+    if (it.until === undefined && it.kind !== "scrim" && it.kind !== "veil") it.until = next.lines[0];
+  }
+});
