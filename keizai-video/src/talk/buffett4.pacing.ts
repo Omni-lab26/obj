@@ -24,6 +24,7 @@ export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }
   c02: { after: question },
   c13: { after: breath },
   c20: { after: question },
+  d01: { after: question },
   c25: { after: breath },
   c28b: { after: chapterEnd },
   // d 4つの財団
