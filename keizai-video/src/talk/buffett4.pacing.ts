@@ -52,9 +52,11 @@ export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }
   g01: { after: question },
   g10: { after: chapterEnd },
   // h ゲイツ財団と、僕の見方
+  h01: { after: question },
   h07b: { after: chapterEnd },
   h08: { after: turn },
   h13: { after: turn },
+  h15: { after: breath },
   h17: { after: chapterEnd },
   // i 締め
   i02: { after: question },
