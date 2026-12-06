@@ -36,6 +36,11 @@ EPISODES = {
         manifest="src/talk/buffett3.voice-manifest.json", voice="public/talk/voice-buffett3",
         video="out/buffett3-v1.mp4", factcheck="FACTCHECK-buffett.md",
     ),
+    "buffett4": dict(
+        lines="src/talk/buffett4.lines.json", shots="src/talk/buffett4.shots.ts", pacing="src/talk/buffett4.pacing.ts",
+        manifest="src/talk/buffett4.voice-manifest.json", voice="public/talk/voice-buffett4",
+        video="out/buffett4-v1.mp4", factcheck="FACTCHECK-buffett.md",
+    ),
 }
 results = []
 
