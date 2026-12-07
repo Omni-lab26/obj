@@ -179,10 +179,10 @@ const KINDNESS: Omit<LetterItem, "cue" | "word" | "delay" | "speed" | "until"> =
 // ---------------------------------------------------------------- the four foundations
 
 const FOUNDATIONS = [
-  { name: "スーザン・トンプソン・\nバフェット財団", who: "スージーさん", spend: 2500, label: "約2,500億円" },
-  { name: "シャーウッド財団", who: "スージーさん", spend: 490, label: "約490億円" },
-  { name: "ハワード・G・\nバフェット財団", who: "ハワードさん", spend: 820, label: "約820億円" },
-  { name: "ノボ財団", who: "ピーターさん・\nジェニファーさん", spend: 400, label: "約400億円" },
+  { name: "スーザン・トンプソン・\nバフェット財団", who: "スージーさん", field: "妊娠・出産の医療、奨学金", spend: 2500, label: "約2,500億円" },
+  { name: "シャーウッド財団", who: "スージーさん", field: "幼い子どもの教育", spend: 490, label: "約490億円" },
+  { name: "ハワード・G・\nバフェット財団", who: "ハワードさん", field: "食べ物と紛争", spend: 820, label: "約820億円" },
+  { name: "ノボ財団", who: "ピーターさん・\nジェニファーさん", field: "地元の農業と食", spend: 400, label: "約400億円" },
 ];
 
 // ---------------------------------------------------------------- places
@@ -314,13 +314,19 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // a5 the answer: the family's four foundations
   {
-    lines: ["a10"],
+    lines: ["a10", "a10b", "a10c", "a10d"],
     scene: {
       bg: "paper",
       items: [
-        kicker(150, 170, "答え", { cue: "a10", light: true }),
-        { kind: "text", x: 144, y: 220, text: "家族の4つの財団", size: 96, color: "green", cue: "a10", word: "4つ" },
-        ...FOUNDATIONS.map((f, i): Item => ({ kind: "box", x: 150 + i * 420, y: 480, w: 380, h: 240, text: f.name, size: 30, outline: true, color: "green", cue: "a10", delay: 16 + i * 6 })),
+        kicker(150, 140, "答え", { cue: "a10", light: true }),
+        { kind: "text", x: 144, y: 190, text: "家族の4つの財団", size: 96, color: "green", cue: "a10", word: "4つ" },
+        { kind: "text", x: 150, y: 350, text: "財団：まとまったお金を持ち、学校や医療、困っている人の支援などに配る団体", size: 34, color: BRASS_PAPER, cue: "a10b", word: "財団" },
+        ...FOUNDATIONS.flatMap((f, i): Item[] => [
+          { kind: "box", x: 150 + i * 420, y: 440, w: 380, h: 230, text: f.name, size: 30, outline: true, color: "green", cue: "a10", delay: 16 + i * 6 },
+          { kind: "text", x: 150 + i * 420 + 190, y: 700, text: "率いる人：" + f.who, size: 30, align: "center", color: "soft", cue: "a10c", word: "3人", delay: i * 6 },
+          { kind: "text", x: 150 + i * 420 + 190, y: 830, text: f.field, size: 30, align: "center", color: "green", cue: "a10d", word: "何に", delay: i * 6 },
+        ]),
+        small(150, 940, "力を入れる分野は、財団の資料や報道から番組がまとめたもの", { cue: "a10d", word: "何に", light: true }),
       ],
     },
   },
@@ -513,7 +519,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
   // ================================================================ c 3人
   // c1 the three children, one by one
   {
-    lines: ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c07b"],
+    lines: ["c01", "c02", "c03", "c04", "c05", "c06", "c06b", "c07", "c07b"],
     scene: {
       chapter: "c",
       bg: "paper",
@@ -521,11 +527,12 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 150, y: 90, text: "動かすのは、3人の子どもたち", size: 56, cue: "c01" },
         { kind: "text", x: 150, y: 170, text: "いちばんの役目は、配ること", size: 44, color: "green", cue: "c03", word: "配る" },
         { kind: "card", photo: "bf3_susie_2015.jpg", x: 130, y: 270, w: 500, h: 470, rotate: -2, caption: "長女　スージーさん（73歳）", focus: "50% 30%", cue: "c04", word: "スージー" },
-        small(150, 790, "オマハで財団を率いる\n写真は2015年、海軍の艦の命名式", { cue: "c04", word: "オマハ", light: true }),
+        small(150, 790, "オマハで2つの財団を率いる\n写真は2015年、海軍の艦の命名式", { cue: "c04", word: "オマハ", light: true }),
         { kind: "card", photo: "bf3_howard_2016_stage.jpg", x: 700, y: 290, w: 560, h: 450, rotate: 1.5, caption: "長男　ハワードさん（71歳）", focus: "45% 35%", cue: "c05", word: "ハワード" },
         small(720, 790, "ことし9月から、バークシャーの会長\n写真は2016年", { cue: "c05", word: "会長", light: true }),
         { kind: "card", photo: "bf3_peter_2009.jpg", x: 1330, y: 250, w: 440, h: 520, rotate: -1.5, caption: "次男　ピーターさん（68歳）", focus: "50% 30%", cue: "c06", word: "ピーター" },
         small(1350, 830, "ニューヨーク州に住む作曲家\n写真は2009年", { cue: "c06", word: "作曲家", light: true }),
+        { kind: "text", x: 150, y: 930, text: "ハワードさんも、ピーターさんも、それぞれ自分の財団を率いる", size: 38, color: BRASS_PAPER, cue: "c06b", until: "c07" },
         { kind: "text", x: 150, y: 930, text: "3人は、遺言を実行する役で、遺産を受け取る信託の管理役", size: 38, color: BRASS_PAPER, cue: "c07", word: "遺言", until: "c07b" },
         { kind: "text", x: 150, y: 930, text: "信託：財産を預かって、決められた目的のために管理する仕組み", size: 38, color: BRASS_PAPER, cue: "c07b", word: "財産" },
       ],
