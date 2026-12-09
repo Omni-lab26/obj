@@ -745,11 +745,11 @@ export const BUFFETT4_SHOTS: Shot[] = [
         kicker(146, 150, "財団へ渡す期限", { cue: "d04" }),
         { kind: "text", x: 140, y: 200, text: "2034年の年末", size: 110, color: "#F0A08E", scrim: true, cue: "d04" },
         { kind: "text", x: 146, y: 400, text: "4つにどう分けるかは、まだはっきりしない", size: 46, scrim: true, cue: "d05", word: "はっきり" },
-        { kind: "text", x: 146, y: 500, text: "遺言：12月6日の時点で、公開の報道なし", size: 46, scrim: true, cue: "d06", word: "遺言" },
+        { kind: "text", x: 146, y: 500, text: "遺言：12月9日の時点で、公開の報道なし", size: 46, scrim: true, cue: "d06", word: "遺言" },
         { kind: "text", x: 146, y: 590, text: "バークシャーからも、手続きの発表はまだ", size: 46, scrim: true, cue: "d06b", word: "発表" },
         { kind: "text", x: 146, y: 720, text: "→ 分け方はここまで。次は、4つの財団の中身", size: 46, color: FAINT, scrim: true, cue: "d07" },
         taken("オマハのダグラス郡裁判所（2018年）", { cue: "d04" }),
-        { kind: "source", text: "バフェットの発表（2026年7月14日）、SEC EDGAR（12月6日に確認）", cue: "d04" },
+        { kind: "source", text: "バフェットの発表（2026年7月14日）、SEC EDGAR（12月9日に確認）", cue: "d04" },
       ],
     },
   },
@@ -1054,6 +1054,27 @@ export const BUFFETT4_SHOTS: Shot[] = [
     },
   },
 
+  // e5b which foundations have set a closing date: only Howard's (2045)
+  {
+    lines: ["e15b", "e15c", "e15d", "e15e", "e15f"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 100, text: "閉じる時期を公表している財団は、4つのうち1つ", size: 52, cue: "e15b" },
+        { kind: "box", x: 150, y: 230, w: 640, h: 130, text: "ハワード・G・バフェット財団", size: 38, color: "green", cue: "e15c" },
+        { kind: "text", x: 840, y: 250, text: "2045年の年末までに、使い切って閉じる", size: 46, color: "green", cue: "e15c", word: "2045年" },
+        small(842, 320, "財団の年次報告（2026年6月、亡くなる前に出たもの）", { cue: "e15d", light: true }),
+        { kind: "box", x: 150, y: 420, w: 640, h: 130, text: "シャーウッド財団", size: 38, outline: true, color: "green", cue: "e15e" },
+        { kind: "text", x: 840, y: 440, text: "父が亡くなったあとに決める", size: 46, cue: "e15e", word: "父が" },
+        small(842, 510, "スージーさん（2024年）", { cue: "e15e", word: "父が", light: true }),
+        { kind: "box", x: 150, y: 610, w: 640, h: 130, text: "スーザン・トンプソン・バフェット財団", size: 34, outline: true, color: "green", cue: "e15f" },
+        { kind: "box", x: 150, y: 770, w: 640, h: 130, text: "ノボ財団", size: 38, outline: true, color: "green", cue: "e15f" },
+        { kind: "text", x: 840, y: 720, text: "公表なし", size: 46, color: "soft", cue: "e15f", word: "公表" },
+        small(152, 950, "出典：ハワード・G・バフェット財団の年次報告（2025年）、Flatwater Free Press（2024年12月2日）、Chronicle of Philanthropy（2024年12月6日）。12月9日に確認", { cue: "e15b", light: true, size: 20 }),
+      ],
+    },
+  },
+
   // e6 the law: 5% a year, or a 30% tax — a kitchen that must cook a minimum
   {
     lines: ["e16", "e17", "e18", "e19"],
@@ -1337,12 +1358,13 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // h2 the Gates Foundation closes in 2045; the family's pace would be nearly twice as fast
   {
-    lines: ["h04", "h05", "h06"],
+    lines: ["h04", "h04b", "h05", "h06"],
     scene: {
       bg: "paper",
       items: [
         kicker(170, 110, "ゲイツ財団の発表（2025年5月）", { cue: "h04", light: true }),
         { kind: "text", x: 164, y: 160, text: "2045年に閉じる", size: 100, color: "shu", cue: "h04", word: "2045年" },
+        { kind: "text", x: 940, y: 205, text: "＝ ハワードさんの財団と同じ年", size: 44, color: "green", cue: "h04b", word: "同じ年" },
         { kind: "text", x: 170, y: 320, text: "これから20年で、約2,000億ドルを使う見込み", size: 46, cue: "h05", word: "2,000億ドル" },
         kicker(170, 480, "1年に使う額で比べると（番組の計算）", { cue: "h06", light: true }),
         { kind: "bar", x: 560, y: 540, w: 70, h: 538, dir: "right", color: "green", label: "ゲイツ財団（2025年）", value: "84.7億ドル", cue: "h06" },
@@ -1374,6 +1396,30 @@ export const BUFFETT4_SHOTS: Shot[] = [
         ...translation(132, 560, "その年に使い切らなくてもいい。\nただ、大きな蓄えを作る必要もない。", "h07b", { size: 46 }),
         small(134, 800, "ハワードさんの財団あて。3つの財団あての手紙は同じ内容", { cue: "h07" }),
         reader({ cue: "h07b" }),
+      ],
+    },
+  },
+
+  // h3b Howard's own report: give away what you receive each year
+  {
+    lines: ["h07c", "h07d"],
+    scene: {
+      bg: "dark",
+      items: [
+        {
+          kind: "clip",
+          x: 120,
+          y: 220,
+          w: 1500,
+          kicker: "ハワード・G・バフェット財団の年次報告（2025年）　ハワードさんの言葉",
+          text: "He also challenged us to try to give away the equivalent of what we received each year.",
+          size: 40,
+          color: "brass",
+          cue: "h07c",
+        },
+        ...translation(132, 500, "父は、毎年受け取った分と同じだけ配ることを目指せ、と私たちに求めた。", "h07d", { size: 42, word: "同じだけ" }),
+        { kind: "text", x: 132, y: 120, text: "決まりではないが、目標はあった", size: 50, color: GIVE_DARK, cue: "h07c" },
+        reader({ cue: "h07d" }),
       ],
     },
   },

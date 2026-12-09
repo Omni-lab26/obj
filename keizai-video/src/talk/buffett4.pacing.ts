@@ -43,6 +43,7 @@ export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }
   e05: { after: breath },
   e08: { after: question },
   e15: { after: breath },
+  e15f: { after: breath },
   e19: { after: breath },
   e23: { after: chapterEnd },
   // f 売られる株
@@ -54,7 +55,7 @@ export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }
   g10: { after: chapterEnd },
   // h ゲイツ財団と、僕の見方
   h01: { after: question },
-  h07b: { after: chapterEnd },
+  h07d: { after: chapterEnd },
   h08: { after: turn },
   h13: { after: turn },
   h15: { after: breath },
