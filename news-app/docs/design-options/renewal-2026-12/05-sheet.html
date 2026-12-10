@@ -1,0 +1,836 @@
+<title>Orchard Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="スマホアプリ「Orchard」（経済ニュースの配信に、みんながコメントして議論するアプリ）のデザインのリニューアル案5「Sheet（表計算）」の見本ページです。行と列、セルのカーソル、数式バー、シートのタブ、赤い三角と付箋など、表計算の作法でアプリの画面を組んだ見本を、スマホの枠の中に並べています。下半分は色・文字・線・動きなどのデザインメモです。記事・数字・人の名前はすべて見本です。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,500&display=swap">
+<style>
+/* レイアウト：ページ全体を1冊のブックとして組む。上に名前ボックスと数式バー、左に行番号、下にシートのタブ。中身は12列（スマホは4列）のセルに置く */
+:root{
+color-scheme:light;
+/* シートの色 */
+--sheet:#fff;--chrome:#f0f3f1;--head:#e7ebe8;--head-on:#d2d9d5;--grid:#dde3df;--grid-strong:#b3bcb7;--freeze:#7d8882;
+/* 文字の色 */
+--ink:#1c2220;--ink-2:#47514c;--ink-3:#69736d;--on-sel:#fff;
+/* 意味のある色：選択＝緑／入力＝青／マイナス＝赤／メモ＝付箋の黄 */
+--sel:#12804a;--sel-deep:#0a5a33;--sel-weak:#e1f2e8;
+--input:#1a4bd2;--input-weak:#e9effd;
+--neg:#c2261b;--flag:#d7372a;
+--note:#fff2a6;--note-edge:#dcc85a;--note-ink:#3f370a;
+/* 配信の種類（セルの塗り＋濃い文字） */
+--k-brk:#9a1a11;--k-brk-bg:#fbdbd7;--k-exp:#2c3531;--k-exp-bg:#e7ebe8;--k-one:#0a5b52;--k-one-bg:#d3eeea;--k-deep:#4a2d99;--k-deep-bg:#e6dff8;
+/* 条件付き書式（声の多さ）とセルの中の棒 */
+--heat-1:#fff4e3;--heat-2:#ffe1ba;--heat-3:#ffc987;--heat-4:#f7ab57;--bar:#cdd6d1;
+/* スマホの枠・動画・ロック画面 */
+--bezel:#1b201e;--island:#0c0e0d;--video:#161b19;--video-2:#232a27;--video-ink:#e8eeea;
+--lock-a:#24364a;--lock-b:#101613;--lock-ink:#f4f7f5;--lock-card:rgba(244,247,245,.14);--lock-line:rgba(244,247,245,.3);
+--shadow:0 1px 2px rgba(28,34,32,.10),0 10px 28px rgba(28,34,32,.12);
+--shadow-s:0 1px 2px rgba(28,34,32,.14),0 3px 8px rgba(28,34,32,.10);
+/* 顔の模様の色 */
+--av1:#35608f;--av2:#8a4a7d;--av3:#2f7d73;--av4:#9a6a1f;--av5:#5a6b2e;--av6:#a14a3a;--av7:#4c4fa3;--av8:#3f4a45;
+/* 書体 */
+--ui:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+--mono:"JetBrains Mono","Roboto Mono","SFMono-Regular",Menlo,Consolas,"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",monospace;
+/* 角丸・線・行 */
+--r0:0px;--r1:2px;--r2:4px;--cur:2px;--R:32px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chrome);color:var(--ink);font:400 15px/1.8 var(--ui);-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--chrome)}
+h1,h2,h3,h4,p,ul,ol,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit}
+a{color:var(--input)}
+:focus-visible{outline:2px solid var(--input);outline-offset:2px}
+.m,.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.n{text-align:right}
+.neg{color:var(--neg)}
+.inp{color:var(--input)}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter;display:block}
+.i.f{fill:currentColor;stroke:none}
+.av{width:32px;height:32px;flex:none;display:block;border-radius:50%;background:var(--sheet)}
+.av.g{border-radius:24%}
+.mk{width:21px;height:24px;flex:none;display:block}
+.a1{fill:var(--av1)}.a2{fill:var(--av2)}.a3{fill:var(--av3)}.a4{fill:var(--av4)}.a5{fill:var(--av5)}.a6{fill:var(--av6)}.a7{fill:var(--av7)}.a8{fill:var(--av8)}
+.mg{fill:var(--sel)}.ml{fill:var(--sel-deep)}.ms{fill:var(--ink)}.mw{fill:var(--sheet);opacity:.5}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ===== ブックの外枠：数式バー（上）・列の見出し・行番号・シートのタブ（下） ===== */
+.fbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--chrome);border-bottom:1px solid var(--grid-strong)}
+.fbar .in,.pt .in{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center}
+.fbar .in{height:46px;gap:8px}
+.fbar .br{display:flex;align-items:center;gap:7px;font:700 15px var(--mono);letter-spacing:-.02em;margin-right:6px}
+.fbar .br .mk{width:16px;height:18px}
+.nsel{height:30px;min-width:0;width:132px;flex:none;border:1px solid var(--grid-strong);border-radius:var(--r1);background:var(--sheet);color:var(--ink);font:500 12px var(--mono);padding:0 6px}
+.fxl{font:italic 500 13px var(--mono);color:var(--ink-3);flex:none;padding:0 2px}
+.fxt{flex:1;min-width:0;height:30px;line-height:28px;border:1px solid var(--grid-strong);border-radius:var(--r1);background:var(--sheet);font:500 12.5px/28px var(--mono);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar .no{flex:none;font:500 11px var(--mono);color:var(--ink-2);white-space:nowrap}
+.page{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.sh{background:var(--sheet);border:1px solid var(--grid-strong);border-top:0}
+.cols{display:grid;grid-template-columns:44px repeat(12,minmax(0,1fr));background:var(--head);border-bottom:1px solid var(--grid-strong);font:500 11px/23px var(--mono);color:var(--ink-2);text-align:center}
+.cols span{border-right:1px solid var(--grid-strong)}
+.cols span:last-child{border-right:0}
+.cols .on{background:var(--head-on);color:var(--sel-deep);box-shadow:inset 0 -2px 0 var(--sel)}
+.cols .cn{position:relative}
+.cols .cn::after{content:"";position:absolute;right:4px;bottom:4px;border:5px solid transparent;border-right-color:var(--grid-strong);border-bottom-color:var(--grid-strong)}
+.sec{display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--grid-strong)}
+.sec:last-child{border-bottom:0}
+.rh{background:var(--head);border-right:1px solid var(--grid-strong);font:500 11px var(--mono);color:var(--ink-2);text-align:center}
+.rh>span{display:block;position:sticky;top:calc(58px + env(safe-area-inset-top,0px));padding:8px 0}
+.sec.on>.rh{background:var(--head-on);color:var(--sel-deep);box-shadow:inset -2px 0 0 var(--sel)}
+.bd{min-width:0;padding:64px 44px 72px}
+.hd{max-width:760px;margin-bottom:36px}
+.fm{font:500 12px/1.6 var(--mono);color:var(--ink-3);display:flex;flex-wrap:wrap;gap:0 10px;margin-bottom:10px}
+.fm b{color:var(--ink);font-weight:500}
+.hd h2{font-size:32px;line-height:1.35;letter-spacing:.01em;text-wrap:balance}
+.hd p{margin-top:12px;color:var(--ink-2);max-width:40em}
+.hd .rw{display:none}
+/* 下：シートのタブ（ページ内の移動）とステータスバー */
+.pt{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--head);border-top:1px solid var(--grid-strong);padding-bottom:env(safe-area-inset-bottom,0px)}
+.pt .in{height:42px;align-items:flex-start}
+.pt a{flex:none;height:36px;margin-top:-1px;padding:0 20px;display:grid;place-items:center;font-size:13px;line-height:1;color:var(--ink-2);text-decoration:none;border-right:1px solid var(--grid-strong);border-bottom:1px solid var(--grid-strong);background:var(--head)}
+.pt a:first-child{border-left:1px solid var(--grid-strong)}
+.pt a.on{background:var(--sheet);color:var(--sel-deep);font-weight:700;height:39px;border-bottom:3px solid var(--sel)}
+.pt .pst{margin-left:auto;align-self:center;font:400 11px var(--mono);color:var(--ink-2);white-space:nowrap;padding-left:16px}
+.pt .pst b{color:var(--ink);font-weight:700}
+/* 汎用：ボタン・札・表 */
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:1px solid var(--sel-deep);border-radius:var(--r1);background:var(--sel);color:var(--on-sel);font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--sel-deep)}
+.btn[aria-pressed="true"]{background:var(--sheet);color:var(--sel-deep)}
+.k{display:inline-block;font-weight:700;font-size:11px;line-height:18px;padding:0 6px;white-space:nowrap;border-radius:var(--r0)}
+.k-b{background:var(--k-brk-bg);color:var(--k-brk)}.k-e{background:var(--k-exp-bg);color:var(--k-exp)}.k-n{background:var(--k-one-bg);color:var(--k-one)}.k-d{background:var(--k-deep-bg);color:var(--k-deep)}
+.tri{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 9px 9px 0;border-color:transparent var(--flag) transparent transparent}
+.cur{position:relative}
+.cur::after{content:"";position:absolute;inset:-1px;border:var(--cur) solid var(--sel);pointer-events:none;z-index:2}
+.cur::before{content:"";position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;background:var(--sel);border:1.5px solid var(--sheet);z-index:3}
+.nt{background:var(--note);color:var(--note-ink);border:1px solid var(--note-edge);box-shadow:var(--shadow-s);padding:8px 10px 9px;font-size:12px;line-height:1.6}
+.nt b{display:block;font-size:11px}
+.tbl{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.6}
+.tbl th,.tbl td{border:1px solid var(--grid);padding:8px 12px;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--head);font-size:12px;color:var(--ink-2);border-color:var(--grid-strong);border-bottom:2px solid var(--freeze);white-space:nowrap}
+.tbl .n{text-align:right;white-space:nowrap}
+.tbl .rn{width:34px;background:var(--head);font:500 11px var(--mono);color:var(--ink-2);text-align:center;border-color:var(--grid-strong);padding:8px 0}
+.fd{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--grid-strong);background:var(--sheet);border-radius:var(--r1);vertical-align:-4px;margin-left:6px}
+.fd::before{content:"";border:4px solid transparent;border-top:5px solid var(--ink-2);border-bottom:0}
+.fd.on{border-color:var(--sel);background:var(--sel-weak)}
+.fd.on::before{border-top-color:var(--sel-deep)}
+.xs{overflow-x:auto}
+
+/* ===== スマホの枠（390×844 で作り、--s で縮める） ===== */
+.pw{--s:.74;flex:none;position:relative;width:calc(406px*var(--s));height:calc(860px*var(--s))}
+.phone{position:absolute;left:0;top:0;width:406px;height:860px;transform:scale(var(--s));transform-origin:0 0;border:8px solid var(--bezel);border-radius:54px;background:var(--bezel);box-shadow:var(--shadow)}
+.scr{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+/* 暗い画面：濃い灰のシート（トークンだけ差し替える） */
+.dk{color-scheme:dark;--sheet:#1e2321;--chrome:#161a18;--head:#282e2b;--head-on:#39413d;--grid:#333a36;--grid-strong:#4a534e;--freeze:#8b968f;--ink:#e8ede9;--ink-2:#b5bfb9;--ink-3:#909b94;--on-sel:#0c1a12;--sel:#45c684;--sel-deep:#7fe0ab;--sel-weak:#183a2a;--input:#93b3ff;--input-weak:#1b2748;--neg:#ff8d80;--flag:#ff6a5b;--note:#57501a;--note-edge:#8a7d2a;--note-ink:#fdf1ad;--k-brk:#ffb4aa;--k-brk-bg:#4b1d19;--k-exp:#d5ddd8;--k-exp-bg:#333a36;--k-one:#8fe0d5;--k-one-bg:#143c38;--k-deep:#cbb9ff;--k-deep-bg:#2f2556;--heat-1:#2b2518;--heat-2:#43351a;--heat-3:#5e461b;--heat-4:#7d5a1c;--bar:#4a534e;--island:#000;--shadow-s:0 1px 2px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.4)}
+/* ===== アプリの部品 ===== */
+.app{font:400 14px/1.5 var(--ui);color:var(--ink);background:var(--sheet);text-align:left;overflow-wrap:anywhere}
+:where(.app) button{border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:inherit;border-radius:0;color:inherit}
+.sb{height:50px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 30px 0 36px;font:700 15px var(--mono);position:relative;background:var(--chrome)}
+.sb::before{content:"";position:absolute;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:16px;background:var(--island)}
+.sb span{display:flex;gap:6px;align-items:center}
+.sg{width:17px;height:11px;background:linear-gradient(currentColor,currentColor) 0 100%/3px 4px no-repeat,linear-gradient(currentColor,currentColor) 4.7px 100%/3px 6px no-repeat,linear-gradient(currentColor,currentColor) 9.4px 100%/3px 8.5px no-repeat,linear-gradient(currentColor,currentColor) 14px 100%/3px 11px no-repeat}
+.bt{width:25px;height:12px;border:1.3px solid currentColor;border-radius:3.5px;position:relative}
+.bt::before{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:currentColor;border-radius:1.5px}
+.hi{height:22px;flex:none;position:relative;background:var(--head)}
+.hi::after{content:"";position:absolute;left:50%;bottom:7px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink)}
+.hi.w{background:var(--chrome)}
+.fill{flex:1;min-height:0;overflow:hidden;position:relative}
+.tb{height:46px;flex:none;display:flex;align-items:center;gap:8px;padding:0 8px;background:var(--chrome);border-bottom:1px solid var(--grid-strong)}
+.tb h3{font-size:16px;line-height:1.2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb h3 small{display:block;font:400 10.5px var(--mono);color:var(--ink-2)}
+.ib{width:38px;height:38px;flex:none;display:grid;place-items:center;position:relative}
+.app .ib{display:grid}
+.ib .tri{top:5px;right:5px}
+.lg{display:flex;align-items:center;gap:7px;font:700 17px var(--mono);letter-spacing:-.03em;flex:1}
+.lg .mk{width:17px;height:20px}
+.tb .dt{font:500 11px var(--mono);color:var(--ink-2)}
+/* 名前ボックス（検索）と数式バー（入力） */
+.nbx{flex:none;display:flex;gap:6px;padding:6px 8px;background:var(--chrome);border-bottom:1px solid var(--grid-strong)}
+.nb{display:flex;align-items:center;gap:6px;height:32px;min-width:0;border:1px solid var(--grid-strong);background:var(--sheet);padding:0 0 0 8px;font:500 12px var(--mono);border-radius:var(--r1);white-space:nowrap}
+.app .nb{border:1px solid var(--grid-strong);background:var(--sheet);padding:0 0 0 8px;border-radius:var(--r1)}
+.nb.w{flex:1}
+.nb .i{width:15px;height:15px;color:var(--ink-2)}
+.nb span{flex:1;overflow:hidden;text-overflow:ellipsis;color:var(--ink-3);font-family:var(--ui);font-weight:400}
+.nb .dd,.sel .dd{align-self:stretch;width:24px;flex:none;border-left:1px solid var(--grid);display:grid;place-items:center}
+.dd::before{content:"";border:4px solid transparent;border-top:5px solid var(--ink-2);border-bottom:0}
+.fx{flex:none;display:flex;align-items:center;gap:6px;padding:7px 8px;background:var(--chrome);border-top:1px solid var(--grid-strong)}
+.fx .nb{height:40px;font-family:var(--ui);font-weight:700;font-size:12px;max-width:118px}
+.fx .f{font:italic 500 14px var(--mono);color:var(--ink-3);flex:none}
+.fx .in{flex:1;min-width:0;height:40px;line-height:38px;border:1px solid var(--grid-strong);background:var(--sheet);padding:0 10px;font-size:14px;color:var(--ink-3);border-radius:var(--r1);white-space:nowrap;overflow:hidden}
+.fx .in.ty{color:var(--input);border-color:var(--sel);box-shadow:0 0 0 1px var(--sel)}
+.fx .in.ty::after{content:"";display:inline-block;width:1.5px;height:17px;background:var(--ink);vertical-align:-3px;margin-left:1px}
+.fx .ok,.fx .ng{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:var(--r1)}
+.app .fx .ok{background:var(--sel);color:var(--on-sel);display:grid;border-radius:var(--r1)}
+.app .fx .ok.off{background:var(--head);color:var(--ink-3)}
+.app .fx .ng{display:grid;border:1px solid var(--grid-strong);background:var(--sheet);color:var(--ink-2)}
+/* きょうの数字・スライサー */
+.kpi{flex:none;display:grid;grid-template-columns:.9fr 1fr 1.25fr .9fr;border-bottom:1px solid var(--grid-strong)}
+.kpi div{padding:5px 8px 5px;border-right:1px solid var(--grid);min-width:0}
+.kpi div:last-child{border-right:0}
+.kpi small{display:flex;justify-content:space-between;font-size:10px;line-height:14px;color:var(--ink-2);white-space:nowrap}
+.kpi b{display:block;font:700 14px/19px var(--mono);text-align:right}
+.kpi b i{font-style:normal;font-weight:500;font-size:11px}
+.sl{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--grid-strong);background:var(--sheet)}
+.sl .lb{font-size:10.5px;color:var(--ink-2);margin-right:2px;display:flex;align-items:center;gap:3px}
+.sl .lb .i{width:13px;height:13px}
+.app .sl button{height:30px;padding:0 11px;border:1px solid var(--grid-strong);background:var(--sheet);font-size:12.5px;border-radius:var(--r1);white-space:nowrap}
+.app .sl button.on{border-color:var(--sel);background:var(--sel-weak);color:var(--sel-deep);font-weight:700;box-shadow:inset 0 0 0 1px var(--sel)}
+/* 行と列 */
+.hm{--cols:24px 50px minmax(0,1fr) 46px 56px}
+.r{display:grid;grid-template-columns:var(--cols);position:relative;border-bottom:1px solid var(--grid)}
+.c{padding:7px 8px;border-right:1px solid var(--grid);min-width:0;position:relative}
+.r>.c:last-child{border-right:0}
+.rn{background:var(--head);border-right:1px solid var(--grid-strong);font:500 10px/1 var(--mono);color:var(--ink-2);text-align:center;padding-top:12px;position:relative}
+.th{background:var(--head);border-bottom:2px solid var(--freeze);font-size:11px;font-weight:700;color:var(--ink-2);flex:none}
+.th .c{padding:3px 4px 4px 6px;border-right-color:var(--grid-strong);display:flex;align-items:flex-end;justify-content:space-between;gap:2px;white-space:nowrap;min-height:34px}
+.th .cl{position:absolute;left:6px;top:2px;font:500 9px/1.2 var(--mono);color:var(--ink-3)}
+.th .fd{margin:0 0 1px;flex:none;width:16px;height:16px}
+.th .rn{padding:0}
+.th .rn::after{content:"";position:absolute;right:3px;bottom:3px;border:4px solid transparent;border-right-color:var(--grid-strong);border-bottom-color:var(--grid-strong)}
+.frz{border-bottom:2px solid var(--freeze)}
+.r.cur::after{left:24px;right:0}
+.r.cur::before{right:1px;bottom:-5px}
+.r.cur>.rn{background:var(--head-on);color:var(--sel-deep);font-weight:700}
+.un>.rn::after{content:"";position:absolute;left:50%;top:27px;width:5px;height:5px;margin-left:-2.5px;background:var(--sel)}
+.tm{font:500 12px/20px var(--mono);color:var(--ink-2);text-align:right;padding-left:4px;padding-right:7px}
+.mt{display:flex;align-items:center;gap:6px;font-size:11px;line-height:18px;color:var(--ink-2);white-space:nowrap}
+.mt .vd{font:500 10.5px var(--mono);display:inline-flex;align-items:center;gap:3px}
+.mt .vd::before{content:"";border:4px solid transparent;border-left:6px solid currentColor;border-right:0}
+.mt .i{width:13px;height:13px;margin-left:auto;color:var(--sel-deep)}
+.tt{font-size:13px;line-height:1.5;margin-top:3px;color:var(--ink-2)}
+.un .tt{font-weight:700;color:var(--ink)}
+.brk{background:var(--k-brk-bg)}
+.brk .k-b,.k-b.inv{background:var(--k-brk);color:var(--sheet)}
+.brk .c{border-right-color:var(--sheet)}
+.app .n{font-size:12.5px;line-height:20px;font-weight:500}
+.r>.n{padding-left:4px;padding-right:6px}
+.h1{background:var(--heat-1)}.h2{background:var(--heat-2)}.h3{background:var(--heat-3)}.h4{background:var(--heat-4)}
+.sp{display:block;width:32px;height:14px;margin:5px 0 0 auto;fill:none;stroke:var(--ink);stroke-width:1.2;overflow:visible}
+.sp circle{fill:var(--ink);stroke:none}
+.db::after{content:"";display:block;height:5px;margin-top:6px;width:var(--v,0%);background:var(--bar)}
+.ti .nt{position:relative;z-index:4;margin:9px -78px 3px 0}
+.ti .nt::before{content:"";position:absolute;right:77px;bottom:100%;width:1px;height:calc(var(--lh,64px));background:var(--flag);opacity:.55}
+.nt .ft{display:flex;justify-content:space-between;margin-top:4px;font-size:11px}
+.nn .ti .nt{display:none}
+/* ステータスバーとシートのタブ */
+.st{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;height:26px;padding:0 10px;background:var(--chrome);border-top:1px solid var(--grid-strong);font:400 10.5px var(--mono);color:var(--ink-2);white-space:nowrap}
+.st b{color:var(--ink);font-weight:700;margin:0 8px 0 3px}
+.st b:last-child{margin-right:0}
+.tabs{flex:none;display:flex;align-items:flex-start;height:52px;background:var(--head);border-top:1px solid var(--grid-strong)}
+.app .tabs button{flex:1;height:42px;margin-top:-1px;display:grid;place-items:center;font-size:13px;color:var(--ink-2);border-right:1px solid var(--grid-strong);border-bottom:1px solid var(--grid-strong);position:relative;white-space:nowrap}
+.app .tabs .sbtn{flex:none;width:50px}
+.app .tabs .on{background:var(--sheet);color:var(--sel-deep);font-weight:700;height:46px;border-bottom:3px solid var(--sel);box-shadow:var(--shadow-s)}
+.tabs .ct{position:absolute;right:7px;top:5px;font:700 9.5px/14px var(--mono);min-width:14px;padding:0 3px;text-align:center;background:var(--sel);color:var(--on-sel)}
+/* 記事 */
+.vid{height:219px;flex:none;position:relative;color:var(--video-ink);background:linear-gradient(var(--video-2) 1px,transparent 1px) 0 0/100% 36.5px,linear-gradient(90deg,var(--video-2) 1px,transparent 1px) 0 0/65px 100%,var(--video)}
+.vid .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;background:var(--video)}
+.vid .pl::before{content:"";border:11px solid transparent;border-left:18px solid currentColor;border-right:0;margin-left:5px}
+.vid small{position:absolute;left:12px;top:10px;font-size:11px;letter-spacing:.04em;opacity:.8}
+.vid .ln{position:absolute;right:10px;bottom:10px;font:500 12px var(--mono);background:var(--island);padding:1px 6px}
+.vid .pg{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--video-2)}
+.ah{padding:13px 16px 13px}
+.ah h1{font-size:20px;line-height:1.45;margin-top:7px;letter-spacing:.01em}
+.meta{display:grid;grid-template-columns:1.25fr 1.25fr .8fr .7fr;border-top:1px solid var(--grid-strong);border-bottom:1px solid var(--grid-strong)}
+.meta div{padding:5px 10px 6px;border-right:1px solid var(--grid);min-width:0}
+.meta div:last-child{border-right:0}
+.meta small{display:block;font-size:10px;line-height:14px;color:var(--ink-2)}
+.meta b{font:500 12.5px/18px var(--mono);white-space:nowrap}
+.ab{padding:14px 16px 0}
+.ab p{font-size:15px;line-height:1.8;margin-bottom:12px}
+.ab h2{font-size:15px;line-height:1.4;margin:16px -16px 12px;padding:8px 16px;background:var(--head);border-top:1px solid var(--grid-strong);border-bottom:1px solid var(--grid-strong);display:flex;gap:10px}
+.ab h2:first-child{margin-top:-14px;border-top:0}
+.ab h2 i{font:500 12px/21px var(--mono);color:var(--ink-2);font-style:normal}
+.ab u{text-decoration:underline dotted var(--ink-3);text-underline-offset:4px}
+.ab .gl{color:var(--ink-2);font-size:13px}
+/* 記事の中の部品 */
+.big{display:grid;grid-template-columns:1fr auto;border:1px solid var(--grid-strong);margin-bottom:14px}
+.big .v{grid-row:1/3;padding:8px 14px 6px;border-right:1px solid var(--grid-strong)}
+.big .v small{display:block;font-size:11px;color:var(--ink-2)}
+.big .v b{font:700 44px/1.15 var(--mono);letter-spacing:-.03em}
+.big .v b i{font-style:normal;font-size:24px;font-weight:500;margin-left:2px}
+.big .s{display:grid;grid-template-columns:auto auto;gap:0 14px;align-items:center;padding:6px 12px;font-size:11.5px;color:var(--ink-2);min-width:128px}
+.big .s+.s{border-top:1px solid var(--grid)}
+.big .s b{font:500 13px var(--mono);color:var(--ink);text-align:right}
+.obj{position:relative;border:1px solid var(--grid-strong);background:var(--sheet);margin-bottom:14px}
+.obj.selo{border-color:var(--sel);box-shadow:0 0 0 1px var(--sel)}
+.obj.selo>.hd4{position:absolute;inset:-5px;pointer-events:none;background:radial-gradient(circle,var(--sheet) 0 2.6px,var(--sel) 2.8px 4.4px,transparent 4.6px) 0 0/9px 9px no-repeat,radial-gradient(circle,var(--sheet) 0 2.6px,var(--sel) 2.8px 4.4px,transparent 4.6px) 100% 0/9px 9px no-repeat,radial-gradient(circle,var(--sheet) 0 2.6px,var(--sel) 2.8px 4.4px,transparent 4.6px) 0 100%/9px 9px no-repeat,radial-gradient(circle,var(--sheet) 0 2.6px,var(--sel) 2.8px 4.4px,transparent 4.6px) 100% 100%/9px 9px no-repeat}
+.obj figcaption,.cap{font-size:12px;font-weight:700;padding:8px 12px 0;line-height:1.5}
+.obj .src,.srcn{font-size:10.5px;color:var(--ink-2);padding:0 12px 8px}
+.ch{display:block;width:100%;height:auto}
+.ch text{font:500 9.5px var(--mono);fill:var(--ink-2)}
+.ch .gr{stroke:var(--grid);stroke-width:1}
+.ch .ax{stroke:var(--grid-strong);stroke-width:1}
+.ch .ln{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.ch .ev{stroke:var(--neg);stroke-width:1;stroke-dasharray:3 3}
+.ch .evt{fill:var(--neg)}
+.ch .pt{fill:var(--ink);stroke:var(--sheet);stroke-width:2}
+.ch .lb{fill:var(--ink);font-weight:700;font-size:11px}
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55;margin-bottom:14px}
+.cmp th,.cmp td{border:1px solid var(--grid-strong);padding:6px 9px;vertical-align:top;text-align:left}
+.cmp th{background:var(--head);font-size:11px;color:var(--ink-2);white-space:nowrap}
+.cmp .chg{background:var(--note)}
+.cmp mark{background:none;color:inherit;font-weight:700;box-shadow:inset 0 -2px 0 var(--flag)}
+.cmp .fl{font:700 10.5px var(--mono);white-space:nowrap;text-align:center}
+.cmp .fl.x{color:var(--neg)}
+.poll{border:1px solid var(--grid-strong);margin-bottom:14px}
+.poll h4{font-size:13.5px;padding:8px 12px;background:var(--head);border-bottom:1px solid var(--grid-strong);line-height:1.5}
+.poll .pr{display:grid;grid-template-columns:76px 1fr 52px 50px;align-items:center;border-bottom:1px solid var(--grid);font-size:13px}
+.poll .pr>*{padding:8px 8px;border-right:1px solid var(--grid);min-height:38px}
+.poll .pr>*:last-child{border-right:0}
+.poll .pb{padding:9px 8px}
+.poll .pb i{display:block;height:20px;width:var(--v);background:var(--bar)}
+.poll .pr.my .pb i{background:var(--sel)}
+.poll .pr.my>b{color:var(--sel-deep)}
+.poll .pf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px 7px 12px;font-size:11.5px;color:var(--ink-2)}
+.sel{display:inline-flex;align-items:center;height:32px;border:1px solid var(--grid-strong);background:var(--sheet);font-size:13px;font-weight:700;color:var(--input);padding-left:10px;gap:8px;border-radius:var(--r1)}
+/* みんなの声のバーと読み上げ */
+.vb{flex:none;display:flex;align-items:center;gap:10px;height:60px;padding:0 10px 0 12px;background:var(--sheet);border-top:2px solid var(--freeze)}
+.vb .avs{display:flex}
+.vb .avs .av{width:26px;height:26px;margin-right:-7px;box-shadow:0 0 0 2px var(--sheet)}
+.vb .lbv{flex:1;margin-left:8px;font-size:13px;line-height:1.3}
+.vb .lbv b{font:700 19px var(--mono);margin-left:6px}
+.vb .lbv small{display:block;font:400 10.5px var(--mono);color:var(--ink-2)}
+.app .go{display:inline-flex;align-items:center;gap:2px;height:38px;padding:0 8px 0 14px;background:var(--sel);color:var(--on-sel);font-weight:700;font-size:13px;border-radius:var(--r1)}
+.go .i{width:16px;height:16px}
+.mp{flex:none;display:grid;grid-template-columns:40px 1fr auto;gap:0 10px;align-items:center;padding:8px 10px 8px 12px;background:var(--chrome);border-top:1px solid var(--grid-strong)}
+.app .mp .pp{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:50%;background:var(--sheet)}
+.mp .t1{font-size:12px;line-height:1.4;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp .bar{height:4px;background:var(--head-on);margin:5px 0 3px;position:relative}
+.mp .bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v,37%);background:var(--sel)}
+.mp .tmr{display:flex;justify-content:space-between;font:400 10px var(--mono);color:var(--ink-2)}
+.mp .rt{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ai{font-size:10px;line-height:16px;padding:0 5px;border:1px solid var(--ink-2);color:var(--ink-2);white-space:nowrap}
+.app .spd{font:500 11px var(--mono);height:22px;padding:0 6px;border:1px solid var(--grid-strong);background:var(--sheet)}
+/* 議論：アウトライン（＋／−）とコメント */
+.srcr{flex:none;display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--grid);font-size:12px;background:var(--sheet)}
+.srcr span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcr b{font:500 11px var(--mono);color:var(--ink-2)}
+.cm{display:grid;grid-template-columns:46px minmax(0,1fr);position:relative;border-bottom:1px solid var(--grid)}
+.og{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chrome);border-right:1px solid var(--grid-strong);padding:0 2px}
+.og i{position:relative;font-style:normal}
+.og .v::before,.og .m::before,.og .e::before{content:"";position:absolute;left:50%;width:1px;background:var(--freeze)}
+.og .v::before{top:0;bottom:-1px}
+.og .m::before{top:24px;bottom:-1px}
+.og .e::before{top:0;height:17px}
+.og .e::after{content:"";position:absolute;left:50%;top:17px;width:6px;height:1px;background:var(--freeze)}
+.og .m::after,.og .p::after{position:absolute;left:50%;top:11px;width:13px;height:13px;margin-left:-6.5px;border:1px solid var(--ink-2);background:var(--sheet);font:700 11px/11px var(--mono);text-align:center;color:var(--ink)}
+.og .m::after{content:"\2212"}
+.og .p::after{content:"+"}
+.og .d::after{content:"";position:absolute;left:50%;top:16px;width:3px;height:3px;margin-left:-1px;background:var(--freeze)}
+.th .og{align-content:center;justify-items:center;border-right-color:var(--grid-strong)}
+.th .og b{width:13px;height:13px;border:1px solid var(--ink-3);background:var(--sheet);font:500 9px/11px var(--mono);text-align:center;color:var(--ink-2)}
+.th .og b.on{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+.cb{padding:8px 10px 5px calc(10px + var(--in,0px));min-width:0}
+.l2{--in:14px}.l3{--in:28px}
+.who{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.3;white-space:nowrap}
+.who .av{width:22px;height:22px}
+.who b{font-weight:700}
+.who span{font-size:10.5px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.who time{font:400 10.5px var(--mono);color:var(--ink-2)}
+.tx{font-size:13.5px;line-height:1.6;margin:4px 0 2px}
+.tx .at{color:var(--input);font-weight:700}
+.me .tx,.tx.me{color:var(--input)}
+.ac{display:flex;gap:16px;font-size:11.5px;color:var(--ink-2);align-items:center}
+.app .ac button{display:inline-flex;align-items:center;gap:4px;height:26px;color:var(--ink-2)}
+.ac .i{width:14px;height:14px}
+.bars{margin-left:auto;width:44px;height:5px;background:linear-gradient(90deg,var(--bar) var(--v),transparent 0)}
+.bars+.up{min-width:34px;justify-content:flex-end}
+.up{font:500 13px var(--mono)}
+.app .ac .up{color:var(--ink);gap:5px}
+.up .i{width:13px;height:13px}
+.app .ac .up.on{color:var(--sel-deep);font-weight:700}
+.up.on .i{fill:currentColor}
+.cm.cur::after{left:46px;right:0}
+.cm.cur::before{right:1px;bottom:-5px}
+.cm.ref{background:var(--input-weak)}
+.cm.ref::after{content:"";position:absolute;left:46px;right:0;top:-1px;bottom:-1px;border:2px solid var(--input);pointer-events:none;z-index:2}
+.cm.more .cb{padding-top:7px;padding-bottom:7px;font-size:12px;color:var(--ink-2)}
+.cm.more .p::after{top:7px}
+.cm.more .e::before{height:13px}.cm.more .e::after{top:13px}
+/* チャット */
+.clx .r{--cols:24px minmax(0,1fr) 58px;align-items:stretch}
+.clx .rm{display:flex;gap:10px;align-items:center;padding:10px 8px 10px 10px}
+.clx .av{width:42px;height:42px}
+.clx .rm div{min-width:0;flex:1}
+.clx .nm{font-size:14px;font-weight:700;line-height:1.35;display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.clx .nm small{font-size:10.5px;font-weight:400;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis}
+.clx .ls{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.clx .un .ls{color:var(--ink);font-weight:700}
+.clx .tc{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding:11px 8px 0 4px;font:400 11px var(--mono);color:var(--ink-2)}
+.clx .tc b{font:700 11px/18px var(--mono);min-width:18px;padding:0 4px;text-align:center;background:var(--sel);color:var(--on-sel)}
+.hint{padding:10px 12px 10px 34px;font-size:11.5px;line-height:1.6;color:var(--ink-2);display:flex;gap:6px}
+.hint .i{width:14px;height:14px;margin-top:2px}
+.rmx .r{--cols:52px minmax(0,1fr)}
+.rmx .tm{font-size:11px;padding-top:10px}
+.rmx .msg{padding:8px 12px 9px 10px}
+.rmx .who .av{width:22px;height:22px}
+.rmx .tx{margin:4px 0 0}
+.rmx .day{grid-column:1/-1;padding:4px 10px;background:var(--head);font:500 10.5px var(--mono);color:var(--ink-2);text-align:center}
+.rmx .mine{background:var(--input-weak)}
+.lk{display:block;border:1px solid var(--grid-strong);background:var(--sheet);margin-top:8px}
+.app .lk{display:block;width:100%;border:1px solid var(--grid-strong);background:var(--sheet)}
+.lk .fr{display:block;font:500 10.5px/1 var(--mono);color:var(--ink-2);padding:6px 9px;background:var(--head);border-bottom:1px solid var(--grid-strong)}
+.lk .bdy{display:block;padding:8px 9px 9px;color:var(--ink)}
+.lk .bdy b{display:block;font-size:13px;line-height:1.5;margin-top:4px}
+.lk .nums{display:flex;gap:12px;border-top:1px solid var(--grid);padding:5px 9px;font:500 11px var(--mono);color:var(--ink-2);align-items:center}
+.lk .nums em{margin-left:auto;font:700 11.5px var(--ui);color:var(--sel-deep);display:inline-flex;align-items:center}
+.lk .nums .i{width:14px;height:14px}
+/* プロフィール：名刺のセル */
+.card{margin:14px 16px 12px;border:1px solid var(--grid-strong);position:relative;box-shadow:var(--shadow-s);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 -1px/100% 30px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) -1px 0/59.5px 100%,var(--sheet);display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:30px}
+.card>*{background:var(--sheet);min-width:0}
+.card .cmk{grid-column:1/5;grid-row:1/2;display:flex;align-items:center;gap:6px;padding:0 10px;font:700 12px var(--mono);letter-spacing:.08em;border-bottom:1px solid var(--grid);background:var(--head)}
+.card .cmk .mk{width:12px;height:14px}
+.card .cno{grid-column:5/7;grid-row:1/2;font:500 11px/30px var(--mono);text-align:right;padding:0 10px;border-bottom:1px solid var(--grid);border-left:1px solid var(--grid);background:var(--head)}
+.card .cav{grid-column:1/3;grid-row:2/5;display:grid;place-items:center;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid)}
+.card .cav .av{width:64px;height:64px}
+.card .cnm{grid-column:3/7;grid-row:2/4;padding:8px 12px 0;border-bottom:1px solid var(--grid)}
+.card .cnm b{display:block;font:700 22px/1.3 var(--mono);letter-spacing:-.02em}
+.card .cnm span{font-size:12px;color:var(--ink-2)}
+.card .cs{grid-column:3/7;grid-row:4/5;display:flex;justify-content:space-between;align-items:center;padding:0 12px;font:500 10.5px var(--mono);color:var(--ink-2);border-bottom:1px solid var(--grid)}
+.card .cs b{color:var(--ink);font-weight:500}
+.card .cq{grid-column:1/7;grid-row:5/7;padding:7px 12px;font-size:12.5px;line-height:1.65}
+.card .cq small{display:block;font-size:10px;color:var(--ink-2)}
+.pstat{margin:0 16px 12px;border:1px solid var(--grid-strong);display:grid;grid-template-columns:1fr 1.2fr .8fr}
+.pstat div{padding:6px 10px 7px;border-right:1px solid var(--grid);position:relative}
+.pstat div:last-child{border-right:0}
+.pstat small{display:block;font-size:10.5px;color:var(--ink-2)}
+.pstat b{display:block;font:700 22px/1.25 var(--mono);text-align:right}
+.pstat .calc{grid-column:1/-1;border-top:1px solid var(--grid);border-right:0;display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--ink-2);background:var(--chrome)}
+.pstat .calc b{display:inline;font-size:14px}
+.pstat .calc code{font:400 10.5px var(--mono);color:var(--ink-3)}
+.sh2{padding:6px 10px 6px 34px;background:var(--head);border-top:1px solid var(--grid-strong);border-bottom:2px solid var(--freeze);font-size:11px;font-weight:700;color:var(--ink-2);display:flex;justify-content:space-between}
+.sv .r{--cols:24px minmax(0,1fr) 54px}
+.sv .tt{margin-top:2px;font-size:13px;color:var(--ink)}
+/* お知らせと速報 */
+.nf .r{--cols:24px 34px minmax(0,1fr) 50px}
+.nf .ic{display:grid;place-items:start center;padding:10px 0 0}
+.nf .ic .i{width:17px;height:17px;color:var(--ink-2)}
+.nf .tx{margin:0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.nf .un .tx{color:var(--ink)}
+.nf .un .tx b{font-weight:700}
+.nf q{display:block;quotes:none;font-size:12px;color:var(--ink-2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf .dim{opacity:.45}
+.drop{position:absolute;left:8px;right:8px;top:54px;z-index:8;background:var(--sheet);border:2px solid var(--k-brk);box-shadow:0 2px 0 var(--k-brk-bg),0 18px 36px rgba(28,34,32,.28)}
+.drop .dh{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--k-brk);color:var(--sheet);font:700 12px var(--ui)}
+.drop .dh .m{margin-left:auto;font-weight:500;font-size:11px}
+.drop .dh .i{width:15px;height:15px;fill:currentColor;stroke:none}
+.drop .db2{padding:10px 12px 10px;background:var(--k-brk-bg)}
+.drop .db2 b{display:block;font-size:16px;line-height:1.5;color:var(--ink)}
+.drop .db2 p{font-size:12px;line-height:1.6;color:var(--ink-2);margin-top:4px}
+.drop .da{display:grid;grid-template-columns:1fr 1fr}
+.app .drop .da button{height:44px;display:grid;place-items:center;font-size:13.5px;font-weight:700;border-top:1px solid var(--k-brk)}
+.app .drop .da button+button{border-left:1px solid var(--k-brk);font-weight:400}
+.drop .grab{position:absolute;left:50%;bottom:-11px;width:40px;height:4px;margin-left:-20px;background:var(--grid-strong);border-radius:2px}
+.ins{position:absolute;left:0;top:104px;z-index:7;font:700 9px/14px var(--mono);background:var(--k-brk);color:var(--sheet);padding:0 4px}
+/* ロック画面 */
+.lock{color:var(--lock-ink);background:linear-gradient(var(--lock-line) 1px,transparent 1px) 0 0/100% 52.75px,linear-gradient(90deg,var(--lock-line) 1px,transparent 1px) 0 0/65px 100%,linear-gradient(160deg,var(--lock-a),var(--lock-b) 70%);background-blend-mode:soft-light,soft-light,normal}
+.lock .sb{background:none;color:var(--lock-ink)}
+.lock .lkh{text-align:center;padding-top:34px}
+.lock .lkh .i{margin:0 auto 14px;width:22px;height:22px}
+.lock .lkh p{font-size:17px}
+.lock .lkh b{display:block;font:500 86px/1.05 var(--mono);letter-spacing:-.05em}
+.lock .sp8{flex:1}
+.lcard{margin:0 12px 12px;padding:14px 14px 12px;border-radius:22px;background:var(--lock-card);border:1px solid var(--lock-line);backdrop-filter:blur(8px)}
+.lcard .top{display:flex;gap:12px;align-items:center}
+.lcard .art{width:52px;height:52px;flex:none;border-radius:8px;background:var(--lock-ink);display:grid;place-items:center}
+.lcard .art .mk{width:24px;height:28px}
+.lcard .top div{flex:1;min-width:0}
+.lcard .top b{display:block;font-size:14px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard .top span{font-size:12px;opacity:.8}
+.lcard .ai{border-color:var(--lock-ink);color:var(--lock-ink)}
+.lcard .bar{height:5px;border-radius:3px;background:var(--lock-line);margin:14px 0 5px;position:relative}
+.lcard .bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:37%;border-radius:3px;background:var(--lock-ink)}
+.lcard .tmr{display:flex;justify-content:space-between;font:400 11px var(--mono);opacity:.8}
+.lcard .ctl{display:flex;justify-content:center;align-items:center;gap:34px;margin-top:4px}
+.lcard .ctl .i{width:26px;height:26px}
+.lcard .ctl .i.f{width:34px;height:34px}
+.lcard .ctl span{display:flex;align-items:center;gap:3px;font:500 11px var(--mono)}
+.lnote{margin:0 12px 40px;padding:11px 14px;border-radius:18px;background:var(--lock-card);border:1px solid var(--lock-line);font-size:12.5px;line-height:1.5;display:flex;gap:10px;align-items:center}
+.lnote .art{width:34px;height:34px;flex:none;border-radius:8px;background:var(--lock-ink);display:grid;place-items:center}
+.lnote .art .mk{width:15px;height:17px}
+.lnote small{display:block;opacity:.75;font-size:11px}
+.lock .hi{background:none}.lock .hi::after{background:var(--lock-ink)}
+
+/* ===== ページの節 ===== */
+/* ヒーロー：本物の目盛線の上に、結合したセルとして置く */
+.hero .rh span{position:static;height:var(--R);padding:0;line-height:calc(var(--R) - 1px);border-bottom:1px solid var(--grid-strong)}
+.hero .rh .on{background:var(--head-on);color:var(--sel-deep);box-shadow:inset -2px 0 0 var(--sel)}
+.hg{padding:0;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(24,var(--R));background:linear-gradient(90deg,transparent calc(100% - 1px),var(--grid) 0) 0 0/calc(100%/12) 100%,linear-gradient(transparent calc(100% - 1px),var(--grid) 0) 0 0/100% var(--R)}
+.hb{background:var(--sheet);box-shadow:inset -1px -1px 0 var(--grid);min-width:0}
+.hbr{grid-area:2/1/4/5;display:flex;align-items:center;gap:12px;padding:0 14px}
+.hbr .mk{width:30px;height:34px}
+.hbr b{font:700 30px/1 var(--mono);letter-spacing:-.04em}
+.hbr span{margin-left:auto;font:500 11px/1.5 var(--mono);color:var(--ink-2);text-align:right}
+.hc{grid-area:5/1/10/5;display:flex;align-items:center;padding:0 14px}
+.hc h1{font-size:50px;line-height:1.3;letter-spacing:.01em}
+.hds{grid-area:11/1/16/5;padding:12px 14px;display:flex;align-items:center}
+.hct{grid-area:17/1/19/3;display:flex;align-items:center;padding:0 10px}
+.hcn{grid-area:17/3/19/5;display:flex;align-items:center;padding:0 12px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.hnt{grid-area:20/1/21/5;display:flex;justify-content:space-between;align-items:center;padding:0 10px;background:var(--head);font-size:12px;font-weight:700;box-shadow:inset -1px -1px 0 var(--grid-strong),inset 0 1px 0 var(--grid-strong)}
+.hnt span{font:400 10.5px var(--mono);color:var(--ink-2)}
+.hn{grid-area:21/1/24/5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:var(--R)}
+.hn>*{padding:0 10px;line-height:calc(var(--R) - 1px);white-space:nowrap;overflow:hidden;position:relative}
+.hn .l{font-size:12px;color:var(--ink-2);background:var(--chrome)}
+.hn .n{font-size:15px;font-weight:700}
+.hn .n.s{font-size:12px;font-weight:500}
+.hp{grid-area:1/5/25/13;display:flex;align-items:center;justify-content:center;gap:22px;min-width:0}
+.pw.ob::before{content:"";position:absolute;inset:-11px;border:1px solid var(--sel)}
+.pw.ob::after{content:"";position:absolute;inset:-15px;pointer-events:none;--h:radial-gradient(circle,var(--sheet) 0 2.6px,var(--sel) 2.8px 4.4px,transparent 4.6px);background:var(--h) 0 0/9px 9px no-repeat,var(--h) 50% 0/9px 9px no-repeat,var(--h) 100% 0/9px 9px no-repeat,var(--h) 0 50%/9px 9px no-repeat,var(--h) 100% 50%/9px 9px no-repeat,var(--h) 0 100%/9px 9px no-repeat,var(--h) 50% 100%/9px 9px no-repeat,var(--h) 100% 100%/9px 9px no-repeat}
+/* 柱：3行の表 */
+.pl .tbl td{padding:16px 16px}
+.pl .tbl h3{font-size:19px;line-height:1.45}
+.pl .tbl h3 small{display:block;font:500 11px var(--mono);color:var(--ink-3)}
+.pl .tbl p{color:var(--ink-2);font-size:14px;margin-top:6px}
+.pl tr.cur>td{background:var(--sel-weak)}
+.pl tr.cur>td.rn{background:var(--head-on);color:var(--sel-deep);font-weight:700}
+.pl tr.cur{outline:2px solid var(--sel);outline-offset:-1px}
+.pl tr.cur>td:last-child{position:relative}
+.pl tr.cur>td:last-child::after{content:"";position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;background:var(--sel);border:1.5px solid var(--sheet);z-index:3}
+.pl .sm{width:36%;padding:10px 12px}
+.mini{border:1px solid var(--grid-strong);background:var(--sheet);font-size:12.5px;line-height:1.5}
+.mini .r{--cols:52px minmax(0,1fr) 44px}
+.mini .c{padding:6px 8px}
+.mini .cm{grid-template-columns:34px minmax(0,1fr)}
+.mini .cb{padding:6px 8px 6px calc(8px + var(--in,0px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .og .m::after,.mini .og .p::after{top:7px}
+.mini .og .m::before{top:20px}
+.mini .og .e::before{height:13px}.mini .og .e::after{top:13px}
+.mini .og .d::after{top:12px}
+/* 画面のツアー */
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 64px;align-items:center;padding:44px 0;border-top:1px solid var(--grid)}
+.tr:first-of-type{border-top:0;padding-top:8px}
+.tr:last-child{padding-bottom:0}
+.tr .ph{display:flex;gap:26px;justify-content:center;padding:0 14px}
+.tr h3{font-size:24px;line-height:1.4}
+.tr .ix{font:500 12px var(--mono);color:var(--ink-3);margin-bottom:6px}
+.tr .ds{color:var(--ink-2);margin:10px 0 18px;max-width:36em}
+.pin,.nts b{width:22px;height:22px;flex:none;background:var(--note);border:1px solid var(--note-edge);font:700 11px/20px var(--mono);text-align:center;color:var(--note-ink)}
+.pin{position:absolute;z-index:6;left:-12px;box-shadow:var(--shadow-s)}
+.pin::after{content:"";position:absolute;left:100%;top:50%;width:14px;height:1px;background:var(--note-ink)}
+.pin.rt{left:auto;right:-12px}
+.pin.rt::after{left:auto;right:100%}
+.nts{max-width:36em;border-top:1px solid var(--grid)}
+.nts li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--grid);font-size:14px;line-height:1.7;color:var(--ink-2)}
+.nts b{margin-top:2px}
+.nts strong{color:var(--ink)}
+@media (max-width:1039px){
+.fbar .br,.fbar .no{display:none}
+.nsel{width:108px}
+.cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols span:nth-child(n+6),.cols .cn{display:none}
+.cols span:nth-child(5){border-right:0}
+.sec{grid-template-columns:minmax(0,1fr)}
+.rh{display:none}
+.bd{padding:40px 12px 48px}
+.hd{margin-bottom:26px}
+.hd h2{font-size:24px}
+.hd .rw{display:inline}
+.pt a{padding:0 14px}
+.pt .pst{display:none}
+.hg{display:block;padding:var(--R) 0 0;background-size:25% 100%,100% var(--R)}
+.hbr{height:calc(var(--R)*2);margin-bottom:var(--R)}
+.hbr b{font-size:26px}
+.hc{padding:14px}
+.hc h1{font-size:34px}
+.hc,.hds{margin-bottom:var(--R)}
+.hct{height:calc(var(--R)*2)}
+.hcn{min-height:calc(var(--R)*2);margin-bottom:var(--R)}
+.hnt{height:var(--R)}
+.hn{margin-bottom:var(--R)}
+.hp{overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start;gap:18px;padding:22px 24px 30px;border-top:1px solid var(--grid);background:var(--sheet)}
+.hp .pw{scroll-snap-align:center}
+.hp .pw.ob{order:-1}
+.pw.ob::before,.pw.ob::after{display:none}
+.pl .tbl,.pl .tbl tbody,.pl .tbl tr,.pl .tbl td{display:block;width:auto}
+.pl .tbl thead,.pl .tbl .rn{display:none}
+.pl .tbl tr{border:1px solid var(--grid-strong);margin-bottom:12px}
+.pl .tbl td{border:0;padding:12px 12px 4px}
+.pl .tbl .sm{width:auto;padding:8px 12px 14px}
+.tr{grid-template-columns:minmax(0,1fr);padding:36px 0}
+.tr .ph{padding:0 14px;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:flex-start}
+.tr .ph.one{justify-content:center;overflow:visible}
+.tr .ph .pw{scroll-snap-align:center}
+.tr h3{font-size:20px}
+}
+</style>
+<svg class="sprite" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6M4 17h16M10 20.5h4"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 12v8h14v-8"/></symbol><symbol id="i-mark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></symbol><symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M4 12h9a6 6 0 0 1 6 6v1"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 11h2v2H5zM11 11h2v2h-2zM17 11h2v2h-2z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-rw" viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></symbol><symbol id="i-ff" viewBox="0 0 24 24"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></symbol><symbol id="i-group" viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM3 19v-1a5 5 0 0 1 10 0v1M16 11a3 3 0 1 0 0-6M15 14a5 5 0 0 1 6 4v1"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM9 4h4v16H9zM14 6l4-1 3 14-4 1z"/></symbol><symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 14.5h16M9 5v14"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5h4v4h-4zM8 15h4v4H8z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></symbol><symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5l8 14H4z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8v4l3 2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></symbol><symbol id="a-st" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a1" width="7" height="7" opacity=".16"/><path class="a1" d="M1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1z"/></symbol><symbol id="a-mc" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a2" width="7" height="7" opacity=".16"/><path class="a2" d="M2 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1z"/></symbol><symbol id="a-km" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a3" width="7" height="7" opacity=".16"/><path class="a3" d="M1 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1z"/></symbol><symbol id="a-yo" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a4" width="7" height="7" opacity=".16"/><path class="a4" d="M3 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1z"/></symbol><symbol id="a-dr" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a5" width="7" height="7" opacity=".16"/><path class="a5" d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1z"/></symbol><symbol id="a-ai" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a6" width="7" height="7" opacity=".16"/><path class="a6" d="M1 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1z"/></symbol><symbol id="a-hk" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a7" width="7" height="7" opacity=".16"/><path class="a7" d="M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1z"/></symbol><symbol id="a-ns" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a8" width="7" height="7" opacity=".16"/><path class="a8" d="M2 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1z"/></symbol><symbol id="a-me" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a3" width="7" height="7" opacity=".16"/><path class="a3" d="M1 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1z"/></symbol><symbol id="a-g1" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a1" width="7" height="7" opacity=".16"/><path class="a1" d="M1 1h2v2H1zM4 4h2v2H4z"/><path class="a4" d="M4 1h2v2H4z"/><path class="a3" d="M1 4h2v2H1z"/></symbol><symbol id="a-g2" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect class="a7" width="7" height="7" opacity=".16"/><path class="a7" d="M1 1h5v1H1zM1 5h3v1H1z"/><path class="a6" d="M1 3h4v1H1z"/></symbol><symbol id="mk" viewBox="0 0 7 8" shape-rendering="crispEdges"><path class="ml" d="M4 0h2v1H4z"/><path class="ms" d="M3 1h1v1H3z"/><path class="mg" d="M1 2h2v1H1zM4 2h2v1H4zM0 3h7v3H0zM1 6h5v1H1zM2 7h1v1H2zM4 7h1v1H4z"/><path class="mw" d="M1 3h1v1H1z"/></symbol></svg>
+<header class="fbar"><div class="in"><span class="br"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg>Orchard</span><select id="nsel" class="nsel" aria-label="名前ボックス（節へ移動）"><option value="top">はじめに</option><option value="pillars">柱</option><option value="tour">画面</option><option value="parts">部品</option><option value="article">記事の部品</option><option value="talk">議論</option><option value="audio">読み上げ</option><option value="memo">デザインメモ</option><option value="modes">明暗</option><option value="fit">向き不向き</option></select><i class="fxl">fx</i><span class="fxt" id="fxt">="ニュースを、"&amp;"仲間と話そう。"</span><span class="no">リニューアル案 5 / 6　Sheet（表計算）</span></div></header>
+<div class="page"><main class="sh">
+<div class="cols" aria-hidden="true"><span class="cn"></span><span class="on">A</span><span class="on">B</span><span class="on">C</span><span class="on">D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span></div>
+
+<section class="sec hero on" id="top" data-f='="ニュースを、"&amp;"仲間と話そう。"'>
+<div class="rh" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span class="on">5</span><span class="on">6</span><span class="on">7</span><span class="on">8</span><span class="on">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span></div>
+<div class="bd hg">
+<div class="hb hbr"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg><b>Orchard</b><span>リニューアル案 5 / 6<br>Sheet（表計算）</span></div>
+<div class="hb hc cur" data-snap><h1>ニュースを、<br>仲間と話そう。</h1></div>
+<p class="hb hds" data-snap>Orchard は、経済ニュースの配信に、みんながコメントして議論するアプリです。この案では、配信もコメントも行と列に並べます。並べ替えは見出しをひと押し。数字はいつも右ぞろえです。</p>
+<div class="hb hct"><button type="button" class="btn" id="cta" aria-pressed="false">公開をお知らせ</button></div>
+<p class="hb hcn" id="ctan">見本のボタンです。押しても登録はされません。</p>
+<div class="hnt">きょうの数字<span>2026-12-10 15:30 時点・見本</span></div>
+<div class="hn"><span class="hb l">政策金利</span><span class="hb l">ドル円</span><span class="hb l">日経平均</span><span class="hb l">米10年金利</span><span class="hb n">0.75%</span><span class="hb n">152.40</span><span class="hb n">51,240<i class="tri"></i></span><span class="hb n">4.18%</span><span class="hb n s"></span><span class="hb n s"></span><span class="hb n s neg">△0.42%</span><span class="hb n s"></span></div>
+<div class="hp">
+<div class="pw" data-max="236" data-of=".275" data-m="270"><div class="phone"><div class="scr app">
+<div class="sb"><b>12:26</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="もどる"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" class="nb w"><b>OR-1210-2</b><span>配信 › 速報</span><i class="dd"></i></button><button type="button" class="ib" aria-label="保存する"><svg class="i" aria-hidden="true"><use href="#i-mark"/></svg></button><button type="button" class="ib" aria-label="共有する"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></button></div>
+<div class="fill">
+<div class="vid"><small>YouTube の動画</small><i class="pl"></i><span class="ln">9:36</span><i class="pg"></i></div>
+<div class="ah"><p class="mt"><b class="k k-b inv">速報</b><span>#日銀</span><span>中央銀行</span></p><h1>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h1></div>
+<div class="meta"><div><small>配信の番号</small><b>OR-1210-2</b></div><div><small>時刻</small><b>12/10 12:18</b></div><div><small>読む時間</small><b>6分</b></div><div><small>声</small><b>214</b></div></div>
+<div class="ab">
+<p>日銀は、きょうの会合で政策金利を<b>0.75%のまま</b>にすると決めました。ここまでは予想どおりです。ただ、声明の言い回しが1か所、変わっていました。</p>
+<h2><i>1</i>きょう決まったこと</h2>
+<div class="big"><div class="v"><small>政策金利（日銀が決める、いちばん短い金利）</small><b>0.75<i>%</i></b></div><div class="s"><span>前回</span><b>0.75%</b></div><div class="s"><span>変化</span><b>0.00</b></div></div>
+<p>据え置きそのものは、多くの人の予想どおりでした。きょう見ておきたいのは、金利の数字よりも、声明の言葉のほうです。</p>
+</div>
+</div>
+<button type="button" class="vb"><span class="avs"><svg class="av" aria-hidden="true"><use href="#a-st"/></svg><svg class="av" aria-hidden="true"><use href="#a-mc"/></svg><svg class="av" aria-hidden="true"><use href="#a-km"/></svg></span><span class="lbv">みんなの声<b>214</b><small>▲ 1,200・新しい声 12:25</small></span><span class="go">議論へ<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+<div class="hi w"></div>
+</div>
+</div></div>
+<div class="pw ob" data-max="300" data-of=".35" data-m="270"><div class="phone nn"><div class="scr app hm">
+<div class="sb"><b>15:42</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="プロフィール"><svg class="av" aria-hidden="true"><use href="#a-me"/></svg></button><span class="lg"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg>Orchard</span><span class="dt">2026-12-10 木</span><button type="button" class="ib" aria-label="お知らせ（新着あり）"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><i class="tri"></i></button></div>
+<div class="nbx"><button type="button" class="nb w"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>行き先を入力　#日銀・人の名前・配信の番号</span><i class="dd"></i></button></div>
+<div class="kpi"><div><small>政策金利</small><b>0.75<i>%</i></b></div><div><small>ドル円</small><b>152.40</b></div><div><small>日経平均<em class="m neg" style="font-style:normal">△0.42%</em></small><b>51,240</b></div><div><small>米10年</small><b>4.18<i>%</i></b></div></div>
+<div class="sl"><span class="lb"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg>種類</span><button type="button" class="on">すべて</button><button type="button">解説</button><button type="button">速報</button><button type="button">ひとこと</button><button type="button">深掘り</button></div>
+<div class="r th"><span class="rn"></span><span class="c"><i class="cl">A</i>時刻<i class="fd on"></i></span><span class="c"><i class="cl">B</i>題名</span><span class="c"><i class="cl">C</i>声<i class="fd"></i></span><span class="c"><i class="cl">D</i>▲<i class="fd"></i></span></div>
+<div class="fill">
+<div class="r brk frz un"><span class="rn">1</span><span class="c tm">12:18</span><div class="c ti"><p class="mt"><b class="k k-b">速報</b><span>#日銀</span></p><p class="tt">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p><i class="tri"></i><div class="nt"><b>s.tanaka　債券ストラテジスト</b>『一部に』から『広がり』へ。12月を織り込みに行く動きは自然だと思う。<span class="ft"><span class="m">▲ 48　返信 6</span><span>議論をひらく ›</span></span></div></div><span class="c n h4">214<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,12 6,11 11,9 16,8 21,5 26,4 31,2"/><circle cx="31" cy="2" r="1.9"/></svg></span><span class="c n db" style="--v:100%">1,200</span></div>
+<div class="r un"><span class="rn">2</span><span class="c tm">15:30</span><div class="c ti"><p class="mt"><b class="k k-e">解説</b><span class="vd">12:48</span><span>#株式</span></p><p class="tt">日経平均は3日ぶりにひと休み。半導体株で利益確定の売りが出ました</p><i class="tri"></i></div><span class="c n h3">86<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,12 6,11 11,10 16,8 21,7 26,5 31,4"/><circle cx="31" cy="4" r="1.9"/></svg></span><span class="c n db" style="--v:34%">412</span></div>
+<div class="r un"><span class="rn">3</span><span class="c tm">14:05</span><div class="c ti"><p class="mt"><b class="k k-n">ひとこと</b></p><p class="tt">会見で『データ次第』が7回</p></div><span class="c n h1">38<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,12 6,8 11,5 16,6 21,8 26,9 31,9"/><circle cx="31" cy="9" r="1.9"/></svg></span><span class="c n db" style="--v:8%">96</span></div>
+<div class="r cur"><span class="rn">4</span><span class="c tm">11:30</span><div class="c ti"><p class="mt"><b class="k k-e">解説</b><span class="vd">11:05</span><span>#為替</span></p><p class="tt">ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました</p><i class="tri"></i></div><span class="c n h2">41<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,9 6,4 11,3 16,6 21,8 26,10 31,11"/><circle cx="31" cy="11" r="1.9"/></svg></span><span class="c n db" style="--v:16%">188</span></div>
+<div class="r un"><span class="rn">5</span><span class="c tm">09:15</span><div class="c ti"><p class="mt"><b class="k k-d">深掘り</b><span>読む12分</span><span>#物価と家計</span></p><p class="tt">住宅ローンの金利、じわっと上昇。固定と変動、どこで差がつく？</p></div><span class="c n h1">23<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,11 6,10 11,10 16,9 21,8 26,8 31,7"/><circle cx="31" cy="7" r="1.9"/></svg></span><span class="c n db" style="--v:11%">131</span></div>
+<div class="r"><span class="rn">6</span><span class="c tm">07:00</span><div class="c ti"><p class="mt"><b class="k k-e">解説</b><span class="vd">18:22</span><span>#FRB</span><svg class="i f" aria-hidden="true"><use href="#i-mark"/></svg></p><p class="tt">FOMCの議事要旨、12月の利下げには慎重な人が多めでした</p></div><span class="c n h2">57<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,4 6,3 11,6 16,9 21,10 26,11 31,12"/><circle cx="31" cy="12" r="1.9"/></svg></span><span class="c n db" style="--v:20%">240</span></div>
+</div>
+<div class="st"><span>並び：時刻 ↓</span><span>件数<b>6</b>声の合計<b>459</b>▲の合計<b>2,267</b></span></div>
+<div class="tabs"><button type="button" class="sbtn" aria-label="検索（名前ボックスへ）"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="on">配信</button><button type="button">ライブラリ</button><button type="button">みんな</button><button type="button">チャット<b class="ct">4</b></button></div>
+<div class="hi"></div>
+</div>
+</div></div>
+<div class="pw" data-max="236" data-of=".275" data-m="270"><div class="phone"><div class="scr app">
+<div class="sb"><b>12:41</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="記事にもどる"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><h3>みんなの声 <span class="m">214</span><small>OR-1210-2　日銀は金利0.75%で据え置き…</small></h3><button type="button" class="ib" aria-label="声をさがす"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button></div>
+<div class="cm th"><span class="og"><b>1</b><b>2</b><b class="on">3</b></span><span class="c"><i class="cl">A</i>発言<span style="display:flex;gap:10px"><span>新しい順<i class="fd"></i></span><span>▲ 多い順<i class="fd on"></i></span></span></span></div>
+<div class="fill">
+<div class="cm cur"><span class="og"><i class="m"></i><i></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-st"/></svg><b>s.tanaka</b><span>債券ストラテジスト</span><time>12:21</time></p><p class="tx">『一部に』から『広がり』へ。12月を織り込みに行く動きは自然だと思う。</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 6</span><span class="bars" style="--v:100%"></span><button type="button" class="up on"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>48</button></p></div></div>
+<div class="cm l2"><span class="og"><i class="v"></i><i class="m"></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-mc"/></svg><b>Mia Chen</b><span>FX Sales, Singapore</span><time>12:24</time></p><p class="tx">Agree, but JPY barely moved — Dec is ~60% priced already.</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 1</span><span class="bars" style="--v:44%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>21</button></p></div></div>
+<div class="cm l3"><span class="og"><i class="v"></i><i class="e"></i><i class="d"></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-km"/></svg><b>k.mori</b><span>為替ディーラー</span><time>12:29</time></p><p class="tx"><span class="at">@Mia Chen</span> 東京時間は輸出の売りが重い。152円台は実需がしっかり売ってきます。</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span class="bars" style="--v:29%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>14</button></p></div></div>
+<div class="cm l2 more"><span class="og"><i class="e"></i><i class="p"></i><i></i></span><div class="cb">返信をあと4件ひらく</div></div>
+<div class="cm"><span class="og"><i class="p"></i><i></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-yo"/></svg><b>y.okada</b><span>地銀 運用部</span><time>12:33</time></p><p class="tx">地銀の現場から。据え置きでも、預金の金利を上げる競争はじわじわ続いています。</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 3</span><span class="bars" style="--v:56%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>27</button></p></div></div>
+<div class="cm"><span class="og"><i class="p"></i><i></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-ns"/></svg><b>n.sato</b><span>個人投資家</span><time>12:36</time></p><p class="tx">変動で住宅ローンを組んでいます。12月に上がると、返済はいつから変わりますか？</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 5</span><span class="bars" style="--v:40%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>19</button></p></div></div>
+</div>
+<div class="st"><span>範囲：すべての声</span><span>件数<b>214</b>▲の合計<b>1,200</b>平均<b>5.6</b></span></div>
+<div class="fx"><button type="button" class="nb">全体へ<i class="dd"></i></button><i class="f">fx</i><span class="in">コメントを書く…</span><button type="button" class="ok off" aria-label="確定して送る"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+<div class="hi w"></div>
+</div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section class="sec pl" id="pillars" data-f="=COUNTA(柱)　→ 3">
+<div class="rh" aria-hidden="true"><span>25</span></div>
+<div class="bd">
+<div class="hd"><p class="fm"><b>=COUNTA(柱)</b><span>→ 3</span></p><h2>Orchard がすることは、3行で言えます</h2><p>オーナーがニュースを配信して、その下でみんなが話す。続きは仲間うちのチャットで。まん中の行が、このアプリの柱です。</p></div>
+<table class="tbl">
+<thead><tr><th class="rn"></th><th>柱<i class="fd"></i></th><th>画面では</th></tr></thead>
+<tbody>
+<tr><td class="rn">1</td><td><h3><small>きっかけ</small>オーナーの配信</h3><p>毎日のニュースを、オーナーが自分の言葉で配信します。種類は4つ。動画つきの解説、速報、短いひとこと、じっくり読む深掘り。種類はセルの色で見分けます。</p></td><td class="sm"><div class="mini app">
+<div class="r"><span class="c tm">07:00</span><span class="c"><b class="k k-e">解説</b>　FOMCの議事要旨、12月の利下げには…</span><span class="c n h2">57</span></div>
+<div class="r"><span class="c tm">12:18</span><span class="c"><b class="k k-b">速報</b>　日銀は金利0.75%で据え置き。…</span><span class="c n h4">214</span></div>
+<div class="r"><span class="c tm">14:05</span><span class="c"><b class="k k-n">ひとこと</b>　会見で『データ次第』が7回</span><span class="c n h1">38</span></div>
+<div class="r" style="border:0"><span class="c tm">09:15</span><span class="c"><b class="k k-d">深掘り</b>　住宅ローンの金利、じわっと上昇。…</span><span class="c n h1">23</span></div>
+</div></td></tr>
+<tr class="cur"><td class="rn">2</td><td><h3><small>柱</small>配信の下で、みんなが議論</h3><p>配信を開くと、すぐ下に「みんなの声」。債券の人も、為替の人も、家計の目線の人も、同じ列に並びます。返信のつながりは左の ＋／− でたためるので、長い議論も迷いません。</p></td><td class="sm"><div class="mini app">
+<div class="cm"><span class="og"><i class="m"></i><i></i><i></i></span><div class="cb"><b>s.tanaka</b>　『一部に』から『広がり』へ。12月を…</div></div>
+<div class="cm l2"><span class="og"><i class="v"></i><i class="m"></i><i></i></span><div class="cb"><b>Mia Chen</b>　Agree, but JPY barely moved…</div></div>
+<div class="cm l3"><span class="og"><i class="e"></i><i class="e"></i><i class="d"></i></span><div class="cb"><b>k.mori</b>　東京時間は輸出の売りが重い。…</div></div>
+<div class="cm" style="border:0"><span class="og"><i class="p"></i><i></i><i></i></span><div class="cb"><b>y.okada</b>　地銀の現場から。据え置きでも…</div></div>
+</div></td></tr>
+<tr><td class="rn">3</td><td><h3><small>つづき</small>グループと、1対1のチャット</h3><p>配信をグループに持ち込んで、仲間うちで続きを話せます。1対1は、同じグループの人とだけ。知らない人から突然メッセージが届くことはありません。</p></td><td class="sm"><div class="mini app">
+<div class="r"><span class="c tm">12:31</span><span class="c inp">配信を持ってきました。ここで続きを…</span></div>
+<div class="r"><span class="c tm"></span><span class="c"><span class="m">=配信!OR-1210-2</span>　<b class="k k-b">速報</b> 日銀は…</span></div>
+<div class="r" style="border:0"><span class="c tm">12:33</span><span class="c">助かります。超長期の国債は、きょうは静か…</span></div>
+</div></td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="sec" id="tour" data-f="=COUNTA(画面)　→ 7">
+<div class="rh" aria-hidden="true"><span>26</span></div>
+<div class="bd">
+<div class="hd"><p class="fm"><b>=COUNTA(画面)</b><span>→ 7</span></p><h2>画面のツアー</h2><p>主な画面を、1枚ずつ見ていきます。黄色い番号は、横の説明と対応しています。画面の記事・数字・人の名前は、すべて見本です。</p></div>
+
+<div class="tr"><div class="ph one"><div class="pw" data-max="344" data-m="296"><div class="phone"><div class="scr app hm">
+<div class="sb"><b>15:42</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="プロフィール"><svg class="av" aria-hidden="true"><use href="#a-me"/></svg></button><span class="lg"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg>Orchard</span><span class="dt">2026-12-10 木</span><button type="button" class="ib" aria-label="お知らせ（新着あり）"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><i class="tri"></i></button></div>
+<div class="nbx"><button type="button" class="nb w"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>行き先を入力　#日銀・人の名前・配信の番号</span><i class="dd"></i></button></div>
+<div class="kpi"><div><small>政策金利</small><b>0.75<i>%</i></b></div><div><small>ドル円</small><b>152.40</b></div><div><small>日経平均<em class="m neg" style="font-style:normal">△0.42%</em></small><b>51,240</b></div><div><small>米10年</small><b>4.18<i>%</i></b></div></div>
+<div class="sl"><span class="lb"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg>種類</span><button type="button" class="on">すべて</button><button type="button">解説</button><button type="button">速報</button><button type="button">ひとこと</button><button type="button">深掘り</button></div>
+<div class="r th"><span class="rn"></span><span class="c"><i class="cl">A</i>時刻<i class="fd on"></i></span><span class="c"><i class="cl">B</i>題名</span><span class="c"><i class="cl">C</i>声<i class="fd"></i></span><span class="c"><i class="cl">D</i>▲<i class="fd"></i></span></div>
+<div class="fill">
+<div class="r brk frz un"><span class="rn">1</span><span class="c tm">12:18</span><div class="c ti"><p class="mt"><b class="k k-b">速報</b><span>#日銀</span></p><p class="tt">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p><i class="tri"></i><div class="nt"><b>s.tanaka　債券ストラテジスト</b>『一部に』から『広がり』へ。12月を織り込みに行く動きは自然だと思う。<span class="ft"><span class="m">▲ 48　返信 6</span><span>議論をひらく ›</span></span></div></div><span class="c n h4">214<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,12 6,11 11,9 16,8 21,5 26,4 31,2"/><circle cx="31" cy="2" r="1.9"/></svg></span><span class="c n db" style="--v:100%">1,200</span></div>
+<div class="r un"><span class="rn">2</span><span class="c tm">15:30</span><div class="c ti"><p class="mt"><b class="k k-e">解説</b><span class="vd">12:48</span><span>#株式</span></p><p class="tt">日経平均は3日ぶりにひと休み。半導体株で利益確定の売りが出ました</p><i class="tri"></i></div><span class="c n h3">86<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,12 6,11 11,10 16,8 21,7 26,5 31,4"/><circle cx="31" cy="4" r="1.9"/></svg></span><span class="c n db" style="--v:34%">412</span></div>
+<div class="r un"><span class="rn">3</span><span class="c tm">14:05</span><div class="c ti"><p class="mt"><b class="k k-n">ひとこと</b></p><p class="tt">会見で『データ次第』が7回</p></div><span class="c n h1">38<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,12 6,8 11,5 16,6 21,8 26,9 31,9"/><circle cx="31" cy="9" r="1.9"/></svg></span><span class="c n db" style="--v:8%">96</span></div>
+<div class="r cur"><span class="rn">4</span><span class="c tm">11:30</span><div class="c ti"><p class="mt"><b class="k k-e">解説</b><span class="vd">11:05</span><span>#為替</span></p><p class="tt">ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました</p><i class="tri"></i></div><span class="c n h2">41<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,9 6,4 11,3 16,6 21,8 26,10 31,11"/><circle cx="31" cy="11" r="1.9"/></svg></span><span class="c n db" style="--v:16%">188</span></div>
+<div class="r un"><span class="rn">5</span><span class="c tm">09:15</span><div class="c ti"><p class="mt"><b class="k k-d">深掘り</b><span>読む12分</span><span>#物価と家計</span></p><p class="tt">住宅ローンの金利、じわっと上昇。固定と変動、どこで差がつく？</p></div><span class="c n h1">23<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,11 6,10 11,10 16,9 21,8 26,8 31,7"/><circle cx="31" cy="7" r="1.9"/></svg></span><span class="c n db" style="--v:11%">131</span></div>
+<div class="r"><span class="rn">6</span><span class="c tm">07:00</span><div class="c ti"><p class="mt"><b class="k k-e">解説</b><span class="vd">18:22</span><span>#FRB</span><svg class="i f" aria-hidden="true"><use href="#i-mark"/></svg></p><p class="tt">FOMCの議事要旨、12月の利下げには慎重な人が多めでした</p></div><span class="c n h2">57<svg class="sp" viewBox="0 0 32 14" aria-hidden="true"><polyline points="1,4 6,3 11,6 16,9 21,10 26,11 31,12"/><circle cx="31" cy="12" r="1.9"/></svg></span><span class="c n db" style="--v:20%">240</span></div>
+</div>
+<div class="st"><span>並び：時刻 ↓</span><span>件数<b>6</b>声の合計<b>459</b>▲の合計<b>2,267</b></span></div>
+<div class="tabs"><button type="button" class="sbtn" aria-label="検索（名前ボックスへ）"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="on">配信</button><button type="button">ライブラリ</button><button type="button">みんな</button><button type="button">チャット<b class="ct">4</b></button></div>
+<div class="hi"></div>
+</div>
+</div><b class="pin" style="top:25%">1</b><b class="pin" style="top:34%">2</b><b class="pin rt" style="top:41.5%">3</b><b class="pin rt" style="top:54%">4</b><b class="pin" style="top:70%">5</b><b class="pin rt" style="top:89%">6</b><b class="pin" style="top:94%">7</b></div></div>
+<div><p class="ix">画面 1 / 7　シート「配信」</p><h3>ホーム　配信の一覧は、1枚の表です</h3><p class="ds">時刻・題名・声・▲ の4列。新しい配信が上に入り、速報は1行目に固定されます。どの配信に声が集まっているかは、数字を読む前に、セルの色で分かります。</p>
+<ol class="nts"><li><b>1</b><div><strong>スライサー</strong>　種類をひと押しで絞り込みます。選んでいるボタンは緑の枠。</div></li><li><b>2</b><div><strong>速報は1行目に固定</strong>　下の太い線は「ここまで固定」のしるし。スクロールしても残ります。</div></li><li><b>3</b><div><strong>赤い三角は「声あり」</strong>　押すと付箋が開き、いちばん ▲ の多い声を抜き出します。そのまま議論へ。</div></li><li><b>4</b><div><strong>声の列は条件付き書式</strong>　色が濃いほど声が多い。小さな折れ線は直近の勢いです。</div></li><li><b>5</b><div><strong>セルのカーソル</strong>　さっき開いた配信に、緑の太い枠。記事から戻っても、どこにいたか見失いません。</div></li><li><b>6</b><div><strong>ステータスバー</strong>　並んでいる配信の件数と、声・▲ の合計。絞り込むと数字も変わります。</div></li><li><b>7</b><div><strong>シートのタブ</strong>　配信・ライブラリ・みんな・チャット。今いる場所は白く持ち上がります。左端は検索。</div></li></ol></div></div>
+
+<div class="tr"><div class="ph one"><div class="pw" data-max="344" data-m="296"><div class="phone"><div class="scr app">
+<div class="sb"><b>12:26</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="もどる"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><button type="button" class="nb w"><b>OR-1210-2</b><span>配信 › 速報</span><i class="dd"></i></button><button type="button" class="ib" aria-label="保存する"><svg class="i" aria-hidden="true"><use href="#i-mark"/></svg></button><button type="button" class="ib" aria-label="共有する"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></button></div>
+<div class="fill">
+<div class="vid"><small>YouTube の動画</small><i class="pl"></i><span class="ln">9:36</span><i class="pg"></i></div>
+<div class="ah"><p class="mt"><b class="k k-b inv">速報</b><span>#日銀</span><span>中央銀行</span></p><h1>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h1></div>
+<div class="meta"><div><small>配信の番号</small><b>OR-1210-2</b></div><div><small>時刻</small><b>12/10 12:18</b></div><div><small>読む時間</small><b>6分</b></div><div><small>声</small><b>214</b></div></div>
+<div class="ab">
+<p>日銀は、きょうの会合で政策金利を<b>0.75%のまま</b>にすると決めました。ここまでは予想どおりです。ただ、声明の言い回しが1か所、変わっていました。</p>
+<h2><i>1</i>きょう決まったこと</h2>
+<div class="big"><div class="v"><small>政策金利（日銀が決める、いちばん短い金利）</small><b>0.75<i>%</i></b></div><div class="s"><span>前回</span><b>0.75%</b></div><div class="s"><span>変化</span><b>0.00</b></div></div>
+<p>据え置きそのものは、多くの人の予想どおりでした。きょう見ておきたいのは、金利の数字よりも、声明の言葉のほうです。</p>
+</div>
+</div>
+<button type="button" class="vb"><span class="avs"><svg class="av" aria-hidden="true"><use href="#a-st"/></svg><svg class="av" aria-hidden="true"><use href="#a-mc"/></svg><svg class="av" aria-hidden="true"><use href="#a-km"/></svg></span><span class="lbv">みんなの声<b>214</b><small>▲ 1,200・新しい声 12:25</small></span><span class="go">議論へ<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></span></button>
+<div class="hi w"></div>
+</div>
+</div><b class="pin" style="top:9%">1</b><b class="pin rt" style="top:22%">2</b><b class="pin" style="top:47%">3</b><b class="pin rt" style="top:75%">4</b><b class="pin" style="top:92.5%">5</b></div></div>
+<div><p class="ix">画面 2 / 7　記事</p><h3>記事　きれいに整えた、1枚のメモ</h3><p class="ds">記事では目盛線を消して、読むことに集中します。それでも、題名は結合したセル、小見出しは帯、数字は右ぞろえ。シートの作法は残します。</p>
+<ol class="nts"><li><b>1</b><div><strong>名前ボックス</strong>　配信の番号がここに出ます。番号を打てば、ほかの配信へ移れます。</div></li><li><b>2</b><div><strong>動画の枠</strong>　記事のいちばん上に「YouTube の動画」。長さは右下に出ます。</div></li><li><b>3</b><div><strong>題名とメタ情報</strong>　番号・時刻・読む時間・声の数を、4つのセルに。</div></li><li><b>4</b><div><strong>大きな数字</strong>　いちばん大事な数字を大きく。前回との差は右のセルに。</div></li><li><b>5</b><div><strong>みんなの声のバー</strong>　いつも画面の下にあります。1タップで議論へ。</div></li></ol></div></div>
+
+<div class="tr"><div class="ph one"><div class="pw" data-max="344" data-m="296"><div class="phone"><div class="scr app">
+<div class="sb"><b>12:41</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="記事にもどる"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><h3>みんなの声 <span class="m">214</span><small>OR-1210-2　日銀は金利0.75%で据え置き…</small></h3><button type="button" class="ib" aria-label="声をさがす"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button></div>
+<div class="cm th"><span class="og"><b>1</b><b>2</b><b class="on">3</b></span><span class="c"><i class="cl">A</i>発言<span style="display:flex;gap:10px"><span>新しい順<i class="fd"></i></span><span>▲ 多い順<i class="fd on"></i></span></span></span></div>
+<div class="fill">
+<div class="cm cur"><span class="og"><i class="m"></i><i></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-st"/></svg><b>s.tanaka</b><span>債券ストラテジスト</span><time>12:21</time></p><p class="tx">『一部に』から『広がり』へ。12月を織り込みに行く動きは自然だと思う。</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 6</span><span class="bars" style="--v:100%"></span><button type="button" class="up on"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>48</button></p></div></div>
+<div class="cm l2"><span class="og"><i class="v"></i><i class="m"></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-mc"/></svg><b>Mia Chen</b><span>FX Sales, Singapore</span><time>12:24</time></p><p class="tx">Agree, but JPY barely moved — Dec is ~60% priced already.</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 1</span><span class="bars" style="--v:44%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>21</button></p></div></div>
+<div class="cm l3"><span class="og"><i class="v"></i><i class="e"></i><i class="d"></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-km"/></svg><b>k.mori</b><span>為替ディーラー</span><time>12:29</time></p><p class="tx"><span class="at">@Mia Chen</span> 東京時間は輸出の売りが重い。152円台は実需がしっかり売ってきます。</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span class="bars" style="--v:29%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>14</button></p></div></div>
+<div class="cm l2 more"><span class="og"><i class="e"></i><i class="p"></i><i></i></span><div class="cb">返信をあと4件ひらく</div></div>
+<div class="cm"><span class="og"><i class="p"></i><i></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-yo"/></svg><b>y.okada</b><span>地銀 運用部</span><time>12:33</time></p><p class="tx">地銀の現場から。据え置きでも、預金の金利を上げる競争はじわじわ続いています。</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 3</span><span class="bars" style="--v:56%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>27</button></p></div></div>
+<div class="cm"><span class="og"><i class="p"></i><i></i><i></i></span><div class="cb"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-ns"/></svg><b>n.sato</b><span>個人投資家</span><time>12:36</time></p><p class="tx">変動で住宅ローンを組んでいます。12月に上がると、返済はいつから変わりますか？</p><p class="ac"><button type="button"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><span>返信 5</span><span class="bars" style="--v:40%"></span><button type="button" class="up"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>19</button></p></div></div>
+</div>
+<div class="st"><span>範囲：すべての声</span><span>件数<b>214</b>▲の合計<b>1,200</b>平均<b>5.6</b></span></div>
+<div class="fx"><button type="button" class="nb">全体へ<i class="dd"></i></button><i class="f">fx</i><span class="in">コメントを書く…</span><button type="button" class="ok off" aria-label="確定して送る"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+<div class="hi w"></div>
+</div>
+</div><b class="pin rt" style="top:12.5%">1</b><b class="pin" style="top:12.5%">2</b><b class="pin" style="top:30%">3</b><b class="pin rt" style="top:31%">4</b><b class="pin rt" style="top:86%">5</b><b class="pin" style="top:91.5%">6</b></div></div>
+<div><p class="ix">画面 3 / 7　議論（みんなの声）</p><h3>議論　返信のつながりは、左の ＋／− でたたむ</h3><p class="ds">Orchard の柱です。返信の入れ子は、表計算の「グループ化」と同じ形にしました。長くなったら − でたたんで、読みたい枝だけ開けます。</p>
+<ol class="nts"><li><b>1</b><div><strong>見出しで並べ替え</strong>　「▲ 多い順」と「新しい順」。今の並びは ▼ が緑になります。</div></li><li><b>2</b><div><strong>レベルのボタン 1・2・3</strong>　1 を押すと最初の声だけ。3 で全部の返信が開きます。</div></li><li><b>3</b><div><strong>＋／− と線</strong>　どの声への返信かを線でつなぎます。押せる範囲は、左の列まるごとです。</div></li><li><b>4</b><div><strong>日本語と英語が同じ列に</strong>　職種は名前のすぐ横。▲ の数は右ぞろえで、棒の長さでも比べられます。</div></li><li><b>5</b><div><strong>ステータスバー</strong>　件数 214、▲ の合計 1,200、平均 5.6。</div></li><li><b>6</b><div><strong>数式バー</strong>　書く場所は、親指の届く下に置きました。左の名前ボックスで返信の相手を選びます。</div></li></ol></div></div>
+
+<div class="tr"><div class="ph"><div class="pw" data-max="290" data-m="296"><div class="phone"><div class="scr app clx">
+<div class="sb"><b>15:42</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="プロフィール"><svg class="av" aria-hidden="true"><use href="#a-me"/></svg></button><h3>チャット</h3><button type="button" class="ib" aria-label="新しいチャット"><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg></button></div>
+<div class="nbx"><button type="button" class="nb w"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>ルームや人の名前を入力</span><i class="dd"></i></button></div>
+<div class="sl"><span class="lb"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg>相手</span><button type="button" class="on">すべて</button><button type="button">グループ</button><button type="button">個人</button><button type="button">未読</button></div>
+<div class="r th"><span class="rn"></span><span class="c"><i class="cl">A</i>ルームと最後の発言</span><span class="c"><i class="cl">B</i>時刻<i class="fd on"></i></span></div>
+<div class="fill">
+<div class="r un cur"><span class="rn">1</span><div class="c rm"><svg class="av g" aria-hidden="true"><use href="#a-g1"/></svg><div><p class="nm">マクロ勉強会<small>12人</small></p><p class="ls">s.tanaka：あとで声明の全文へのリンクを貼ります</p></div></div><span class="c tc">15:36<b>3</b></span></div>
+<div class="r un"><span class="rn">2</span><div class="c rm"><svg class="av" aria-hidden="true"><use href="#a-mc"/></svg><div><p class="nm">Mia Chen<small>FX Sales, Singapore</small></p><p class="ls">Thanks — will read the BOJ note tonight.</p></div></div><span class="c tc">14:52<b>1</b></span></div>
+<div class="r"><span class="rn">3</span><div class="c rm"><svg class="av g" aria-hidden="true"><use href="#a-g2"/></svg><div><p class="nm">Tokyo FX desk alumni<small>8人</small></p><p class="ls">David Ruiz: London is waking up to the BOJ wording.</p></div></div><span class="c tc">13:10</span></div>
+<div class="r"><span class="rn">4</span><div class="c rm"><svg class="av" aria-hidden="true"><use href="#a-km"/></svg><div><p class="nm">k.mori<small>為替ディーラー</small></p><p class="ls">ありがとうございます。また明日。</p></div></div><span class="c tc">きのう</span></div>
+<div class="r" style="height:40px"><span class="rn">5</span><span class="c"></span><span class="c"></span></div>
+<div class="r" style="height:40px"><span class="rn">6</span><span class="c"></span><span class="c"></span></div>
+<div class="r" style="height:40px"><span class="rn">7</span><span class="c"></span><span class="c"></span></div>
+<p class="hint"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>1対1のチャットは、同じグループの人とだけ始められます。</p>
+</div>
+<div class="st"><span>並び：時刻 ↓</span><span>ルーム<b>4</b>未読<b>4</b></span></div>
+<div class="tabs"><button type="button" class="sbtn" aria-label="検索（名前ボックスへ）"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button">配信</button><button type="button">ライブラリ</button><button type="button">みんな</button><button type="button" class="on">チャット<b class="ct">4</b></button></div>
+<div class="hi"></div>
+</div>
+</div><b class="pin" style="top:36%">1</b><b class="pin rt" style="top:43%">2</b></div><div class="pw" data-max="290" data-m="296"><div class="phone"><div class="scr app rmx">
+<div class="sb"><b>15:38</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="一覧にもどる"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><svg class="av g" aria-hidden="true"><use href="#a-g1"/></svg><h3>マクロ勉強会<small>12人のグループ</small></h3><button type="button" class="ib" aria-label="メニュー"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button></div>
+<div class="r th"><span class="c"><i class="cl">A</i>時刻</span><span class="c"><i class="cl">B</i>発言</span></div>
+<div class="fill">
+<div class="r"><span class="day">2026-12-10（木）</span></div>
+<div class="r"><span class="c tm">12:20</span><div class="c msg"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-st"/></svg><b>s.tanaka</b><span>債券ストラテジスト</span></p><p class="tx">据え置きでしたね。声明、もう読みましたか？</p></div></div>
+<div class="r"><span class="c tm">12:24</span><div class="c msg"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-yo"/></svg><b>y.okada</b><span>地銀 運用部</span></p><p class="tx">「広がり」のところが気になっています。</p></div></div>
+<div class="r mine"><span class="c tm">12:31</span><div class="c msg"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-me"/></svg><b>kenta_fx</b><span>自分</span></p><p class="tx me">配信を持ってきました。ここで続きを話しませんか。</p><button type="button" class="lk"><span class="fr">=配信!OR-1210-2</span><span class="bdy"><span class="k k-b inv">速報</span><b>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</b></span><span class="nums"><span>声 214</span><span>▲ 1,200</span><em>ひらく<svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></em></span></button></div></div>
+<div class="r"><span class="c tm">12:33</span><div class="c msg"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-ai"/></svg><b>a.ishii</b><span>生保 運用</span></p><p class="tx">助かります。超長期の国債（満期がとても長い国債）は、きょうは静かです。</p></div></div>
+<div class="r"><span class="c tm">12:40</span><div class="c msg"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-hk"/></svg><b>h.kato</b><span>メガバンク 為替</span></p><p class="tx">152円台は輸入の買いも出ています。お昼はとくに。</p></div></div>
+<div class="r"><span class="c tm">15:36</span><div class="c msg"><p class="who"><svg class="av" aria-hidden="true"><use href="#a-st"/></svg><b>s.tanaka</b><span>債券ストラテジスト</span></p><p class="tx">あとで声明の全文へのリンクを貼ります。</p></div></div>
+</div>
+<div class="fx"><button type="button" class="ng" aria-label="配信を共有する"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></button><i class="f">fx</i><span class="in">メッセージを書く…</span><button type="button" class="ok off" aria-label="確定して送る"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+<div class="hi w"></div>
+</div>
+</div><b class="pin rt" style="top:42%">3</b><b class="pin" style="top:35%">4</b><b class="pin" style="top:93%">5</b></div></div>
+<div><p class="ix">画面 4 / 7　シート「チャット」</p><h3>チャット　時刻の列と、発言の列</h3><p class="ds">グループと1対1が、同じ一覧に並びます。ルームの中は、時刻と発言の2列だけ。配信を持ち込むと、シートをまたぐリンクとして貼られます。</p>
+<ol class="nts"><li><b>1</b><div><strong>形で見分ける</strong>　グループは角丸の四角、個人は丸。模様は人ごとに違います。</div></li><li><b>2</b><div><strong>未読</strong>　太字と、緑の数字。</div></li><li><b>3</b><div><strong>共有された配信</strong>　<span class="m">=配信!OR-1210-2</span> は、配信のシートへのリンク。押すと記事が開きます。</div></li><li><b>4</b><div><strong>自分の発言は青</strong>　財務モデルの「入力は青」と同じ決まり。自分が打ったものが、ひと目で分かります。</div></li><li><b>5</b><div><strong>数式バー</strong>　左のボタンで、配信をルームに持ち込めます。</div></li></ol></div></div>
+
+<div class="tr"><div class="ph one"><div class="pw" data-max="344" data-m="296"><div class="phone"><div class="scr app">
+<div class="sb"><b>15:44</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="もどる"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><h3>プロフィール</h3><button type="button" class="ib" aria-label="設定"><svg class="i" aria-hidden="true"><use href="#i-tune"/></svg></button></div>
+<div class="fill">
+<div class="card"><span class="cmk"><svg class="mk" aria-hidden="true"><use href="#mk"/></svg>ORCHARD MEMBER</span><span class="cno">#002141</span><span class="cav"><svg class="av" aria-hidden="true"><use href="#a-me"/></svg></span><div class="cnm"><b>kenta_fx</b><span>為替・金利ウォッチャー</span></div><div class="cs"><span>SINCE</span><b>04 NOV 2026</b></div><p class="cq"><small>ひとこと</small>為替と金利を毎日ながめています。むずかしい話を、やさしく言い直すのが好きです。</p></div>
+<div class="pstat"><div><small>コメント</small><b>128</b></div><div><small>もらった ▲</small><b>1,942</b></div><div><small>グループ</small><b>2</b></div><div class="calc"><span>1コメントあたりの ▲　<code>=B2/A2</code></span><b>15.2</b></div></div>
+<p class="sh2"><span>保存した記事</span><span class="m">3件</span></p>
+<div class="sv">
+<div class="r"><span class="rn">1</span><div class="c ti"><p class="mt"><b class="k k-b">速報</b><span class="m">12/10</span><span>#日銀</span><svg class="i f" aria-hidden="true"><use href="#i-mark"/></svg></p><p class="tt">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p></div><span class="c n h4">214</span></div>
+<div class="r"><span class="rn">2</span><div class="c ti"><p class="mt"><b class="k k-d">深掘り</b><span class="m">12/10</span><span>#物価と家計</span><svg class="i f" aria-hidden="true"><use href="#i-mark"/></svg></p><p class="tt">住宅ローンの金利、じわっと上昇。固定と変動、どこで差がつく？</p></div><span class="c n h1">23</span></div>
+<div class="r"><span class="rn">3</span><div class="c ti"><p class="mt"><b class="k k-e">解説</b><span class="m">12/08</span><span>#仕事と賃金</span><svg class="i f" aria-hidden="true"><use href="#i-mark"/></svg></p><p class="tt">最低賃金、全国平均がはじめて1,100円台に</p></div><span class="c n h4">184</span></div>
+</div>
+</div>
+<div class="tabs"><button type="button" class="sbtn" aria-label="検索（名前ボックスへ）"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button">配信</button><button type="button">ライブラリ</button><button type="button">みんな</button><button type="button">チャット<b class="ct">4</b></button></div>
+<div class="hi"></div>
+</div>
+</div><b class="pin" style="top:21%">1</b><b class="pin rt" style="top:42%">2</b><b class="pin" style="top:58%">3</b></div></div>
+<div><p class="ix">画面 5 / 7　プロフィール</p><h3>プロフィール　名刺のセルと、数字の表</h3><p class="ds">メンバーカードは、セルを結合して作った名刺です。会員番号と、入会した日が入ります。数字は3つだけにしました。</p>
+<ol class="nts"><li><b>1</b><div><strong>名刺のセル</strong>　名前・職種・会員番号・SINCE。うっすら見える目盛線が、紙の透かしの代わりです。</div></li><li><b>2</b><div><strong>数字の表</strong>　コメント、もらった ▲、グループ。下の行は計算した値なので黒。式も小さく見せます。</div></li><li><b>3</b><div><strong>保存した記事</strong>　しおりの印つき。右の列は声の数です。</div></li></ol></div></div>
+
+<div class="tr"><div class="ph one"><div class="pw" data-max="344" data-m="296"><div class="phone"><div class="scr app nf">
+<div class="sb"><b>12:18</b><span><i class="sg"></i><i class="bt"></i></span></div>
+<div class="tb"><button type="button" class="ib" aria-label="もどる"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button><h3>お知らせ</h3><button type="button" class="ib" aria-label="すべて既読にする"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+<div class="sl"><span class="lb"><svg class="i" aria-hidden="true"><use href="#i-funnel"/></svg>種類</span><button type="button" class="on">すべて</button><button type="button">返信</button><button type="button">▲</button><button type="button">配信</button><button type="button">速報</button></div>
+<div class="r th"><span class="rn"></span><span class="c"></span><span class="c"><i class="cl">A</i>できごと</span><span class="c"><i class="cl">B</i>時刻<i class="fd on"></i></span></div>
+<div class="fill">
+<div class="r un brk"><span class="rn">1</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg></span><div class="c"><p class="tx"><b>速報</b>　日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p></div><span class="c tm">12:18</span></div>
+<div class="r un"><span class="rn">2</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg></span><div class="c"><p class="tx"><b>h.kato</b> があなたの声に返信しました</p><q>「お昼は輸入の買いが多いですね。152円台は…」</q></div><span class="c tm">11:52</span></div>
+<div class="r un"><span class="rn">3</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span><div class="c"><p class="tx"><b>a.ishii</b> ほか 8人が、あなたの声に ▲</p><q>ドル円は152円台へ。お昼に輸入企業の買いが…</q></div><span class="c tm">11:40</span></div>
+<div class="r"><span class="rn">4</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-rows"/></svg></span><div class="c"><p class="tx"><b>解説</b>が配信されました</p><q>ドル円は152円台へ。お昼に輸入企業の買いが…</q></div><span class="c tm">11:30</span></div>
+<div class="r"><span class="rn">5</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></span><div class="c"><p class="tx"><b>David Ruiz</b> が Tokyo FX desk alumni に配信を共有しました</p></div><span class="c tm">09:05</span></div>
+<div class="r"><span class="rn">6</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-rows"/></svg></span><div class="c"><p class="tx"><b>解説</b>が配信されました</p><q>FOMCの議事要旨、12月の利下げには慎重な人が…</q></div><span class="c tm">07:00</span></div>
+<div class="r"><span class="rn">7</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-reply"/></svg></span><div class="c"><p class="tx"><b>y.okada</b> があなたの声に返信しました</p><q>「地銀でも、同じ話が出ています。」</q></div><span class="c tm">きのう</span></div>
+<div class="r"><span class="rn">8</span><span class="c ic"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></span><div class="c"><p class="tx"><b>Mia Chen</b> ほか 12人が、あなたの声に ▲</p></div><span class="c tm">きのう</span></div>
+</div>
+<div class="drop"><p class="dh"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>速報<span class="m">OR-1210-2　12:18</span></p><div class="db2"><b>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</b><p>声明の表現が「一部に」から「広がり」に変わりました。</p></div><div class="da"><button type="button">記事をひらく</button><button type="button">あとで読む</button></div><i class="grab"></i></div>
+<div class="st"><span>並び：時刻 ↓</span><span>件数<b>8</b>未読<b>3</b></span></div>
+<div class="tabs"><button type="button" class="sbtn" aria-label="検索（名前ボックスへ）"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="on">配信</button><button type="button">ライブラリ</button><button type="button">みんな</button><button type="button">チャット<b class="ct">4</b></button></div>
+<div class="hi"></div>
+</div>
+</div><b class="pin" style="top:11%">1</b><b class="pin rt" style="top:25.5%">2</b><b class="pin" style="top:36%">3</b><b class="pin rt" style="top:33%">4</b></div></div>
+<div><p class="ix">画面 6 / 7　お知らせと速報</p><h3>速報は、行が挿入されるように降りてくる</h3><p class="ds">大事な発表があると、赤い帯が上から降りてきて、一覧の1行目に入ります。お知らせは返信・▲・配信・速報の4種類。見出しのボタンで絞り込めます。</p>
+<ol class="nts"><li><b>1</b><div><strong>速報の帯</strong>　赤い枠と、白抜きの見出し。「記事をひらく」が主、「あとで読む」が副です。</div></li><li><b>2</b><div><strong>1行目に入る</strong>　降りてきた速報は、そのまま一覧の先頭の行になります。</div></li><li><b>3</b><div><strong>種類の列</strong>　返信・▲・配信・共有を、線のアイコンで見分けます。</div></li><li><b>4</b><div><strong>未読は太字</strong>　行番号の下に、緑の小さな印が付きます。</div></li></ol></div></div>
+</div>
+</section>
+
+</main></div>
+<nav class="pt" aria-label="ページ内の移動"><div class="in"><a href="#top" class="on">紹介</a><a href="#tour">画面</a><a href="#parts">部品</a><a href="#talk">議論</a><a href="#memo">メモ</a><span class="pst">節<b>11</b>　スマホの画面<b>9</b>　この案だけの部品<b>9</b></span></div></nav>
+
+<script>
+(()=>{
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+// スマホの枠を入れ物の幅に合わせて縮める
+const mq=matchMedia('(min-width:1040px)');
+const fit=()=>{
+  $('.pw').forEach(el=>{const d=el.dataset,wide=mq.matches,p=el.parentElement.clientWidth||9999;let w=+(wide?d.max:(d.m||d.max))||320;w=Math.min(w,wide&&d.of?p*d.of:p);el.style.setProperty('--s',(w/406).toFixed(4))});
+  // ヒーローの結合セルを、行の高さの倍数にそろえる（スマホ幅のときだけ）
+  $('[data-snap]').forEach(el=>{el.style.minHeight='';if(!mq.matches)el.style.minHeight=Math.ceil(el.offsetHeight/32)*32+'px'});
+};
+fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+// いま見ている節を、名前ボックス・数式バー・行番号・シートのタブに映す
+const secs=$('.sec[id]'),nsel=document.getElementById('nsel'),fxt=document.getElementById('fxt'),tabs=$('.pt a');
+const tabOf={top:'top',pillars:'top',tour:'tour',parts:'parts',article:'parts',talk:'talk',audio:'talk',memo:'memo',modes:'memo',fit:'memo'};
+const setOn=s=>{secs.forEach(x=>x.classList.toggle('on',x===s));nsel.value=s.id;fxt.textContent=s.dataset.f||'';tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+tabOf[s.id]))};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setOn(e.target)})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s))}
+nsel.addEventListener('change',()=>{const t=document.getElementById(nsel.value);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+// 見本のボタン
+const cta=document.getElementById('cta'),ctan=document.getElementById('ctan');
+cta.addEventListener('click',()=>{const on=cta.getAttribute('aria-pressed')!=='true';cta.setAttribute('aria-pressed',on);cta.textContent=on?'お知らせを受け取る（見本）':'公開をお知らせ';ctan.textContent=on?'見本なので、実際には登録されていません。もう一度押すと元にもどります。':'見本のボタンです。押しても登録はされません。'});
+})();
+</script>
