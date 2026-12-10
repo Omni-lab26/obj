@@ -447,7 +447,7 @@ svg{display:block}
 
 /* ══ ページ（紹介とデザインメモ） ══ */
 body{background:radial-gradient(1100px 640px at 80% 0,var(--g-700),transparent 64%) no-repeat,var(--g-900)}
-h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-wrap:balance}
+h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-wrap:balance;word-break:auto-phrase}
 .ey{font:600 11.5px/1.4 var(--f-en);letter-spacing:.24em;color:var(--c-gold);text-transform:uppercase}
 .sec{padding:72px 0 10px}
 .sh{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:center;margin-bottom:40px;padding-top:36px;border-top:3px double var(--c-ln)}
@@ -520,13 +520,14 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 .pn b{color:var(--c-tx);font-weight:700}
 .pp .pn li{color:var(--c-tx2)}
 .pin{position:absolute;z-index:8;left:calc(var(--x) - 12px);top:calc(var(--y) - 12px)}
-.pin::after{content:"";position:absolute;top:11.5px;left:26px;width:18px;border-top:1px solid var(--iv-100)}
+.pin::after{content:"";position:absolute;top:11.5px;left:26px;width:9px;border-top:1px solid var(--iv-100)}
 .pin.r::after{left:auto;right:26px}
 /* 図版（この案だけの部品・デザインメモの入れ物） */
 .sg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
 .pt2{position:relative;grid-column:span 6;padding:28px 30px 30px;border:1px solid var(--c-ln2);background:var(--c-s1);min-width:0}
 .pt2.s12{grid-column:span 12}.pt2.s7{grid-column:span 7}.pt2.s5{grid-column:span 5}.pt2.s8{grid-column:span 8}.pt2.s4{grid-column:span 4}
 .pt2 h3{margin:8px 0 8px;font-size:21px;line-height:1.5}
+.pt2 .rw h3{margin:6px 0 7px;font-size:15px}
 .pt2 p{font-size:14px;color:var(--c-tx2)}
 .pt2 p+p{margin-top:8px}
 .g2{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px 40px;align-items:center}
@@ -544,34 +545,39 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 .fl2 dt{flex:none;width:92px;color:var(--c-tx3)}
 .fl2 dd{color:var(--c-tx)}
 /* 記番号の読み方 */
-.sx{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:22px 0 6px;padding:26px 8px 14px;background:var(--c-s2);box-shadow:inset 0 2px 6px var(--c-sh),0 0 0 1px var(--c-ln2);font:700 clamp(30px,4.6vw,44px)/1 var(--f-mono);color:var(--c-gold);text-shadow:var(--c-emb)}
+.sx{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:22px 0 6px;padding:26px 8px 14px;background:var(--c-s2);box-shadow:inset 0 2px 6px var(--c-sh),0 0 0 1px var(--c-ln2);--fs:clamp(30px,4.6vw,44px);font:700 var(--fs)/1 var(--f-mono);color:var(--c-gold);text-shadow:var(--c-emb)}
 .sx span{position:relative;padding:0 2px 46px}
-.sx span::after{content:"";position:absolute;left:0;right:0;top:calc(1em + 6px);height:7px;border:1px solid var(--c-ln);border-top:0}
-.sx small{position:absolute;left:50%;top:calc(1em + 22px);transform:translateX(-50%);font:500 11.5px/1.3 var(--f-go);letter-spacing:0;color:var(--c-tx2);text-shadow:none;white-space:nowrap;text-align:center}
+.sx span::after{content:"";position:absolute;left:0;right:0;top:calc(var(--fs) + 6px);height:7px;border:1px solid var(--c-ln);border-top:0}
+.sx small{position:absolute;left:50%;top:calc(var(--fs) + 21px);transform:translateX(-50%);font:500 11.5px/1.3 var(--f-go);letter-spacing:0;color:var(--c-tx2);text-shadow:none;white-space:nowrap;text-align:center}
 /* マイクロ文字と拡大鏡 */
 .mx{position:relative;display:flex;align-items:center;gap:24px;margin-top:18px;flex-wrap:wrap}
 .mx .cd{position:relative;flex:1;min-width:190px;height:124px;background:var(--c-s2);display:grid;place-items:center;font:600 13px/1 var(--f-en);letter-spacing:.22em;color:var(--c-tx2)}
 .lu{flex:none;position:relative;width:138px;height:138px;border-radius:50%;overflow:hidden;background:var(--c-s2);box-shadow:0 0 0 1px var(--c-gold2),0 0 0 6px var(--c-s1),0 0 0 7px var(--c-ln);display:grid;align-content:center;gap:9px}
 .lu i{display:block;border-top:1px solid var(--c-ln)}
-.lu b{font:700 21px/1 var(--f-mono);letter-spacing:.14em;color:var(--c-gold);white-space:nowrap;margin-left:-52px}
+.lu b{font:700 17px/1 var(--f-mono);letter-spacing:.08em;color:var(--c-gold);white-space:nowrap;margin-left:9px}
 /* 会員証（大） */
-.mw{position:relative;max-width:392px;margin:0 auto}
-.mw .mc{margin:0}
+.mw{position:relative;width:100%;max-width:392px;margin:0 auto}
+.mw .mc{margin:0;padding-inline:27px}
+.mw .mc dl{gap:16px}
+.mw .mc dd{letter-spacing:0}
+.mw .mc .kaku{right:28px}
 .mc .nt3{margin-top:11px;font:400 10.5px/1.5 var(--f-go);color:var(--c-tx3)}
 /* 判子 */
-.sd{display:flex;gap:26px;align-items:flex-start;margin:20px 0 4px;flex-wrap:wrap}
-.sd figure{text-align:center;font-size:12px;color:var(--c-tx2)}
-.sd .san{min-height:60px;gap:12px;margin-bottom:6px}
-.sd .san>i{width:52px;height:52px;font-size:27px;border-width:2px}
-.sd .san.on>i{border-width:2.6px}
-.sd .san>b{font-size:18px}
+.sd{display:flex;gap:14px 30px;align-items:flex-end;margin:20px 0 16px;flex-wrap:wrap}
+.sd figure{font-size:12px;line-height:1.4;color:var(--c-tx2)}
+.sd figure.sm .san{min-height:60px}
+.sd figure:not(.sm) .san{min-height:60px;gap:12px}
+.sd figure:not(.sm) .san>i{width:52px;height:52px;font-size:27px;border-width:2px}
+.sd figure:not(.sm) .san.on>i{border-width:2.6px}
+.sd figure:not(.sm) .san>b{font-size:18px}
+.sd figcaption{margin-top:6px}
 /* 額面（大） */
 .dx{display:grid;place-items:center;padding:26px 16px 22px;text-align:center;background:var(--c-bg);color:var(--c-tx)}
 .dx .ro{width:min(250px,100%);height:auto;aspect-ratio:1}
 .dx .ro .dn{font-size:56px}
 .dx figcaption{margin-top:14px;font:500 13px/1.6 var(--f-min);color:var(--c-tx2)}
 .dx figcaption b{display:block;font-size:16px;color:var(--c-tx)}
-.vw{max-width:390px;margin:18px auto 0}
+.vw{width:100%;max-width:390px;margin:18px auto 0}
 .vw .vs{margin:0}
 /* 記事の中の部品：象牙の紙の上に */
 .shp{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;padding:44px 46px;background:var(--iv-100);color:var(--c-tx);box-shadow:0 30px 50px -30px var(--g-950)}
@@ -580,7 +586,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 .pa>h3{font-size:18px;line-height:1.5;margin-bottom:12px}
 .pa>p{font-size:13px;color:var(--c-tx2);margin-top:10px}
 .pa .fgd,.pa .ba{margin:0}
-.cht{display:block;width:100%;height:auto;color:var(--g-600);font:700 10.5px var(--f-mono)}
+.cht{display:block;width:100%;max-width:470px;height:auto;color:var(--g-600);font:700 10.5px var(--f-mono)}
 .cht text{fill:var(--c-tx2);stroke:none}
 .cht .ax{stroke:var(--c-ln);stroke-width:.8;fill:none}
 .cht .ln{stroke:var(--g-600);stroke-width:1.8;fill:none;stroke-linejoin:round}
@@ -603,9 +609,10 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 .pol .key i{font:700 12px/18px var(--f-min);font-style:normal;width:20px;height:20px;border:1.4px solid var(--shu-300);border-radius:50%;color:var(--shu-300);transform:rotate(-10deg)}
 /* 議論のしやすさ */
 .dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dg>.pt2,.pc2>.pt2{grid-column:auto}
 .dg .ui{margin-top:16px;padding:6px 16px 14px;background:var(--c-bg);border:1px solid var(--c-ln2)}
 .dg .so{padding:0;margin:0 -16px;padding:0 16px}
-.dg .cp{margin:10px -16px -14px;padding-bottom:12px}
+.dg .cp{margin:-6px -16px -14px;padding:12px 12px 12px;border-top:0}
 .dg .rq{margin:0 0 8px;padding:7px 10px;border-left:2px solid var(--c-gold2);background:var(--c-s2);font-size:12px;line-height:1.5;color:var(--c-tx2)}
 .dg .rq b{color:var(--c-tx)}
 .who2{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--c-tx2)}
@@ -641,6 +648,9 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 .aic svg{position:relative;width:50px;height:50px;fill:none;stroke:var(--iv-100);stroke-width:1.5}
 .aic.pp svg{stroke:var(--g-600)}
 .aic .wax{position:relative;width:34px;height:34px}
+.spc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:16px;padding:14px;border:1px solid var(--c-ln2);background:var(--c-bg)}
+.spc .tk{flex:1 1 100%;height:0;border-top:1px dashed var(--c-ln)}
+.spc small{flex:1 1 100%;font-size:11.5px;color:var(--c-tx3)}
 .nc{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border:1px solid var(--c-ln2);background:var(--c-bg)}
 .nc b{font:700 13.5px/1.2 var(--f-go)}
 .nc small{display:block;margin-top:4px;font-size:11.5px;color:var(--c-tx2)}
@@ -652,7 +662,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 .pc2 ol{counter-reset:q;margin-top:14px}
 .pc2 li{counter-increment:q;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--c-ln2);font-size:14px;line-height:1.8;color:var(--c-tx2)}
 .pc2 li::before{content:counter(q,upper-roman);position:absolute;left:0;top:15px;width:30px;font:600 15px/1.6 var(--f-en);color:var(--c-gold);text-align:center}
-.pc2 li b{display:block;color:var(--c-tx);font:700 15.5px/1.6 var(--f-min)}
+.pc2 li b{display:block;margin-bottom:4px;color:var(--c-tx);font:700 15.5px/1.6 var(--f-min)}
 .ft{margin-top:72px;padding:44px 0 56px;border-top:3px double var(--c-ln);text-align:center;font-size:12.5px;line-height:2;color:var(--c-tx3)}
 .ft .wm{justify-content:center;margin-bottom:18px}
 .ft blockquote{margin:0 auto 22px;max-width:560px;font:500 17px/1.9 var(--f-min);color:var(--c-tx)}
@@ -709,7 +719,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM8.5 12l2.5 2.5 4.5-5"/></symbol>
 <symbol id="i-inv" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol>
 </defs></svg>
-<header class="hero"><div class="wrap"><div class="hf">
+<header class="hero" lang="ja"><div class="wrap"><div class="hf">
 <canvas class="gl" data-g="field" data-seed="ORCHARD" data-al=".3"></canvas>
 <span class="micro" style="--mi:7px" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 <div class="hb"><div class="wm"><svg aria-hidden="true"><use href="#mk"/></svg>ORCHARD</div><p class="ey">Design Proposal No. 4 of 6 — Certificate</p><span class="sn">OR-1210-3</span></div>
@@ -729,7 +739,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 </div>
 </div>
 </div></div></header>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">I</b><p class="ey">The Three Pillars</p><h2>Orchard がすること、3つ</h2><p class="sl">真ん中にあるのは「オーナーの配信に、みんながコメントして議論する」こと。グループとチャットは、その続きを話すための部屋です。</p></div>
 <div class="p3">
 <article class="pc"><b class="dn rn">1</b><h3>オーナーが、ニュースを「発行」する</h3><p>解説・速報・ひとこと・深掘りの4種類。どれにも記番号がつき、種類ごとに形がちがうので、一覧でひと目で見分けられます。</p>
@@ -747,7 +757,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div class="ui"><div class="cr new"><span class="av g" data-p="macro"></span><div class="nm">マクロ勉強会<small>12人</small></div><time>12:44</time><p>y.okada：今日の声明、夜に読み合わせしませんか</p><span class="n">3</span></div>
 <div class="cr"><span class="av" data-p="Mia Chen"></span><div class="nm">Mia Chen<small>FX Sales, Singapore</small></div><time>12:39</time><p>Thanks! Let’s compare notes after the close.</p><span></span></div></div></article>
 </div></div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">II</b><p class="ey">Screen Tour</p><h2>画面をひとつずつ</h2><p class="sl">スマホの枠の中は、すべて本物の HTML と CSS で組んだ見本です。模様は記番号から、その場で描いています。</p></div>
 
 <article class="tr">
@@ -837,11 +847,12 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div class="cr"><span class="av" data-p="Mia Chen"></span><div class="nm">Mia Chen<small>FX Sales, Singapore</small></div><time>12:39</time><p>Thanks! Let’s compare notes after the close.</p><span></span></div>
 <div class="cr new"><span class="av g" data-p="tokyofx"></span><div class="nm">Tokyo FX desk alumni<small>8人</small></div><time>11:52</time><p>h.kato：152.40、輸入の買いが厚いですね</p><span class="n">1</span></div>
 <div class="cr"><span class="av" data-p="k.mori"></span><div class="nm">k.mori<small>為替ディーラー</small></div><time>きのう</time><p>了解です。では、また明日の朝に。</p><span></span></div>
+<div class="cr"><span class="av" data-p="y.okada"></span><div class="nm">y.okada<small>地銀 運用部</small></div><time>12月8日</time><p>資料、ありがとうございました。助かります。</p><span></span></div>
 <div class="iv"><svg class="ic" aria-hidden="true"><use href="#i-inv"/></svg><b>招待状で、サロンに入る</b>グループは招待リンクで入る少人数の部屋です。個人のチャットは、同じグループの人とだけ始められます。<br><button type="button" class="key">招待リンクをひらく</button></div>
 </div>
 <nav class="tb"><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>ホーム</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-lib"/></svg>ライブラリ</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg>みんな</button><button type="button" class="on"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>チャット<span class="bg">4</span></button><button type="button" class="sr" aria-label="検索"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button></nav>
 </div>
-<i class="pin" style="--x:0%;--y:25.5%">1</i><i class="pin" style="--x:0%;--y:62%">2</i></div><div class="pw" data-max="336" data-fix="78"><div class="phone">
+<i class="pin" style="--x:0%;--y:25.5%">1</i><i class="pin" style="--x:0%;--y:70.5%">2</i></div><div class="pw" data-max="336" data-fix="78"><div class="phone">
 <div class="sb"><span>12:47</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
 <div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="gt"><span class="av g" data-p="macro"></span><div><b>マクロ勉強会</b><small>サロン・12人</small></div></div><button type="button" class="ib" aria-label="メニュー"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button></div>
 <div class="bd"><div class="rm">
@@ -852,6 +863,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div class="mg me"><div class="bl"><div class="bb">超長期の金利がどう動くか、午後に見ておきます。</div><time>12:31</time></div></div>
 <div class="mg"><span class="av" data-p="David Ruiz"></span><div><p class="who">David Ruiz<small>Macro PM, London</small></p><div class="bl"><div class="bb">Morning from London. Did the presser add anything on wages?</div><time>12:40</time></div></div></div>
 <div class="mg"><span class="av" data-p="y.okada"></span><div><p class="who">y.okada<small>地銀 運用部</small></p><div class="bl"><div class="bb">今日の声明、夜に読み合わせしませんか</div><time>12:44</time></div></div></div>
+<div class="mg me"><div class="bl"><div class="bb">いいですね。21時からでどうでしょう。</div><time>12:47</time></div></div>
 </div></div>
 <div class="cp"><div class="ri"><button type="button" class="ib" aria-label="配信を共有する"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></button><div class="in">メッセージを書く…</div><button type="button" class="key" aria-label="送る"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></div></div>
 </div>
@@ -897,6 +909,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div class="ni"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><div><p>解説を発行しました：<b>FOMCの議事要旨、12月の利下げには慎重な人が多めでした</b></p><div class="lb"><span class="t">7:00</span><span class="sn bare">OR-1210-1</span></div></div></div>
 <div class="ni"><span class="k s">賛</span><div><p><b>Mia Chen</b> さんほか <b class="num">3</b>人が、あなたの発言に賛の印を押しました</p><div class="lb"><span class="t">きのう 22:14</span></div></div></div>
 <div class="ni"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><div><p>解説を発行しました：<b>最低賃金、全国平均がはじめて1,100円台に</b></p><div class="lb"><span class="t">きのう 18:00</span><span class="sn bare">OR-1209-1</span></div></div></div>
+<div class="ni"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><div><p><b>マクロ勉強会</b> に n.sato さんが入りました</p><div class="lb"><span class="t">きのう 12:05</span></div></div></div>
 </div>
 <article class="tg bn pp"><span class="wax">速<br>報</span><div><div class="tl"><em>速報</em><span>12:18</span><span class="sn bare">OR-1210-3</span></div><h3>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h3><div class="ms"><span>#日銀</span><span>読む時間<b>6</b>分</span></div><div class="bt"><button type="button" class="key">配信をひらく</button><button type="button" class="gh">あとで読む</button></div></div></article>
 </div>
@@ -905,14 +918,14 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <ol class="pn"><li><b>速報の電報。</b>朱の封蝋、時刻、記番号。「配信をひらく」「あとで読む」をその場で選べます。</li><li><b>下のつまみ。</b>上にはらえば引っこみます。うしろの画面は少し暗くするだけ。</li><li><b>お知らせの印。</b>返信は矢印、賛は傾いた判子、配信は書類、グループは人。未読は金のひし形です。</li></ol></div>
 </article>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">III</b><p class="ey">Signature Details</p><h2>この案だけの部品</h2><p class="sl">株券や紙幣の彫刻印刷から借りたのは、図柄ではなく考え方です。細い線の模様、1枚ずつちがう番号、持ち主の名前。実在の紙幣・株券・会社の図柄は使っていません。</p></div>
 <div class="sg">
 <article class="pt2 s12"><div class="g2">
 <div id="gl-demo"><div class="gb"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-lw=".7"></canvas></div><span class="sn" data-sn>OR-1210-3</span><p data-out>花弁・線の本数・ねじれは、番号から決まります</p><button type="button" class="gh">次の番号を発行する</button></div>
 <div><p class="ey">Plate 1 — Guilloché</p><h3>彩紋（さいもん）― 番号がちがえば、模様もちがう</h3><p>紙幣や株券にある、細い線が波のように重なる模様です。Orchard では記番号を「種」にして、花弁の数・線の本数・ねじれを決め、その場で線を引いて描きます。同じ番号からは、いつも同じ模様。サムネ、表紙、カードの地に使います。</p>
-<div class="g5"><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-1"></canvas></div><span class="sn bare">OR-1210-1</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-2"></canvas></div><span class="sn bare">OR-1210-2</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-4"></canvas></div><span class="sn bare">OR-1210-4</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-5"></canvas></div><span class="sn bare">OR-1210-5</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-6"></canvas></div><span class="sn bare">OR-1210-6</span></figure></div>
-<dl class="fl2"><div><dt>種</dt><dd>記番号の文字（例：OR-1210-3）</dd></div><div><dt>決まるもの</dt><dd>花弁 7〜16枚、組みひも 7〜12本、輪 9〜14本、ねじれ</dd></div><div><dt>描き方</dt><dd>画像は使わず、画面の細かさに合わせて線で描く（ぼけない）</dd></div></dl></div>
+<div class="g5"><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-1"></canvas></div><span class="sn bare">OR-1210-1</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-2"></canvas></div><span class="sn bare">OR-1210-2</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-3"></canvas></div><span class="sn bare">OR-1210-3</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-4"></canvas></div><span class="sn bare">OR-1210-4</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-5"></canvas></div><span class="sn bare">OR-1210-5</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-6"></canvas></div><span class="sn bare">OR-1210-6</span></figure></div>
+<dl class="fl2"><div><dt>種</dt><dd>記番号の文字（例：OR-1210-3）</dd></div><div><dt>決まるもの</dt><dd>型（3種）、花弁 7〜16枚、組みひも 7〜12本、輪 9〜14本、ねじれ</dd></div><div><dt>描き方</dt><dd>画像は使わず、画面の細かさに合わせて線で描く（ぼけない）</dd></div></dl></div>
 </div></article>
 
 <article class="pt2 s5"><p class="ey">Plate 2 — Serial Number</p><h3>記番号</h3><p>配信の1本1本に、証券のような番号。等幅の金の文字を、少し沈めて刷ったように見せます。</p>
@@ -920,7 +933,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <p>時刻の順に振るので、番号を見れば「その日の何本目か」が分かります。議論やチャットで配信を指すときの呼び名にもなります。</p></article>
 
 <article class="pt2 s7"><p class="ey">Plate 3 — Microprint</p><h3>マイクロ文字の縁</h3><p>証券の縁をぐるりと回る、点線に見えるほど小さな文字です。拡大すると <span class="num">ORCHARD · PLANT AN APPLE TREE TODAY ·</span> と読めます。大きな証券、会員証、このページのいちばん上の枠に使っています。</p>
-<div class="mx"><div class="cd nt"><span class="micro" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CERTIFICATE</div><div class="lu" aria-hidden="true"><i></i><b>· PLANT AN APPLE TREE TODAY ·</b><i></i></div></div></article>
+<div class="mx"><div class="cd nt"><span class="micro" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CERTIFICATE</div><div class="lu" aria-hidden="true"><i></i><b>ORCHARD · PLANT AN APPLE TREE TODAY ·</b><i></i></div></div></article>
 
 <article class="pt2 s12"><div class="g2 m">
 <div class="mw ui"><div class="mc pp"><canvas class="gl" data-g="cert" data-seed="#002141" data-t="13"></canvas><span class="micro" style="--mi:17px" aria-hidden="true"><i></i><i></i><i></i><i></i></span><svg class="wk" aria-hidden="true"><use href="#mk"/></svg>
@@ -934,7 +947,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 </div></article>
 
 <article class="pt2 s5"><p class="ey">Plate 5 — Seal Reaction</p><h3>判子の反応「賛」</h3><p>▲のかわりに、賛成の「賛」の印を押します。押す前は細い輪。押すと朱になり、手で押したように少し傾きます。数は印の横に、等幅の数字で。</p>
-<div class="sd ui"><figure><button type="button" class="san" data-n="48" aria-pressed="false"><i>賛</i><b>48</b></button><figcaption>押してみてください</figcaption></figure><figure><span class="san on"><i>賛</i><b>1,200</b></span><figcaption>押したあと</figcaption></figure></div>
+<div class="sd ui"><figure><button type="button" class="san" data-n="48" aria-pressed="false"><i>賛</i><b>48</b></button><figcaption>押す前（押せます）</figcaption></figure><figure><span class="san on"><i>賛</i><b>1,200</b></span><figcaption>押したあと</figcaption></figure><figure class="sm"><span class="san on"><i>賛</i><b>48</b></span><figcaption>コメント欄での大きさ</figcaption></figure></div>
 <p>朱は「印」と「速報」にしか使いません。だから、自分が押した印は、長い議論の中でもすぐに見つかります。</p></article>
 
 <article class="pt2 s7"><div class="g2 e"><figure class="dx pp"><div class="ro"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-hole=".7"></canvas><b class="dn">0.75%</b></div><figcaption><b>政策金利</b>据え置き・2026年12月10日</figcaption></figure>
@@ -946,21 +959,21 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div><p class="ey">Plate 7 — The Vault</p><h3>保管庫 ― 保存した記事は、証券の束</h3><p>保存した記事は、ライブラリとプロフィールの「保管庫」に重なっていきます。うしろの券も上の1行だけは見えていて、記番号と題名の頭で探せます。</p><p>保管した記事には、朱の「蔵」の印。ホームの一覧でも、同じ印が右下につきます。</p></div>
 </div></article>
 </div></div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">IV</b><p class="ey">Inside an Article</p><h2>記事の中の部品</h2><p class="sl">本文は象牙の紙の上。数字とグラフは、緑の墨の線だけで描きます。上げ下げを赤や緑で塗り分けず、符号と数字で示すのも、この案の決まりです（朱は、印と速報のために取っておきます）。</p></div>
 <div class="shp pp">
 <div class="pa"><span class="ey">Part A</span><h3>大きな数字</h3>
 <figure class="fgd"><div class="ro"><canvas class="gl" data-g="rosette" data-seed="OR-1210-2" data-hole=".72"></canvas><b class="dn" style="font-size:28px">152.40</b></div><dl><b>ドル円</b><small>12月10日 15:00・1ドル＝円</small><div><dt>朝 9:00</dt><dd>151.62</dd></div><div><dt>15:00</dt><dd>152.40</dd></div><div><dt>変化</dt><dd>+0.78</dd></div></dl></figure>
 <p>単位と時刻をかならず添えて、比べる数字は右ぞろえの小さな表に。</p></div>
 <div class="pa"><span class="ey">Part B</span><h3>線のグラフ</h3>
-<svg class="cht" viewBox="0 0 310 172" role="img" aria-label="ドル円の1日の動き（見本）。9時の151.62円から15時の152.40円へ上がった"><defs><pattern id="hz" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v3.4" stroke="currentColor" stroke-width=".7"/></pattern></defs>
+<svg class="cht" viewBox="-10 0 320 172" role="img" aria-label="ドル円の1日の動き（見本）。9時の151.62円から15時の152.40円へ上がった"><defs><pattern id="hz" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v3.4" stroke="currentColor" stroke-width=".7"/></pattern></defs>
 <path class="ax" d="M40 25.3H304M40 82H304M40 138.7H304"/><path class="ax" d="M40 150H304" style="stroke:var(--c-tx)"/>
 <path d="M40 125.1L84 104.7 128 87.7 172 50.3 185.2 43.5 216 57.1 260 46.9 304 36.7V150H40z" fill="url(#hz)" opacity=".5"/>
 <path class="ln" d="M40 125.1L84 104.7 128 87.7 172 50.3 185.2 43.5 216 57.1 260 46.9 304 36.7"/>
 <path class="dl2" d="M185.2 43.5V150"/><circle class="bk" cx="185.2" cy="43.5" r="3.8"/><circle cx="304" cy="36.7" r="3" fill="currentColor"/>
 <text x="34" y="29" text-anchor="end">152.50</text><text x="34" y="85.5" text-anchor="end">152.00</text><text x="34" y="142" text-anchor="end">151.50</text>
 <text x="40" y="165">9:00</text><text x="172" y="165" text-anchor="middle">12:00</text><text x="304" y="165" text-anchor="end">15:00</text>
-<text class="sh2" x="191" y="133">12:18 速報</text><text class="big" x="304" y="24" text-anchor="end">152.40</text></svg>
+<text class="sh2" x="191" y="133">12:18 速報</text><text class="big" x="304" y="17" text-anchor="end">152.40</text></svg>
 <p>ドル円、12月10日（見本）。速報の時刻に朱の点。線の下は斜めの細線で、面は塗りません。</p></div>
 <div class="pa"><span class="ey">Part C</span><h3>前と今をくらべる</h3>
 <div class="ba"><div><small>前回・10月の声明</small><b>「一部に」</b><span>賃上げの動きが一部にみられる</span></div><i></i><div class="nw"><small>今回・12月の声明</small><b>「広がり」</b><span>賃上げの動きに広がりがみられる</span></div></div>
@@ -970,7 +983,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <dl><div><dt>動く</dt><dd>62<small>%</small></dd></div><div><dt>動かない</dt><dd>38<small>%</small></dd></div></dl>
 <div class="vo"><button type="button" class="key"><i>済</i>「動く」に投票ずみ</button><span>412人が回答・結果は投票のあとに見えます</span></div></div>
 </div></div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">V</b><p class="ey">Made for Discussion</p><h2>議論のしやすさ</h2><p class="sl">Orchard の価値は、配信の下に集まる議論にあります。見た目は重厚でも、読む・押す・返すの3つは軽く。</p></div>
 <div class="dg">
 <article class="pt2"><p class="ey">Thread</p><h3>返信のつながりは、罫で追う</h3><p>親の紋から下へ細い金の罫が伸び、返信ごとに枝が出ます。3段目まではそのまま。4段目からは同じ段に並べ、「@名前」で相手を示します。</p>
@@ -982,13 +995,13 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <p>反応を1種類にしぼったのは、数を比べやすくするため。「反応が多い順」が、そのまま賛成の多い順になります。</p></article>
 <article class="pt2"><p class="ey">Order</p><h3>並び順は、2つだけ</h3><p>「反応が多い順」は賛の数、「新しい順」は発言の時刻。選んだほうに金の二重線が出ます。右には議事録の件数。</p>
 <div class="ui"><div class="so"><button type="button" class="on">反応が多い順</button><button type="button">新しい順</button><span>議事録 <b>214</b> 件</span></div>
-<div class="cx" style="margin:10px -16px 0"><b>議題</b><span class="sn bare">OR-1210-3</span><p>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p></div></div></article>
+<div class="cx" style="margin:10px -16px -14px"><b>議題</b><span class="sn bare">OR-1210-3</span><p>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p></div></div></article>
 <article class="pt2"><p class="ey">Compose</p><h3>書く場所は、いつも下に</h3><p>返信のときは、相手の発言を1行だけ上に引きます。肩書きは名前の横に自動でつくので、どの立場からの言葉かが伝わります。</p>
 <div class="ui"><div class="cp"><p class="rq"><b>s.tanaka</b> さんへの返信：「一部に」から「広がり」へ。12月を織り込みに…</p><div class="ri"><span class="av me" data-p="kenta_fx"></span><div class="in">返信を書く…</div><button type="button" class="key" aria-label="送る"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></div></div></div></article>
 </div>
 <p class="un2"><b>この案ならではの工夫：</b>議題の行（記番号で配信を指せる）／名前の横にいつも肩書き／押すと傾く朱の印／時刻と数は等幅で桁をそろえる／配信→議論は、下のバーから1タップ</p>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">VI</b><p class="ey">Read Aloud — Under Consideration</p><h2>読み上げ（検討中の機能）</h2><p class="sl">記事を音声で聴く機能です。入れるかどうかは、まだ決まっていません。声は AI なので、いつも「音声：AI」と表示します。</p></div>
 <article class="tr w2">
 <div class="tf duo"><div class="pw" data-max="336" data-fix="78"><div class="phone">
@@ -1006,7 +1019,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div class="mp"><button type="button" class="pz" aria-label="一時停止"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button><div style="min-width:0"><b>日銀は金利0.75%で据え置き。でも声明に…</b><small><span class="ai">音声：AI</span>記事を読み上げています</small></div><button type="button" class="sp" aria-label="速さ">1.0×</button><div class="pr"><span>2:14</span><i></i><span>6:05</span></div></div>
 <div class="vb"><div class="avs"><span class="av s" data-p="s.tanaka"></span><span class="av s" data-p="Mia Chen"></span><span class="av s" data-p="y.okada"></span></div><div class="vt">みんなの声<b>214</b><small>新しい発言 12件</small></div><span class="san on"><i>賛</i><b>1,200</b></span><button type="button" class="key">議論を読む</button></div>
 </div>
-<i class="pin" style="--x:0%;--y:27.5%">1</i><i class="pin" style="--x:0%;--y:72.5%">2</i></div><div class="pw" data-max="336" data-fix="78"><div class="phone lk nt">
+<i class="pin" style="--x:0%;--y:27.5%">1</i><i class="pin" style="--x:0%;--y:82.5%">2</i></div><div class="pw" data-max="336" data-fix="78"><div class="phone lk nt">
 <canvas class="gl" data-g="cover" data-seed="OR-1210-3" data-al=".7"></canvas>
 <div class="sb"><span></span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
 <div class="lt"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><p>12月10日 木曜日</p><b>13:12</b></div>
@@ -1014,11 +1027,11 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div class="pr" style="--v:64%"><span>3:52</span><i></i><span>−2:13</span></div>
 <div class="ct2"><button type="button" aria-label="15秒戻す"><svg class="ic" aria-hidden="true"><use href="#i-rw"/></svg><span>15</span></button><button type="button" class="pz" aria-label="一時停止"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button><button type="button" aria-label="15秒進める"><svg class="ic" aria-hidden="true"><use href="#i-ff"/></svg><span>15</span></button></div></div>
 </div>
-<i class="pin r" style="--x:100%;--y:61%">3</i><i class="pin r" style="--x:100%;--y:74%">4</i></div></div>
+<i class="pin r" style="--x:100%;--y:75.5%">3</i><i class="pin r" style="--x:100%;--y:84.5%">4</i></div></div>
 <div class="tn"><p class="ey">Screen 07 — Listening</p><h3>読み上げ ― 記事を、耳で</h3><p>通勤の途中でも、画面を閉じたままでも。プレーヤーは小さく、記事と議論のじゃまをしません。</p>
 <ol class="pn"><li><b>いま読んでいる文。</b>紙の上に金の下線。読み終えた文は一段うすくなります。</li><li><b>小さなプレーヤー。</b>記事の下、みんなの声のすぐ上に。止める・速さ・進み具合。</li><li><b>「音声：AI」の表示。</b>プレーヤーにもロック画面にも、いつも出します。</li><li><b>ロック画面。</b>題名と記番号、15秒戻す・止める・15秒進める。絵のかわりに、その配信の彩紋。</li></ol></div>
 </article></div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">VII</b><p class="ey">Design Notes</p><h2>デザインメモ</h2><p class="sl">ここから下は、この案を選ぶかどうかを決めるための材料です。色・文字・形・動きの決まりを、短くまとめました。</p></div>
 <div class="sg">
 <article class="pt2 s12"><p class="ey">Colour</p><h3>色 ― 緑・象牙・金・朱の4つだけ</h3><p>緑の濃淡で奥行きを出し、金は線と小さな文字だけに使います。朱は「印」と「速報」だけ。色の数をしぼって、どの色にも役目を持たせます。</p>
@@ -1028,7 +1041,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <li><i style="--v:var(--g-700)"></i><b>表紙の緑</b><code>#173428</code><span>表紙・光の当たる所</span></li>
 <li><i style="--v:var(--g-600)"></i><b>緑の墨</b><code>#1F4635</code><span>紙の上の数字・グラフ</span></li>
 <li><i style="--v:var(--g-200)"></i><b>うす緑</b><code>#B2C9BD</code><span>補助の文字（夜）</span></li>
-<li><i style="--v:var(--iv-100)"></i><b>象牙</b><code>#F3EDDA</code><span>紙・主な文字・主なボタン</span></li>
+<li><i style="--v:var(--iv-100)"></i><b>象牙</b><code>#F3EDDA</code><span>紙・文字・主なボタン</span></li>
 <li><i style="--v:var(--iv-200)"></i><b>紙のかげ</b><code>#E8DFC6</code><span>明るい画面の地</span></li>
 <li><i style="--v:var(--ink)"></i><b>墨</b><code>#15231B</code><span>紙の上の文字</span></li>
 <li><i style="--v:var(--br-400)"></i><b>真鍮の金・線</b><code>#C4A45A</code><span>罫・縁・彩紋</span></li>
@@ -1054,13 +1067,14 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <tr><td></td><td>二重</td><td>選択中、主なボタン、節の区切り</td></tr>
 <tr><td></td><td>点線</td><td>電報（速報）の切り取り線</td></tr>
 <tr><td>余白</td><td>4の倍数</td><td>4・8・12・16・20・24。左右は 16px</td></tr>
-<tr><td>影</td><td>下だけ</td><td>紙が重なる所（電報・会員証・束）</td></tr></table></article>
+<tr><td>影</td><td>下だけ</td><td>紙が重なる所（電報・会員証・束）</td></tr></table>
+<div class="spc ui"><button type="button" class="key">主なボタン</button><button type="button" class="gh">ほかのボタン</button><span class="fl" style="padding:0;margin:0"><button type="button" class="ch on">選択中</button><button type="button" class="ch">選択なし</button></span><span class="san on"><i>賛</i><b>48</b></span><i class="tk"></i><small>上から：二重の縁のボタン、細い縁のボタン、選択中の札（二重線）、円い印、点線の切り取り線</small></div></article>
 
 <article class="pt2 s7"><p class="ey">Icons</p><h3>アイコン ― 彫った線で</h3><p>24px の格子に、太さ 1.4px の線。角は丸めず、面は塗りません。賛・蔵・速報はアイコンではなく、判子として描きます。</p>
-<ul class="ig"><li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>ホーム</li><li><svg class="ic" aria-hidden="true"><use href="#i-lib"/></svg>ライブラリ</li><li><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg>みんな</li><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>チャット</li><li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>検索</li><li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>お知らせ</li><li><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>保管</li><li><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>共有</li><li><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信</li><li><svg class="ic" aria-hidden="true"><use href="#i-ear"/></svg>読み上げ</li><li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>配信</li><li><svg class="ic" aria-hidden="true"><use href="#i-inv"/></svg>招待状</li><li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>元の情報</li><li><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>設定</li></ul></article>
+<ul class="ig"><li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>ホーム</li><li><svg class="ic" aria-hidden="true"><use href="#i-lib"/></svg>ライブラリ</li><li><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg>みんな</li><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>チャット</li><li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>検索</li><li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>お知らせ</li><li><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>保管</li><li><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>共有</li><li><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信</li><li><svg class="ic" aria-hidden="true"><use href="#i-ear"/></svg>読み上げ</li><li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>配信</li><li><svg class="ic" aria-hidden="true"><use href="#i-inv"/></svg>招待状</li><li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>元の情報</li><li><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>設定</li><li><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>送る</li><li><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>再生</li></ul></article>
 
 <article class="pt2 s5"><p class="ey">App Icon</p><h3>アプリのアイコン案</h3><p>どれも、りんごの木のしるしと彩紋の組み合わせです。</p>
-<div class="ai3"><figure><div class="aic nt"><canvas class="gl" data-g="rosette" data-seed="ORCHARD" data-hole=".62" data-lw=".8"></canvas><svg aria-hidden="true"><use href="#mk"/></svg></div>A 深緑に金の輪</figure><figure><div class="aic pp"><canvas class="gl" data-g="rosette" data-seed="ORCHARD" data-hole=".62" data-lw=".8"></canvas><svg aria-hidden="true"><use href="#mk"/></svg></div>B 象牙の紙</figure><figure><div class="aic nt"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-lw=".8"></canvas><span class="wax"></span></div>C 彩紋に封蝋</figure></div></article>
+<div class="ai3"><figure><div class="aic nt"><canvas class="gl" data-g="rosette" data-seed="ORCHARD" data-hole=".7" data-lw=".7"></canvas><svg aria-hidden="true"><use href="#mk"/></svg></div>A 深緑に金の輪</figure><figure><div class="aic pp"><canvas class="gl" data-g="rosette" data-seed="ORCHARD" data-hole=".7" data-lw=".7"></canvas><svg aria-hidden="true"><use href="#mk"/></svg></div>B 象牙の紙</figure><figure><div class="aic nt"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-lw=".8"></canvas><span class="wax"></span></div>C 彩紋に封蝋</figure></div></article>
 
 <article class="pt2 s7"><p class="ey">Motion</p><h3>動き ― 押す・降りる・描く</h3>
 <table class="tb2"><tr><th>どこで</th><th>どう動く</th><th class="r">長さ</th></tr>
@@ -1076,12 +1090,12 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <div class="nc ui"><span class="av l" data-p="Mia Chen"></span><div><b>Mia Chen</b><small>FX Sales, Singapore</small></div><span class="sn bare">#000318</span></div>
 <p style="margin-top:12px">紋は名前から生まれるので、人ごとにちがい、写真がなくても見分けられます。</p></article>
 </div></div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">VIII</b><p class="ey">Day Mode</p><h2>明るい画面 ― 昼の紙</h2><p class="sl">ふだんは深緑の「夜」。明るい画面では、地と文字を入れ替えて、証券の紙そのものを地にします。</p></div>
 <div class="md"><div class="tn"><ol class="pn"><li><b>地は象牙の紙、文字は墨。</b>白ではなく、少し黄みのある紙の色なので、夜でもまぶしすぎません。</li><li><b>表紙と動画の枠は、深緑のまま。</b>証券の表紙はどちらのモードでも変えません。彩紋がいちばん映える所です。</li><li><b>金は濃い真鍮に。</b>紙の上で読めるよう、線も文字も一段濃くします。</li><li><b>朱はそのまま。</b>印と速報は、どちらのモードでも同じ色です。</li></ol></div>
 <div class="tf duo"><div class="pw" data-clone="s-home" data-mode="day" data-max="310" data-fix="96"><div class="phone day"><p class="fb">ホーム（明るい画面）<br>スクリプトが動くと表示されます</p></div></div><div class="pw" data-clone="s-disc" data-mode="day" data-max="310" data-fix="96"><div class="phone day"><p class="fb">議論（明るい画面）<br>スクリプトが動くと表示されます</p></div></div></div></div>
 </div></section>
-<section class="sec"><div class="wrap">
+<section class="sec" lang="ja"><div class="wrap">
 <div class="sh"><b class="dn no">IX</b><p class="ey">Strengths &amp; Cautions</p><h2>向いているところ／気をつけるところ</h2></div>
 <div class="pc2">
 <article class="pt2"><p class="ey">Strengths</p><h3>向いているところ</h3><ol>
@@ -1093,7 +1107,7 @@ h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-w
 <li><b>飾りが増えやすい</b>彩紋・縁・印を全部のせると騒がしくなります。本文と議論の面では彩紋を使わない、という決まりが要ります。模様を描く処理も軽くはないので、古い端末では描いたものを使い回す工夫が必要です。</li>
 <li><b>金の小さな文字は読みにくい。色で上げ下げを見せない</b>金は 11px・太さ 600 を下限にしました。それでも明るい屋外では弱いかもしれません。上げ下げを符号で示すやり方は、相場の色に慣れた人には最初もの足りなく見えます。</li></ol></article>
 </div></div></section>
-<footer class="ft"><div class="wrap"><div class="wm"><svg aria-hidden="true"><use href="#mk"/></svg>ORCHARD</div>
+<footer class="ft" lang="ja"><div class="wrap"><div class="wm"><svg aria-hidden="true"><use href="#mk"/></svg>ORCHARD</div>
 <blockquote>「たとえ明日、世界が滅びようとも、私は今日リンゴの木を植える」</blockquote>
 <p><b>画面の記事・数字・人の名前はすべて見本です。</b><br><b>特定の銘柄の売買をすすめるものではありません。</b><br>模様はすべてこのページの中で描いています。実在の紙幣・株券・会社の図柄は使っていません。<br>Orchard デザインのリニューアル案 4 / 6「Certificate（証券）」・2026年12月10日</p></div></footer>
 <script>
@@ -1110,16 +1124,24 @@ const dpr=Math.min(window.devicePixelRatio||1,3),TAU=Math.PI*2;
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const spec=seed=>{const r=rng(hash(seed)),pk=(a,b)=>a+Math.floor(r()*(b-a+1));
- return{n:pk(7,16),k:pk(7,12),m:pk(4,9),j:pk(9,14),tw:+(r()*1.4-.7).toFixed(2),e:+(.09+r()*.15).toFixed(2),ph:+(r()*TAU).toFixed(2),f1:pk(1,4),f2:pk(3,6),cx:+(.6+r()*.28).toFixed(2)}};
+ return{n:pk(7,16),k:pk(7,12),m:pk(4,9),j:pk(9,14),tw:+(r()*1.4-.7).toFixed(2),e:+(.09+r()*.15).toFixed(2),ph:+(r()*TAU).toFixed(2),f1:pk(1,4),f2:pk(3,6),cx:+(.6+r()*.28).toFixed(2),v:hash(seed+'/v')%3}};
+const KATA=['重ね輪','花重ね','広帯'];
 const ring=(c,cx,cy,fn,st)=>{c.beginPath();for(let i=0;i<=st;i++){const t=i/st*TAU,r=fn(t);c.lineTo(cx+r*Math.cos(t),cy+r*Math.sin(t))}c.closePath();c.stroke()};
 const braid=(c,cx,cy,rm,A,n,K,st)=>{for(let k=0;k<K;k++)ring(c,cx,cy,t=>rm+A*Math.sin(n*t+k*TAU/K),st)};
-const rosette=(c,cx,cy,R,p,o)=>{const st=Math.max(160,Math.min(900,Math.round(R*5))),hole=+o.hole||0;
+const rosette=(c,cx,cy,R,p,o)=>{const st=Math.max(160,Math.min(900,Math.round(R*5))),hole=+o.hole||0,sm=R<64,K=sm?Math.min(p.k,5):p.k,N=sm?p.n:p.n*2;let core=.33;
  c.lineWidth=o.lw;c.strokeStyle=o.a;c.globalAlpha=o.al;
  ring(c,cx,cy,()=>R,st);ring(c,cx,cy,()=>R*.966,st);
- if(hole){const rm=R*(1+hole)/2*.985,A=R*(1-hole)/2*.74;c.globalAlpha=o.al*.8;braid(c,cx,cy,rm,A,p.n*2,p.k,st);c.globalAlpha=o.al*.6;braid(c,cx,cy,rm,A*.62,p.n,Math.ceil(p.k/2),st);c.globalAlpha=o.al;ring(c,cx,cy,()=>R*hole,st);ring(c,cx,cy,()=>R*hole*.955,st)}
- else{c.globalAlpha=o.al*.8;braid(c,cx,cy,R*.868,R*.074,p.n*2,p.k,st);ring(c,cx,cy,()=>R*.772,st);
-  c.globalAlpha=o.al*.7;const r0=R*.34,r1=R*.74;for(let j=0;j<p.j;j++){const u=j/(p.j-1),rr=r0+(r1-r0)*u,d=p.e*Math.sin(Math.PI*u)+.012;ring(c,cx,cy,t=>rr*(1+d*Math.cos(p.n*t+u*p.tw*TAU)),st)}
-  c.strokeStyle=o.b;c.globalAlpha=Math.min(1,o.al*1.1);for(let j=1;j<=6;j++){const u=j/6;ring(c,cx,cy,t=>R*.33*u*(.6+.4*Math.cos(p.m*t+j*.45+p.ph)),st)}}
+ if(hole){const rm=R*(1+hole)/2*.985,A=R*(1-hole)/2*.74;c.globalAlpha=o.al*.8;braid(c,cx,cy,rm,A,N,K,st);if(!sm){c.globalAlpha=o.al*.6;braid(c,cx,cy,rm,A*.62,p.n,Math.ceil(p.k/2),st)}c.globalAlpha=o.al;ring(c,cx,cy,()=>R*hole,st);ring(c,cx,cy,()=>R*hole*.955,st);c.globalAlpha=1;return}
+ if(p.v===1){/* 花重ね：同じ花を、少しずつ小さく・回しながら重ねる */
+  c.globalAlpha=o.al*.8;braid(c,cx,cy,R*.905,R*.042,N,Math.min(K,6),st);ring(c,cx,cy,()=>R*.846,st);
+  const Q=sm?5:Math.min(p.k,9),lo=.4+p.e*.5;c.globalAlpha=o.al*.74;for(let k=0;k<Q;k++){const g=1-k*.52/Q;ring(c,cx,cy,t=>R*.83*g*(lo+(1-lo)*(.5+.5*Math.cos(p.n*t+k*p.tw*.9))),st)}core=.24}
+ else if(p.v===2){/* 広帯：太い組みひもが輪いっぱいに波打つ */
+  c.globalAlpha=o.al*.75;braid(c,cx,cy,R*.69,R*.235,p.n,K,st);if(!sm){c.globalAlpha=o.al*.5;braid(c,cx,cy,R*.69,R*.11,p.n*2,Math.ceil(p.k/2),st)}
+  c.globalAlpha=o.al;ring(c,cx,cy,()=>R*.43,st);ring(c,cx,cy,()=>R*.41,st);core=.39}
+ else{/* 重ね輪：細い帯の内側で、輪がねじれながら縮む */
+  c.globalAlpha=o.al*.8;braid(c,cx,cy,R*.868,R*.074,N,K,st);ring(c,cx,cy,()=>R*.772,st);
+  c.globalAlpha=o.al*.7;const r0=R*.34,r1=R*.74,J=sm?Math.min(p.j,7):p.j;for(let j=0;j<J;j++){const u=j/(J-1),rr=r0+(r1-r0)*u,d=p.e*Math.sin(Math.PI*u)+.012;ring(c,cx,cy,t=>rr*(1+d*Math.cos(p.n*t+u*p.tw*TAU)),st)}}
+ c.strokeStyle=o.b;c.globalAlpha=Math.min(1,o.al*1.1);for(let j=1;j<=6;j++){const u=j/6;ring(c,cx,cy,t=>R*core*u*(.6+.4*Math.cos(p.m*t+j*.45+p.ph)),st)}
  c.globalAlpha=1};
 const field=(c,w,h,p,o)=>{const gap=o.gap||5,J=Math.ceil(h/gap)+6,L=70+p.f1*34;c.lineWidth=o.lw;c.strokeStyle=o.b;c.globalAlpha=o.al;
  for(let j=-3;j<J;j++){c.beginPath();for(let x=-2;x<=w+2;x+=2){const u=x/L*TAU;c.lineTo(x,j*gap+gap*1.7*Math.sin(u+p.ph+j*.33)+gap*.7*Math.sin(u*p.f2/2+j*p.tw))}c.stroke()}c.globalAlpha=1};
@@ -1147,7 +1169,7 @@ const drawAll=()=>$$('canvas.gl').forEach(draw);
 /* 5) 見本の小さな動き：番号を進めると彩紋が変わる／賛の印を押す */
 const demo=document.getElementById('gl-demo');
 if(demo){const cv=demo.querySelector('canvas'),sn=demo.querySelector('[data-sn]'),out=demo.querySelector('[data-out]');let i=3;
- const show=()=>{const s='OR-1210-'+i,p=spec(s);cv.dataset.seed=s;draw(cv);sn.textContent=s;out.textContent='花弁 '+p.n+'枚・組みひも '+p.k+'本・輪 '+p.j+'本・ねじれ '+p.tw};
+ const show=()=>{const s='OR-1210-'+i,p=spec(s);cv.dataset.seed=s;draw(cv);sn.textContent=s;out.textContent='型：'+KATA[p.v]+'・花弁 '+p.n+'枚・組みひも '+p.k+'本・ねじれ '+p.tw};
  demo.querySelector('button').addEventListener('click',()=>{i=i%9+1;show()});show()}
 $$('button.san[data-n]').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.querySelector('b').textContent=(+b.dataset.n+(on?1:0)).toLocaleString('en-US')}));
 const run=()=>{fit();drawAll()};

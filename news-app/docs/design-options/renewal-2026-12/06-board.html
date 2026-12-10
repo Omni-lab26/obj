@@ -1,9 +1,7 @@
 <title>Orchard Board</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="経済ニュースを仲間と議論するアプリ「Orchard」のデザインのリニューアル案、案6「Board（株価ボード）」の見本ページです。証券会社の店頭の電光ボードとマーケットのヒートマップをもとに、どの配信で議論が熱いかがひと目で分かる画面を、スマホの枠の中に描いています。ホーム、記事、議論、チャット、プロフィール、お知らせ、読み上げの各画面と、色・文字・動きのデザインメモが入っています。記事・数字・人の名前はすべて見本です。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=DotGothic16&family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;500;700&family=Martian+Mono:wdth,wght@75,400;75,700&display=swap" rel="stylesheet">
 <style>
 /* レイアウト：黒い壁（ページ）に「ボード」を上から順に掛けていく1列の構成（最大1180px）。アプリの画面は 390×844 の枠を transform で縮め、せまい幅では横スクロールの入れ物に並べる */
 :root{
@@ -16,7 +14,9 @@ color-scheme:dark;
 /* 電光の4色 */
 --led-w:#F5F2E9; --led-a:#FFB224; --led-r:#FF5A4C; --led-g:#3ADB8E;
 --on-a:#1B1300; --on-w:#101113;
---glow:0 0 .42em color-mix(in srgb,currentColor 42%,transparent);
+--glow:0 0 .14em color-mix(in srgb,currentColor 50%,transparent);
+/* マス目の線（ドットの大きさごとの濃さ） */
+--grid-2:rgba(9,9,10,.42); --grid-3:rgba(9,9,10,.6); --grid-4:rgba(9,9,10,.78); --grid-6:rgba(9,9,10,.9);
 /* 議論の熱さ：冷たい青灰 → 橙 → 赤（塗りに使う。上げ下げの色とは別もの） */
 --h1:#222E3A; --h2:#3A4B5E; --h3:#7B531E; --h4:#B4540E; --h5:#C6372B;
 --h1-t:#FFFFFF; --h2-t:#FFFFFF; --h3-t:#FFFFFF; --h4-t:#FFFFFF; --h5-t:#FFFFFF;
@@ -29,7 +29,7 @@ color-scheme:dark;
 /* 書体：ドットは見出しと数字だけ。本文はゴシック */
 --f-dot:"DotGothic16","M PLUS 1p","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
 --f-sans:"M PLUS 1p","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
---f-mono:"B612 Mono","M PLUS 1p",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+--f-mono:"Martian Mono","M PLUS 1p",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
 /* 角丸・線 */
 --r1:2px; --r2:4px; --r3:8px; --r-ph:46px;
 --gut:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
@@ -55,12 +55,12 @@ button{font:inherit;color:inherit}
 .amb{color:var(--led-a)}
 small{font-size:inherit}
 /* ドットの絵とアイコン */
-.d{fill:none;stroke-linecap:round;stroke-width:.82}
+.d{fill:none;stroke-linecap:round;stroke-width:.9}
 .d-1{stroke:var(--p1,var(--led-w))} .d-2{stroke:var(--p2,var(--tx-3))} .d-a{stroke:var(--led-a)} .d-t{stroke:var(--tx-2)}
 .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
 .mk{width:27px;height:30px;flex:none;--p1:var(--led-w)}
-.av{width:32px;height:32px;flex:none;border-radius:50%;background:var(--tile-2);padding:3px;box-shadow:inset 0 0 0 1px var(--line-2)}
-.av.gp{border-radius:9px;padding:5px;background:var(--tile)}
+.av{width:32px;height:32px;flex:none;border-radius:50%;background:var(--chip);padding:3px;box-shadow:inset 0 0 0 1px var(--line-2)}
+.av.gp{border-radius:9px;padding:5px}
 .av-tanaka{--p1:var(--tint-w);--p2:var(--tint-g)} .av-mia{--p1:var(--tint-i);--p2:var(--tint-p)} .av-mori{--p1:var(--tint-s);--p2:var(--tint-g)}
 .av-okada{--p1:var(--tint-g);--p2:var(--tint-s)} .av-david{--p1:var(--tint-v);--p2:var(--tint-p)} .av-ishii{--p1:var(--tint-p);--p2:var(--tint-i)}
 .av-kato{--p1:var(--tint-m);--p2:var(--tint-p)} .av-sato{--p1:var(--tint-g);--p2:var(--tint-w)} .av-kenta{--p1:var(--led-a);--p2:var(--tint-w)}
@@ -69,10 +69,13 @@ small{font-size:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:1px solid var(--led-a);border-radius:var(--r2);background:var(--led-a);color:var(--on-a);font:700 15px/1 var(--f-sans);cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--led-a) 45%,var(--panel))}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--led-a) 45%,var(--panel))}
 .btn.gh{background:transparent;color:var(--tx);border-color:var(--line-2);box-shadow:0 3px 0 var(--line)}
-/* 電光のマス目（ドット文字の上に、1ドットごとの細い線を重ねる） */
-.mx{position:relative;display:inline-block;font-family:var(--f-dot);font-weight:400;font-size:calc(var(--px)*16);line-height:calc(var(--px)*16);text-shadow:var(--glow);white-space:nowrap}
-.mx::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--panel) 1px,transparent 1px) 0 0/100% var(--px),linear-gradient(90deg,var(--panel) 1px,transparent 1px) 0 0/var(--px) 100%;opacity:.72}
-.mxb{background-color:var(--cell);background-image:linear-gradient(var(--panel) 1px,transparent 1px),linear-gradient(90deg,var(--panel) 1px,transparent 1px);background-size:var(--px,3px) var(--px,3px)}
+/* 電光のマス目：ドット文字の1ドットごとに細い線を重ねる。DotGothic16 の点は「半マスずれた方眼」に乗っているので、線もそこに合わせる */
+.p2{--px:2px;--mxl:var(--grid-2)} .p3{--px:3px;--mxl:var(--grid-3)} .p4{--px:4px;--mxl:var(--grid-4)} .p6{--px:6px;--mxl:var(--grid-6)}
+.mx{position:relative;display:inline-block;padding:var(--px) calc(var(--px)*2);font:400 calc(var(--px)*16)/calc(var(--px)*16) var(--f-dot);white-space:nowrap;background:var(--cell);text-shadow:var(--glow)}
+.mx::after{content:"";position:absolute;inset:0;pointer-events:none}
+.mx::after,.mxb{background-image:linear-gradient(var(--mxl) 1px,transparent 1px),linear-gradient(90deg,var(--mxl) 1px,transparent 1px);background-size:100% var(--px),var(--px) 100%;background-position:0 calc(var(--px)*.42 - .5px),calc(var(--px)*.5 - .5px) 0}
+.mxb{background-color:var(--cell)}
+.mx small{font-size:.5em}
 /* 流れる電光の帯 */
 .tk{position:relative;overflow:hidden;white-space:nowrap;background:var(--cell);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:16px/30px var(--f-dot);height:32px;color:var(--led-w)}
 .tk-run{display:inline-flex;animation:tk var(--dur,70s) linear infinite;will-change:transform}
@@ -80,7 +83,7 @@ small{font-size:inherit}
 .tk-set>span{display:inline-flex;align-items:center;gap:8px;padding-right:34px}
 .tk-set .k{font:700 11px/16px var(--f-mono);padding:0 5px;border:1px solid currentColor;border-radius:var(--r1);letter-spacing:.04em}
 .tk-set .k.b{color:var(--led-r)} .tk-set .k.v{color:var(--led-a)}
-.tk-set time{font:12px var(--f-mono);color:var(--tx-2)}
+.tk-set time{font:11.5px var(--f-mono);color:var(--tx-2)}
 .tk-set em{font-style:normal;color:var(--led-a)}
 .tk:hover .tk-run{animation-play-state:paused}
 @keyframes tk{to{transform:translateX(-50%)}}
@@ -169,23 +172,24 @@ small{font-size:inherit}
 .hm{flex:none;position:relative;margin:0 12px;height:392px}
 .t{position:absolute;padding:8px 9px 7px;border:1px solid var(--panel);border-radius:3px;display:flex;flex-direction:column;overflow:hidden}
 .t-top{display:flex;align-items:center;gap:6px;height:16px;flex:none}
-.t-tm{font:11px/16px var(--f-mono);opacity:.92}
+.t-tm{font:10.5px/16px var(--f-mono);opacity:.92;white-space:nowrap}
 .bm{flex:none;width:8px;height:10px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 68%,0 100%)}
 .t-ti{font-weight:700;line-height:1.36;margin-top:6px;font-feature-settings:"palt"}
 .t-tag{font-size:11px;margin-top:5px;opacity:.88}
 .t-bt{margin-top:auto;display:flex;align-items:flex-end;gap:6px}
 .t-n{font:400 32px/30px var(--f-dot);white-space:nowrap}
 .t-n small{font:500 11px/1 var(--f-sans);margin-left:3px}
-.t-m{margin-left:auto;font:11.5px/14px var(--f-mono);white-space:nowrap}
+.t-m{margin-left:auto;font:11px/14px var(--f-mono);white-space:nowrap}
 .t-m small{font-size:9.5px;font-family:var(--f-sans)}
 .sp{display:flex;align-items:flex-end;gap:2px;width:38px;height:24px;margin-left:auto;border-bottom:1px solid var(--hair)}
 .sp i{flex:1;background:currentColor;opacity:.85}
 .sp+.t-m{margin-left:0}
-.t.lg .t-ti{font-size:15px}
-.t.md .t-ti{font-size:13px;margin-top:5px} .t.md .t-n{font-size:24px;line-height:22px} .t.md .sp{height:18px}
-.t.sm{padding:7px 7px 6px 8px} .t.sm .t-ti{font-size:12px;line-height:1.3;margin-top:5px} .t.sm .t-n{font-size:16px;line-height:16px} .t.sm .t-m{font-size:11px}
-.t.rw{display:grid;grid-template-columns:1fr auto;align-content:space-between;align-items:center;column-gap:8px}
-.t.rw .t-ti{font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .t.rw .t-n{font-size:24px;line-height:20px;text-align:right} .t.rw .t-m{text-align:right}
+.t.z-lg .t-ti{font-size:15px}
+.t.z-md .t-ti{font-size:13px;margin-top:5px} .t.z-md .t-n{font-size:24px;line-height:22px} .t.z-md .sp{height:18px}
+.t.z-sm{padding:7px 7px 6px 8px} .t.z-sm .t-ti{font-size:12px;line-height:1.3;margin-top:5px} .t.z-sm .t-n{font-size:16px;line-height:16px} .t.z-sm .t-m{font-size:10.5px}
+.t.z-rw{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:16px 1fr;column-gap:8px;row-gap:3px;padding:7px 9px 6px}
+.t.z-rw .t-top{grid-area:1/1} .t.z-rw .t-ti{grid-area:2/1;font-size:12.5px;line-height:1.28;margin:0}
+.t.z-rw .t-n{grid-area:1/2/3/3;align-self:start;text-align:right;font-size:24px;line-height:22px} .t.z-rw .t-m{grid-area:2/2;align-self:end;text-align:right;margin:0}
 .t.un::after{content:"";position:absolute;right:0;top:0;border:5px solid var(--led-w);border-left-color:transparent;border-bottom-color:transparent}
 .t:not(.un) .t-ti{opacity:.8}
 .t.sel{outline:2px solid var(--led-w);outline-offset:-3px}
@@ -214,11 +218,11 @@ small{font-size:inherit}
 .lr-n{font:400 20px/22px var(--f-dot);text-align:right}
 .lr-m,.hq{font:11.5px/22px var(--f-mono);text-align:center;border-radius:var(--r1);height:22px}
 /* 記事 */
-.vd{position:relative;height:206px;margin:0 12px;border:1px solid var(--line-2);border-radius:var(--r2);overflow:hidden;--px:4px}
+.vd{position:relative;height:206px;margin:0 12px;border:1px solid var(--line-2);border-radius:var(--r2);overflow:hidden}
 .vd-b{position:absolute;inset:0;padding:20px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.vd-k{font-size:12px;color:var(--tx-2);background:var(--panel);padding:0 6px}
-.vd-n{color:var(--led-a)} .mx small{font-size:.5em}
-.vd-s{font-size:32px;line-height:32px;color:var(--led-w)}
+.vd-k{font-size:12px;line-height:16px;color:var(--tx-2);background:var(--panel);padding:0 6px}
+.vd-n{color:var(--led-a)}
+.vd-s{font-size:32px;line-height:32px;color:var(--led-w);background:var(--cell);padding:2px 6px}
 .vd-p{position:absolute;right:24px;top:50%;width:64px;height:64px;margin-top:-32px;display:grid;place-items:center;border:2px solid var(--led-w);border-radius:var(--r2);background:var(--veil)}
 .vd-p .ic{width:30px;height:30px;fill:currentColor}
 .vd-l,.vd-d{position:absolute;bottom:8px;font-size:11px;line-height:18px;padding:0 6px;background:var(--panel);color:var(--tx-2)}
@@ -246,10 +250,10 @@ small{font-size:inherit}
 .bg-t div:last-child{border:0}
 .bg-t dt{color:var(--tx-2)} .bg-t dd{font:12.5px var(--f-mono);margin:0}
 .ch{display:block;width:100%;height:auto}
-.c-g{stroke:var(--line);stroke-width:1} .c-y,.c-x,.c-bl,.c-el{font:9.5px var(--f-mono);fill:var(--tx-3)} .c-y{text-anchor:end} .c-x{text-anchor:middle}
+.c-g{stroke:var(--line);stroke-width:1} .c-y,.c-x,.c-bl,.c-el{font:9px var(--f-mono);fill:var(--tx-3)} .c-y,.c-bl{text-anchor:end} .c-x{text-anchor:middle} .c-x.s{text-anchor:start}
 .c-b{stroke:var(--tx-3);stroke-width:1;stroke-dasharray:2 3} .c-e{stroke:var(--led-a);stroke-width:1;stroke-dasharray:2 2} .c-el{fill:var(--led-a)}
 .c-l{fill:none;stroke:var(--up);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 4.2}
-.c-p{fill:var(--up)} .c-tb{fill:var(--up)} .c-t{font:11px var(--f-mono);font-weight:700;fill:var(--on-w);text-anchor:end}
+.c-p{fill:var(--up)} .c-tb{fill:var(--up)} .c-t{font:10px var(--f-mono);font-weight:700;fill:var(--on-w);text-anchor:end}
 /* 板の形の予想 */
 .ita{font-size:12px}
 .ita-c,.ita-r,.ita-m{display:grid;grid-template-columns:1fr 46px 1fr}
@@ -277,46 +281,46 @@ small{font-size:inherit}
 .mp-bar,.pl-bar{display:block;height:3px;background:var(--line-2);margin-top:5px}.mp-bar i,.pl-bar i{display:block;height:100%;background:var(--led-a)}
 .mp-d{font-size:10.5px;color:var(--tx-2);white-space:nowrap}
 .vb{flex:none;display:flex;align-items:center;gap:10px;height:57px;padding:0 12px;border-top:1px solid var(--line);background:var(--panel-2)}
-.key{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 8px;border:1px solid var(--line-2);border-radius:var(--r1);font-size:10px;color:var(--tx-2);box-shadow:0 2px 0 var(--line);white-space:nowrap}
+.key{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border:1px solid var(--line-2);border-radius:var(--r1);font-size:10px;color:var(--tx-2);box-shadow:0 2px 0 var(--line);white-space:nowrap}
 .key b{font:400 13px/1 var(--f-mono);color:var(--tx)}
 .key.on{border-color:var(--led-a);color:var(--led-a);box-shadow:0 2px 0 color-mix(in srgb,var(--led-a) 40%,var(--panel))} .key.on b{color:var(--led-a)}
 .vb .key{height:40px;padding:0 12px;font-size:12px}.vb .key b{font-size:15px}
 .vb-go{flex:1;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--led-a);color:var(--on-a);font-weight:700;font-size:14px;border-radius:var(--r2)}
 .vb-go b{font:400 20px/1 var(--f-dot)} .vb-go .ic{width:18px;height:18px}
 /* 議論 */
-.ctx{flex:none;margin:0 12px;height:34px;padding:0 6px 0 8px;display:flex;align-items:center;gap:8px;border-radius:3px}
+.ctx{flex:none;margin:0 12px;height:32px;padding:0 6px 0 8px;display:flex;align-items:center;gap:8px;border-radius:3px}
 .ctx-t{flex:1;min-width:0;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctx .ic{width:16px;height:16px}
-.mt{flex:none;margin:6px 12px 0;display:flex;align-items:flex-end;gap:12px;padding:6px 10px 5px;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel-2)}
+.mt{flex:none;margin:5px 12px 0;display:flex;align-items:flex-end;gap:12px;padding:5px 10px 4px;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel-2)}
 .mt-l{font-size:10.5px;color:var(--tx-2);line-height:1.3;white-space:nowrap}
 .mt-l b{display:block;font:400 24px/24px var(--f-dot);color:var(--tx)} .mt-l small{font:500 11px var(--f-sans);margin-left:2px}
 .mt-g{flex:1;min-width:0}
-.mt-b{display:flex;align-items:flex-end;gap:3px;height:26px;border-bottom:1px solid var(--line-2)}
+.mt-b{display:flex;align-items:flex-end;gap:3px;height:22px;border-bottom:1px solid var(--line-2)}
 .mt-b i{flex:1;background:var(--tx-2);min-height:2px}
 .mt-b i:last-child{background:var(--led-a)}
 .mt-x{display:flex;justify-content:space-between;font:9.5px/13px var(--f-mono);color:var(--tx-3)}
-.so{flex:none;display:flex;align-items:center;height:44px;padding:0 12px}
+.so{flex:none;display:flex;align-items:center;height:40px;padding:0 12px}
 .cms{padding:2px 12px 0}
-.cm{position:relative;display:flex;gap:9px;padding:6px 0 7px}
+.cm{position:relative;display:flex;gap:9px;padding:5px 0 6px}
 .cm>.av{width:30px;height:30px;margin-top:1px}
 .cm-b{flex:1;min-width:0}
-.cm-h{display:flex;align-items:center;gap:7px;height:19px;white-space:nowrap}
+.cm-h{display:flex;align-items:center;gap:7px;height:18px;white-space:nowrap}
 .cm-h b{font-size:13px}
 .cm-h time{margin-left:auto;font:10.5px var(--f-mono);color:var(--tx-3)}
 .job{font-size:10.5px;line-height:15px;padding:0 5px;border:1px solid var(--line-2);border-radius:var(--r1);color:var(--tx-2);overflow:hidden;text-overflow:ellipsis}
 .qt{font-size:10.5px;line-height:15px;padding:0 5px;border-radius:var(--r1);background:var(--led-w);color:var(--on-w);font-weight:700}
-.cm-b>p{font-size:13.5px;line-height:1.56;margin-top:2px}
+.cm-b>p{font-size:13.5px;line-height:1.5;margin-top:1px}
 .at{color:var(--led-a);font-weight:500}
-.cm-f{display:flex;align-items:center;gap:14px;margin-top:5px;font-size:11.5px;color:var(--tx-2);white-space:nowrap}
+.cm-f{display:flex;align-items:center;gap:14px;margin-top:4px;font-size:11.5px;color:var(--tx-2);white-space:nowrap}
 .lk{display:inline-flex;align-items:center;gap:4px}.lk .ic{width:14px;height:14px}
 .rc{margin-left:auto;color:var(--led-a);font-weight:500}
 .re{margin-left:14px;padding-left:15px;border-left:2px solid var(--line-2)}
-.re>.cm::before{content:"";position:absolute;left:-15px;top:21px;width:11px;border-top:2px solid var(--line-2)}
+.re>.cm::before{content:"";position:absolute;left:-15px;top:19px;width:11px;border-top:2px solid var(--line-2)}
 .re>.cm>.av{width:26px;height:26px}
 .re>.re{margin-left:12px}
-.mo{position:relative;font-size:12px;font-weight:500;color:var(--led-a);padding:4px 0 8px 2px}
-.mo::before{content:"";position:absolute;left:-15px;top:14px;width:11px;border-top:2px solid var(--line-2)}
-.mo::after{content:"";position:absolute;left:-17px;top:16px;bottom:0;width:2px;background:var(--panel)}
+.mo{position:relative;font-size:12px;font-weight:500;color:var(--led-a);padding:2px 0 6px 2px}
+.mo::before{content:"";position:absolute;left:-15px;top:11px;width:11px;border-top:2px solid var(--line-2)}
+.mo::after{content:"";position:absolute;left:-17px;top:13px;bottom:0;width:2px;background:var(--panel)}
 .cms>.cm+.cm,.cms>.re+.cm{border-top:1px solid var(--line)}
 /* ライブ */
 .nw{display:flex;justify-content:space-between;align-items:center;height:24px;padding:0 8px;margin-bottom:2px;border:1px dashed var(--line-2);border-radius:var(--r1);font-size:11px;color:var(--tx-3)}
@@ -325,7 +329,7 @@ small{font-size:inherit}
 .cm.new{background:linear-gradient(90deg,color-mix(in srgb,var(--led-a) 13%,transparent),transparent 70%);box-shadow:-12px 0 0 color-mix(in srgb,var(--led-a) 13%,transparent),inset 3px 0 0 var(--led-a);margin-left:-12px;padding-left:12px}
 .to{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.to .ic{width:13px;height:13px;flex:none}
 .cm.me .cm-h b{color:var(--led-a)} .cm.me .job{border-color:var(--led-a);color:var(--led-a)}
-.cmp{flex:none;margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel-2)}
+.cmp{flex:none;margin-top:auto;display:flex;align-items:center;gap:8px;padding:7px 12px;border-top:1px solid var(--line);background:var(--panel-2)}
 .cmp-in{flex:1;height:40px;display:flex;align-items:center;padding:0 11px;border:1px solid var(--line-2);border-radius:var(--r2);background:var(--panel);color:var(--tx-3);font-size:13.5px}
 .cmp-in::before{content:"";width:2px;height:18px;background:var(--led-a);margin-right:7px}
 .cmp-s{width:44px;height:40px;display:grid;place-items:center;background:var(--led-a);color:var(--on-a);border-radius:var(--r2)}.cmp-s .ic{width:20px;height:20px}
@@ -368,7 +372,7 @@ small{font-size:inherit}
 .np{border:1px solid var(--line-2);border-radius:var(--r2);overflow:hidden;background:var(--panel-2)}
 .np-h,.np-f{display:flex;justify-content:space-between;align-items:center;height:24px;padding:0 10px;font:10.5px var(--f-mono);letter-spacing:.08em;color:var(--tx-2);background:var(--tile)}
 .np-f{letter-spacing:.04em}.np-f span:last-child{display:flex;align-items:center;gap:6px;font-family:var(--f-sans);letter-spacing:0}.np-f .lamp{width:7px;height:7px}
-.np-b{display:flex;align-items:center;gap:14px;padding:16px 14px;--px:2px}
+.np-b{display:flex;align-items:center;gap:14px;padding:16px 14px}
 .np-b .av{width:60px;height:60px;border-radius:50%;padding:6px;background:var(--panel)}
 .np-n{color:var(--led-a);display:block}
 .np-j{display:block;font-size:12.5px;margin-top:8px;background:var(--panel);padding:0 6px;width:max-content}
@@ -383,9 +387,9 @@ small{font-size:inherit}
 .svr>div{flex:1;min-width:0}.svr p{font-size:13px;font-weight:700;line-height:1.4;margin-top:3px}
 .svr .bm{margin-left:auto;color:var(--led-a)}
 /* お知らせと速報 */
-.fl{flex:none;margin:2px 10px 10px;border:1px solid var(--led-r);border-radius:var(--r2);overflow:hidden;background:var(--panel-2);box-shadow:0 14px 28px var(--shade),0 -22px 0 -12px color-mix(in srgb,var(--led-r) 30%,transparent),0 -40px 0 -24px color-mix(in srgb,var(--led-r) 14%,transparent)}
+.fl{flex:none;margin:2px 10px 10px;border:1px solid var(--led-r);border-radius:var(--r2);overflow:hidden;background:var(--panel-2);box-shadow:0 14px 28px var(--shade)}
 .fl-k,.fs-k{border-top:0;color:var(--led-r)}
-.fl-k .k,.fs-k .k{background:var(--led-r);color:var(--panel);border-color:var(--led-r)}
+.fl-k .tk-set .k,.fs-k .tk-set .k{background:var(--led-r);color:var(--panel);border-color:var(--led-r)}
 .fl-b{padding:9px 12px 12px}
 .fl-m{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--tx-2)}.fl-m .ic{width:18px;height:18px}
 .fl-t{font-size:16px;font-weight:700;line-height:1.42;margin-top:6px!important}
@@ -400,8 +404,8 @@ small{font-size:inherit}
 .nt.un::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--led-a)}
 .nt:not(.un)>div>p:first-child{color:var(--tx-2)}
 .fs .hi{background:transparent;margin-top:auto}
-.fs-b{flex:none;display:flex;flex-direction:column;align-items:flex-start;padding:18px 24px 24px;border-bottom:1px solid var(--line);--px:3px}
-.fs-m{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--tx-2);margin-bottom:16px;background:var(--panel);padding:2px 6px 2px 2px}
+.fs-b{flex:none;display:flex;flex-direction:column;align-items:flex-start;padding:18px 24px 24px;border-bottom:1px solid var(--line)}
+.fs-m{display:flex;align-items:center;gap:10px;height:21px;font-size:11.5px;color:var(--tx-2);margin-bottom:15px;background:var(--panel);padding:0 6px 0 2px}
 .fs-2{margin-top:9px;color:var(--tx-2)}.fs-3{margin-top:6px;color:var(--led-a)}.fs-4{margin-top:12px}
 .fs-s{padding:16px 24px 0}.fs-s>p{font-size:17px;font-weight:700}
 .fs-d{display:flex;align-items:center;gap:12px;margin-top:10px}
@@ -419,7 +423,7 @@ small{font-size:inherit}
 .lk-s .hi{background:transparent}
 .lk-top{display:flex;justify-content:center;margin-top:18px;color:var(--tx-2)}.lk-top .ic{width:22px;height:22px}
 .lk-d{text-align:center;font-size:17px;font-weight:500;margin-top:8px}
-.lk-c{display:flex;justify-content:center;margin-top:10px;--px:6px}
+.lk-c{display:flex;justify-content:center;margin-top:12px}
 .lk-nt{display:flex;gap:10px;align-items:center;margin:0 12px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r3);background:var(--tile)}
 .lk-nt .mk{width:22px;height:24px}.lk-nt>div{flex:1;min-width:0}.lk-nt p{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lk-nt p:first-child{display:flex;justify-content:space-between}.lk-nt time{font:10.5px var(--f-mono);color:var(--tx-3)}
 .pl{margin:0 12px;padding:13px 14px 14px;border:1px solid var(--line-2);border-radius:var(--r3);background:var(--tile)}
@@ -438,7 +442,7 @@ small{font-size:inherit}
 --tx:#17181B;--tx-2:#4A4B4F;--tx-3:#6B6A66;--led-w:#17181B;--led-a:#8F5200;--led-r:#C3271B;--led-g:#0B7A49;--on-a:#FFFFFF;--on-w:#FFFFFF;--glow:none;
 --h1:#CBD5DE;--h2:#9FB3C6;--h3:#E9BC6C;--h4:#DE7B2B;--h5:#C6372B;--h1-t:#17181B;--h2-t:#17181B;--h3-t:#17181B;--h4-t:#17181B;--h5-t:#FFFFFF;
 --chip:#17181B;--chip-t:#F5F2E9;--chip-r:#FF8A7E;--side-a:#8F5200;--side-b:#3D5F7E;--hair:rgba(0,0,0,.2);--veil:rgba(237,234,226,.86)}
-.lt .mx::after{opacity:.5}
+.lt{--grid-2:rgba(237,234,226,.5);--grid-3:rgba(237,234,226,.62);--grid-4:rgba(237,234,226,.78);--grid-6:rgba(237,234,226,.9)}
 /* ===== ページ（壁に掛けたボード） ===== */
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-size:24px;line-height:1}
@@ -451,8 +455,7 @@ small{font-size:inherit}
 .bn-c+.bn-c{border-left:1px solid var(--line)}
 .bn-l{justify-self:stretch;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--tx-2)}
 .bn-l .mono{font-size:11px;color:var(--tx-3)}
-.bn-v{--px:3px}
-.bn-d{font:13px/1.3 var(--f-mono)}
+.bn-d{font:12px/1.3 var(--f-mono)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding:34px 0 0}
 .hero h1{font-size:64px;line-height:1.2;margin:16px 0 20px;white-space:nowrap;text-shadow:var(--glow)}
 .hero-l{font-size:16.5px;color:var(--tx-2);max-width:31em}
@@ -494,6 +497,7 @@ figure{margin:0}
 .tr-l li>b{width:22px;height:22px;margin-top:1px;display:grid;place-items:center;background:var(--led-a);color:var(--on-a);font:700 12px/1 var(--f-mono);border-radius:var(--r1)}
 .tr-l strong{color:var(--tx);font-weight:700}
 .tr.wide{display:block}
+.tr.wide .tr-p>:first-child{margin-left:auto}.tr.wide .tr-p>:last-child{margin-right:auto}
 .tr.wide .tr-t{max-width:none;margin-top:8px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:44px;align-items:start}
 .tr.wide .tr-t>*{grid-column:1}.tr.wide .tr-l{grid-column:2;grid-row:1/span 4;margin-top:0;columns:1}
 /* ボードの枠 */
@@ -520,7 +524,7 @@ figure{margin:0}
 /* 部品1 ヒートマップ */
 .sg-a-g{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;padding:24px}
 .sg-a-m{width:520px}
-.sg-a-m .lg{margin:10px 0 0;font-size:11.5px}
+.sg-a-m .lg{margin:10px 0 0;font-size:11.5px;flex-wrap:wrap;row-gap:6px}
 .hz{--s:1;position:relative;width:calc(366px*var(--s));height:calc(392px*var(--s))}
 .hz>.hm{position:absolute;left:0;top:0;width:366px;margin:0;transform:scale(var(--s));transform-origin:0 0}
 .hs{width:100%;border-collapse:collapse;margin-top:16px;font-size:13.5px}
@@ -532,7 +536,7 @@ figure{margin:0}
 .hs+.note{margin-top:10px}
 .sg-a-2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line-2)}
 .mn{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-.t.st{position:relative;flex:none;border:0}.t.ot{justify-content:space-between}.t.ot .t-ti{margin:0;opacity:1}.t.ot .t-m{font-family:var(--f-sans);font-size:9.5px;text-decoration:underline}
+.t.fix{position:relative;flex:none;border:0;font-size:14px;line-height:1.55}.t.ot{justify-content:space-between}.t.ot .t-ti{margin:0;opacity:1}.t.ot .t-m{font-family:var(--f-sans);font-size:9.5px;text-decoration:underline}
 /* 部品2 帯 */
 .tk.big{height:58px;font-size:32px;line-height:56px;border-top:0;--px:2px}
 .tk.big::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--panel) 1px,transparent 1px) 0 0/100% 2px,linear-gradient(90deg,var(--panel) 1px,transparent 1px) 0 0/2px 100%;opacity:.5}
@@ -542,15 +546,16 @@ figure{margin:0}
 .sg-2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px}
 .sg-2>.bd{padding-bottom:12px}
 .sg-2>.bd>.fx,.sg-2>.bd>.lvb,.sg-2>.bd>.brt{margin-left:22px;margin-right:22px}
-.dn3{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;padding:22px 22px 20px;--px:4px;border-bottom:1px solid var(--line)}
+.dn3{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px;padding:22px 22px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
 .dn3>div{display:grid;justify-items:end;row-gap:8px}
-.dn3-l{font-size:13px;background:var(--panel);padding:0 6px;justify-self:start}.dn3-l small{font-size:10.5px;color:var(--tx-3);margin-left:8px}
-.dn3 .mx{--px:4px}.dn3 .mono{font-size:12.5px;background:var(--panel);padding:0 5px}
+.dn3-l{font-size:13px;justify-self:start}.dn3-l small{font-size:10.5px;color:var(--tx-3);margin-left:8px}
+.dn3 .mono{font-size:12px}
 .lvb{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:500;padding:30px 0 8px}
 .lvb .lamp{width:16px;height:16px}.lvb b{font-size:32px;color:var(--led-a);margin:0 6px;text-shadow:var(--glow)}
 .brt{display:block;width:calc(100% - 44px);max-width:300px;height:auto;margin-top:6px}.brt-l{fill:none;stroke:var(--led-a);stroke-width:2}
 .sg-f-g{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;padding:22px;align-items:start}
-.sg-f-g .pn{margin-top:0}
+.sg-f-g .pn{margin-top:0}.sg-f-g .fx li{grid-template-columns:1fr;gap:0}
+.sg-2.rv{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
 .dir2{display:grid;grid-template-columns:1fr 1fr;margin:20px 22px 4px;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel)}
 .dir2>div{padding:10px 12px 8px}.dir2>div+div{border-left:1px solid var(--line)}
 .dir2 p{font-size:12.5px;font-weight:700;margin-bottom:4px}.dir2 p small{display:block;font-size:10.5px;font-weight:400;color:var(--tx-3)}
@@ -633,7 +638,7 @@ figure{margin:0}
 .a1 .mk{width:54px;height:60px}
 .a2{grid-template:38fr 27fr 31fr/52fr 44fr;gap:2px;padding:9px;place-items:stretch}
 .a2 i{border-radius:2px}.a2 i:first-child{grid-row:span 2}.a2 i:nth-child(4){grid-column:span 2}.a2 i:nth-child(5){display:none}
-.a3{--px:4px;color:var(--led-a)}
+.a3{color:var(--led-a)}.a3 .mx{background:transparent}
 .mc{padding:20px 0 4px}
 .mc .np{max-width:400px}.mc .np-b{padding:20px 16px}.mc .np-b .av{width:72px;height:72px}.mc .np-j{font-size:13px}
 .mc .np-f .mk{width:11px;height:12px;margin-right:5px}.mc .np-f span:last-child{font:400 13px var(--f-dot)}
@@ -658,7 +663,7 @@ figure{margin:0}
 .tr.wide .tr-t{display:block}.tr.wide .tr-l{margin-top:16px}
 }
 @media (max-width:900px){
-.hero,.tk2,.ls2,.sg-2,.sg-b-t,.sg-f-g,.sg-g-g,.ft2{grid-template-columns:minmax(0,1fr)}
+.hero,.tk2,.ls2,.sg-2,.sg-2.rv,.sg-b-t,.sg-f-g,.sg-g-g,.ft2{grid-template-columns:minmax(0,1fr)}
 .hero{gap:26px;padding-top:26px}
 .bn{grid-template-columns:1fr 1fr}.bn-c:nth-child(3){border-left:0}.bn-c:nth-child(n+3){border-top:1px solid var(--line)}
 .pr{grid-template-columns:56px minmax(0,1fr);gap:14px 12px;padding:18px 16px 18px 0}.pr-n{font-size:32px;align-self:start}.pr-v{grid-column:1/-1;margin-left:16px}
@@ -672,12 +677,12 @@ figure{margin:0}
 .sh-t{font-size:24px}
 .hero h1{font-size:48px;margin-top:12px}
 .top-k{font-size:0;gap:0}.top-k b{font-size:16px}
-.bn-c{padding:9px 11px 10px}.bn-v{--px:2px}.bn-d{font-size:11.5px}.bn-l{font-size:12px}
+.bn-c{padding:9px 11px 10px}.bn-v{--px:2px;--mxl:var(--grid-2)}.bn-d{font-size:11px}.bn-l{font-size:12px}
 .mast-tk{height:32px;line-height:30px}
 .sg-a-g,.sg-f-g,.sg-g-g{padding:14px}.sg-a-2{grid-template-columns:minmax(0,1fr)}
 .tk.big{height:42px;font-size:16px;line-height:40px}.tk.big::after{display:none}.tk.big .k{font-size:11px;line-height:16px;padding:0 5px}.tk.big time{font-size:12px}.tk.big .tk-set>span{padding-right:34px;gap:8px}
 .sg-b-t{padding:16px 14px 10px;gap:8px}
-.dn3{grid-template-columns:1fr;justify-content:stretch;padding:14px}.dn3 .mx{--px:3px}
+.dn3{grid-template-columns:1fr;justify-content:stretch;padding:14px}.dn3 .mx{--px:3px;--mxl:var(--grid-3)}
 .sg-2>.bd>.fx,.sg-2>.bd>.lvb,.sg-2>.bd>.brt,.dir2{margin-left:14px;margin-right:14px}
 .lvb{font-size:16px;gap:10px}
 .fx li{grid-template-columns:1fr;gap:0}.tl>div{grid-template-columns:1fr;gap:4px}
@@ -687,7 +692,7 @@ figure{margin:0}
 .ai3{grid-template-columns:1fr}.ai3 figure{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}.ai3 figcaption{margin:0}
 .ty3-a{font-size:48px}.ty3-b{font-size:24px}
 .ctl{padding:12px}.ctl-g{width:100%;justify-content:space-between}
-.bg.big{flex-direction:column;align-items:flex-start}.bg.big .bg-t{width:100%}.bg.big .bg-v{--px:5px!important}
+.bg.big{flex-direction:column;align-items:flex-start}.bg.big .bg-t{width:100%}.bg.big .bg-v{--px:4px;--mxl:var(--grid-4)}
 .ba-r{font-size:14px}.ba del,.ba ins{font-size:20px}
 .pc{padding:4px 14px 10px}
 }
@@ -701,10 +706,10 @@ figure{margin:0}
 <div class="in mast" aria-label="きょうの数字（見本）">
 <div class="tk mast-tk" style="--dur:110s"><div class="tk-run"><div class="tk-set"><span><i class="k b">速報</i><time>12:18</time>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり<em>声 214</em></span><span><i class="k v">声</i><time>16:43</time>David Ruiz「The wording shift matters more than the hold itself.」</span><span><i class="k e">解説</i><time>15:30</time>日経平均は3日ぶりにひと休み。半導体株で利益確定の売りが出ました<em>声 86</em></span><span><i class="k v">声</i><time>16:43</time>h.kato「お昼すぎも、輸出の売りがしっかり出ていました。」</span><span><i class="k e">ひとこと</i><time>14:05</time>会見で『データ次第』が7回<em>声 38</em></span><span><i class="k v">声</i><time>16:43</time>a.ishii「超長期の金利がどこで落ち着くかを見ています。」</span><span><i class="k e">解説</i><time>11:30</time>ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました<em>声 41</em></span><span><i class="k v">声</i><time>16:42</time>Mia Chen「Thanks all — reading the statement side by side now.」</span></div><div class="tk-set" aria-hidden="true"><span><i class="k b">速報</i><time>12:18</time>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり<em>声 214</em></span><span><i class="k v">声</i><time>16:43</time>David Ruiz「The wording shift matters more than the hold itself.」</span><span><i class="k e">解説</i><time>15:30</time>日経平均は3日ぶりにひと休み。半導体株で利益確定の売りが出ました<em>声 86</em></span><span><i class="k v">声</i><time>16:43</time>h.kato「お昼すぎも、輸出の売りがしっかり出ていました。」</span><span><i class="k e">ひとこと</i><time>14:05</time>会見で『データ次第』が7回<em>声 38</em></span><span><i class="k v">声</i><time>16:43</time>a.ishii「超長期の金利がどこで落ち着くかを見ています。」</span><span><i class="k e">解説</i><time>11:30</time>ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました<em>声 41</em></span><span><i class="k v">声</i><time>16:42</time>Mia Chen「Thanks all — reading the statement side by side now.」</span></div></div></div>
 <div class="bn">
-<div class="bn-c"><div class="bn-l"><span>政策金利</span><span class="mono">12/10 発表</span></div><span class="mx bn-v">0.75<small>%</small></span><span class="bn-d flat">据え置き ±0.00</span></div>
-<div class="bn-c"><div class="bn-l"><span>ドル円</span><span class="mono">16:42 現在</span></div><span class="mx bn-v">152.40</span><span class="bn-d up">↑0.38（+0.25%）</span></div>
-<div class="bn-c"><div class="bn-l"><span>日経平均</span><span class="mono">終値</span></div><span class="mx bn-v">51,240</span><span class="bn-d dn">↓216（−0.42%）</span></div>
-<div class="bn-c"><div class="bn-l"><span>米10年金利</span><span class="mono">16:42 現在</span></div><span class="mx bn-v">4.18<small>%</small></span><span class="bn-d up">↑0.02（+2bp）</span></div>
+<div class="bn-c"><div class="bn-l"><span>政策金利</span><span class="mono">12/10 発表</span></div><span class="mx p3 bn-v">0.75<small>%</small></span><span class="bn-d flat">据え置き ±0.00</span></div>
+<div class="bn-c"><div class="bn-l"><span>ドル円</span><span class="mono">16:42 現在</span></div><span class="mx p3 bn-v">152.40</span><span class="bn-d up">↑0.38（+0.25%）</span></div>
+<div class="bn-c"><div class="bn-l"><span>日経平均</span><span class="mono">終値</span></div><span class="mx p3 bn-v">51,240</span><span class="bn-d dn">↓216（−0.42%）</span></div>
+<div class="bn-c"><div class="bn-l"><span>米10年金利</span><span class="mono">16:42 現在</span></div><span class="mx p3 bn-v">4.18<small>%</small></span><span class="bn-d up">↑0.02（+2bp）</span></div>
 </div>
 </div>
 <section class="in hero">
@@ -732,13 +737,13 @@ figure{margin:0}
 <div class="lv"><i class="lamp"></i><span>いま<b>214</b>人が話しています</span><span class="seg"><span class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>マップ</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg>リスト</span></span></div>
 <div class="chips"><span class="cp on">すべて<b>7</b></span><span class="cp">解説<b>4</b></span><span class="cp">速報<b>1</b></span><span class="cp">ひとこと<b>1</b></span><span class="cp">深掘り<b>1</b></span></div>
 <div class="hm">
-<div class="t lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
-<div class="t lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
-<div class="t md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
-<div class="t rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
-<div class="t rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
-<div class="t sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
-<div class="t sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
+<div class="t z-lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
+<div class="t z-lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
+<div class="t z-md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
+<div class="t z-rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
+<div class="t z-rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利、じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
+<div class="t z-sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
+<div class="t z-sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
 <!-- tiles now: boj 197x225, wage 169x225, nikkei 178x100, fomc 178x66, loan 188x79, usdjpy 98x87, hito 90x87 -->
 </div>
 <div class="lg"><span>大きさ＝声の数</span><span>色＝1時間の新しい声</span><span class="lg-s"><i class="h1">0</i><i class="h2">5</i><i class="h3">10</i><i class="h4">30</i><i class="h5">60+</i></span></div>
@@ -809,18 +814,18 @@ figure{margin:0}
 <div class="lv"><i class="lamp"></i><span>いま<b>214</b>人が話しています</span><span class="seg"><span class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>マップ</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg>リスト</span></span></div>
 <div class="chips"><span class="cp on">すべて<b>7</b></span><span class="cp">解説<b>4</b></span><span class="cp">速報<b>1</b></span><span class="cp">ひとこと<b>1</b></span><span class="cp">深掘り<b>1</b></span></div>
 <div class="hm">
-<div class="t lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
-<div class="t lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
-<div class="t md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
-<div class="t rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
-<div class="t rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
-<div class="t sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
-<div class="t sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
+<div class="t z-lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
+<div class="t z-lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
+<div class="t z-md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
+<div class="t z-rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
+<div class="t z-rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利、じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
+<div class="t z-sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
+<div class="t z-sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
 <!-- tiles now: boj 197x225, wage 169x225, nikkei 178x100, fomc 178x66, loan 188x79, usdjpy 98x87, hito 90x87 -->
 </div>
 <div class="lg"><span>大きさ＝声の数</span><span>色＝1時間の新しい声</span><span class="lg-s"><i class="h1">0</i><i class="h2">5</i><i class="h3">10</i><i class="h4">30</i><i class="h5">60+</i></span></div>
 <div class="tb"><span class="tb-i on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><b>ホーム</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lib"/></svg><b>ライブラリ</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ppl"/></svg><b>みんな</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><b>チャット</b><i class="tb-n">4</i></span><span class="tb-s" aria-label="検索"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:95%;top:12%">1</i><i class="pin" style="left:5%;top:22.4%">2</i><i class="pin" style="left:95%;top:27%">3</i><i class="pin" style="left:50%;top:40%">4</i><i class="pin" style="left:5%;top:84%">5</i></div><figcaption class="cap">ホーム（マップ）16:42</figcaption></figure>
+</div><i class="pin" style="left:97%;top:10.5%">1</i><i class="pin" style="left:3%;top:22.5%">2</i><i class="pin" style="left:97%;top:27%">3</i><i class="pin" style="left:97%;top:45%">4</i><i class="pin" style="left:3%;top:83.6%">5</i></div><figcaption class="cap">ホーム（マップ）16:42</figcaption></figure>
 <figure><div class="pw" data-max="262" style="--s:.66"><div class="ph">
 <div class="sb"><b>16:42</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="ab"><svg class="av av-kenta" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-kenta"/></svg><svg class="mk" viewBox="0 0 9 10" aria-hidden="true"><use href="#mk"/></svg><span class="ab-n">Orchard</span><span class="gr"></span><span class="bell"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><i>3</i></span></div>
@@ -866,8 +871,8 @@ figure{margin:0}
 <div class="sb"><b>16:44</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg><span class="nv-t mono">OR-1210-2</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ear"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-save"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg></div>
 <div class="sc">
-<div class="vd mxb">
-<div class="vd-b"><span class="vd-k">日銀 金融政策決定会合</span><span class="mx vd-n" style="--px:4px">0.75<small>%</small></span><span class="vd-s dot">据え置き</span></div>
+<div class="vd mxb p4">
+<div class="vd-b"><span class="vd-k">日銀 金融政策決定会合</span><span class="mx p4 vd-n">0.75<small>%</small></span><span class="vd-s dot">据え置き</span></div>
 <span class="vd-p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
 <span class="vd-l">YouTube の動画</span><span class="vd-d mono">9:12</span>
 </div>
@@ -880,14 +885,14 @@ figure{margin:0}
 <h4>まず、決まったこと</h4>
 <div class="pn">
 <div class="pn-h"><span>図1　政策金利</span><span>12/10 12:18 発表</span></div>
-<div class="bg"><span class="mx bg-v" style="--px:4px">0.75<small>%</small></span>
+<div class="bg"><span class="mx p4 bg-v">0.75<small>%</small></span>
 <dl class="bg-t"><div><dt>前回</dt><dd>0.75%</dd></div><div><dt>予想</dt><dd>0.75%</dd></div><div><dt>結果</dt><dd>据え置き</dd></div></dl></div>
 </div>
 <p>事前の予想も「据え置き」が多く、ここまでは驚きなしです。</p>
 </div>
 </div>
 <div class="vb"><span class="key">▲<b>1,200</b></span><span class="vb-go">みんなの声<b>214</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:5%;top:20%">1</i><i class="pin" style="left:95%;top:49.5%">2</i><i class="pin" style="left:5%;top:76%">3</i></div><figcaption class="cap">記事（上）</figcaption></figure>
+</div><i class="pin" style="left:97%;top:18%">1</i><i class="pin" style="left:3%;top:46.5%">2</i><i class="pin" style="left:3%;top:70%">3</i></div><figcaption class="cap">記事（上）</figcaption></figure>
 <figure><div class="pw" data-max="320" style="--s:.8"><div class="ph">
 <div class="sb"><b>16:45</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="nv prg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg><span class="nv-t">日銀は金利0.75%で据え置き。でも声明に…</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-save"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg></div>
@@ -897,8 +902,8 @@ figure{margin:0}
 <p>発表のあと、ドル円は152円台へ。ただ、動きは小さめでした。</p>
 <div class="pn">
 <div class="pn-h"><span>図3　ドル円・きょうの動き</span><span>16:42 現在</span></div>
-<div class="pn-c"><svg class="ch" viewBox="0 0 340 140" role="img" aria-label="ドル円のきょうの動き。9時の151.86から、12時18分の発表のあと152円台に上がり、16時42分は152.40。"><path class="c-g" d="M6 106.4H286"/><text class="c-y" x="334" y="109.4">151.80</text><path class="c-g" d="M6 83.3H286"/><text class="c-y" x="334" y="86.3">152.00</text><path class="c-g" d="M6 60.2H286"/><text class="c-y" x="334" y="63.2">152.20</text><path class="c-g" d="M6 37.1H286"/><text class="c-y" x="334" y="40.1">152.40</text><path class="c-g" d="M6 14.0H286"/><text class="c-y" x="334" y="17.0">152.60</text><text class="c-x" x="6.0" y="134">9:00</text><text class="c-x" x="76.0" y="134">11:00</text><text class="c-x" x="146.0" y="134">13:00</text><text class="c-x" x="216.0" y="134">15:00</text><text class="c-x" x="286.0" y="134">17:00</text>
-<path class="c-b" d="M6 81.0H286"/><text class="c-bl" x="8" y="92.0">前日の終値 152.02</text>
+<div class="pn-c"><svg class="ch" viewBox="0 0 340 140" role="img" aria-label="ドル円のきょうの動き。9時の151.86から、12時18分の発表のあと152円台に上がり、16時42分は152.40。"><path class="c-g" d="M6 106.4H286"/><text class="c-y" x="334" y="109.4">151.80</text><path class="c-g" d="M6 83.3H286"/><text class="c-y" x="334" y="86.3">152.00</text><path class="c-g" d="M6 60.2H286"/><text class="c-y" x="334" y="63.2">152.20</text><path class="c-g" d="M6 37.1H286"/><text class="c-y" x="334" y="40.1">152.40</text><path class="c-g" d="M6 14.0H286"/><text class="c-y" x="334" y="17.0">152.60</text><text class="c-x s" x="6.0" y="134">9:00</text><text class="c-x" x="76.0" y="134">11:00</text><text class="c-x" x="146.0" y="134">13:00</text><text class="c-x" x="216.0" y="134">15:00</text><text class="c-x" x="286.0" y="134">17:00</text>
+<path class="c-b" d="M6 81.0H286"/><text class="c-bl" x="284" y="92.0">前日の終値 152.02</text>
 <path class="c-e" d="M121.5 10V118"/><text class="c-el" x="125.5" y="18">12:18 発表</text>
 <polyline class="c-l" points="6.0,99.5 17.7,94.9 29.3,101.8 41.0,97.2 52.7,91.4 64.3,93.7 76.0,88.0 87.7,85.6 99.3,76.4 111.0,71.8 116.8,74.1 121.5,69.5 123.8,90.3 128.5,53.3 134.3,30.2 146.0,39.4 157.7,34.8 169.3,41.7 181.0,45.2 192.7,38.3 204.3,32.5 216.0,36.0 233.5,40.6 251.0,34.8 275.5,37.1"/><circle class="c-p" cx="275.5" cy="37.1" r="3.5"/><rect class="c-tb" x="292" y="29.1" width="46" height="16"/><text class="c-t" x="334" y="41.6">152.40</text></svg></div>
 <div class="pn-f">見本のデータより Orchard 作成。線の色は前日の終値より上か下か。</div>
@@ -920,7 +925,7 @@ figure{margin:0}
 </div>
 <div class="mp"><span class="mp-p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg></span><span class="mp-t"><b>3/3　市場はどう動いた？</b><span class="mp-bar"><i style="width:72%"></i></span></span><span class="mono mp-d">4:24 / 6:08</span><span class="ai">音声：AI</span></div>
 <div class="vb"><span class="key">▲<b>1,200</b></span><span class="vb-go">みんなの声<b>214</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-next"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:95%;top:30%">4</i><i class="pin" style="left:5%;top:58%">5</i><i class="pin" style="left:95%;top:90.5%">6</i></div><figcaption class="cap">記事（つづき）</figcaption></figure>
+</div><i class="pin" style="left:97%;top:22.5%">4</i><i class="pin" style="left:3%;top:60%">5</i><i class="pin" style="left:97%;top:82.6%">6</i></div><figcaption class="cap">記事（つづき）</figcaption></figure>
 </div>
 <div class="tr-t">
 <p class="tr-k">画面 2　記事</p>
@@ -957,7 +962,7 @@ figure{margin:0}
 <div class="cm"><svg class="av av-sato" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-sato"/></svg><div class="cm-b"><div class="cm-h"><b>n.sato</b><span class="job">個人投資家</span><span class="qt">質問</span><time>12:40</time></div><p>変動で住宅ローンを組んでいます。12月に上がると、返済はいつから変わりますか？</p><div class="cm-f"><span class="key">▲<b>19</b></span><span class="lk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reply"/></svg>返信する</span><span class="rc">返信 2</span></div></div></div>
 </div>
 <div class="cmp"><svg class="av av-kenta" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-kenta"/></svg><span class="cmp-in">この配信に声を書く…</span><span class="cmp-s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:5%;top:19%">1</i><i class="pin" style="left:95%;top:26.3%">2</i><i class="pin" style="left:5%;top:47%">3</i><i class="pin" style="left:95%;top:40.5%">4</i><i class="pin" style="left:50%;top:93.5%">5</i></div><figcaption class="cap">議論（反応が多い順）</figcaption></figure>
+</div><i class="pin" style="left:97%;top:18.5%">1</i><i class="pin" style="left:97%;top:25%">2</i><i class="pin" style="left:3%;top:44%">3</i><i class="pin" style="left:97%;top:43.5%">4</i><i class="pin" style="left:97%;top:89.3%">5</i></div><figcaption class="cap">議論（反応が多い順）</figcaption></figure>
 </div>
 <div class="tr-t">
 <p class="tr-k">画面 3　議論（コメント）</p>
@@ -991,7 +996,7 @@ figure{margin:0}
 <p class="fn">個人チャットは、同じグループにいる人とだけ始められます。</p>
 </div>
 <div class="tb"><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><b>ホーム</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lib"/></svg><b>ライブラリ</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ppl"/></svg><b>みんな</b></span><span class="tb-i on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><b>チャット</b><i class="tb-n">4</i></span><span class="tb-s" aria-label="検索"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:5%;top:20%">1</i><i class="pin" style="left:95%;top:55%">2</i></div><figcaption class="cap">チャットの一覧</figcaption></figure>
+</div><i class="pin" style="left:3%;top:16.5%">1</i><i class="pin" style="left:97%;top:51%">2</i></div><figcaption class="cap">チャットの一覧</figcaption></figure>
 <figure><div class="pw" data-max="320" style="--s:.8"><div class="ph">
 <div class="sb"><b>16:45</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg><svg class="av gp av-gmacro" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-gmacro"/></svg><span class="nv-t">マクロ勉強会<small>12人・いま 3人</small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-more"/></svg></div>
@@ -1008,7 +1013,7 @@ figure{margin:0}
 <div class="ms"><svg class="av av-ishii" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-ishii"/></svg><div><div class="ms-h"><b>a.ishii</b><time>16:38</time></div><p class="bb">会見のメモも持ち寄りましょうか。</p></div></div>
 </div>
 <div class="cmp"><span class="cmp-a"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg><small>配信</small></span><span class="cmp-in">メッセージを書く…</span><span class="cmp-s"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:95%;top:33%">3</i><i class="pin" style="left:5%;top:93.5%">4</i></div><figcaption class="cap">グループのルーム</figcaption></figure>
+</div><i class="pin" style="left:80%;top:30%">3</i><i class="pin" style="left:3%;top:90%">4</i></div><figcaption class="cap">グループのルーム</figcaption></figure>
 </div>
 <div class="tr-t">
 <p class="tr-k">画面 4　チャット</p>
@@ -1022,7 +1027,7 @@ figure{margin:0}
 </ol>
 </div>
 </article>
-<article class="tr">
+<article class="tr wide">
 <div class="tr-p sx">
 <figure><div class="pw" data-max="320" style="--s:.8"><div class="ph">
 <div class="sb"><b>16:46</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
@@ -1030,7 +1035,7 @@ figure{margin:0}
 <div class="sc pf">
 <div class="np">
 <div class="np-h"><span>ORCHARD MEMBER</span><span>#002141</span></div>
-<div class="np-b mxb"><svg class="av av-kenta" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-kenta"/></svg><div><span class="mx np-n" style="--px:2px">kenta_fx</span><span class="np-j">為替・金利ウォッチャー</span></div></div>
+<div class="np-b mxb p2"><svg class="av av-kenta" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-kenta"/></svg><div><span class="mx p2 np-n">kenta_fx</span><span class="np-j">為替・金利ウォッチャー</span></div></div>
 <div class="np-f"><span>SINCE 04 NOV 2026</span><span><i class="lamp"></i>いま話しています</span></div>
 </div>
 <p class="pf-bio">為替と金利を、毎朝ながめています。むずかしい話を、やさしい言葉で話すのが目標です。</p>
@@ -1042,7 +1047,7 @@ figure{margin:0}
 <div class="svr"><span class="hq h1">+4</span><div><div class="lr-k"><span class="ty ty-e">解説</span><span>動画 18:22・きょう保存</span><i class="bm"></i></div><p>FOMCの議事要旨、12月の利下げには慎重な人が多めでした</p></div></div>
 </div>
 <div class="tb"><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><b>ホーム</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lib"/></svg><b>ライブラリ</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ppl"/></svg><b>みんな</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><b>チャット</b><i class="tb-n">4</i></span><span class="tb-s" aria-label="検索"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:95%;top:13%">1</i><i class="pin" style="left:5%;top:41%">2</i><i class="pin" style="left:5%;top:66%">3</i></div><figcaption class="cap">プロフィール</figcaption></figure>
+</div><i class="pin" style="left:97%;top:15%">1</i><i class="pin" style="left:3%;top:37.5%">2</i><i class="pin" style="left:3%;top:58%">3</i></div><figcaption class="cap">プロフィール</figcaption></figure>
 <figure><div class="pw" data-max="320" style="--s:.8"><div class="ph">
 <div class="sb"><b>12:18</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg><span class="nv-t">お知らせ</span><span class="nv-a">すべて既読にする</span></div>
@@ -1062,23 +1067,23 @@ figure{margin:0}
 <div class="nt"><span class="nt-i tri">▲</span><div><p>あなたの声が ▲ 100 をこえました</p><p class="nt-q">解説「最低賃金、全国平均がはじめて1,100円台に」</p></div><time>きのう</time></div>
 </div>
 <div class="tb"><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg><b>ホーム</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lib"/></svg><b>ライブラリ</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ppl"/></svg><b>みんな</b></span><span class="tb-i"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg><b>チャット</b><i class="tb-n">4</i></span><span class="tb-s" aria-label="検索"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg></span></div><i class="hi"></i>
-</div><i class="pin" style="left:95%;top:14%">4</i><i class="pin" style="left:5%;top:44%">5</i></div><figcaption class="cap">お知らせ（速報が降りてきたところ）</figcaption></figure>
+</div><i class="pin" style="left:97%;top:13%">4</i><i class="pin" style="left:3%;top:40%">5</i></div><figcaption class="cap">お知らせ（速報が降りてきたところ）</figcaption></figure>
 <figure><div class="pw" data-max="320" style="--s:.8"><div class="ph fs">
 <div class="sb"><b>12:18</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="tk fs-k" style="--dur:36s"><div class="tk-run"><div class="tk-set"><span><i class="k b">速報</i>日銀　金利 0.75%　据え置き</span><span><i class="k b">速報</i>声明の表現に変化　「一部に」→「広がり」</span><span><i class="k b">速報</i>12:18 発表</span></div><div class="tk-set" aria-hidden="true"><span><i class="k b">速報</i>日銀　金利 0.75%　据え置き</span><span><i class="k b">速報</i>声明の表現に変化　「一部に」→「広がり」</span><span><i class="k b">速報</i>12:18 発表</span></div></div></div>
-<div class="fs-b mxb">
+<div class="fs-b mxb p3">
 <div class="fs-m"><span class="ty ty-b">速報</span><span class="mono">OR-1210-2</span><span class="mono">12:18</span></div>
-<span class="mx fs-1" style="--px:3px">日銀</span>
-<span class="mx fs-2" style="--px:2px">金利</span>
-<span class="mx fs-3" style="--px:6px">0.75<small>%</small></span>
-<span class="mx fs-4" style="--px:3px">据え置き</span>
+<span class="mx p3 fs-1">日銀</span>
+<span class="mx p2 fs-2">金利</span>
+<span class="mx p6 fs-3">0.75<small>%</small></span>
+<span class="mx p3 fs-4">据え置き</span>
 </div>
 <div class="fs-s"><p>でも、声明にちょっと変化あり。</p><div class="fs-d"><span><small>前回</small>一部に</span><i>→</i><span><small>今回</small><b>広がり</b></span></div></div>
 <dl class="fs-t"><div><dt>前回</dt><dd>0.75%</dd></div><div><dt>予想</dt><dd>0.75%</dd></div><div><dt>結果</dt><dd>0.75%</dd></div><div><dt>ドル円</dt><dd class="up">152.12</dd></div></dl>
 <div class="fs-a"><span class="fl-go">配信を読む<small>6分</small></span><span class="fl-l">最初の声を書く</span></div>
 <p class="fs-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"/></svg>元の情報：日銀の公表文（12月10日）</p>
 <span class="fs-x"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>とじる</span><i class="hi"></i>
-</div><i class="pin" style="left:95%;top:34%">6</i></div><figcaption class="cap">速報をひらくと、画面いっぱいの電光に</figcaption></figure>
+</div><i class="pin" style="left:97%;top:30%">6</i></div><figcaption class="cap">速報をひらくと、画面いっぱいの電光に</figcaption></figure>
 </div>
 <div class="tr-t">
 <p class="tr-k">画面 5・6　プロフィール／お知らせと速報</p>
@@ -1108,13 +1113,13 @@ figure{margin:0}
 <div class="sg-a-g">
 <div class="sg-a-m">
 <div class="hz" data-max="520" data-w="366" style="--s:1"><div class="hm">
-<div class="t lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
-<div class="t lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
-<div class="t md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
-<div class="t rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
-<div class="t rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
-<div class="t sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
-<div class="t sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
+<div class="t z-lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
+<div class="t z-lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
+<div class="t z-md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
+<div class="t z-rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
+<div class="t z-rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利、じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
+<div class="t z-sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
+<div class="t z-sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
 <!-- tiles now: boj 197x225, wage 169x225, nikkei 178x100, fomc 178x66, loan 188x79, usdjpy 98x87, hito 90x87 -->
 </div></div>
 <div class="lg"><span>大きさ＝声の数</span><span>色＝1時間の新しい声</span><span class="lg-s"><i class="h1">0</i><i class="h2">5</i><i class="h3">10</i><i class="h4">30</i><i class="h5">60+</i></span></div>
@@ -1135,12 +1140,12 @@ figure{margin:0}
 </table>
 <p class="note">最低賃金のタイルは「大きいのに冷たい」。きのう盛り上がって、いまは静か、と読めます。数字（+2/時）も必ず出すので、色が見分けにくい人にも同じことが伝わります。</p>
 <div class="sg-a-2">
-<figure><div class="hz" data-max="196" data-w="366" style="--s:.5"><div class="hm">
-<div class="t lg h1" style="left:0%;top:0%;width:100%;height:48.656%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">181<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+1<small>/時</small></span></span></div>
-<div class="t md h2" style="left:0%;top:48.656%;width:57.592%;height:27.072%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-ti">住宅ローン金利じわっと上昇</span><span class="t-bt"><span class="t-n">58<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+6<small>/時</small></span></span></div>
-<div class="t md h1" style="left:0%;top:75.728%;width:57.592%;height:24.272%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-bt"><span class="t-n">52<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+3<small>/時</small></span></span></div>
-<div class="t md h4" style="left:57.592%;top:48.656%;width:42.408%;height:30.426%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き</span><span class="t-bt"><span class="t-n">48<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:100%"></i><i style="height:109%"></i></span><span class="t-m">+48<small>/時</small></span></span></div>
-<div class="t rw h3" style="left:57.592%;top:79.082%;width:42.408%;height:20.918%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-n">33<small>声</small></span><span class="t-ti">ドル円は152円台へ</span><span class="t-m">+21<small>/時</small></span></div>
+<figure><div class="hz" data-max="250" data-w="366" style="--s:.68"><div class="hm">
+<div class="t z-lg h1" style="left:0%;top:0%;width:100%;height:48.656%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">181<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+1<small>/時</small></span></span></div>
+<div class="t z-md h2" style="left:0%;top:48.656%;width:57.592%;height:27.072%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-ti">住宅ローン金利、じわっと上昇</span><span class="t-bt"><span class="t-n">58<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+6<small>/時</small></span></span></div>
+<div class="t z-md h1" style="left:0%;top:75.728%;width:57.592%;height:24.272%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-bt"><span class="t-n">52<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+3<small>/時</small></span></span></div>
+<div class="t z-md h4" style="left:57.592%;top:48.656%;width:42.408%;height:30.426%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き</span><span class="t-bt"><span class="t-n">48<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:100%"></i><i style="height:109%"></i></span><span class="t-m">+48<small>/時</small></span></span></div>
+<div class="t z-rw h3" style="left:57.592%;top:79.082%;width:42.408%;height:20.918%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-n">33<small>声</small></span><span class="t-ti">ドル円は152円台へ</span><span class="t-m">+21<small>/時</small></span></div>
 <!-- tiles noon: wage 366x191, loan 211x106, fomc 211x95, boj 155x119, usdjpy 155x82 -->
 </div></div><figcaption class="cap">同じ日の 12:30</figcaption></figure>
 <div>
@@ -1148,7 +1153,7 @@ figure{margin:0}
 <p>12:30 は、速報が出て12分。日銀のタイルはまだ小さい（48 声）けれど、まっ赤です。4時間後の 16:42 には、いちばん大きなタイルに育ちました。</p>
 <h4>題名が読める、最小の大きさ</h4>
 <p>題名を出すタイルは <span class="kbd">88×64</span> より小さくしません（390 幅の画面で）。文字は 12px が下限。それより小さくなる配信は「ほか」にまとめ、押すとリストがひらきます。</p>
-<div class="mn"><div class="t sm h2 st" style="width:88px;height:64px"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円152円台</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div><div class="t sm h1 st ot" style="width:88px;height:64px"><span class="t-ti">ほか 3本</span><span class="t-bt"><span class="t-n">27</span><span class="t-m">リストで見る</span></span></div><span class="note">左が最小のタイル、右が「ほか」のタイル（実寸）</span></div>
+<div class="mn"><div class="t z-sm h2 fix" style="width:88px;height:64px"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div><div class="t z-sm h1 fix ot" style="width:88px;height:64px"><span class="t-ti">ほか 3本</span><span class="t-bt"><span class="t-n">27</span><span class="t-m">リストで見る</span></span></div><span class="note">左が最小のタイル、右が「ほか」のタイル（実寸）</span></div>
 </div>
 </div>
 </div>
@@ -1170,10 +1175,10 @@ figure{margin:0}
 <div class="sg-2">
 <div class="bd sg-c">
 <div class="bd-h"><span><b>部品 3</b>ドットの大きな数字</span><span>ホーム・記事・速報</span></div>
-<div class="dn3 mxb">
-<div><span class="dn3-l">政策金利<small class="mono">12/10 発表</small></span><span class="mx">0.75<small>%</small></span><span class="mono flat">据え置き ±0.00</span></div>
-<div><span class="dn3-l">ドル円<small class="mono">16:42 現在</small></span><span class="mx">152.40</span><span class="mono up">↑0.38（+0.25%）</span></div>
-<div><span class="dn3-l">日経平均<small class="mono">終値</small></span><span class="mx">51,240</span><span class="mono dn">↓216（−0.42%）</span></div>
+<div class="dn3">
+<div><span class="dn3-l">政策金利<small class="mono">12/10 発表</small></span><span class="mx p4">0.75<small>%</small></span><span class="mono flat">据え置き ±0.00</span></div>
+<div><span class="dn3-l">ドル円<small class="mono">16:42 現在</small></span><span class="mx p4">152.40</span><span class="mono up">↑0.38（+0.25%）</span></div>
+<div><span class="dn3-l">日経平均<small class="mono">終値</small></span><span class="mx p4">51,240</span><span class="mono dn">↓216（−0.42%）</span></div>
 </div>
 <ul class="fx">
 <li><b>大きさ</b>ドットがつぶれないよう、16 の倍数（16・32・48・64・96px）だけを使います。</li>
@@ -1193,6 +1198,18 @@ figure{margin:0}
 </div>
 </div>
 <div class="sg-2 rv">
+<div class="bd sg-e">
+<div class="bd-h"><span><b>部品 5</b>色の向きの切り替え</span><span>設定</span></div>
+<div class="dir2">
+<div class="jp"><p>日本式<small>はじめの設定</small></p><div><span>ドル円</span><b class="dot">152.40</b><span class="mono up">↑0.38</span></div><div><span>日経平均</span><b class="dot">51,240</b><span class="mono dn">↓216</span></div></div>
+<div class="us"><p>米国式<small>切り替えたとき</small></p><div><span>ドル円</span><b class="dot">152.40</b><span class="mono up">↑0.38</span></div><div><span>日経平均</span><b class="dot">51,240</b><span class="mono dn">↓216</span></div></div>
+</div>
+<ul class="fx">
+<li><b>はじめは</b>上げ＝赤、下げ＝緑。日本の株価ボードの向きです。</li>
+<li><b>変わるもの</b>数字の前日比と、グラフの線。上の「ボードの設定」で、このページの色も実際に変わります。</li>
+<li><b>変わらないもの</b>タイルの熱さの色。上げ下げではなく、議論の勢いの色だからです。</li>
+</ul>
+</div>
 <div class="bd sg-f">
 <div class="bd-h"><span><b>部品 6</b>板の形の予想</span><span>記事の中</span></div>
 <div class="sg-f-g">
@@ -1219,18 +1236,6 @@ figure{margin:0}
 </div>
 </div>
 </div>
-<div class="bd sg-e">
-<div class="bd-h"><span><b>部品 5</b>色の向きの切り替え</span><span>設定</span></div>
-<div class="dir2">
-<div class="jp"><p>日本式<small>はじめの設定</small></p><div><span>ドル円</span><b class="dot">152.40</b><span class="mono up">↑0.38</span></div><div><span>日経平均</span><b class="dot">51,240</b><span class="mono dn">↓216</span></div></div>
-<div class="us"><p>米国式<small>切り替えたとき</small></p><div><span>ドル円</span><b class="dot">152.40</b><span class="mono up">↑0.38</span></div><div><span>日経平均</span><b class="dot">51,240</b><span class="mono dn">↓216</span></div></div>
-</div>
-<ul class="fx">
-<li><b>はじめは</b>上げ＝赤、下げ＝緑。日本の株価ボードの向きです。</li>
-<li><b>変わるもの</b>数字の前日比と、グラフの線。上の「ボードの設定」で、このページの色も実際に変わります。</li>
-<li><b>変わらないもの</b>タイルの熱さの色。上げ下げではなく、議論の勢いの色だからです。</li>
-</ul>
-</div>
 </div>
 <div class="bd sg-g">
 <div class="bd-h"><span><b>部品 7</b>勢いのメーター</span><span>議論の上</span></div>
@@ -1249,7 +1254,7 @@ figure{margin:0}
 <figure class="pt-a">
 <div class="pn">
 <div class="pn-h"><span>図1　政策金利</span><span>12/10 12:18 発表</span></div>
-<div class="bg big"><span class="mx bg-v" style="--px:6px">0.75<small>%</small></span>
+<div class="bg big"><span class="mx p6 bg-v">0.75<small>%</small></span>
 <dl class="bg-t"><div><dt>前回</dt><dd>0.75%</dd></div><div><dt>予想</dt><dd>0.75%</dd></div><div><dt>結果</dt><dd>据え置き ±0.00</dd></div></dl></div>
 <div class="pn-f">出所：日銀の公表文（12月10日）より Orchard 作成</div>
 </div>
@@ -1258,8 +1263,8 @@ figure{margin:0}
 <figure class="pt-b">
 <div class="pn">
 <div class="pn-h"><span>図3　ドル円・きょうの動き</span><span>16:42 現在</span></div>
-<div class="pn-c"><svg class="ch" viewBox="0 0 340 140" role="img" aria-label="ドル円のきょうの動き。9時の151.86から、12時18分の発表のあと152円台に上がり、16時42分は152.40。"><path class="c-g" d="M6 106.4H286"/><text class="c-y" x="334" y="109.4">151.80</text><path class="c-g" d="M6 83.3H286"/><text class="c-y" x="334" y="86.3">152.00</text><path class="c-g" d="M6 60.2H286"/><text class="c-y" x="334" y="63.2">152.20</text><path class="c-g" d="M6 37.1H286"/><text class="c-y" x="334" y="40.1">152.40</text><path class="c-g" d="M6 14.0H286"/><text class="c-y" x="334" y="17.0">152.60</text><text class="c-x" x="6.0" y="134">9:00</text><text class="c-x" x="76.0" y="134">11:00</text><text class="c-x" x="146.0" y="134">13:00</text><text class="c-x" x="216.0" y="134">15:00</text><text class="c-x" x="286.0" y="134">17:00</text>
-<path class="c-b" d="M6 81.0H286"/><text class="c-bl" x="8" y="92.0">前日の終値 152.02</text>
+<div class="pn-c"><svg class="ch" viewBox="0 0 340 140" role="img" aria-label="ドル円のきょうの動き。9時の151.86から、12時18分の発表のあと152円台に上がり、16時42分は152.40。"><path class="c-g" d="M6 106.4H286"/><text class="c-y" x="334" y="109.4">151.80</text><path class="c-g" d="M6 83.3H286"/><text class="c-y" x="334" y="86.3">152.00</text><path class="c-g" d="M6 60.2H286"/><text class="c-y" x="334" y="63.2">152.20</text><path class="c-g" d="M6 37.1H286"/><text class="c-y" x="334" y="40.1">152.40</text><path class="c-g" d="M6 14.0H286"/><text class="c-y" x="334" y="17.0">152.60</text><text class="c-x s" x="6.0" y="134">9:00</text><text class="c-x" x="76.0" y="134">11:00</text><text class="c-x" x="146.0" y="134">13:00</text><text class="c-x" x="216.0" y="134">15:00</text><text class="c-x" x="286.0" y="134">17:00</text>
+<path class="c-b" d="M6 81.0H286"/><text class="c-bl" x="284" y="92.0">前日の終値 152.02</text>
 <path class="c-e" d="M121.5 10V118"/><text class="c-el" x="125.5" y="18">12:18 発表</text>
 <polyline class="c-l" points="6.0,99.5 17.7,94.9 29.3,101.8 41.0,97.2 52.7,91.4 64.3,93.7 76.0,88.0 87.7,85.6 99.3,76.4 111.0,71.8 116.8,74.1 121.5,69.5 123.8,90.3 128.5,53.3 134.3,30.2 146.0,39.4 157.7,34.8 169.3,41.7 181.0,45.2 192.7,38.3 204.3,32.5 216.0,36.0 233.5,40.6 251.0,34.8 275.5,37.1"/><circle class="c-p" cx="275.5" cy="37.1" r="3.5"/><rect class="c-tb" x="292" y="29.1" width="46" height="16"/><text class="c-t" x="334" y="41.6">152.40</text></svg></div>
 <div class="pn-f">見本のデータより Orchard 作成。線の色は、前日の終値より上か下か。</div>
@@ -1325,7 +1330,7 @@ figure{margin:0}
 <div class="sb"><b>18:07</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="lk-top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></div>
 <div class="lk-d">12月10日 木曜日</div>
-<div class="lk-c"><span class="mx" style="--px:6px">18:07</span></div>
+<div class="lk-c"><span class="mx p6">18:07</span></div>
 <div class="gr"></div>
 <div class="lk-nt"><svg class="mk" viewBox="0 0 9 10" aria-hidden="true"><use href="#mk"/></svg><div><p><b>Orchard</b><time>16:20</time></p><p lang="en">Mia Chen：Did you see the statement tweak?</p></div></div>
 <div class="pl">
@@ -1380,9 +1385,9 @@ figure{margin:0}
 <div class="ty3">
 <div><p class="ty3-k">DotGothic16<small>見出しの一部、数字、名札</small></p><p class="dot ty3-a">152.40</p><p class="dot ty3-b">みんなの声 214</p></div>
 <div><p class="ty3-k">M PLUS 1p<small>本文、題名、ボタン（400・500・700）</small></p><p class="ty3-c">日銀は金利0.75%で据え置き。</p><p class="ty3-d">政策金利（金利のおおもと）を 0.75% のまま変えないと決めました。本文は 15px、行間 1.85 です。</p></div>
-<div><p class="ty3-k">B612 Mono<small>時刻、番号、前日比、目盛り</small></p><p class="mono ty3-e">OR-1210-2　2026.12.10 12:18</p><p class="mono ty3-e"><span class="up">↑0.38</span>　<span class="dn">↓216</span>　±0.00　1,046</p></div>
+<div><p class="ty3-k">Martian Mono<small>時刻、番号、前日比、目盛り（幅をつめた字形）</small></p><p class="mono ty3-e">OR-1210-2　2026.12.10 12:18</p><p class="mono ty3-e"><span class="up">↑0.38</span>　<span class="dn">↓216</span>　±0.00　1,046</p></div>
 </div>
-<p class="note">ドットの文字は 16 の倍数の大きさだけで使い、2行をこえる文には使いません。B612 Mono は、計器の画面のために作られた等幅の書体です。</p>
+<p class="note">ドットの文字は 16 の倍数の大きさだけで使い、2行をこえる文には使いません。等幅の Martian Mono は、小さくても数字の形がはっきりしていて、桁がたてにそろいます。</p>
 </div>
 <div class="bd mm-s">
 <div class="bd-h"><span><b>形</b>角丸・線・余白</span><span>4 の倍数</span></div>
@@ -1423,7 +1428,7 @@ figure{margin:0}
 <div class="ai3">
 <figure><div class="aic a1"><svg class="mk" viewBox="0 0 9 10" aria-hidden="true"><use href="#mk"/></svg></div><figcaption><b>A　電光の木</b>点でできたリンゴの木。橙の3つが実です。</figcaption></figure>
 <figure><div class="aic a2"><i class="h5"></i><i class="h2"></i><i class="h3"></i><i class="h1"></i><i class="h4"></i></div><figcaption><b>B　熱い畑</b>ヒートマップそのもの。熱いタイルが1つ。</figcaption></figure>
-<figure><div class="aic a3 mxb"><span class="mx" style="--px:4px">O</span></div><figcaption><b>C　ボードの O</b>マス目の上に、頭文字ではなく輪の形を1つ。</figcaption></figure>
+<figure><div class="aic a3 mxb p4"><span class="mx p4">O</span></div><figcaption><b>C　ボードの O</b>マス目の上に、頭文字ではなく輪の形を1つ。</figcaption></figure>
 </div>
 </div>
 <div class="bd mm-k">
@@ -1431,7 +1436,7 @@ figure{margin:0}
 <div class="mc">
 <div class="np">
 <div class="np-h"><span>ORCHARD MEMBER</span><span>#002141</span></div>
-<div class="np-b mxb" style="--px:3px"><svg class="av av-kenta" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-kenta"/></svg><div><span class="mx np-n" style="--px:3px">kenta_fx</span><span class="np-j">為替・金利ウォッチャー</span></div></div>
+<div class="np-b mxb p3"><svg class="av av-kenta" viewBox="0 0 8 8" aria-hidden="true"><use href="#av-kenta"/></svg><div><span class="mx p3 np-n">kenta_fx</span><span class="np-j">為替・金利ウォッチャー</span></div></div>
 <div class="np-f"><span>SINCE 04 NOV 2026</span><span><svg class="mk" viewBox="0 0 9 10" aria-hidden="true"><use href="#mk"/></svg>Orchard</span></div>
 </div>
 <p class="mc-m">「たとえ明日、世界が滅びようとも、私は今日リンゴの木を植える」</p>
@@ -1455,13 +1460,13 @@ figure{margin:0}
 <div class="lv"><i class="lamp"></i><span>いま<b>214</b>人が話しています</span><span class="seg"><span class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"/></svg>マップ</span><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-list"/></svg>リスト</span></span></div>
 <div class="chips"><span class="cp on">すべて<b>7</b></span><span class="cp">解説<b>4</b></span><span class="cp">速報<b>1</b></span><span class="cp">ひとこと<b>1</b></span><span class="cp">深掘り<b>1</b></span></div>
 <div class="hm">
-<div class="t lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
-<div class="t lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
-<div class="t md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
-<div class="t rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
-<div class="t rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
-<div class="t sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
-<div class="t sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
+<div class="t z-lg h5 un" style="left:0%;top:0%;width:53.769%;height:57.514%"><span class="t-top"><span class="ty ty-b">速報</span><span class="t-tm">12:18</span></span><span class="t-ti">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</span><span class="t-tag">#日銀</span><span class="t-bt"><span class="t-n">214<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:39%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:83%"></i><i style="height:100%"></i></span><span class="t-m">+96<small>/時</small></span></span></div>
+<div class="t z-lg h1" style="left:53.769%;top:0%;width:46.231%;height:57.514%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">12/9</span></span><span class="t-ti">最低賃金、全国平均がはじめて1,100円台に</span><span class="t-tag">#仕事と賃金</span><span class="t-bt"><span class="t-n">184<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i><i style="height:4%"></i></span><span class="t-m">+2<small>/時</small></span></span></div>
+<div class="t z-md h4 un" style="left:0%;top:57.514%;width:48.639%;height:25.551%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">15:30</span></span><span class="t-ti">日経平均は3日ぶりにひと休み</span><span class="t-bt"><span class="t-n">86<small>声</small></span><span class="sp" aria-hidden="true"><i style="height:26%"></i><i style="height:39%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:43%"></i><i style="height:43%"></i></span><span class="t-m">+58<small>/時</small></span></span></div>
+<div class="t z-rw h1" style="left:0%;top:83.065%;width:48.639%;height:16.935%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">7:00</span></span><span class="t-n">57<small>声</small></span><span class="t-ti">FOMC議事要旨、利下げに慎重</span><span class="t-m">+4<small>/時</small></span></div>
+<div class="t z-rw h3 un" style="left:48.639%;top:57.514%;width:51.361%;height:20.258%"><span class="t-top"><span class="ty ty-d">深掘り</span><span class="t-tm">12/9</span><i class="bm" title="保存済み"></i></span><span class="t-n">72<small>声</small></span><span class="t-ti">住宅ローン金利、じわっと上昇</span><span class="t-m">+19<small>/時</small></span></div>
+<div class="t z-sm h2" style="left:48.639%;top:77.772%;width:26.655%;height:22.228%"><span class="t-top"><span class="ty ty-e">解説</span><span class="t-tm">11:30</span></span><span class="t-ti">ドル円<br>152円台へ</span><span class="t-bt"><span class="t-n">41</span><span class="t-m">+9<small>/時</small></span></span></div>
+<div class="t z-sm h3 un" style="left:75.295%;top:77.772%;width:24.705%;height:22.228%"><span class="t-top"><span class="ty ty-h">ひとこと</span><span class="t-tm">14:05</span></span><span class="t-ti">データ次第<br>が7回</span><span class="t-bt"><span class="t-n">38</span><span class="t-m">+14<small>/時</small></span></span></div>
 <!-- tiles now: boj 197x225, wage 169x225, nikkei 178x100, fomc 178x66, loan 188x79, usdjpy 98x87, hito 90x87 -->
 </div>
 <div class="lg"><span>大きさ＝声の数</span><span>色＝1時間の新しい声</span><span class="lg-s"><i class="h1">0</i><i class="h2">5</i><i class="h3">10</i><i class="h4">30</i><i class="h5">60+</i></span></div>
@@ -1471,8 +1476,8 @@ figure{margin:0}
 <div class="sb"><b>16:44</b><span class="sb-r"><i class="sg"></i><i class="bt"></i></span></div>
 <div class="nv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg><span class="nv-t mono">OR-1210-2</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ear"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-save"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg></div>
 <div class="sc">
-<div class="vd mxb">
-<div class="vd-b"><span class="vd-k">日銀 金融政策決定会合</span><span class="mx vd-n" style="--px:4px">0.75<small>%</small></span><span class="vd-s dot">据え置き</span></div>
+<div class="vd mxb p4">
+<div class="vd-b"><span class="vd-k">日銀 金融政策決定会合</span><span class="mx p4 vd-n">0.75<small>%</small></span><span class="vd-s dot">据え置き</span></div>
 <span class="vd-p"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></span>
 <span class="vd-l">YouTube の動画</span><span class="vd-d mono">9:12</span>
 </div>
@@ -1485,7 +1490,7 @@ figure{margin:0}
 <h4>まず、決まったこと</h4>
 <div class="pn">
 <div class="pn-h"><span>図1　政策金利</span><span>12/10 12:18 発表</span></div>
-<div class="bg"><span class="mx bg-v" style="--px:4px">0.75<small>%</small></span>
+<div class="bg"><span class="mx p4 bg-v">0.75<small>%</small></span>
 <dl class="bg-t"><div><dt>前回</dt><dd>0.75%</dd></div><div><dt>予想</dt><dd>0.75%</dd></div><div><dt>結果</dt><dd>据え置き</dd></div></dl></div>
 </div>
 <p>事前の予想も「据え置き」が多く、ここまでは驚きなしです。</p>
