@@ -1,0 +1,1157 @@
+<title>Orchard Certificate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="経済ニュースを仲間と議論するアプリ「Orchard」のデザイン・リニューアル案その4「Certificate（証券）」の見本ページです。深緑の地に象牙の紙と真鍮の金、配信ごとに違う彩紋と記番号、賛の判子、記名式の会員証を、スマホの画面10枚で見せます。記事・数字・人の名前はすべて見本です。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Courier+Prime:wght@400;700&family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* レイアウト：幅1200pxまでの1列の入れ物に、節ごとの格子（スマホの枠＋注釈、図版）を置き、820px未満は1列に落とす。スマホの枠は390×844で組み、--s で縮める */
+:root{
+  color-scheme:dark;
+  /* 緑＝地と奥行き（数字が大きいほど奥） */
+  --g-950:#050d09;--g-900:#0a1711;--g-850:#0d1e16;--g-800:#11271d;--g-700:#173428;--g-600:#1f4635;--g-500:#2e604a;--g-400:#4a8069;--g-300:#84ab97;--g-200:#b2c9bd;
+  /* 象牙＝紙 */
+  --iv-50:#fbf7ec;--iv-100:#f3edda;--iv-200:#e8dfc6;--iv-300:#d8cca9;--iv-400:#b5a985;
+  /* 墨＝紙の上の文字 */
+  --ink:#15231b;--ink-2:#3b4e44;--ink-3:#5b6b61;
+  /* 真鍮の金＝線と小さな文字だけ（面に塗らない） */
+  --br-200:#eedcaa;--br-300:#dcc17c;--br-400:#c4a45a;--br-500:#a08240;--br-600:#786026;--br-700:#5a4718;
+  /* 朱＝印と速報だけ */
+  --shu-300:#f0917a;--shu-400:#e06043;--shu-500:#c5412a;--shu-600:#9c2e1b;
+  /* 書体 */
+  --f-en:"Cinzel","Cormorant Garamond","Shippori Mincho","Hiragino Mincho ProN","Times New Roman",serif;
+  --f-min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --f-go:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+  --f-mono:"Courier Prime","Courier New",ui-monospace,monospace;
+  /* 形 */
+  --r-0:0px;--r-1:2px;--r-2:4px;--r-3:8px;--r-pill:999px;
+  --hair:1px;
+  /* 金の文字の下限：これより小さく・細くしない */
+  --gold-min:11px;--gold-w:700;
+  --mt:"ORCHARD · PLANT AN APPLE TREE TODAY · ";
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+/* 役割の色（夜＝深緑の地）。.nt は「どのモードでも深緑」の面（表紙・動画の枠） */
+:root,.nt{
+  --c-bg:var(--g-900);--c-s1:var(--g-850);--c-s2:var(--g-800);--c-s3:var(--g-700);
+  --c-tx:var(--iv-100);--c-tx2:var(--g-200);--c-tx3:var(--g-300);
+  --c-gold:var(--br-300);--c-gold2:var(--br-400);
+  --c-ln:color-mix(in srgb,var(--br-400) 46%,transparent);
+  --c-ln2:color-mix(in srgb,var(--br-400) 22%,transparent);
+  --c-lng:color-mix(in srgb,var(--g-300) 20%,transparent);
+  --c-shu:var(--shu-400);--c-shu2:var(--shu-500);
+  --c-key:var(--iv-100);--c-keytx:var(--g-900);
+  --c-emb:0 -1px 0 color-mix(in srgb,var(--g-950) 85%,transparent),0 1px 0 color-mix(in srgb,var(--iv-50) 14%,transparent);
+  --c-sh:color-mix(in srgb,var(--g-950) 75%,transparent);
+  --gl-a:var(--br-300);--gl-b:var(--g-400);
+}
+/* 紙の面（象牙）。.pp＝記事の紙・電報・会員証、.day＝明るい画面 */
+.pp,.phone.day{
+  --c-bg:var(--iv-100);--c-s1:var(--iv-50);--c-s2:var(--iv-200);--c-s3:var(--iv-300);
+  --c-tx:var(--ink);--c-tx2:var(--ink-2);--c-tx3:var(--ink-3);
+  --c-gold:var(--br-700);--c-gold2:var(--br-600);
+  --c-ln:color-mix(in srgb,var(--br-600) 52%,transparent);
+  --c-ln2:color-mix(in srgb,var(--br-600) 24%,transparent);
+  --c-lng:color-mix(in srgb,var(--g-600) 18%,transparent);
+  --c-shu:var(--shu-500);--c-shu2:var(--shu-600);
+  --c-key:var(--g-800);--c-keytx:var(--iv-100);
+  --c-emb:0 1px 0 color-mix(in srgb,var(--iv-50) 95%,transparent),0 -1px 0 color-mix(in srgb,var(--ink) 22%,transparent);
+  --c-sh:color-mix(in srgb,var(--ink) 30%,transparent);
+  --gl-a:var(--br-600);--gl-b:var(--g-500);
+}
+.phone.day{--c-bg:var(--iv-200);--c-s1:var(--iv-100);--c-s2:var(--iv-50)}
+.phone.day .pp{--c-bg:var(--iv-50);--c-s1:var(--iv-100)}
+
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--c-bg);color:var(--c-tx);font:400 15px/1.85 var(--f-go);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:2px solid var(--c-gold);outline-offset:3px}
+svg{display:block}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:square;stroke-linejoin:miter}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1232px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ── 彩紋の canvas（JS が動かないときは地の色のまま） ── */
+.gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+
+/* ── 記番号：等幅・金・少し沈んだ印刷 ── */
+.sn{font:700 var(--gold-min)/1 var(--f-mono);letter-spacing:.06em;color:var(--c-gold);text-shadow:var(--c-emb);white-space:nowrap}
+.sn::before{content:"No.";font:600 .82em/1 var(--f-en);letter-spacing:.08em;margin-right:.45em;opacity:.9}
+.sn.bare::before{content:none}
+
+/* ── マイクロ文字の縁：10px の文字を縮めて回す（拡大すると読める） ── */
+.micro{position:absolute;inset:var(--mi,5px);pointer-events:none;border:var(--hair) solid var(--c-ln);outline:var(--hair) solid var(--c-ln2);outline-offset:-10px}
+.micro>i{position:absolute;overflow:hidden;white-space:nowrap;font:700 10px/8px var(--f-mono);letter-spacing:.14em;color:var(--c-gold2);opacity:.9}
+.micro>i::before{content:var(--mt) var(--mt) var(--mt) var(--mt) var(--mt) var(--mt) var(--mt) var(--mt) var(--mt) var(--mt);display:block;transform:scale(.52);transform-origin:0 0}
+.micro>i:nth-child(1){top:1px;left:9px;right:9px;height:8px}
+.micro>i:nth-child(3){bottom:1px;left:9px;right:9px;height:8px;transform:rotate(180deg)}
+.micro>i:nth-child(2),.micro>i:nth-child(4){top:9px;bottom:9px;width:8px;writing-mode:vertical-rl}
+.micro>i:nth-child(2){right:1px}
+.micro>i:nth-child(2)::before{transform-origin:100% 0}
+.micro>i:nth-child(4){left:1px;transform:rotate(180deg)}
+.micro>i:nth-child(4)::before{transform-origin:100% 0}
+
+/* ── 印（判子） ── */
+/* 賛の印：押す前は細い輪、押すと朱になって少し傾く。数は横に数字で */
+.san{display:inline-flex;align-items:center;gap:7px;color:var(--c-tx2);font:500 12px/1 var(--f-go);min-height:28px}
+.san>i{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1.4px solid currentColor;border-radius:50%;font:700 13px/1 var(--f-min);font-style:normal;padding-bottom:1px;transition:transform .16s var(--ease)}
+.san>b{font:700 12px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--c-tx2)}
+.san.on{color:var(--c-shu)}
+.san.on>i{transform:rotate(-11deg);border-width:1.8px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c-shu) 26%,transparent),color-mix(in srgb,var(--c-shu) 8%,transparent) 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c-shu) 30%,transparent)}
+.san.on>b{color:var(--c-tx)}
+/* 角印：会員証と保管のしるし */
+.kaku{display:block;writing-mode:vertical-rl;width:46px;height:46px;padding:4px 3px;border:2.2px solid var(--c-shu2);border-radius:3px;color:var(--c-shu2);font:700 17px/1.06 var(--f-min);text-align:center;transform:rotate(-5deg);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c-shu2) 16%,transparent),transparent 70%);box-shadow:inset 0 0 0 1.2px color-mix(in srgb,var(--c-shu2) 35%,transparent)}
+/* 封蝋：速報だけ */
+.wax{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:48% 52% 50% 50%/52% 47% 53% 48%;background:radial-gradient(circle at 34% 28%,var(--shu-300),var(--shu-500) 46%,var(--shu-600));box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--shu-600) 70%,transparent),inset 0 0 0 4px color-mix(in srgb,var(--shu-300) 55%,transparent),0 2px 5px var(--c-sh);color:var(--iv-50);font:700 13px/1.05 var(--f-min);text-align:center;transform:rotate(-7deg);letter-spacing:.02em}
+
+/* ── 人の紋（顔のかわり。人ごとに色と線がちがう）・グループは角丸の四角 ── */
+.av{--av-bg:var(--g-600);--av-fg:var(--br-300);--gl-a:var(--av-fg);flex:none;position:relative;display:block;width:36px;height:36px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 50%,transparent 0 22%,color-mix(in srgb,var(--av-fg) 34%,transparent) 23% 26%,transparent 27% 52%,color-mix(in srgb,var(--av-fg) 26%,transparent) 53% 56%,transparent 57%),var(--av-bg);box-shadow:0 0 0 1px var(--c-ln)}
+.av.g{border-radius:9px;background:repeating-linear-gradient(45deg,transparent 0 5px,color-mix(in srgb,var(--av-fg) 24%,transparent) 5px 6px),repeating-linear-gradient(-45deg,transparent 0 5px,color-mix(in srgb,var(--av-fg) 24%,transparent) 5px 6px),var(--av-bg)}
+.av.s{width:26px;height:26px}.av.l{width:46px;height:46px}.av.xl{width:60px;height:60px}
+.av.me{box-shadow:0 0 0 1px var(--c-bg),0 0 0 2.5px var(--c-gold2)}
+.av[data-p="s.tanaka"]{--av-bg:var(--g-600);--av-fg:var(--br-300)}
+.av[data-p="Mia Chen"]{--av-bg:var(--iv-200);--av-fg:var(--g-600)}
+.av[data-p="k.mori"]{--av-bg:var(--br-700);--av-fg:var(--iv-100)}
+.av[data-p="y.okada"]{--av-bg:var(--g-400);--av-fg:var(--g-900)}
+.av[data-p="David Ruiz"]{--av-bg:var(--g-950);--av-fg:var(--iv-200)}
+.av[data-p="a.ishii"]{--av-bg:var(--iv-300);--av-fg:var(--br-700)}
+.av[data-p="h.kato"]{--av-bg:var(--g-700);--av-fg:var(--g-200)}
+.av[data-p="n.sato"]{--av-bg:var(--g-500);--av-fg:var(--iv-50)}
+.av[data-p="kenta_fx"]{--av-bg:var(--g-800);--av-fg:var(--br-200)}
+.av[data-p="macro"]{--av-bg:var(--g-700);--av-fg:var(--br-300)}
+.av[data-p="tokyofx"]{--av-bg:var(--iv-300);--av-fg:var(--g-600)}
+
+/* ══ スマホの枠（390×844 で組んで --s で縮める。外側が縮小後の大きさを持つ） ══ */
+.pw{--s:.8;--b:8px;flex:none;position:relative;width:calc(390px*var(--s) + 2*var(--b));height:calc(844px*var(--s) + 2*var(--b));border-radius:calc(46px*var(--s) + var(--b));background:var(--g-950);box-shadow:0 0 0 1px color-mix(in srgb,var(--br-400) 55%,transparent),0 30px 50px -22px var(--c-sh)}
+.pw>.phone{position:absolute;left:var(--b);top:var(--b);width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0;overflow:hidden;border-radius:46px;background:var(--c-bg);color:var(--c-tx);font:400 13.5px/1.6 var(--f-go);display:flex;flex-direction:column;isolation:isolate;text-align:left}
+.phone::after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--c-tx);opacity:.8;z-index:9}
+.phone button,.ui button{display:inline-flex;align-items:center;justify-content:center}
+.ui{font:400 13.5px/1.6 var(--f-go);color:var(--c-tx);text-align:left}
+.phone .gl{z-index:0}
+.fb{margin:auto;padding:40px;text-align:center;font:500 13px/1.8 var(--f-min);color:var(--c-tx2)}
+/* 上のバー */
+.sb{flex:none;position:relative;height:48px;padding:17px 30px 0 34px;display:flex;justify-content:space-between;align-items:flex-start;font:700 15px/1 var(--f-go);letter-spacing:.02em;z-index:3}
+.sb::after{content:"";position:absolute;left:50%;top:11px;width:112px;height:32px;margin-left:-56px;border-radius:18px;background:var(--g-950)}
+.sb svg{width:66px;height:14px}
+.ab{flex:none;height:46px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.ib{width:40px;height:40px;border-radius:50%;position:relative;color:var(--c-tx)}
+.ib .ct{position:absolute;right:1px;top:2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--c-s3);box-shadow:0 0 0 1px var(--c-gold2);font:700 10.5px/17px var(--f-mono);color:var(--c-tx);text-align:center}
+.wm{display:flex;align-items:center;gap:8px;font:600 15px/1 var(--f-en);letter-spacing:.24em;color:var(--c-tx)}
+.wm svg{width:24px;height:24px;color:var(--c-gold);fill:none;stroke:currentColor;stroke-width:1.3}
+.nv{flex:none;height:44px;padding:0 6px;display:flex;align-items:center;gap:2px;z-index:2}
+.nv .mid{flex:1;min-width:0;text-align:center;font:700 16px/1.2 var(--f-min)}
+.nv .mid small{display:block;margin-top:3px}
+.bd{flex:1;min-height:0;position:relative;overflow:hidden}
+/* 絞り込み */
+.fl{flex:none;display:flex;gap:6px;padding:4px 14px 12px;overflow:hidden}
+.ch{flex:none;height:30px;padding:0 12px;border:1px solid var(--c-ln2);border-radius:var(--r-1);font:500 12.5px/1 var(--f-go);color:var(--c-tx2);gap:6px}
+.ch.on{color:var(--c-tx);font-weight:700;border-color:var(--c-gold2);background:var(--c-s2);box-shadow:inset 0 0 0 2px var(--c-bg),inset 0 0 0 3px var(--c-ln)}
+.ch i{width:7px;height:7px;border-radius:50%;background:var(--c-shu)}
+/* 速報＝電報の帯＋封蝋 */
+.tg{position:relative;margin:0 12px;padding:12px 12px 11px 10px;display:flex;gap:10px;align-items:flex-start;background:var(--c-bg);color:var(--c-tx);border-radius:var(--r-1);box-shadow:0 8px 18px -10px var(--g-950)}
+.tg::before{content:"";position:absolute;inset:4px 0;border-block:1px dashed var(--c-ln);pointer-events:none}
+.tg .tl{display:flex;align-items:center;gap:8px;font:700 11.5px/1 var(--f-mono);color:var(--c-tx2)}
+.tg .tl em{font:700 11px/1 var(--f-go);font-style:normal;color:var(--c-shu2);letter-spacing:.1em}
+.tg h3{margin:6px 0 7px;font:700 15px/1.45 var(--f-min);letter-spacing:.01em}
+.ms{display:flex;align-items:center;gap:12px;font:500 11.5px/1 var(--f-go);color:var(--c-tx3)}
+.ms b{font:700 12px/1 var(--f-mono);color:var(--c-tx);margin-left:3px}
+.ms .r{margin-left:auto}
+/* 日付の行 */
+.dl{display:flex;align-items:baseline;justify-content:space-between;padding:14px 16px 8px;font:500 12.5px/1 var(--f-min);color:var(--c-tx2)}
+.dl span:last-child{font:400 11.5px/1 var(--f-go);color:var(--c-tx3)}
+.dl b{font:700 12px/1 var(--f-mono);color:var(--c-tx)}
+/* 種類の札 */
+.kd{display:inline-flex;align-items:center;gap:6px;font:700 11.5px/1 var(--f-go);letter-spacing:.08em;color:var(--c-tx)}
+.kd small{font:600 11px/1 var(--f-en);letter-spacing:.14em;color:var(--c-gold)}
+/* いちばん上の1本＝大きな証券 */
+.cert{position:relative;margin:0 12px;border:1px solid var(--c-ln);border-radius:var(--r-1);background:var(--c-s2);overflow:hidden}
+.cv{position:relative;height:128px;background:radial-gradient(120% 90% at 78% 50%,var(--g-700),var(--g-850) 62%,var(--g-900));color:var(--c-tx);overflow:hidden}
+.cv::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--g-900) 82%,transparent) 22%,transparent 62%)}
+.cv .micro{z-index:1}
+.cv .top{position:absolute;left:20px;right:20px;top:17px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.cv .fig{position:absolute;left:20px;bottom:15px;z-index:1}
+.cv .fig small{display:block;font:500 11px/1 var(--f-go);color:var(--c-tx2);margin-bottom:7px}
+.cv .fig .dn{font-size:34px;display:block}
+.cv .fig span{display:block;margin-top:8px;font:700 12px/1 var(--f-mono);color:var(--c-tx)}
+.cv .fig span i{font:500 11px/1 var(--f-go);font-style:normal;color:var(--c-tx2);margin-right:6px}
+.pl{position:absolute;right:20px;bottom:16px;z-index:1;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 9px;border:1px solid var(--c-ln);border-radius:var(--r-pill);background:color-mix(in srgb,var(--g-950) 72%,transparent);font:700 12px/1 var(--f-mono);color:var(--c-tx)}
+.pl svg{width:12px;height:12px;fill:currentColor;stroke:none}
+.pl small{font:500 10.5px/1 var(--f-go);color:var(--c-tx2)}
+.cb{padding:11px 16px 13px}
+.cb h3{font:700 17.5px/1.48 var(--f-min);letter-spacing:.01em;margin-bottom:9px}
+/* 額面の数字：金は線で彫る（面に塗らない） */
+.dn{--h:var(--c-gold);font-family:var(--f-en);font-weight:600;line-height:1;letter-spacing:.02em;color:var(--h)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+.dn{background:repeating-linear-gradient(118deg,var(--h) 0 1.1px,transparent 1.1px 2.8px);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.1px var(--h)}
+}
+/* 小さめの行（証券の半券） */
+.rw{position:relative;display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--c-ln2)}
+.th{position:relative;width:62px;height:62px;background:var(--g-850);box-shadow:0 0 0 1px var(--c-ln);display:grid;place-items:center;overflow:hidden}
+.th svg{position:relative;width:22px;height:22px;padding:6px 5px 6px 7px;border-radius:50%;background:color-mix(in srgb,var(--g-950) 70%,transparent);box-shadow:0 0 0 1px var(--c-ln);fill:var(--iv-100);stroke:none}
+.lb{display:flex;align-items:center;gap:7px;font:700 11.5px/1 var(--f-go);color:var(--c-tx2);letter-spacing:.04em}
+.lb .t{font:700 11.5px/1 var(--f-mono);letter-spacing:0;color:var(--c-tx2)}
+.lb .sn{margin-left:auto}
+.un::before{content:"";flex:none;width:6px;height:6px;transform:rotate(45deg);background:var(--c-gold)}
+.rw h3,.ht p{margin:6px 0 7px;font:700 15px/1.5 var(--f-min);color:var(--c-tx2)}
+.rw.new h3,.ht.new p{color:var(--c-tx)}
+/* ひとこと＝絵なしの紙片 */
+.ht{margin:11px 16px 10px;padding:1px 0 1px 13px;border-left:3px double var(--c-gold2)}
+.ht p{font-weight:500;font-size:15.5px}
+/* 深掘り＝横長の表紙 */
+.dp{position:relative;margin:0 12px;height:104px;border:1px solid var(--c-ln);background:linear-gradient(90deg,var(--g-850) 40%,var(--g-700));color:var(--c-tx);overflow:hidden;border-radius:var(--r-1)}
+.dp>div{position:absolute;inset:12px 18px 0 18px;z-index:1}
+.dp h3{margin:7px 40px 7px 0;font:700 15px/1.42 var(--f-min)}
+.dp .lb{color:var(--c-tx)}
+.dp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--g-850) 34%,color-mix(in srgb,var(--g-850) 40%,transparent) 78%,transparent)}
+.dp+.rw{border-top:0}
+.kz{position:absolute;right:12px;bottom:12px;z-index:2;width:30px;height:30px;font-size:15px;line-height:1.5;padding:2px;border-width:1.8px}
+/* 下のタブ */
+.tb{flex:none;position:relative;z-index:4;height:84px;padding:7px 10px 0;display:flex;align-items:flex-start;gap:2px;background:var(--c-bg);border-top:1px solid var(--c-ln2);box-shadow:0 -14px 18px -8px var(--c-bg)}
+.tb button{flex:1;flex-direction:column;gap:4px;height:48px;font:500 11px/1 var(--f-go);color:var(--c-tx3);position:relative}
+.tb button.on{color:var(--c-gold);font-weight:700}
+.tb button.on::before{content:"";position:absolute;top:-7px;left:50%;width:26px;margin-left:-13px;height:4px;border-block:1px solid var(--c-gold)}
+.tb .sr{flex:none;width:48px;height:48px;margin-left:6px;border-radius:50%;color:var(--c-tx);box-shadow:inset 0 0 0 1px var(--c-ln),inset 0 0 0 3px var(--c-bg),inset 0 0 0 4px var(--c-ln2);background:var(--c-s2)}
+.tb .bg{position:absolute;top:1px;left:50%;margin-left:6px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--c-s3);box-shadow:0 0 0 1px var(--c-gold2);font:700 10.5px/16px var(--f-mono);color:var(--c-tx)}
+/* ── 記事 ── */
+.vd{flex:none;position:relative;height:219px;background:var(--g-950);overflow:hidden;color:var(--c-tx)}
+.vd .pb{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:1.5px solid var(--c-gold2);background:color-mix(in srgb,var(--g-950) 66%,transparent);box-shadow:0 0 0 5px color-mix(in srgb,var(--g-950) 45%,transparent);display:grid;place-items:center;z-index:1}
+.vd .pb svg{width:22px;height:22px;margin-left:4px;fill:var(--iv-100);stroke:none}
+.vd .tag,.vd .len{position:absolute;z-index:1;padding:5px 8px;border-radius:var(--r-1);background:color-mix(in srgb,var(--g-950) 78%,transparent);font:500 11px/1 var(--f-go);color:var(--c-tx)}
+.vd .tag{left:14px;top:12px;box-shadow:0 0 0 1px var(--c-ln2)}
+.vd .cap{position:absolute;left:14px;bottom:14px;z-index:1;font:500 11.5px/1 var(--f-go);color:var(--c-tx2)}
+.vd .len{right:14px;bottom:12px;font:700 12px/1 var(--f-mono)}
+.vd::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--g-950) 85%,transparent),transparent 34%);border-bottom:2px solid color-mix(in srgb,var(--iv-100) 22%,transparent)}
+.hd{flex:none;position:relative;padding:18px 22px 20px;background:linear-gradient(180deg,var(--g-850),var(--g-800));overflow:hidden;color:var(--c-tx)}
+.hd>*{position:relative;z-index:1}
+.hd>.gl{position:absolute;opacity:.55}
+.hd .k{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hd .k .wax{width:40px;height:40px;font-size:12px}
+.hd .k>div{display:grid;gap:7px}
+.hd h1{font:700 22.5px/1.46 var(--f-min);letter-spacing:.01em}
+.fc{display:flex;margin-top:15px;border-top:1px solid var(--c-ln)}
+.fc div{padding:9px 14px 0 0}
+.fc div+div{padding-left:14px;border-left:1px solid var(--c-ln2)}
+.fc dt{font:500 10.5px/1 var(--f-go);color:var(--c-tx3);letter-spacing:.08em;margin-bottom:6px}
+.fc dd{font:500 12.5px/1 var(--f-go);color:var(--c-tx);white-space:nowrap}
+.fc dd b{font:700 12.5px/1 var(--f-mono)}
+.pg{flex:1;min-height:0;position:relative;background:var(--c-bg);color:var(--c-tx);padding:24px 22px 0;overflow:hidden;font:400 15px/1.9 var(--f-go)}
+.pg .ed{position:absolute;left:0;right:0;top:0;height:10px;opacity:.9}
+.pg .ed .gl{position:absolute}
+.pg .ld{font:500 16.5px/1.85 var(--f-min);margin-bottom:16px}
+.pg h2{display:flex;gap:10px;align-items:center;font:700 18px/1.5 var(--f-min);margin:0 0 7px}
+.pg h2 i{flex:none;width:22px;height:22px;border:1px solid var(--c-gold2);font:700 12.5px/20px var(--f-min);font-style:normal;text-align:center;color:var(--c-gold)}
+.pg p{margin-bottom:13px}
+.pg p small{font-size:12.5px;color:var(--c-tx2)}
+.pg mark{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--br-400) 38%,transparent) 0);color:inherit}
+/* 額面の数字（彩紋の円の中） */
+.fgd{display:flex;align-items:center;gap:14px;margin:2px 0 15px;padding:8px 0;border-block:1px solid var(--c-ln)}
+.ro{position:relative;flex:none;width:156px;height:156px;display:grid;place-items:center}
+.ro .dn{position:relative;--h:var(--g-600);font-size:35px}
+.pp .dn{--h:var(--g-600)}
+.fgd dl{flex:1;font-size:12.5px;line-height:1.3}
+.fgd dl>b{display:block;font:700 15px/1.4 var(--f-min);margin-bottom:2px}
+.fgd dl>small{display:block;font-size:11px;line-height:1.5;color:var(--c-tx2);margin-bottom:8px}
+.fgd dl div{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--c-ln2)}
+.fgd dt{color:var(--c-tx2)}
+.fgd dd{font:700 13.5px/1 var(--f-mono)}
+/* 前と今をくらべる */
+.ba{display:grid;grid-template-columns:1fr 26px 1fr;align-items:stretch;margin:2px 0 15px}
+.ba>div{padding:10px 12px 11px;border:1px solid var(--c-ln2);background:var(--c-s1)}
+.ba>div.nw{border-color:var(--c-tx);box-shadow:inset 0 0 0 2px var(--c-s1),inset 0 0 0 3px var(--c-ln)}
+.ba small{display:block;font:500 11px/1 var(--f-go);color:var(--c-tx3);letter-spacing:.04em}
+.ba b{display:block;font:700 21px/1.3 var(--f-min);margin:7px 0 4px;color:var(--c-tx2)}
+.ba .nw b{color:var(--c-tx)}
+.ba span{display:block;font-size:11.5px;line-height:1.5;color:var(--c-tx2)}
+.ba>i{place-self:center;width:12px;height:12px;border-top:1.5px solid var(--c-gold2);border-right:1.5px solid var(--c-gold2);transform:rotate(45deg);margin-left:-5px}
+.src{display:flex;gap:9px;align-items:center;padding:9px 12px;border:1px solid var(--c-ln2);font-size:12px;line-height:1.5;color:var(--c-tx2)}
+.src svg{flex:none;width:18px;height:18px;color:var(--c-gold)}
+.src b{color:var(--c-tx);font-weight:500}
+/* 下の「みんなの声」バー */
+.vb{flex:none;position:relative;z-index:4;height:88px;padding:11px 14px 0;display:flex;align-items:flex-start;gap:10px;background:var(--c-bg);border-top:1px solid var(--c-ln);box-shadow:0 -12px 22px -10px var(--c-sh)}
+.avs{display:flex;padding-top:4px}
+.avs .av{box-shadow:0 0 0 2px var(--c-bg)}
+.avs .av+.av{margin-left:-9px}
+.vb .vt{flex:1;padding-top:5px;font:700 15px/1.1 var(--f-min);white-space:nowrap}
+.vb .vt b{font:700 16px/1 var(--f-mono);margin-left:4px}
+.vb .vt small{display:block;margin-top:6px;font:400 11px/1 var(--f-go);color:var(--c-tx3)}
+.vb .san{margin-top:8px}
+.key{height:44px;padding:0 15px;border-radius:var(--r-1);background:var(--c-key);color:var(--c-keytx);font:700 13.5px/1 var(--f-go);box-shadow:0 0 0 1px var(--c-bg),0 0 0 2px var(--c-ln);gap:6px;white-space:nowrap}
+.key svg{width:16px;height:16px}
+/* ── 議論＝議事録 ── */
+.cx{flex:none;display:flex;gap:9px;align-items:center;height:32px;padding:0 16px;border-block:1px solid var(--c-ln2);background:var(--c-s1)}
+.cx>b{flex:none;font:700 11px/1 var(--f-go);letter-spacing:.2em;color:var(--c-tx2);padding-right:9px;border-right:1px solid var(--c-ln)}
+.cx p{flex:1;min-width:0;font:500 12.5px/1.2 var(--f-min);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.so{flex:none;display:flex;align-items:center;gap:18px;padding:0 16px;height:38px;border-bottom:1px solid var(--c-ln2)}
+.so button{height:38px;font:500 12.5px/1 var(--f-go);color:var(--c-tx3);position:relative}
+.so button.on{color:var(--c-tx);font-weight:700}
+.so button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;border-block:1px solid var(--c-gold)}
+.so>span{margin-left:auto;font:400 11.5px/1 var(--f-go);color:var(--c-tx3)}
+.so>span b{font:700 12px/1 var(--f-mono);color:var(--c-tx2)}
+.mn{padding:0 16px}
+.st{position:relative;display:grid;grid-template-columns:36px 1fr;gap:0 10px;padding-top:10px}
+.mn>.st+.st,.mn>.rp+.st{margin-top:4px;border-top:1px solid var(--c-ln2)}
+.st>div{min-width:0}
+.hh{display:flex;align-items:baseline;gap:7px;font:700 13.5px/1.25 var(--f-go);white-space:nowrap}
+.hh small{flex:0 1 auto;min-width:0;font:500 11.5px/1.25 var(--f-go);color:var(--c-tx2);padding-left:7px;border-left:1px solid var(--c-ln);overflow:hidden;text-overflow:ellipsis}
+.hh time{margin-left:auto;padding-left:4px;font:400 11px/1 var(--f-mono);color:var(--c-tx3)}
+.st p{margin:5px 0 2px;font-size:13.5px;line-height:1.65}
+.st p a{color:var(--c-gold);font-weight:700}
+.ac{display:flex;align-items:center;gap:16px;height:29px}
+.ac button{font:500 12px/1 var(--f-go);color:var(--c-tx2);gap:5px;height:28px}
+.ac button svg{width:15px;height:15px}
+.rp{margin:2px 0 0 17px;padding-left:18px;border-left:1px solid var(--c-ln)}
+.rp .st{grid-template-columns:26px 1fr;gap:0 8px;padding-top:7px}
+.rp .st::before{content:"";position:absolute;left:-18px;top:20px;width:13px;border-top:1px solid var(--c-ln)}
+.rp .rp{margin-left:12px;padding-left:15px}
+.rp .rp .st::before{left:-15px;width:11px}
+.mr{height:28px;margin-top:2px;font:700 12px/1 var(--f-go);color:var(--c-gold);gap:6px}
+.mr::before{content:"";width:13px;border-top:1px solid var(--c-ln)}
+.rp>.mr{margin-left:-18px}
+.cp{flex:none;position:relative;z-index:4;padding:8px 12px 27px;background:var(--c-s1);border-top:1px solid var(--c-ln)}
+.cp .as{margin:0 0 7px 2px;font:400 11px/1 var(--f-go);color:var(--c-tx3)}
+.cp .as b{font-weight:500;color:var(--c-tx2)}
+.cp .ri{display:flex;gap:8px;align-items:center}
+.cp .in{flex:1;height:42px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--c-ln);border-radius:var(--r-1);background:var(--c-bg);color:var(--c-tx3);font-size:13.5px}
+.cp .key{width:46px;padding:0;height:42px}
+/* ── チャット＝サロン ── */
+.pt{display:flex;align-items:baseline;gap:10px;padding-left:4px;font:700 21px/1 var(--f-min)}
+.pt small{font:600 11px/1 var(--f-en);letter-spacing:.22em;color:var(--c-gold)}
+.cr{display:grid;grid-template-columns:48px 1fr auto;gap:5px 12px;align-items:center;padding:13px 16px;border-top:1px solid var(--c-ln2)}
+.cr .av{grid-row:1/3;width:48px;height:48px}
+.cr .nm{min-width:0;display:flex;gap:8px;align-items:baseline;font:500 14.5px/1.2 var(--f-go);color:var(--c-tx2);white-space:nowrap}
+.cr .nm small{font:400 11px/1 var(--f-go);color:var(--c-tx3);overflow:hidden;text-overflow:ellipsis}
+.cr time{font:400 11px/1 var(--f-mono);color:var(--c-tx3);justify-self:end}
+.cr p{min-width:0;font-size:12.5px;line-height:1.4;color:var(--c-tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr .n{justify-self:end;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--c-s3);box-shadow:0 0 0 1px var(--c-gold2);font:700 11px/20px var(--f-mono);color:var(--c-tx);text-align:center}
+.cr.new .nm{font-weight:700;color:var(--c-tx)}
+.cr.new p{color:var(--c-tx2)}
+.iv{position:relative;margin:14px 14px 0;padding:18px 20px 18px 62px;border:1px solid var(--c-ln);background:var(--c-s1);font-size:12px;line-height:1.7;color:var(--c-tx2)}
+.iv svg{position:absolute;left:20px;top:20px;width:28px;height:28px;color:var(--c-gold)}
+.iv b{display:block;font:700 14.5px/1.3 var(--f-min);color:var(--c-tx);margin-bottom:4px}
+.iv .key{margin-top:10px;height:36px;font-size:12.5px}
+.nv .gt{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding-left:2px}
+.nv .gt b{display:block;font:700 15px/1.1 var(--f-min)}
+.nv .gt small{display:block;margin-top:5px;font:400 11px/1 var(--f-go);color:var(--c-tx3)}
+.rm{display:flex;flex-direction:column;gap:11px;padding:8px 14px 0}
+.dv{display:flex;align-items:center;gap:10px;font:500 11px/1 var(--f-min);color:var(--c-tx3)}
+.dv::before,.dv::after{content:"";flex:1;border-top:1px solid var(--c-ln2)}
+.mg{display:grid;grid-template-columns:30px 1fr;gap:0 8px;max-width:318px}
+.mg>.av{width:30px;height:30px}
+.mg .who{font:700 12px/1 var(--f-go);color:var(--c-tx2);margin:1px 0 6px}
+.mg .who small{font:400 11px/1 var(--f-go);color:var(--c-tx3);margin-left:7px;padding-left:7px;border-left:1px solid var(--c-ln)}
+.bl{display:flex;align-items:flex-end;gap:7px}
+.bl time{flex:none;font:400 10.5px/1 var(--f-mono);color:var(--c-tx3);padding-bottom:2px}
+.bb{padding:8px 12px 9px;border:1px solid var(--c-ln2);background:var(--c-s2);border-radius:2px 10px 10px 10px;font-size:13.5px;line-height:1.6}
+.mg.me{align-self:flex-end;display:block}
+.mg.me .bl{flex-direction:row-reverse}
+.mg.me .bb{background:var(--iv-100);color:var(--ink);border-color:var(--iv-300);border-radius:10px 2px 10px 10px}
+/* 共有された配信＝小さな証券 */
+.sc{position:relative;display:grid;grid-template-columns:54px 1fr;gap:10px;width:268px;margin-top:6px;padding:10px;border:1px solid var(--c-ln);background:var(--c-s1);box-shadow:inset 0 0 0 3px var(--c-s1),inset 0 0 0 4px var(--c-ln2)}
+.sc .th{width:54px;height:54px}
+.sc h4{margin:5px 0 6px;font:700 13px/1.45 var(--f-min)}
+.sc .ms{font-size:11px}
+.sc .go{color:var(--c-gold);font-weight:700;margin-left:auto}
+.cp .ib{flex:none;width:42px;height:42px;border-radius:var(--r-1);box-shadow:inset 0 0 0 1px var(--c-ln);color:var(--c-tx2)}
+/* ── プロフィール：会員証・台帳・保管庫 ── */
+.mc{position:relative;margin:2px 14px 0;padding:27px 28px 24px;background:var(--iv-100);color:var(--c-tx);border-radius:var(--r-1);overflow:hidden;box-shadow:0 16px 28px -16px var(--g-950)}
+.mc>*{position:relative}
+.mc>.gl{position:absolute}
+.mc>.micro{position:absolute;outline:0}
+.mc .wk{position:absolute;right:74px;top:52px;width:118px;height:118px;color:var(--g-500);opacity:.14;fill:none;stroke:currentColor;stroke-width:.8}
+.mc .tp{display:flex;justify-content:space-between;align-items:center;font:600 11px/1 var(--f-en);letter-spacing:.2em;color:var(--c-gold)}
+.mc .tp b{font:700 12.5px/1 var(--f-min);letter-spacing:.34em;color:var(--c-tx)}
+.mc .wh{display:flex;align-items:center;gap:14px;margin:17px 0 16px}
+.mc .wh b{display:block;font:700 23px/1.1 var(--f-min);letter-spacing:.01em}
+.mc .wh small{display:block;margin-top:8px;font:500 12px/1 var(--f-go);color:var(--c-tx2)}
+.mc dl{display:flex;gap:24px;padding-top:11px;border-top:1px solid var(--c-ln)}
+.mc dt{font:500 10.5px/1 var(--f-go);letter-spacing:.1em;color:var(--c-tx3);margin-bottom:7px}
+.mc dd{font:700 12.5px/1 var(--f-mono);letter-spacing:.03em;white-space:nowrap}
+.mc .kaku{position:absolute;right:34px;bottom:30px}
+.bio{margin:16px 20px 12px;font:500 14px/1.75 var(--f-min);color:var(--c-tx)}
+.lg{margin:0 20px;border-top:1px solid var(--c-ln)}
+.lg div{display:flex;align-items:baseline;gap:8px;height:32px;border-bottom:1px solid var(--c-ln2);font-size:12.5px;color:var(--c-tx2)}
+.lg div::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--c-ln);transform:translateY(-3px)}
+.lg dd{order:2;font:700 15px/32px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--c-tx)}
+.vh2{display:flex;align-items:baseline;gap:10px;margin:18px 20px 10px;font:700 15px/1 var(--f-min)}
+.vh2 small{font:400 11.5px/1 var(--f-go);color:var(--c-tx3)}
+.vh2 button{margin-left:auto;font:700 12px/1 var(--f-go);color:var(--c-gold)}
+/* 保管庫：証券の束 */
+.vs{position:relative;margin:0 14px;padding-top:57px}
+.vs .c{position:absolute;height:70px;padding:0 12px;display:flex;gap:10px;align-items:baseline;border:1px solid var(--c-ln);background:var(--c-s2);font:500 11.5px/18px var(--f-min);color:var(--c-tx2);white-space:nowrap;overflow:hidden;box-shadow:0 -6px 10px -8px var(--g-950)}
+.vs .c .sn{font-size:11px;line-height:18px}
+.vs .c:nth-child(1){top:0;left:20px;right:20px;background:var(--c-s1)}
+.vs .c:nth-child(2){top:19px;left:13px;right:13px;background:color-mix(in srgb,var(--c-s1) 50%,var(--c-s2))}
+.vs .c:nth-child(3){top:38px;left:6px;right:6px}
+.vs .f{position:relative;margin:0;background:var(--c-s3);border:1px solid var(--c-ln);box-shadow:0 -8px 14px -8px var(--g-950),inset 0 0 0 3px var(--c-s3),inset 0 0 0 4px var(--c-ln2)}
+.vs .f h3{color:var(--c-tx)}
+.vs .f .kz{right:10px;top:auto;bottom:10px}
+/* ── お知らせ・速報 ── */
+.ni{position:relative;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:13px 16px 13px 20px;border-top:1px solid var(--c-ln2)}
+.ni>.k{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--c-ln);color:var(--c-tx2)}
+.ni>.k svg{width:19px;height:19px}
+.ni>.k.s{border-radius:50%;border-color:var(--c-shu);color:var(--c-shu);font:700 16px/1 var(--f-min);transform:rotate(-10deg);padding-bottom:1px}
+.ni p{font-size:13px;line-height:1.55;color:var(--c-tx2)}
+.ni p b{color:var(--c-tx);font-weight:700}
+.ni q{display:block;margin-top:5px;padding-left:9px;border-left:1px solid var(--c-ln);font-size:12.5px;line-height:1.5;color:var(--c-tx2);quotes:none}
+.ni .lb{margin-top:8px;font-weight:500}
+.ni.new::before{content:"";position:absolute;left:8px;top:28px;width:6px;height:6px;transform:rotate(45deg);background:var(--c-gold)}
+.ni.new p{color:var(--c-tx)}
+.dim::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--g-950) 62%,transparent),color-mix(in srgb,var(--g-950) 34%,transparent) 45%,transparent 80%);pointer-events:none}
+.bn{position:absolute;left:10px;right:10px;top:54px;z-index:6;margin:0;padding:15px 14px 20px 12px;box-shadow:0 24px 40px -12px var(--g-950),0 0 0 1px var(--iv-300)}
+.bn h3{font-size:16.5px;margin:8px 0 10px}
+.bn .wax{width:48px;height:48px;font-size:14px}
+.bn .bt{display:flex;gap:8px;margin-top:12px}
+.bn .key{height:38px;font-size:12.5px}
+.gh{height:38px;padding:0 14px;border-radius:var(--r-1);box-shadow:inset 0 0 0 1px var(--c-ln);font:500 12.5px/1 var(--f-go);color:var(--c-tx2);gap:6px}
+.bn::after{content:"";position:absolute;left:50%;bottom:7px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--c-s3)}
+.bn .tlx{margin-top:9px;padding-top:8px;border-top:1px dashed var(--c-ln);font:400 11px/1.5 var(--f-mono);letter-spacing:.04em;color:var(--c-tx3);text-transform:uppercase}
+/* ── 読み上げ ── */
+.mp{flex:none;position:relative;z-index:4;display:grid;grid-template-columns:44px 1fr auto;gap:0 12px;align-items:center;padding:10px 14px 12px;background:var(--c-s2);border-top:1px solid var(--c-ln);box-shadow:0 -12px 22px -10px var(--c-sh)}
+.mp .pz{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c-gold2),inset 0 0 0 4px var(--c-s2),inset 0 0 0 5px var(--c-ln2);color:var(--c-tx)}
+.mp .pz svg{width:20px;height:20px;stroke-width:2}
+.mp b{display:block;font:700 13px/1.2 var(--f-min);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp small{display:flex;gap:8px;align-items:center;margin-top:6px;font:500 11px/1 var(--f-go);color:var(--c-tx2)}
+.ai{display:inline-block;padding:3px 6px;border:1px solid var(--c-ln);border-radius:var(--r-1);font:700 11px/1 var(--f-go);color:var(--c-gold);letter-spacing:.04em}
+.mp .sp{height:32px;padding:0 9px;box-shadow:inset 0 0 0 1px var(--c-ln);border-radius:var(--r-1);font:700 12px/1 var(--f-mono);color:var(--c-tx)}
+.pr{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:10px;font:400 11px/1 var(--f-mono);color:var(--c-tx2)}
+.pr i{flex:1;height:5px;border-block:1px solid var(--c-ln);position:relative}
+.pr i::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:var(--v,37%);background:repeating-linear-gradient(115deg,var(--c-gold2) 0 1.2px,transparent 1.2px 3px);border-right:2px solid var(--c-gold)}
+.pg .now{background:linear-gradient(transparent 88%,var(--c-gold2) 0);padding-bottom:2px}
+.pg .rd{color:var(--c-tx3)}
+.ib.on{color:var(--c-gold)}
+.ib.on::after{content:"";position:absolute;left:50%;bottom:3px;width:14px;margin-left:-7px;height:3px;border-block:1px solid var(--c-gold)}
+/* ロック画面 */
+.lk{background:radial-gradient(120% 70% at 50% 30%,var(--g-700),var(--g-900) 60%,var(--g-950))!important}
+.lk>*{position:relative;z-index:1}
+.lk>.gl{position:absolute;opacity:.5}
+.lt{text-align:center;padding-top:34px}
+.lt svg{width:20px;height:20px;margin:0 auto 14px;color:var(--c-tx2)}
+.lt p{font:500 16px/1 var(--f-min);color:var(--c-tx2);letter-spacing:.06em}
+.lt b{display:block;margin-top:10px;font:600 92px/1 var(--f-en);letter-spacing:.01em;color:var(--c-tx)}
+.lp{margin:auto 14px 74px;padding:16px 16px 18px;border:1px solid var(--c-ln);border-radius:var(--r-3);background:color-mix(in srgb,var(--g-900) 86%,transparent);box-shadow:0 20px 40px -16px var(--g-950)}
+.lp .h{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center}
+.lp .th{width:56px;height:56px}
+.lp .h b{display:block;font:700 14.5px/1.4 var(--f-min)}
+.lp .h small{display:flex;gap:8px;align-items:center;margin-top:7px;font:500 11.5px/1 var(--f-go);color:var(--c-tx2)}
+.lp .pr{margin-top:16px}
+.lp .ct2{display:flex;justify-content:center;align-items:center;gap:34px;margin-top:14px}
+.lp .ct2 button{width:48px;height:48px;color:var(--c-tx);position:relative;font:700 10.5px/1 var(--f-mono)}
+.lp .ct2 button svg{position:absolute;inset:8px;width:32px;height:32px}
+.lp .ct2 .pz{width:60px;height:60px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c-gold2)}
+.lp .ct2 .pz svg{inset:17px;width:26px;height:26px;stroke-width:2.2}
+.lp .ct2 span{position:relative;top:2px}
+.gr{display:flex;align-items:center;gap:8px;margin:0 20px;font:500 12.5px/1.2 var(--f-go);color:var(--c-tx);white-space:nowrap}
+.gr .av{border-radius:7px}
+.gr .av+.av,.gr .av~.av{margin-left:10px}
+
+/* ══ ページ（紹介とデザインメモ） ══ */
+body{background:radial-gradient(1100px 640px at 80% 0,var(--g-700),transparent 64%) no-repeat,var(--g-900)}
+h1,h2,h3,h4{font-family:var(--f-min);font-weight:700;letter-spacing:.02em;text-wrap:balance}
+.ey{font:600 11.5px/1.4 var(--f-en);letter-spacing:.24em;color:var(--c-gold);text-transform:uppercase}
+.sec{padding:72px 0 10px}
+.sh{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:center;margin-bottom:40px;padding-top:36px;border-top:3px double var(--c-ln)}
+.sh::before{content:"";position:absolute;left:50%;top:-7px;width:10px;height:10px;margin-left:-5px;transform:rotate(45deg);background:var(--g-900);border:1px solid var(--c-gold2)}
+.sh .no{grid-row:1/3;min-width:50px;font-size:50px;text-align:center}
+.sh h2{font-size:clamp(24px,3.3vw,34px);line-height:1.4}
+.sh .sl{grid-column:1/-1;max-width:740px;margin-top:12px;color:var(--c-tx2)}
+.pp .ey{color:var(--c-gold)}
+/* ヒーロー：ページそのものを1枚の証券に */
+.hero{padding:18px 0 0}
+.hf{position:relative;padding:30px 44px 0;overflow:hidden;border:1px solid var(--c-ln2);background:linear-gradient(180deg,color-mix(in srgb,var(--g-800) 80%,transparent),color-mix(in srgb,var(--g-900) 60%,transparent))}
+.hf>*{position:relative}
+.hf>.gl,.hf>.micro{position:absolute}
+.hb{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--c-ln2)}
+.hb .wm{font-size:17px}
+.hb .wm svg{width:30px;height:30px}
+.hb .sn{font-size:13px}
+.hg{display:grid;grid-template-columns:minmax(0,424px) minmax(0,1fr);gap:16px;align-items:center}
+.hx{padding:40px 0 44px}
+.hx h1{margin:18px 0 20px;font-size:clamp(36px,4.5vw,56px);line-height:1.32;letter-spacing:.05em}
+.hl{margin-bottom:14px;font:500 clamp(16.5px,1.9vw,20px)/1.85 var(--f-min)}
+.hd2{color:var(--c-tx2);font-size:14.5px;line-height:1.95}
+.cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:30px 0 30px 6px}
+.key.big{height:54px;padding:0 30px;font-size:15.5px;letter-spacing:.1em;box-shadow:0 0 0 1px var(--g-900),0 0 0 2px var(--c-gold2),0 0 0 5px var(--g-900),0 0 0 6px var(--c-ln)}
+.key{display:inline-flex;align-items:center;justify-content:center;transition:transform .16s var(--ease)}
+.key:active{transform:translateY(1px)}
+.cta span{font-size:12px;color:var(--c-tx3)}
+.fa{display:flex;flex-wrap:wrap;border-top:1px solid var(--c-ln)}
+.fa div{padding:12px 18px 0 0;margin-right:18px;border-right:1px solid var(--c-ln2)}
+.fa div:last-child{border:0;margin:0}
+.fa dt{font:500 11px/1 var(--f-go);letter-spacing:.1em;color:var(--c-tx3);margin-bottom:8px}
+.fa dd{font:700 14px/1 var(--f-mono);color:var(--c-tx);white-space:nowrap}
+.hp{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:36px 0 44px;min-width:0}
+.hp>.gl{inset:auto;left:50%;top:48%;width:720px;height:720px;margin:-360px 0 0 -360px;opacity:.5;animation:spin 420s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hp .pw{z-index:1}
+.hp .pw.b{z-index:2;margin:0 -40px}
+/* 3つの柱 */
+.p3{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.pc{position:relative;padding:28px 30px 28px;border:1px solid var(--c-ln2);background:var(--c-s1);min-width:0}
+.pc:first-child{grid-row:1/3}
+.pc .rn{font-size:38px;display:inline-block;margin-bottom:10px}
+.pc h3{font-size:21px;line-height:1.5;margin-bottom:8px}
+.pc>p{color:var(--c-tx2);font-size:14px}
+.kt{margin-top:20px;border-top:1px solid var(--c-ln)}
+.kt>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--c-ln2);font-size:13px;line-height:1.6;color:var(--c-tx2)}
+.kt b{display:block;font:700 15px/1.3 var(--f-min);color:var(--c-tx);margin-bottom:2px}
+.kt .v{position:relative;height:46px;display:grid;place-items:center}
+.kt .v .th{width:46px;height:46px}
+.kt .v .wax{width:40px;height:40px;font-size:12px}
+.kt .v.q{width:60px;height:38px;margin:auto;border-left:3px double var(--c-gold2);font:700 22px/38px var(--f-min);color:var(--c-tx)}
+.kt .v.w{height:40px;background:var(--g-850);box-shadow:0 0 0 1px var(--c-ln);overflow:hidden}
+.pc .ui{margin-top:16px;border-top:1px solid var(--c-ln);padding-top:4px}
+.pc .cr{padding-inline:0}
+.pc .cr:first-child{border-top:0}
+/* 画面のツアー */
+.tr{display:grid;grid-template-columns:minmax(0,404px) minmax(0,500px);gap:36px 72px;justify-content:center;align-items:center;padding:40px 0}
+.tr+.tr{border-top:1px solid var(--c-ln2)}
+.tr.rv{grid-template-columns:minmax(0,500px) minmax(0,404px)}
+.tr.w2{grid-template-columns:minmax(0,700px) minmax(0,400px);gap:36px 48px}
+.tr.w2.rv{grid-template-columns:minmax(0,400px) minmax(0,700px)}
+.tr.rv .tf{order:2}
+.tf{position:relative;display:flex;justify-content:center;gap:24px;min-width:0}
+.tn h3{margin:10px 0 12px;font-size:clamp(22px,2.6vw,27px);line-height:1.45}
+.tn>p{margin-bottom:20px;color:var(--c-tx2)}
+.pn{counter-reset:p;display:grid;gap:13px}
+.pn li{counter-increment:p;position:relative;padding-left:38px;font-size:14px;line-height:1.75;color:var(--c-tx2)}
+.pn li::before,.pin{width:24px;height:24px;border-radius:50%;background:var(--iv-100);color:var(--g-900);font:700 13px/25px var(--f-mono);font-style:normal;text-align:center;box-shadow:0 0 0 1.5px var(--g-900),0 0 0 2.5px var(--br-400)}
+.pn li::before{content:counter(p);position:absolute;left:0;top:1px}
+.pn b{color:var(--c-tx);font-weight:700}
+.pp .pn li{color:var(--c-tx2)}
+.pin{position:absolute;z-index:8;left:calc(var(--x) - 12px);top:calc(var(--y) - 12px)}
+.pin::after{content:"";position:absolute;top:11.5px;left:26px;width:18px;border-top:1px solid var(--iv-100)}
+.pin.r::after{left:auto;right:26px}
+/* 図版（この案だけの部品・デザインメモの入れ物） */
+.sg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.pt2{position:relative;grid-column:span 6;padding:28px 30px 30px;border:1px solid var(--c-ln2);background:var(--c-s1);min-width:0}
+.pt2.s12{grid-column:span 12}.pt2.s7{grid-column:span 7}.pt2.s5{grid-column:span 5}.pt2.s8{grid-column:span 8}.pt2.s4{grid-column:span 4}
+.pt2 h3{margin:8px 0 8px;font-size:21px;line-height:1.5}
+.pt2 p{font-size:14px;color:var(--c-tx2)}
+.pt2 p+p{margin-top:8px}
+.g2{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px 40px;align-items:center}
+.g2.e{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.g2.m{grid-template-columns:minmax(0,392px) minmax(0,1fr)}
+#gl-demo{text-align:center}
+.gb{position:relative;max-width:300px;aspect-ratio:1;margin:0 auto 14px}
+#gl-demo .sn{font-size:20px}
+#gl-demo p{margin:10px 0 14px;font:400 12.5px/1.5 var(--f-go);color:var(--c-tx2);min-height:19px}
+.g5{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.g5 figure{width:78px;text-align:center}
+.g5 .th{width:78px;height:78px;margin-bottom:8px}
+.fl2{margin-top:16px;border-top:1px solid var(--c-ln);font-size:13px;color:var(--c-tx2)}
+.fl2 div{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--c-ln2)}
+.fl2 dt{flex:none;width:92px;color:var(--c-tx3)}
+.fl2 dd{color:var(--c-tx)}
+/* 記番号の読み方 */
+.sx{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:22px 0 6px;padding:26px 8px 14px;background:var(--c-s2);box-shadow:inset 0 2px 6px var(--c-sh),0 0 0 1px var(--c-ln2);font:700 clamp(30px,4.6vw,44px)/1 var(--f-mono);color:var(--c-gold);text-shadow:var(--c-emb)}
+.sx span{position:relative;padding:0 2px 46px}
+.sx span::after{content:"";position:absolute;left:0;right:0;top:calc(1em + 6px);height:7px;border:1px solid var(--c-ln);border-top:0}
+.sx small{position:absolute;left:50%;top:calc(1em + 22px);transform:translateX(-50%);font:500 11.5px/1.3 var(--f-go);letter-spacing:0;color:var(--c-tx2);text-shadow:none;white-space:nowrap;text-align:center}
+/* マイクロ文字と拡大鏡 */
+.mx{position:relative;display:flex;align-items:center;gap:24px;margin-top:18px;flex-wrap:wrap}
+.mx .cd{position:relative;flex:1;min-width:190px;height:124px;background:var(--c-s2);display:grid;place-items:center;font:600 13px/1 var(--f-en);letter-spacing:.22em;color:var(--c-tx2)}
+.lu{flex:none;position:relative;width:138px;height:138px;border-radius:50%;overflow:hidden;background:var(--c-s2);box-shadow:0 0 0 1px var(--c-gold2),0 0 0 6px var(--c-s1),0 0 0 7px var(--c-ln);display:grid;align-content:center;gap:9px}
+.lu i{display:block;border-top:1px solid var(--c-ln)}
+.lu b{font:700 21px/1 var(--f-mono);letter-spacing:.14em;color:var(--c-gold);white-space:nowrap;margin-left:-52px}
+/* 会員証（大） */
+.mw{position:relative;max-width:392px;margin:0 auto}
+.mw .mc{margin:0}
+.mc .nt3{margin-top:11px;font:400 10.5px/1.5 var(--f-go);color:var(--c-tx3)}
+/* 判子 */
+.sd{display:flex;gap:26px;align-items:flex-start;margin:20px 0 4px;flex-wrap:wrap}
+.sd figure{text-align:center;font-size:12px;color:var(--c-tx2)}
+.sd .san{min-height:60px;gap:12px;margin-bottom:6px}
+.sd .san>i{width:52px;height:52px;font-size:27px;border-width:2px}
+.sd .san.on>i{border-width:2.6px}
+.sd .san>b{font-size:18px}
+/* 額面（大） */
+.dx{display:grid;place-items:center;padding:26px 16px 22px;text-align:center;background:var(--c-bg);color:var(--c-tx)}
+.dx .ro{width:min(250px,100%);height:auto;aspect-ratio:1}
+.dx .ro .dn{font-size:56px}
+.dx figcaption{margin-top:14px;font:500 13px/1.6 var(--f-min);color:var(--c-tx2)}
+.dx figcaption b{display:block;font-size:16px;color:var(--c-tx)}
+.vw{max-width:390px;margin:18px auto 0}
+.vw .vs{margin:0}
+/* 記事の中の部品：象牙の紙の上に */
+.shp{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 44px;padding:44px 46px;background:var(--iv-100);color:var(--c-tx);box-shadow:0 30px 50px -30px var(--g-950)}
+.pa{min-width:0;font:400 14px/1.8 var(--f-go)}
+.pa>.ey{display:block;margin-bottom:6px}
+.pa>h3{font-size:18px;line-height:1.5;margin-bottom:12px}
+.pa>p{font-size:13px;color:var(--c-tx2);margin-top:10px}
+.pa .fgd,.pa .ba{margin:0}
+.cht{display:block;width:100%;height:auto;color:var(--g-600);font:700 10.5px var(--f-mono)}
+.cht text{fill:var(--c-tx2);stroke:none}
+.cht .ax{stroke:var(--c-ln);stroke-width:.8;fill:none}
+.cht .ln{stroke:var(--g-600);stroke-width:1.8;fill:none;stroke-linejoin:round}
+.pol h4{font-size:16px;line-height:1.5;margin-bottom:12px}
+.cht .bk{fill:var(--c-shu);stroke:var(--iv-100);stroke-width:1.5}
+.cht .dl2{stroke:var(--c-shu);stroke-dasharray:2 3;fill:none}
+.cht .big{font-size:12.5px;fill:var(--c-tx)}
+.cht .sh2{fill:var(--c-shu2)}
+.un2{margin-top:22px;padding:14px 18px;border-block:1px solid var(--c-ln2);font-size:13.5px;color:var(--c-tx2)}
+.un2 b{color:var(--c-tx)}
+.pol .br{display:flex;height:34px;border:1px solid var(--c-tx);margin-bottom:10px}
+.pol .br i{width:62%;background:repeating-linear-gradient(115deg,var(--g-600) 0 1.4px,transparent 1.4px 3.4px);border-right:1px solid var(--c-tx)}
+.pol dl{display:flex;justify-content:space-between;align-items:flex-end}
+.pol dl div:last-child{text-align:right}
+.pol dt{font:500 12.5px/1 var(--f-go);color:var(--c-tx2);margin-bottom:8px}
+.pol dd{font:700 28px/1 var(--f-mono)}
+.pol dd small{font-size:14px}
+.pol .vo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--c-tx3)}
+.pol .key{height:40px}
+.pol .key i{font:700 12px/18px var(--f-min);font-style:normal;width:20px;height:20px;border:1.4px solid var(--shu-300);border-radius:50%;color:var(--shu-300);transform:rotate(-10deg)}
+/* 議論のしやすさ */
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.dg .ui{margin-top:16px;padding:6px 16px 14px;background:var(--c-bg);border:1px solid var(--c-ln2)}
+.dg .so{padding:0;margin:0 -16px;padding:0 16px}
+.dg .cp{margin:10px -16px -14px;padding-bottom:12px}
+.dg .rq{margin:0 0 8px;padding:7px 10px;border-left:2px solid var(--c-gold2);background:var(--c-s2);font-size:12px;line-height:1.5;color:var(--c-tx2)}
+.dg .rq b{color:var(--c-tx)}
+.who2{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--c-tx2)}
+/* デザインメモ */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:16px}
+.sw li{border:1px solid var(--c-ln2);font-size:11.5px;line-height:1.5;color:var(--c-tx2)}
+.sw i{display:block;height:50px;background:var(--v);border-bottom:1px solid var(--c-ln2)}
+.sw b{display:block;padding:8px 10px 0;font:700 13px/1.3 var(--f-go);color:var(--c-tx)}
+.sw code{display:block;padding:2px 10px 0;font:400 11.5px/1.4 var(--f-mono);color:var(--c-tx3)}
+.sw span{display:block;padding:2px 10px 9px}
+.ty{margin-top:14px;border-top:1px solid var(--c-ln)}
+.ty>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--c-ln2)}
+.ty dt{font-size:12px;line-height:1.6;color:var(--c-tx3)}
+.ty dt b{display:block;color:var(--c-tx);font-weight:700;font-size:13px}
+.ty dd{min-width:0;color:var(--c-tx);overflow-wrap:anywhere}
+.tb2{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;line-height:1.6}
+.tb2 th,.tb2 td{padding:9px 10px 9px 0;border-bottom:1px solid var(--c-ln2);text-align:left;vertical-align:top;color:var(--c-tx2)}
+.tb2 th{font-weight:500;font-size:11.5px;letter-spacing:.08em;color:var(--c-tx3);border-bottom-color:var(--c-ln);white-space:nowrap}
+.tb2 td:first-child{color:var(--c-tx);font-weight:700;white-space:nowrap}
+.tb2 .r{text-align:right}
+.tb2 caption{text-align:left;padding-bottom:4px;font:700 14px/1.5 var(--f-min);color:var(--c-tx)}
+.tb2.lg2{margin-top:22px}
+.tb2.lg2 td{font-family:var(--f-mono);font-weight:400;color:var(--c-tx);padding:7px 10px 7px 0}
+.tb2.lg2 td:nth-child(3){font-family:var(--f-go);color:var(--c-tx2)}
+.tb2.lg2 td:first-child{font-weight:700;color:var(--c-gold);text-shadow:var(--c-emb)}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-top:16px}
+.ig li{display:grid;justify-items:center;gap:7px;padding:12px 2px 9px;border:1px solid var(--c-ln2);font-size:11px;line-height:1.2;color:var(--c-tx2)}
+.ig svg{width:26px;height:26px;color:var(--c-tx)}
+.ai3{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+.ai3 figure{width:96px;text-align:center;font-size:11.5px;line-height:1.5;color:var(--c-tx2)}
+.aic{position:relative;width:96px;height:96px;margin-bottom:9px;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:var(--g-800);box-shadow:0 0 0 1px var(--c-ln),0 14px 22px -12px var(--g-950)}
+.aic.pp{background:var(--iv-100)}
+.aic svg{position:relative;width:50px;height:50px;fill:none;stroke:var(--iv-100);stroke-width:1.5}
+.aic.pp svg{stroke:var(--g-600)}
+.aic .wax{position:relative;width:34px;height:34px}
+.nc{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border:1px solid var(--c-ln2);background:var(--c-bg)}
+.nc b{font:700 13.5px/1.2 var(--f-go)}
+.nc small{display:block;margin-top:4px;font-size:11.5px;color:var(--c-tx2)}
+.nc .sn{margin-left:auto}
+/* 明るい画面／向き・不向き／フッター */
+.md{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 56px;align-items:center}
+.md .tf{justify-content:flex-start}
+.pc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pc2 ol{counter-reset:q;margin-top:14px}
+.pc2 li{counter-increment:q;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--c-ln2);font-size:14px;line-height:1.8;color:var(--c-tx2)}
+.pc2 li::before{content:counter(q,upper-roman);position:absolute;left:0;top:15px;width:30px;font:600 15px/1.6 var(--f-en);color:var(--c-gold);text-align:center}
+.pc2 li b{display:block;color:var(--c-tx);font:700 15.5px/1.6 var(--f-min)}
+.ft{margin-top:72px;padding:44px 0 56px;border-top:3px double var(--c-ln);text-align:center;font-size:12.5px;line-height:2;color:var(--c-tx3)}
+.ft .wm{justify-content:center;margin-bottom:18px}
+.ft blockquote{margin:0 auto 22px;max-width:560px;font:500 17px/1.9 var(--f-min);color:var(--c-tx)}
+.ft p b{color:var(--c-tx2);font-weight:500}
+@media (max-width:900px){
+ .sec{padding-top:56px}
+ .sh{gap:2px 14px;margin-bottom:28px;padding-top:28px}
+ .sh .no{min-width:36px;font-size:38px}
+ .hf{padding:22px 18px 0}
+ .hb .ey{display:none}
+ .hg,.p3,.g2,.g2.e,.g2.m,.shp,.dg,.md,.pc2,.tr,.tr.rv,.tr.w2,.tr.w2.rv{grid-template-columns:minmax(0,1fr)}
+ .hx{padding:26px 0 8px}
+ .hp,.tf.duo{justify-content:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:22px 18px 30px;-webkit-overflow-scrolling:touch}
+ .tf.duo{margin:0 -16px;padding:16px 16px 26px}
+ .hp .pw,.tf.duo .pw{scroll-snap-align:center}
+ .hp .pw.b{margin:0;order:-1}
+ .hp>.gl{left:60%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px}
+ .tr{padding:30px 0;gap:26px}
+ .tr.rv .tf{order:0}
+ .pt2,.pt2.s12,.pt2.s7,.pt2.s5,.pt2.s8,.pt2.s4{grid-column:1/-1;padding:22px 18px 24px}
+ .pc{padding:22px 18px}
+ .pc:first-child{grid-row:auto}
+ .shp{padding:26px 20px;gap:30px}
+ .ty>div{grid-template-columns:minmax(0,1fr);gap:6px}
+ .tb2{font-size:12.5px}
+ .ft{margin-top:48px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk" viewBox="0 0 32 32"><circle cx="16" cy="12.5" r="9.5"/><path d="M16 29V13M16 20l-4.5-4.5M16 16.5l4-4M8 29h16"/><g fill="currentColor" stroke="none"><circle cx="11.5" cy="10" r="1.4"/><circle cx="20.5" cy="9.5" r="1.4"/><circle cx="16" cy="6.5" r="1.4"/></g></symbol>
+<symbol id="i-stat" viewBox="0 0 66 14"><path fill="currentColor" d="M0 9h3v5H0zM5 6h3v8H5zM10 3h3v11h-3zM15 0h3v14h-3zM31 13.5l-7.5-8a10.5 10.5 0 0115 0zM44.5 4h13v6h-13z"/><path fill="none" stroke="currentColor" d="M43 1.5h16.5a2 2 0 012 2v7a2 2 0 01-2 2H43a2 2 0 01-2-2v-7a2 2 0 012-2zM64 5v4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4"/></symbol>
+<symbol id="i-ppl" viewBox="0 0 24 24"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.5a3 3 0 010 5.5M18 14.8c1.8.8 3 2.6 3 5.2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM15.5 15.5L20 20"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 12v8h14v-8"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M4 12h10a6 6 0 016 6v1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4M9 7l2-2a4.2 4.2 0 016 6l-2 2M15 17l-2 2a4.2 4.2 0 01-6-6l2-2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><path d="M4 10v4h3l4 4V6l-4 4zM15 9a4.2 4.2 0 010 6M17.5 6.5a8 8 0 010 11"/></symbol>
+<symbol id="i-rw" viewBox="0 0 24 24"><path d="M12 5a7.5 7.5 0 11-7 4.8M12 5L8.5 2M12 5L8.5 8"/></symbol>
+<symbol id="i-ff" viewBox="0 0 24 24"><path d="M12 5a7.5 7.5 0 107 4.8M12 5l3.5-3M12 5l3.5 3"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><path d="M5 11.5h1v1H5zM11.5 11.5h1v1h-1zM18 11.5h1v1h-1z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v9H5z"/></symbol>
+<symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 4a8 8 0 100 16 8 8 0 000-16zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-inv" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol>
+</defs></svg>
+<header class="hero"><div class="wrap"><div class="hf">
+<canvas class="gl" data-g="field" data-seed="ORCHARD" data-al=".3"></canvas>
+<span class="micro" style="--mi:7px" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<div class="hb"><div class="wm"><svg aria-hidden="true"><use href="#mk"/></svg>ORCHARD</div><p class="ey">Design Proposal No. 4 of 6 — Certificate</p><span class="sn">OR-1210-3</span></div>
+<div class="hg">
+<div class="hx">
+<p class="ey">リニューアル案 4　Certificate（証券）</p>
+<h1>ニュースを、<br>仲間と話そう。</h1>
+<p class="hl">配信の1本1本に、記番号を。<br>議論のひとことに、賛の印を。</p>
+<p class="hd2">Orchard は、オーナーが配信する経済ニュースに、みんながコメントして議論するアプリです。この案では、配信を1本ずつ、記番号のついた「発行物」として扱います。株券や紙幣にある細い線の模様（彩紋・さいもん）は、番号ごとにちがう柄になります。</p>
+<div class="cta"><button type="button" class="key big">公開をお知らせ</button><span>見本のボタンです。押しても何も起きません。</span></div>
+<dl class="fa"><div><dt>発行日</dt><dd>2026.12.10 (木)</dd></div><div><dt>本日の発行</dt><dd>6 本</dd></div><div><dt>記番号</dt><dd>OR-1210-1〜6</dd></div></dl>
+</div>
+<div class="hp"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-lw=".7"></canvas>
+<div class="pw a" data-clone="s-home" data-max="236" data-fix="150"><div class="phone"><p class="fb">ホームの画面<br>（スクリプトが動くと表示されます）</p></div></div>
+<div class="pw b" data-clone="s-art" data-max="296" data-fix="104"><div class="phone"><p class="fb">記事の画面<br>（スクリプトが動くと表示されます）</p></div></div>
+<div class="pw c" data-clone="s-prof" data-max="236" data-fix="150"><div class="phone"><p class="fb">プロフィールの画面<br>（スクリプトが動くと表示されます）</p></div></div>
+</div>
+</div>
+</div></div></header>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">I</b><p class="ey">The Three Pillars</p><h2>Orchard がすること、3つ</h2><p class="sl">真ん中にあるのは「オーナーの配信に、みんながコメントして議論する」こと。グループとチャットは、その続きを話すための部屋です。</p></div>
+<div class="p3">
+<article class="pc"><b class="dn rn">1</b><h3>オーナーが、ニュースを「発行」する</h3><p>解説・速報・ひとこと・深掘りの4種類。どれにも記番号がつき、種類ごとに形がちがうので、一覧でひと目で見分けられます。</p>
+<div class="kt">
+<div><span class="v"><span class="wax">速<br>報</span></span><div><b>速報</b>大事な発表のとき。朱の封蝋をおした、電報の帯で届きます。</div></div>
+<div><span class="v"><span class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-6"></canvas></span></span><div><b>解説</b>動画つきの解説。彩紋の表紙に、額面のように大きな数字。</div></div>
+<div><span class="v q">「　」</span><div><b>ひとこと</b>絵のない短い所感。二重の罫を引いた紙片で。</div></div>
+<div><span class="v w nt"><canvas class="gl" data-g="cover" data-seed="OR-1210-4"></canvas></span><div><b>深掘り</b>長めの読みもの。横長の表紙に、読む時間を添えて。</div></div>
+</div>
+<table class="tb2 lg2"><caption>12月10日（木）の発行台帳</caption><tr><th>記番号</th><th>時刻</th><th>種類</th><th class="r">声</th></tr><tr><td>OR-1210-1</td><td>7:00</td><td>解説</td><td class="r">57</td></tr><tr><td>OR-1210-2</td><td>11:30</td><td>解説</td><td class="r">41</td></tr><tr><td>OR-1210-3</td><td>12:18</td><td>速報</td><td class="r">214</td></tr><tr><td>OR-1210-4</td><td>13:00</td><td>深掘り</td><td class="r">29</td></tr><tr><td>OR-1210-5</td><td>14:05</td><td>ひとこと</td><td class="r">38</td></tr><tr><td>OR-1210-6</td><td>15:30</td><td>解説</td><td class="r">86</td></tr></table></article>
+<article class="pc"><b class="dn rn">2</b><h3>配信の下で、みんなが議論する</h3><p>コメント欄は「議事録」の形。発言者・肩書き・時刻がそろい、返信は細い罫でつながります。</p>
+<div class="ui"><div class="st"><span class="av" data-p="s.tanaka"></span><div><div class="hh">s.tanaka<small>債券ストラテジスト</small><time>12:24</time></div><p>「一部に」から「広がり」へ。12月を織り込みに行く動きは自然だと思う。</p><div class="ac"><span class="san on"><i>賛</i><b>48</b></span><span class="san" style="color:var(--c-tx2)">返信 6</span></div></div></div>
+<div class="rp"><div class="st"><span class="av s" data-p="Mia Chen"></span><div><div class="hh">Mia Chen<small>FX Sales, Singapore</small><time>12:31</time></div><p>Agree, but JPY barely moved — Dec is ~60% priced already.</p></div></div></div></div></article>
+<article class="pc"><b class="dn rn">3</b><h3>グループと1対1で、続きを話す</h3><p>招待リンクで入る少人数のグループ「サロン」と、同じグループの人との1対1。配信はそのまま持ち込めます。</p>
+<div class="ui"><div class="cr new"><span class="av g" data-p="macro"></span><div class="nm">マクロ勉強会<small>12人</small></div><time>12:44</time><p>y.okada：今日の声明、夜に読み合わせしませんか</p><span class="n">3</span></div>
+<div class="cr"><span class="av" data-p="Mia Chen"></span><div class="nm">Mia Chen<small>FX Sales, Singapore</small></div><time>12:39</time><p>Thanks! Let’s compare notes after the close.</p><span></span></div></div></article>
+</div></div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">II</b><p class="ey">Screen Tour</p><h2>画面をひとつずつ</h2><p class="sl">スマホの枠の中は、すべて本物の HTML と CSS で組んだ見本です。模様は記番号から、その場で描いています。</p></div>
+
+<article class="tr">
+<div class="tf"><div class="pw" data-max="372"><div class="phone" id="s-home">
+<div class="sb"><span>15:42</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="ab"><button type="button" class="ib" aria-label="プロフィール"><span class="av me" data-p="kenta_fx"></span></button><div class="wm"><svg aria-hidden="true"><use href="#mk"/></svg>ORCHARD</div><button type="button" class="ib" aria-label="お知らせ 3件"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="ct">3</span></button></div>
+<div class="fl"><button type="button" class="ch on">すべて</button><button type="button" class="ch">解説</button><button type="button" class="ch"><i></i>速報</button><button type="button" class="ch">ひとこと</button><button type="button" class="ch">深掘り</button></div>
+<div class="bd">
+<article class="tg pp"><span class="wax">速<br>報</span><div><div class="tl"><em>速報</em><span>12:18</span><span class="sn bare">OR-1210-3</span></div><h3>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h3><div class="ms"><span>声<b>214</b></span><span>賛<b>1,200</b></span><span class="r">#日銀</span></div></div></article>
+<div class="dl"><span>12月10日（木）の発行</span><span><b>6</b> 本・声 <b>465</b></span></div>
+<article class="cert"><div class="cv nt"><canvas class="gl" data-g="cover" data-seed="OR-1210-6"></canvas><span class="micro" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="top"><span class="kd un">解説<small>EXPLAINER</small></span><span class="sn">OR-1210-6</span></div><div class="fig"><small>日経平均・終値</small><b class="dn">51,240</b><span><i>前日比</i>−0.42%</span></div><span class="pl"><svg aria-hidden="true"><use href="#i-play"/></svg>12:48<small>動画</small></span></div>
+<div class="cb"><h3>日経平均は3日ぶりにひと休み。半導体株で利益確定の売りが出ました</h3><div class="ms"><span class="num">15:30</span><span>#株式</span><span class="r">声<b>86</b></span><span>賛<b>312</b></span></div></div></article>
+<article class="ht new"><div class="lb un">ひとこと<span class="t">14:05</span><span class="sn bare">OR-1210-5</span></div><p>「会見で『データ次第』が7回」</p><div class="ms"><span>声<b>38</b></span><span>賛<b>96</b></span></div></article>
+<article class="dp nt"><canvas class="gl" data-g="cover" data-seed="OR-1210-4"></canvas><div><div class="lb"><span class="kd">深掘り<small>DEEP DIVE</small></span><span class="t">13:00</span><span class="sn bare">OR-1210-4</span></div><h3>住宅ローンの金利、じわっと上昇。固定と変動、どこで差がつく？</h3><div class="ms"><span>読む時間<b>12</b>分</span><span>#物価と家計</span><span>声<b>29</b></span></div></div><span class="kaku kz">蔵</span></article>
+<article class="rw"><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-2"></canvas><svg aria-hidden="true"><use href="#i-play"/></svg></div><div><div class="lb">解説<span class="t">11:30</span><span class="sn bare">OR-1210-2</span></div><h3>ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました</h3><div class="ms"><span>動画<b>11:05</b></span><span>#為替</span><span class="r">声<b>41</b></span></div></div></article>
+<article class="rw"><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-1"></canvas><svg aria-hidden="true"><use href="#i-play"/></svg></div><div><div class="lb">解説<span class="t">7:00</span><span class="sn bare">OR-1210-1</span></div><h3>FOMCの議事要旨、12月の利下げには慎重な人が多めでした</h3><div class="ms"><span>動画<b>18:22</b></span><span>#FRB</span><span class="r">声<b>57</b></span></div></div></article>
+</div>
+<nav class="tb"><button type="button" class="on"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>ホーム</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-lib"/></svg>ライブラリ</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg>みんな</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>チャット<span class="bg">4</span></button><button type="button" class="sr" aria-label="検索"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button></nav>
+</div>
+<i class="pin" style="--x:0%;--y:25%">1</i><i class="pin r" style="--x:100%;--y:42%">2</i><i class="pin" style="--x:0%;--y:64.5%">3</i><i class="pin r" style="--x:100%;--y:77%">4</i><i class="pin" style="--x:0%;--y:94%">5</i></div></div>
+<div class="tn"><p class="ey">Screen 01 — Home</p><h3>ホーム ― きょうの発行が、ひと束で届く</h3><p>いちばん新しい1本は大きな証券で、あとは半券のような小さめの行で。種類ごとに形を変えてあるので、同じ大きさのカードが並ぶ画面にはなりません。</p>
+<ol class="pn"><li><b>速報は、電報の帯。</b>象牙の紙片に朱の封蝋。朱を使うのは、印と速報だけです。</li><li><b>いちばん上の1本は、大きな証券。</b>表紙の彩紋は記番号 OR-1210-6 から生まれた、この1本だけの柄。大事な数字は額面のように。</li><li><b>未読は金のひし形、既読は題名が一段しずむ。</b>色ではなく、形と明るさで状態を見せます。</li><li><b>深掘りは横長の表紙、ひとことは絵なしの紙片。</b>右下の朱の「蔵」は、保管したしるしです。</li><li><b>下のタブと検索。</b>いまのタブには金の二重線。検索は親指の届く右下に。</li></ol></div>
+</article>
+
+<article class="tr w2 rv">
+<div class="tf duo"><div class="pw" data-max="336" data-fix="78"><div class="phone" id="s-art">
+<div class="sb"><span>13:05</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="mid"><span class="sn">OR-1210-3</span></div><button type="button" class="ib" aria-label="読み上げ"><svg class="ic" aria-hidden="true"><use href="#i-ear"/></svg></button><button type="button" class="ib" aria-label="保管する"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></button><button type="button" class="ib" aria-label="共有する"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button></div>
+<div class="vd nt"><canvas class="gl" data-g="cover" data-seed="OR-1210-3"></canvas><span class="tag">YouTube の動画</span><button type="button" class="pb" aria-label="動画を再生"><svg aria-hidden="true"><use href="#i-play"/></svg></button><span class="cap">やさしく全体をつかむ版</span><span class="len">9:24</span></div>
+<header class="hd nt"><canvas class="gl" data-g="field" data-seed="OR-1210-3" data-al=".5"></canvas>
+<div class="k"><span class="wax">速<br>報</span><div><span class="kd">速報<small>BULLETIN</small></span><span class="sn">OR-1210-3</span></div></div>
+<h1>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h1>
+<dl class="fc"><div><dt>発行</dt><dd>12月10日（木）<b>12:18</b></dd></div><div><dt>読む時間</dt><dd><b>6</b>分</dd></div><div><dt>分野</dt><dd>中央銀行 #日銀</dd></div></dl></header>
+<div class="pg pp"><div class="ed"><canvas class="gl" data-g="band" data-seed="OR-1210-3"></canvas></div>
+<p class="ld">日銀は10日の金融政策決定会合で、政策金利を0.75%のまま据え置きました。ただ、声明の言い回しが1か所だけ変わっています。</p>
+<h2><i>一</i>金利は動かず。ここまでは予想どおり</h2>
+<p>政策金利は0.75%で変わりません。</p></div>
+<div class="vb"><div class="avs"><span class="av s" data-p="s.tanaka"></span><span class="av s" data-p="Mia Chen"></span><span class="av s" data-p="y.okada"></span></div><div class="vt">みんなの声<b>214</b><small>新しい発言 12件</small></div><span class="san on"><i>賛</i><b>1,200</b></span><button type="button" class="key">議論を読む</button></div>
+</div>
+<i class="pin" style="--x:0%;--y:24%">1</i><i class="pin r" style="--x:100%;--y:47%">2</i><i class="pin" style="--x:0%;--y:93%">3</i></div><div class="pw" data-max="336" data-fix="78"><div class="phone">
+<div class="sb"><span>13:06</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="mid"><span class="sn">OR-1210-3</span></div><button type="button" class="ib" aria-label="読み上げ"><svg class="ic" aria-hidden="true"><use href="#i-ear"/></svg></button><button type="button" class="ib" aria-label="保管する"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></button><button type="button" class="ib" aria-label="共有する"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button></div>
+<div class="pg pp" style="padding-top:18px">
+<h2><i>一</i>金利は動かず。ここまでは予想どおり</h2>
+<p>政策金利<small>（日銀が決める、短い期間の金利の目安）</small>は0.75%のまま。市場の予想どおりで、ドル円は152円台で小動きでした。</p>
+<figure class="fgd"><div class="ro"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-hole=".7"></canvas><b class="dn">0.75%</b></div><dl><b>政策金利</b><small>無担保コール翌日物の誘導目標</small><div><dt>今回</dt><dd>0.75%</dd></div><div><dt>前回</dt><dd>0.75%</dd></div><div><dt>変更</dt><dd>±0.00</dd></div></dl></figure>
+<h2><i>二</i>変わったのは、賃上げの「広がり」</h2>
+<p>前回の声明は、賃上げの動きが「一部に」みられる、という書き方でした。今回は<mark>「広がり」</mark>に変わっています。</p>
+<div class="ba"><div><small>前回・10月の声明</small><b>「一部に」</b><span>賃上げの動きが一部にみられる</span></div><i></i><div class="nw"><small>今回・12月の声明</small><b>「広がり」</b><span>賃上げの動きに広がりがみられる</span></div></div>
+<div class="src"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span><b>元の情報：日銀の公表文（12月10日）</b><br>下書きに AI を使い、オーナーが確認しています</span></div>
+</div>
+<div class="vb"><div class="avs"><span class="av s" data-p="s.tanaka"></span><span class="av s" data-p="Mia Chen"></span><span class="av s" data-p="y.okada"></span></div><div class="vt">みんなの声<b>214</b><small>新しい発言 12件</small></div><span class="san on"><i>賛</i><b>1,200</b></span><button type="button" class="key">議論を読む</button></div>
+</div>
+<i class="pin r" style="--x:100%;--y:39%">4</i><i class="pin" style="--x:0%;--y:67%">5</i><i class="pin r" style="--x:100%;--y:80%">6</i></div></div>
+<div class="tn"><p class="ey">Screen 02 — Article</p><h3>記事 ― 深緑の表紙をめくると、象牙の紙</h3><p>上に YouTube の動画（やさしく全体をつかむ版）、その下に深掘りの本文。本文は象牙の紙に墨の文字だけにして、飾りを止めています。</p>
+<ol class="pn"><li><b>動画の枠。</b>再生ボタンと長さ。地の模様も、この配信の彩紋です。</li><li><b>表紙。</b>速報の封蝋、記番号、発行の時刻、読む時間。券面のように項目をそろえます。</li><li><b>みんなの声 214。</b>どこまで読んでも下にあり、1タップで議論へ。</li><li><b>額面の数字。</b>いちばん大事な 0.75% を彩紋の円の中に。今回・前回・変更は右ぞろえの小さな表で。</li><li><b>前と今をくらべる。</b>声明の「一部に」が「広がり」へ。</li><li><b>元の情報と、AI の表示。</b>公表文へのリンクと、下書きに AI を使ったことを必ず書きます。</li></ol></div>
+</article>
+
+<article class="tr">
+<div class="tf"><div class="pw" data-max="372"><div class="phone" id="s-disc">
+<div class="sb"><span>13:07</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="mid">みんなの声 <span class="num">214</span></div><button type="button" class="ib" aria-label="この議論のお知らせ"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button></div>
+<div class="cx"><b>議題</b><span class="sn bare">OR-1210-3</span><p>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p></div>
+<div class="so"><button type="button" class="on">反応が多い順</button><button type="button">新しい順</button><span>議事録 <b>214</b> 件</span></div>
+<div class="bd"><div class="mn">
+<div class="st"><span class="av" data-p="s.tanaka"></span><div><div class="hh">s.tanaka<small>債券ストラテジスト</small><time>12:24</time></div><p>「一部に」から「広がり」へ。12月を織り込みに行く動きは自然だと思う。</p><div class="ac"><button type="button" class="san on" aria-pressed="true"><i>賛</i><b>48</b></button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><button type="button">返信 6</button></div></div></div>
+<div class="rp"><div class="st"><span class="av s" data-p="Mia Chen"></span><div><div class="hh">Mia Chen<small>FX Sales, Singapore</small><time>12:31</time></div><p>Agree, but JPY barely moved — Dec is ~60% priced already.</p><div class="ac"><button type="button" class="san"><i>賛</i><b>21</b></button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><button type="button">訳を見る</button></div></div></div>
+<div class="rp"><div class="st"><span class="av s" data-p="k.mori"></span><div><div class="hh">k.mori<small>為替ディーラー</small><time>12:36</time></div><p><a>@Mia Chen</a> 東京時間は輸出の売りが重い。152円台は実需がしっかり売ってきます。</p><div class="ac"><button type="button" class="san"><i>賛</i><b>14</b></button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button></div></div></div></div>
+<button type="button" class="mr">ほかの返信 4件を見る</button></div>
+<div class="st"><span class="av" data-p="y.okada"></span><div><div class="hh">y.okada<small>地銀 運用部</small><time>12:40</time></div><p>地銀の現場から。据え置きでも、預金の金利を上げる競争はじわじわ続いています。</p><div class="ac"><button type="button" class="san"><i>賛</i><b>27</b></button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button><button type="button">返信 3</button></div></div></div>
+<div class="st"><span class="av" data-p="n.sato"></span><div><div class="hh">n.sato<small>個人投資家</small><time>12:52</time></div><p>変動で住宅ローンを組んでいます。12月に上がると、返済はいつから変わりますか？</p><div class="ac"><button type="button" class="san"><i>賛</i><b>19</b></button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信する</button></div></div></div>
+</div></div>
+<div class="cp"><p class="as"><b>kenta_fx｜為替・金利ウォッチャー</b> として発言します</p><div class="ri"><span class="av me" data-p="kenta_fx"></span><div class="in">発言を書く…</div><button type="button" class="key" aria-label="送る"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></div></div>
+</div>
+<i class="pin" style="--x:0%;--y:15.6%">1</i><i class="pin r" style="--x:100%;--y:20%">2</i><i class="pin" style="--x:0%;--y:31.2%">3</i><i class="pin r" style="--x:100%;--y:51%">4</i><i class="pin" style="--x:0%;--y:93.5%">5</i></div></div>
+<div class="tn"><p class="ey">Screen 03 — Discussion</p><h3>議論 ― コメント欄は、議事録</h3><p>発言者・肩書き・時刻を1行にそろえ、返信は細い金の罫でつなぎます。日本語と英語が混ざっても、行の形はくずれません。</p>
+<ol class="pn"><li><b>議題の行。</b>いま何の配信の議論かを、記番号と題名で1行に。</li><li><b>並び順。</b>反応が多い順／新しい順。選んだほうに金の二重線。</li><li><b>賛の印。</b>▲のかわりに判子。押すと朱になって少し傾き、数は横に等幅の数字で出ます。</li><li><b>返信は3段まで、罫でつなぐ。</b>だれがだれに答えたかを線で追えます。その先は「ほかの返信を見る」。</li><li><b>書く場所。</b>いつも画面の下に。肩書きを添えて発言します。</li></ol></div>
+</article>
+
+<article class="tr w2 rv">
+<div class="tf duo"><div class="pw" data-max="336" data-fix="78"><div class="phone">
+<div class="sb"><span>12:46</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="ab"><div class="pt">チャット<small>SALON</small></div><button type="button" class="ib" aria-label="招待状でグループに入る"><svg class="ic" aria-hidden="true"><use href="#i-inv"/></svg></button></div>
+<div class="fl"><button type="button" class="ch on">すべて</button><button type="button" class="ch">グループ</button><button type="button" class="ch">個人</button></div>
+<div class="bd">
+<div class="cr new"><span class="av g" data-p="macro"></span><div class="nm">マクロ勉強会<small>12人</small></div><time>12:44</time><p>y.okada：今日の声明、夜に読み合わせしませんか</p><span class="n">3</span></div>
+<div class="cr"><span class="av" data-p="Mia Chen"></span><div class="nm">Mia Chen<small>FX Sales, Singapore</small></div><time>12:39</time><p>Thanks! Let’s compare notes after the close.</p><span></span></div>
+<div class="cr new"><span class="av g" data-p="tokyofx"></span><div class="nm">Tokyo FX desk alumni<small>8人</small></div><time>11:52</time><p>h.kato：152.40、輸入の買いが厚いですね</p><span class="n">1</span></div>
+<div class="cr"><span class="av" data-p="k.mori"></span><div class="nm">k.mori<small>為替ディーラー</small></div><time>きのう</time><p>了解です。では、また明日の朝に。</p><span></span></div>
+<div class="iv"><svg class="ic" aria-hidden="true"><use href="#i-inv"/></svg><b>招待状で、サロンに入る</b>グループは招待リンクで入る少人数の部屋です。個人のチャットは、同じグループの人とだけ始められます。<br><button type="button" class="key">招待リンクをひらく</button></div>
+</div>
+<nav class="tb"><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>ホーム</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-lib"/></svg>ライブラリ</button><button type="button"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg>みんな</button><button type="button" class="on"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>チャット<span class="bg">4</span></button><button type="button" class="sr" aria-label="検索"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button></nav>
+</div>
+<i class="pin" style="--x:0%;--y:25.5%">1</i><i class="pin" style="--x:0%;--y:62%">2</i></div><div class="pw" data-max="336" data-fix="78"><div class="phone">
+<div class="sb"><span>12:47</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="gt"><span class="av g" data-p="macro"></span><div><b>マクロ勉強会</b><small>サロン・12人</small></div></div><button type="button" class="ib" aria-label="メニュー"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button></div>
+<div class="bd"><div class="rm">
+<div class="dv">12月10日（木）</div>
+<div class="mg"><span class="av" data-p="y.okada"></span><div><p class="who">y.okada<small>地銀 運用部</small></p><div class="bl"><div class="bb">お昼の速報、もう読みました？ここで続きを話しましょう。</div><time>12:20</time></div>
+<div class="sc"><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-3"></canvas></div><div><div class="lb">速報<span class="t">12:18</span><span class="sn bare">OR-1210-3</span></div><h4>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h4><div class="ms"><span>声<b>214</b></span><span class="go">配信をひらく</span></div></div></div></div></div>
+<div class="mg"><span class="av" data-p="a.ishii"></span><div><p class="who">a.ishii<small>生保 運用</small></p><div class="bl"><div class="bb">読みました。「広がり」は一段強い言い方ですね。</div><time>12:26</time></div></div></div>
+<div class="mg me"><div class="bl"><div class="bb">超長期の金利がどう動くか、午後に見ておきます。</div><time>12:31</time></div></div>
+<div class="mg"><span class="av" data-p="David Ruiz"></span><div><p class="who">David Ruiz<small>Macro PM, London</small></p><div class="bl"><div class="bb">Morning from London. Did the presser add anything on wages?</div><time>12:40</time></div></div></div>
+<div class="mg"><span class="av" data-p="y.okada"></span><div><p class="who">y.okada<small>地銀 運用部</small></p><div class="bl"><div class="bb">今日の声明、夜に読み合わせしませんか</div><time>12:44</time></div></div></div>
+</div></div>
+<div class="cp"><div class="ri"><button type="button" class="ib" aria-label="配信を共有する"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></button><div class="in">メッセージを書く…</div><button type="button" class="key" aria-label="送る"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></div></div>
+</div>
+<i class="pin r" style="--x:100%;--y:36%">3</i><i class="pin r" style="--x:100%;--y:53.5%">4</i><i class="pin" style="--x:0%;--y:93.5%">5</i></div></div>
+<div class="tn"><p class="ey">Screen 04 — Chat</p><h3>チャット ― 少人数の「サロン」</h3><p>グループと個人が、ひとつの一覧に混ざります。配信は小さな証券の形で、そのまま部屋に持ち込めます。</p>
+<ol class="pn"><li><b>一覧。</b>グループは角丸の四角と人数、個人は丸い紋と肩書き。未読は数で。</li><li><b>招待状。</b>グループには招待リンクで入ります。個人のチャットは、同じグループの人とだけ。</li><li><b>共有された配信。</b>記番号と声の数がついた小さな証券。1タップで記事へ。</li><li><b>自分の発言は、象牙の紙。</b>相手の発言は深緑のまま。</li><li><b>送れるのは、言葉と配信。</b>入力欄の左は「配信を共有」です。</li></ol></div>
+</article>
+
+<article class="tr">
+<div class="tf"><div class="pw" data-max="372"><div class="phone" id="s-prof">
+<div class="sb"><span>15:45</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="mid">プロフィール</div><button type="button" class="ib" aria-label="設定"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button></div>
+<div class="bd">
+<div class="mc pp"><canvas class="gl" data-g="cert" data-seed="#002141" data-t="13"></canvas><span class="micro" style="--mi:17px" aria-hidden="true"><i></i><i></i><i></i><i></i></span><svg class="wk" aria-hidden="true"><use href="#mk"/></svg>
+<div class="tp"><span>ORCHARD</span><b>会員証</b></div>
+<div class="wh"><span class="av xl" data-p="kenta_fx"></span><div><b>kenta_fx</b><small>為替・金利ウォッチャー</small></div></div>
+<dl><div><dt>会員番号</dt><dd class="sn bare">#002141</dd></div><div><dt>発行</dt><dd>SINCE 04 NOV 2026</dd></div></dl>
+<span class="kaku">果樹園印</span></div>
+<p class="bio">ドル円と金利を、毎朝ながめています。お昼の速報がいちばんの楽しみです。</p>
+<dl class="lg"><div><dt>コメント</dt><dd>128</dd></div><div><dt>もらった賛</dt><dd>1,046</dd></div><div><dt>グループ</dt><dd>2</dd></div></dl>
+<div class="vh2">保管庫<small>保存した記事 12通</small><button type="button">すべて見る</button></div>
+<div class="vs"><div class="c"><span class="sn bare">OR-1203-1</span>米雇用統計、どこを見ればいい？</div><div class="c"><span class="sn bare">OR-1209-1</span>最低賃金、全国平均がはじめて1,100円台に</div><div class="c"><span class="sn bare">OR-1210-1</span>FOMCの議事要旨、12月の利下げには慎重な人が…</div>
+<article class="rw f"><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-4"></canvas></div><div><div class="lb">深掘り<span class="t">12分</span><span class="sn bare">OR-1210-4</span></div><h3>住宅ローンの金利、じわっと上昇。固定と変動、どこで差がつく？</h3><div class="ms"><span>12月10日に保管</span></div></div><span class="kaku kz">蔵</span></article></div>
+<div class="vh2">グループ<small>2つのサロンに参加中</small></div>
+<div class="gr"><span class="av g s" data-p="macro"></span>マクロ勉強会<span class="av g s" data-p="tokyofx"></span>Tokyo FX desk alumni</div>
+</div>
+</div>
+<i class="pin" style="--x:0%;--y:19%">1</i><i class="pin r" style="--x:100%;--y:32%">2</i><i class="pin" style="--x:0%;--y:49.5%">3</i><i class="pin r" style="--x:100%;--y:66%">4</i></div></div>
+<div class="tn"><p class="ey">Screen 05 — Profile</p><h3>プロフィール ― 記名式の会員証</h3><p>名前・会員番号・発行日が入った、あなただけの証券。数字は台帳のように右ぞろえ。保存した記事は「保管庫」に束で重なります。</p>
+<ol class="pn"><li><b>会員証。</b>記名、会員番号 #002141、発行 SINCE 04 NOV 2026。縁の彩紋は会員番号から。</li><li><b>透かしと朱の印。</b>りんごの木の透かしに、角印「果樹園印」。</li><li><b>数字は台帳の形。</b>コメント・もらった賛・グループ。点線でつなぎ、等幅の数字を右ぞろえに。</li><li><b>保管庫。</b>保存した記事は証券の束。うしろの券も、記番号と題名の頭が読めます。</li></ol></div>
+</article>
+
+<article class="tr rv">
+<div class="tf"><div class="pw" data-max="372"><div class="phone">
+<div class="sb"><span>12:18</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="mid">お知らせ</div><button type="button" class="ib" aria-label="お知らせの設定"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></button></div>
+<div class="fl"><button type="button" class="ch on">すべて</button><button type="button" class="ch">返信</button><button type="button" class="ch">賛</button><button type="button" class="ch">配信</button><button type="button" class="ch"><i></i>速報</button></div>
+<div class="bd dim">
+<div class="ni new"><span class="k s">賛</span><div><p><b>h.kato</b> さんほか <b class="num">8</b>人が、あなたの発言に賛の印を押しました</p><div class="lb"><span class="t">11:42</span><span class="sn bare">OR-1210-2</span></div></div></div>
+<div class="ni new"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg></span><div><p><b>k.mori</b> さんが、あなたの発言に返信しました</p><q>輸入の買いは、仲値のあとも続いていましたね。</q><div class="lb"><span class="t">11:38</span><span class="sn bare">OR-1210-2</span></div></div></div>
+<div class="ni"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg></span><div><p><b>Tokyo FX desk alumni</b> で、h.kato さんが配信を共有しました</p><div class="lb"><span class="t">11:35</span></div></div></div>
+<div class="ni"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><div><p>解説を発行しました：<b>ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました</b></p><div class="lb"><span class="t">11:30</span><span class="sn bare">OR-1210-2</span></div></div></div>
+<div class="ni"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><div><p>解説を発行しました：<b>FOMCの議事要旨、12月の利下げには慎重な人が多めでした</b></p><div class="lb"><span class="t">7:00</span><span class="sn bare">OR-1210-1</span></div></div></div>
+<div class="ni"><span class="k s">賛</span><div><p><b>Mia Chen</b> さんほか <b class="num">3</b>人が、あなたの発言に賛の印を押しました</p><div class="lb"><span class="t">きのう 22:14</span></div></div></div>
+<div class="ni"><span class="k"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></span><div><p>解説を発行しました：<b>最低賃金、全国平均がはじめて1,100円台に</b></p><div class="lb"><span class="t">きのう 18:00</span><span class="sn bare">OR-1209-1</span></div></div></div>
+</div>
+<article class="tg bn pp"><span class="wax">速<br>報</span><div><div class="tl"><em>速報</em><span>12:18</span><span class="sn bare">OR-1210-3</span></div><h3>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h3><div class="ms"><span>#日銀</span><span>読む時間<b>6</b>分</span></div><div class="bt"><button type="button" class="key">配信をひらく</button><button type="button" class="gh">あとで読む</button></div></div></article>
+</div>
+<i class="pin" style="--x:0%;--y:10%">1</i><i class="pin r" style="--x:100%;--y:25.5%">2</i><i class="pin" style="--x:0%;--y:38%">3</i></div></div>
+<div class="tn"><p class="ey">Screen 06 — Bulletin &amp; Notices</p><h3>速報 ― 電報が、上から降りてくる</h3><p>何を見ていても、速報は封蝋つきの電報で画面の上から降りてきます。点滅はさせません。下のお知らせは、返信・賛・配信・グループを印の形で見分けます。</p>
+<ol class="pn"><li><b>速報の電報。</b>朱の封蝋、時刻、記番号。「配信をひらく」「あとで読む」をその場で選べます。</li><li><b>下のつまみ。</b>上にはらえば引っこみます。うしろの画面は少し暗くするだけ。</li><li><b>お知らせの印。</b>返信は矢印、賛は傾いた判子、配信は書類、グループは人。未読は金のひし形です。</li></ol></div>
+</article>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">III</b><p class="ey">Signature Details</p><h2>この案だけの部品</h2><p class="sl">株券や紙幣の彫刻印刷から借りたのは、図柄ではなく考え方です。細い線の模様、1枚ずつちがう番号、持ち主の名前。実在の紙幣・株券・会社の図柄は使っていません。</p></div>
+<div class="sg">
+<article class="pt2 s12"><div class="g2">
+<div id="gl-demo"><div class="gb"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-lw=".7"></canvas></div><span class="sn" data-sn>OR-1210-3</span><p data-out>花弁・線の本数・ねじれは、番号から決まります</p><button type="button" class="gh">次の番号を発行する</button></div>
+<div><p class="ey">Plate 1 — Guilloché</p><h3>彩紋（さいもん）― 番号がちがえば、模様もちがう</h3><p>紙幣や株券にある、細い線が波のように重なる模様です。Orchard では記番号を「種」にして、花弁の数・線の本数・ねじれを決め、その場で線を引いて描きます。同じ番号からは、いつも同じ模様。サムネ、表紙、カードの地に使います。</p>
+<div class="g5"><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-1"></canvas></div><span class="sn bare">OR-1210-1</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-2"></canvas></div><span class="sn bare">OR-1210-2</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-4"></canvas></div><span class="sn bare">OR-1210-4</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-5"></canvas></div><span class="sn bare">OR-1210-5</span></figure><figure><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-6"></canvas></div><span class="sn bare">OR-1210-6</span></figure></div>
+<dl class="fl2"><div><dt>種</dt><dd>記番号の文字（例：OR-1210-3）</dd></div><div><dt>決まるもの</dt><dd>花弁 7〜16枚、組みひも 7〜12本、輪 9〜14本、ねじれ</dd></div><div><dt>描き方</dt><dd>画像は使わず、画面の細かさに合わせて線で描く（ぼけない）</dd></div></dl></div>
+</div></article>
+
+<article class="pt2 s5"><p class="ey">Plate 2 — Serial Number</p><h3>記番号</h3><p>配信の1本1本に、証券のような番号。等幅の金の文字を、少し沈めて刷ったように見せます。</p>
+<div class="sx" aria-label="OR-1210-3"><span>OR<small>Orchard</small></span>-<span>1210<small>12月10日</small></span>-<span>3<small>3本目</small></span></div>
+<p>時刻の順に振るので、番号を見れば「その日の何本目か」が分かります。議論やチャットで配信を指すときの呼び名にもなります。</p></article>
+
+<article class="pt2 s7"><p class="ey">Plate 3 — Microprint</p><h3>マイクロ文字の縁</h3><p>証券の縁をぐるりと回る、点線に見えるほど小さな文字です。拡大すると <span class="num">ORCHARD · PLANT AN APPLE TREE TODAY ·</span> と読めます。大きな証券、会員証、このページのいちばん上の枠に使っています。</p>
+<div class="mx"><div class="cd nt"><span class="micro" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CERTIFICATE</div><div class="lu" aria-hidden="true"><i></i><b>· PLANT AN APPLE TREE TODAY ·</b><i></i></div></div></article>
+
+<article class="pt2 s12"><div class="g2 m">
+<div class="mw ui"><div class="mc pp"><canvas class="gl" data-g="cert" data-seed="#002141" data-t="13"></canvas><span class="micro" style="--mi:17px" aria-hidden="true"><i></i><i></i><i></i><i></i></span><svg class="wk" aria-hidden="true"><use href="#mk"/></svg>
+<div class="tp"><span>ORCHARD</span><b>会員証</b></div>
+<div class="wh"><span class="av xl" data-p="kenta_fx"></span><div><b>kenta_fx</b><small>為替・金利ウォッチャー</small></div></div>
+<dl><div><dt>会員番号</dt><dd class="sn bare">#002141</dd></div><div><dt>発行</dt><dd>SINCE 04 NOV 2026</dd></div></dl>
+<span class="kaku">果樹園印</span></div>
+<i class="pin" style="--x:0%;--y:50%">1</i><i class="pin" style="--x:0%;--y:84%">2</i><i class="pin r" style="--x:100%;--y:42%">3</i><i class="pin r" style="--x:100%;--y:76%">4</i><i class="pin" style="--x:0%;--y:7%">5</i></div>
+<div><p class="ey">Plate 4 — Member Certificate</p><h3>会員証 ― 記名式の証券</h3><p>プロフィールのいちばん上に置く、あなたの名前が入った証券です。持っていることが、少しうれしくなる1枚に。</p>
+<ol class="pn"><li><b>記名。</b>名前と肩書き。顔写真のかわりに、名前から生まれる丸い紋。</li><li><b>会員番号と発行日。</b>#002141、SINCE 04 NOV 2026。打ちこんだ値は等幅の文字で。</li><li><b>透かし。</b>りんごの木のしるしを、紙の地にうすく。</li><li><b>朱の印。</b>角印「果樹園印」。朱を使う数少ない場所です。</li><li><b>縁。</b>彩紋の帯は会員番号から。その内側にマイクロ文字。</li></ol></div>
+</div></article>
+
+<article class="pt2 s5"><p class="ey">Plate 5 — Seal Reaction</p><h3>判子の反応「賛」</h3><p>▲のかわりに、賛成の「賛」の印を押します。押す前は細い輪。押すと朱になり、手で押したように少し傾きます。数は印の横に、等幅の数字で。</p>
+<div class="sd ui"><figure><button type="button" class="san" data-n="48" aria-pressed="false"><i>賛</i><b>48</b></button><figcaption>押してみてください</figcaption></figure><figure><span class="san on"><i>賛</i><b>1,200</b></span><figcaption>押したあと</figcaption></figure></div>
+<p>朱は「印」と「速報」にしか使いません。だから、自分が押した印は、長い議論の中でもすぐに見つかります。</p></article>
+
+<article class="pt2 s7"><div class="g2 e"><figure class="dx pp"><div class="ro"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-hole=".7"></canvas><b class="dn">0.75%</b></div><figcaption><b>政策金利</b>据え置き・2026年12月10日</figcaption></figure>
+<div><p class="ey">Plate 6 — Denomination</p><h3>額面の数字</h3><p>記事でいちばん大事な数字を、紙幣の額面のように大きく、彩紋の円の中に置きます。</p><p>数字は面を塗らず、細い斜めの線で「彫って」あります。金や緑をベタに塗らないのが、この案の約束です。</p></div></div></article>
+
+<article class="pt2 s12"><div class="g2 m">
+<div class="vw ui"><div class="vs"><div class="c"><span class="sn bare">OR-1203-1</span>米雇用統計、どこを見ればいい？</div><div class="c"><span class="sn bare">OR-1209-1</span>最低賃金、全国平均がはじめて1,100円台に</div><div class="c"><span class="sn bare">OR-1210-1</span>FOMCの議事要旨、12月の利下げには慎重な人が…</div>
+<article class="rw f"><div class="th nt"><canvas class="gl" data-g="stamp" data-seed="OR-1210-4"></canvas></div><div><div class="lb">深掘り<span class="t">12分</span><span class="sn bare">OR-1210-4</span></div><h3>住宅ローンの金利、じわっと上昇。固定と変動、どこで差がつく？</h3><div class="ms"><span>12月10日に保管</span></div></div><span class="kaku kz">蔵</span></article></div></div>
+<div><p class="ey">Plate 7 — The Vault</p><h3>保管庫 ― 保存した記事は、証券の束</h3><p>保存した記事は、ライブラリとプロフィールの「保管庫」に重なっていきます。うしろの券も上の1行だけは見えていて、記番号と題名の頭で探せます。</p><p>保管した記事には、朱の「蔵」の印。ホームの一覧でも、同じ印が右下につきます。</p></div>
+</div></article>
+</div></div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">IV</b><p class="ey">Inside an Article</p><h2>記事の中の部品</h2><p class="sl">本文は象牙の紙の上。数字とグラフは、緑の墨の線だけで描きます。上げ下げを赤や緑で塗り分けず、符号と数字で示すのも、この案の決まりです（朱は、印と速報のために取っておきます）。</p></div>
+<div class="shp pp">
+<div class="pa"><span class="ey">Part A</span><h3>大きな数字</h3>
+<figure class="fgd"><div class="ro"><canvas class="gl" data-g="rosette" data-seed="OR-1210-2" data-hole=".72"></canvas><b class="dn" style="font-size:28px">152.40</b></div><dl><b>ドル円</b><small>12月10日 15:00・1ドル＝円</small><div><dt>朝 9:00</dt><dd>151.62</dd></div><div><dt>15:00</dt><dd>152.40</dd></div><div><dt>変化</dt><dd>+0.78</dd></div></dl></figure>
+<p>単位と時刻をかならず添えて、比べる数字は右ぞろえの小さな表に。</p></div>
+<div class="pa"><span class="ey">Part B</span><h3>線のグラフ</h3>
+<svg class="cht" viewBox="0 0 310 172" role="img" aria-label="ドル円の1日の動き（見本）。9時の151.62円から15時の152.40円へ上がった"><defs><pattern id="hz" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v3.4" stroke="currentColor" stroke-width=".7"/></pattern></defs>
+<path class="ax" d="M40 25.3H304M40 82H304M40 138.7H304"/><path class="ax" d="M40 150H304" style="stroke:var(--c-tx)"/>
+<path d="M40 125.1L84 104.7 128 87.7 172 50.3 185.2 43.5 216 57.1 260 46.9 304 36.7V150H40z" fill="url(#hz)" opacity=".5"/>
+<path class="ln" d="M40 125.1L84 104.7 128 87.7 172 50.3 185.2 43.5 216 57.1 260 46.9 304 36.7"/>
+<path class="dl2" d="M185.2 43.5V150"/><circle class="bk" cx="185.2" cy="43.5" r="3.8"/><circle cx="304" cy="36.7" r="3" fill="currentColor"/>
+<text x="34" y="29" text-anchor="end">152.50</text><text x="34" y="85.5" text-anchor="end">152.00</text><text x="34" y="142" text-anchor="end">151.50</text>
+<text x="40" y="165">9:00</text><text x="172" y="165" text-anchor="middle">12:00</text><text x="304" y="165" text-anchor="end">15:00</text>
+<text class="sh2" x="191" y="133">12:18 速報</text><text class="big" x="304" y="24" text-anchor="end">152.40</text></svg>
+<p>ドル円、12月10日（見本）。速報の時刻に朱の点。線の下は斜めの細線で、面は塗りません。</p></div>
+<div class="pa"><span class="ey">Part C</span><h3>前と今をくらべる</h3>
+<div class="ba"><div><small>前回・10月の声明</small><b>「一部に」</b><span>賃上げの動きが一部にみられる</span></div><i></i><div class="nw"><small>今回・12月の声明</small><b>「広がり」</b><span>賃上げの動きに広がりがみられる</span></div></div>
+<p>変わった言葉だけを大きく。新しいほうを二重の枠で囲みます。</p></div>
+<div class="pa pol"><span class="ey">Part D</span><h3>みんなの予想</h3>
+<h4>12月の会合で、日銀は動くと思う？</h4><div class="br" aria-hidden="true"><i></i></div>
+<dl><div><dt>動く</dt><dd>62<small>%</small></dd></div><div><dt>動かない</dt><dd>38<small>%</small></dd></div></dl>
+<div class="vo"><button type="button" class="key"><i>済</i>「動く」に投票ずみ</button><span>412人が回答・結果は投票のあとに見えます</span></div></div>
+</div></div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">V</b><p class="ey">Made for Discussion</p><h2>議論のしやすさ</h2><p class="sl">Orchard の価値は、配信の下に集まる議論にあります。見た目は重厚でも、読む・押す・返すの3つは軽く。</p></div>
+<div class="dg">
+<article class="pt2"><p class="ey">Thread</p><h3>返信のつながりは、罫で追う</h3><p>親の紋から下へ細い金の罫が伸び、返信ごとに枝が出ます。3段目まではそのまま。4段目からは同じ段に並べ、「@名前」で相手を示します。</p>
+<div class="ui"><div class="st"><span class="av" data-p="s.tanaka"></span><div><div class="hh">s.tanaka<small>債券ストラテジスト</small><time>12:24</time></div><p>「一部に」から「広がり」へ。</p></div></div>
+<div class="rp"><div class="st"><span class="av s" data-p="Mia Chen"></span><div><div class="hh">Mia Chen<small>FX Sales, Singapore</small><time>12:31</time></div><p>Agree, but JPY barely moved.</p></div></div>
+<div class="rp"><div class="st"><span class="av s" data-p="k.mori"></span><div><div class="hh">k.mori<small>為替ディーラー</small><time>12:36</time></div><p><a>@Mia Chen</a> 東京時間は輸出の売りが重い。</p></div></div></div></div></div></article>
+<article class="pt2"><p class="ey">Reaction</p><h3>反応は、賛の印ひとつ</h3><p>押すのは1タップ。もう一度押せば取り消せます。印の横には、押した人の紋が小さく並び、だれが賛成したかが分かります。</p>
+<div class="ui"><div class="who2"><button type="button" class="san on" data-n="47" aria-pressed="true"><i>賛</i><b>48</b></button><span class="avs"><span class="av s" data-p="Mia Chen"></span><span class="av s" data-p="y.okada"></span><span class="av s" data-p="h.kato"></span></span>Mia Chen さん、y.okada さんほか</div></div>
+<p>反応を1種類にしぼったのは、数を比べやすくするため。「反応が多い順」が、そのまま賛成の多い順になります。</p></article>
+<article class="pt2"><p class="ey">Order</p><h3>並び順は、2つだけ</h3><p>「反応が多い順」は賛の数、「新しい順」は発言の時刻。選んだほうに金の二重線が出ます。右には議事録の件数。</p>
+<div class="ui"><div class="so"><button type="button" class="on">反応が多い順</button><button type="button">新しい順</button><span>議事録 <b>214</b> 件</span></div>
+<div class="cx" style="margin:10px -16px 0"><b>議題</b><span class="sn bare">OR-1210-3</span><p>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</p></div></div></article>
+<article class="pt2"><p class="ey">Compose</p><h3>書く場所は、いつも下に</h3><p>返信のときは、相手の発言を1行だけ上に引きます。肩書きは名前の横に自動でつくので、どの立場からの言葉かが伝わります。</p>
+<div class="ui"><div class="cp"><p class="rq"><b>s.tanaka</b> さんへの返信：「一部に」から「広がり」へ。12月を織り込みに…</p><div class="ri"><span class="av me" data-p="kenta_fx"></span><div class="in">返信を書く…</div><button type="button" class="key" aria-label="送る"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button></div></div></div></article>
+</div>
+<p class="un2"><b>この案ならではの工夫：</b>議題の行（記番号で配信を指せる）／名前の横にいつも肩書き／押すと傾く朱の印／時刻と数は等幅で桁をそろえる／配信→議論は、下のバーから1タップ</p>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">VI</b><p class="ey">Read Aloud — Under Consideration</p><h2>読み上げ（検討中の機能）</h2><p class="sl">記事を音声で聴く機能です。入れるかどうかは、まだ決まっていません。声は AI なので、いつも「音声：AI」と表示します。</p></div>
+<article class="tr w2">
+<div class="tf duo"><div class="pw" data-max="336" data-fix="78"><div class="phone">
+<div class="sb"><span>13:10</span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="nv"><button type="button" class="ib" aria-label="戻る"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><div class="mid"><span class="sn">OR-1210-3</span></div><button type="button" class="ib on" aria-label="読み上げ中"><svg class="ic" aria-hidden="true"><use href="#i-ear"/></svg></button><button type="button" class="ib" aria-label="保管する"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg></button><button type="button" class="ib" aria-label="共有する"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button></div>
+<div class="pg pp" style="padding-top:18px">
+<p class="rd">政策金利は0.75%のまま。市場の予想どおりで、ドル円は152円台で小動きでした。</p>
+<h2><i>二</i>変わったのは、賃上げの「広がり」</h2>
+<p><span class="rd">前回の声明は、賃上げの動きが「一部に」みられる、という書き方でした。</span><span class="now">今回は「広がり」に変わっています。</span></p>
+<div class="ba"><div><small>前回・10月の声明</small><b>「一部に」</b><span>賃上げの動きが一部にみられる</span></div><i></i><div class="nw"><small>今回・12月の声明</small><b>「広がり」</b><span>賃上げの動きに広がりがみられる</span></div></div>
+<p>言葉が一段強くなったことで、次の利上げが近づいた合図では、と受け止める人もいます。</p>
+<h2><i>三</i>次に見るのは、1月の会合</h2>
+<p>次の会合は1月。それまでに出る賃金と物価の数字が、手がかりになります。</p>
+</div>
+<div class="mp"><button type="button" class="pz" aria-label="一時停止"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button><div style="min-width:0"><b>日銀は金利0.75%で据え置き。でも声明に…</b><small><span class="ai">音声：AI</span>記事を読み上げています</small></div><button type="button" class="sp" aria-label="速さ">1.0×</button><div class="pr"><span>2:14</span><i></i><span>6:05</span></div></div>
+<div class="vb"><div class="avs"><span class="av s" data-p="s.tanaka"></span><span class="av s" data-p="Mia Chen"></span><span class="av s" data-p="y.okada"></span></div><div class="vt">みんなの声<b>214</b><small>新しい発言 12件</small></div><span class="san on"><i>賛</i><b>1,200</b></span><button type="button" class="key">議論を読む</button></div>
+</div>
+<i class="pin" style="--x:0%;--y:27.5%">1</i><i class="pin" style="--x:0%;--y:72.5%">2</i></div><div class="pw" data-max="336" data-fix="78"><div class="phone lk nt">
+<canvas class="gl" data-g="cover" data-seed="OR-1210-3" data-al=".7"></canvas>
+<div class="sb"><span></span><svg aria-hidden="true"><use href="#i-stat"/></svg></div>
+<div class="lt"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><p>12月10日 木曜日</p><b>13:12</b></div>
+<div class="lp"><div class="h"><div class="th"><canvas class="gl" data-g="stamp" data-seed="OR-1210-3"></canvas></div><div><b>日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</b><small><span class="ai">音声：AI</span>Orchard・OR-1210-3</small></div></div>
+<div class="pr" style="--v:64%"><span>3:52</span><i></i><span>−2:13</span></div>
+<div class="ct2"><button type="button" aria-label="15秒戻す"><svg class="ic" aria-hidden="true"><use href="#i-rw"/></svg><span>15</span></button><button type="button" class="pz" aria-label="一時停止"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg></button><button type="button" aria-label="15秒進める"><svg class="ic" aria-hidden="true"><use href="#i-ff"/></svg><span>15</span></button></div></div>
+</div>
+<i class="pin r" style="--x:100%;--y:61%">3</i><i class="pin r" style="--x:100%;--y:74%">4</i></div></div>
+<div class="tn"><p class="ey">Screen 07 — Listening</p><h3>読み上げ ― 記事を、耳で</h3><p>通勤の途中でも、画面を閉じたままでも。プレーヤーは小さく、記事と議論のじゃまをしません。</p>
+<ol class="pn"><li><b>いま読んでいる文。</b>紙の上に金の下線。読み終えた文は一段うすくなります。</li><li><b>小さなプレーヤー。</b>記事の下、みんなの声のすぐ上に。止める・速さ・進み具合。</li><li><b>「音声：AI」の表示。</b>プレーヤーにもロック画面にも、いつも出します。</li><li><b>ロック画面。</b>題名と記番号、15秒戻す・止める・15秒進める。絵のかわりに、その配信の彩紋。</li></ol></div>
+</article></div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">VII</b><p class="ey">Design Notes</p><h2>デザインメモ</h2><p class="sl">ここから下は、この案を選ぶかどうかを決めるための材料です。色・文字・形・動きの決まりを、短くまとめました。</p></div>
+<div class="sg">
+<article class="pt2 s12"><p class="ey">Colour</p><h3>色 ― 緑・象牙・金・朱の4つだけ</h3><p>緑の濃淡で奥行きを出し、金は線と小さな文字だけに使います。朱は「印」と「速報」だけ。色の数をしぼって、どの色にも役目を持たせます。</p>
+<ul class="sw">
+<li><i style="--v:var(--g-900)"></i><b>深緑の地</b><code>#0A1711</code><span>画面の地</span></li>
+<li><i style="--v:var(--g-800)"></i><b>奥の緑</b><code>#11271D</code><span>カード・入力の面</span></li>
+<li><i style="--v:var(--g-700)"></i><b>表紙の緑</b><code>#173428</code><span>表紙・光の当たる所</span></li>
+<li><i style="--v:var(--g-600)"></i><b>緑の墨</b><code>#1F4635</code><span>紙の上の数字・グラフ</span></li>
+<li><i style="--v:var(--g-200)"></i><b>うす緑</b><code>#B2C9BD</code><span>補助の文字（夜）</span></li>
+<li><i style="--v:var(--iv-100)"></i><b>象牙</b><code>#F3EDDA</code><span>紙・主な文字・主なボタン</span></li>
+<li><i style="--v:var(--iv-200)"></i><b>紙のかげ</b><code>#E8DFC6</code><span>明るい画面の地</span></li>
+<li><i style="--v:var(--ink)"></i><b>墨</b><code>#15231B</code><span>紙の上の文字</span></li>
+<li><i style="--v:var(--br-400)"></i><b>真鍮の金・線</b><code>#C4A45A</code><span>罫・縁・彩紋</span></li>
+<li><i style="--v:var(--br-300)"></i><b>金の文字</b><code>#DCC17C</code><span>記番号・ラベル（夜）</span></li>
+<li><i style="--v:var(--br-700)"></i><b>紙の上の金</b><code>#5A4718</code><span>紙の上の記番号</span></li>
+<li><i style="--v:var(--shu-400)"></i><b>朱</b><code>#E06043</code><span>印と速報だけ</span></li>
+</ul></article>
+
+<article class="pt2 s7"><p class="ey">Type</p><h3>文字 ― 4つの書体</h3>
+<dl class="ty">
+<div><dt><b>Cinzel 600</b>英字の見出し・ラベル。大文字だけ、11〜17px</dt><dd style="font:600 21px/1.4 var(--f-en);letter-spacing:.16em">ORCHARD · BULLETIN · No.</dd></div>
+<div><dt><b>Shippori Mincho 500 / 700</b>日本語の見出し 15〜23px、リード文 16.5px</dt><dd style="font:700 22px/1.5 var(--f-min)">日銀は金利0.75%で据え置き</dd></div>
+<div><dt><b>Zen Kaku Gothic New 400 / 500 / 700</b>本文 15px・行間 1.9、UI 11〜13.5px</dt><dd style="font:400 15px/1.9 var(--f-go)">政策金利は0.75%のまま。ただ、声明の言い回しが1か所だけ変わっています。</dd></div>
+<div><dt><b>Courier Prime 400 / 700</b>記番号・時刻・数字。等幅で桁がそろう</dt><dd style="font:700 17px/1.6 var(--f-mono)">OR-1210-3　12:18　1,200　152.40</dd></div>
+<div><dt><b>金の文字の下限</b>これより小さく・細くしない</dt><dd style="font-size:13.5px;line-height:1.8;color:var(--c-tx2)"><span class="sn" style="margin-right:10px">OR-1210-3</span>11px・太さ 600 以上。それより小さい字は象牙かうす緑で書き、紙の上では濃い金（#5A4718）に切り替えます。</dd></div>
+</dl></article>
+
+<article class="pt2 s5"><p class="ey">Shape</p><h3>角丸・線・余白</h3>
+<table class="tb2"><tr><th>項目</th><th>値</th><th>使う場所</th></tr>
+<tr><td>角丸</td><td>2px</td><td>札・ボタン・入力欄。証券の角は立てる</td></tr>
+<tr><td></td><td>円</td><td>印、人の紋。グループは角丸の四角</td></tr>
+<tr><td>線</td><td>1px</td><td>金の細い罫。区切りと縁</td></tr>
+<tr><td></td><td>二重</td><td>選択中、主なボタン、節の区切り</td></tr>
+<tr><td></td><td>点線</td><td>電報（速報）の切り取り線</td></tr>
+<tr><td>余白</td><td>4の倍数</td><td>4・8・12・16・20・24。左右は 16px</td></tr>
+<tr><td>影</td><td>下だけ</td><td>紙が重なる所（電報・会員証・束）</td></tr></table></article>
+
+<article class="pt2 s7"><p class="ey">Icons</p><h3>アイコン ― 彫った線で</h3><p>24px の格子に、太さ 1.4px の線。角は丸めず、面は塗りません。賛・蔵・速報はアイコンではなく、判子として描きます。</p>
+<ul class="ig"><li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>ホーム</li><li><svg class="ic" aria-hidden="true"><use href="#i-lib"/></svg>ライブラリ</li><li><svg class="ic" aria-hidden="true"><use href="#i-ppl"/></svg>みんな</li><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>チャット</li><li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>検索</li><li><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>お知らせ</li><li><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>保管</li><li><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>共有</li><li><svg class="ic" aria-hidden="true"><use href="#i-reply"/></svg>返信</li><li><svg class="ic" aria-hidden="true"><use href="#i-ear"/></svg>読み上げ</li><li><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>配信</li><li><svg class="ic" aria-hidden="true"><use href="#i-inv"/></svg>招待状</li><li><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>元の情報</li><li><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>設定</li></ul></article>
+
+<article class="pt2 s5"><p class="ey">App Icon</p><h3>アプリのアイコン案</h3><p>どれも、りんごの木のしるしと彩紋の組み合わせです。</p>
+<div class="ai3"><figure><div class="aic nt"><canvas class="gl" data-g="rosette" data-seed="ORCHARD" data-hole=".62" data-lw=".8"></canvas><svg aria-hidden="true"><use href="#mk"/></svg></div>A 深緑に金の輪</figure><figure><div class="aic pp"><canvas class="gl" data-g="rosette" data-seed="ORCHARD" data-hole=".62" data-lw=".8"></canvas><svg aria-hidden="true"><use href="#mk"/></svg></div>B 象牙の紙</figure><figure><div class="aic nt"><canvas class="gl" data-g="rosette" data-seed="OR-1210-3" data-lw=".8"></canvas><span class="wax"></span></div>C 彩紋に封蝋</figure></div></article>
+
+<article class="pt2 s7"><p class="ey">Motion</p><h3>動き ― 押す・降りる・描く</h3>
+<table class="tb2"><tr><th>どこで</th><th>どう動く</th><th class="r">長さ</th></tr>
+<tr><td>賛の印</td><td>押した瞬間に少し沈み、−11°傾いて止まる</td><td class="r num">160ms</td></tr>
+<tr><td>速報の電報</td><td>上から降りて、少し行きすぎて戻る。点滅はしない</td><td class="r num">320ms</td></tr>
+<tr><td>彩紋</td><td>記事を開くと、外の輪から内へ線が引かれる（1回だけ）</td><td class="r num">600ms</td></tr>
+<tr><td>保管</td><td>証券が束の上にすべりこみ、「蔵」の印が押される</td><td class="r num">240ms</td></tr>
+<tr><td>読み上げ</td><td>読んでいる文の下線が、左から右へ伸びる</td><td class="r">文の長さ</td></tr></table>
+<p style="margin-top:12px">「動きを減らす」設定では、どれもその場で切り替わるだけにします。このページで動くのは、いちばん上の彩紋がごくゆっくり回ることと、印を押したときだけです。</p></article>
+
+<article class="pt2 s5"><p class="ey">Member Card</p><h3>メンバーカード</h3><p>大きな形は Plate 4 の会員証。コメント欄やチャットで名前を押すと、小さな名札がひらきます。</p>
+<div class="nc ui"><span class="av l" data-p="kenta_fx"></span><div><b>kenta_fx</b><small>為替・金利ウォッチャー</small></div><span class="sn bare">#002141</span></div>
+<div class="nc ui"><span class="av l" data-p="Mia Chen"></span><div><b>Mia Chen</b><small>FX Sales, Singapore</small></div><span class="sn bare">#000318</span></div>
+<p style="margin-top:12px">紋は名前から生まれるので、人ごとにちがい、写真がなくても見分けられます。</p></article>
+</div></div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">VIII</b><p class="ey">Day Mode</p><h2>明るい画面 ― 昼の紙</h2><p class="sl">ふだんは深緑の「夜」。明るい画面では、地と文字を入れ替えて、証券の紙そのものを地にします。</p></div>
+<div class="md"><div class="tn"><ol class="pn"><li><b>地は象牙の紙、文字は墨。</b>白ではなく、少し黄みのある紙の色なので、夜でもまぶしすぎません。</li><li><b>表紙と動画の枠は、深緑のまま。</b>証券の表紙はどちらのモードでも変えません。彩紋がいちばん映える所です。</li><li><b>金は濃い真鍮に。</b>紙の上で読めるよう、線も文字も一段濃くします。</li><li><b>朱はそのまま。</b>印と速報は、どちらのモードでも同じ色です。</li></ol></div>
+<div class="tf duo"><div class="pw" data-clone="s-home" data-mode="day" data-max="310" data-fix="96"><div class="phone day"><p class="fb">ホーム（明るい画面）<br>スクリプトが動くと表示されます</p></div></div><div class="pw" data-clone="s-disc" data-mode="day" data-max="310" data-fix="96"><div class="phone day"><p class="fb">議論（明るい画面）<br>スクリプトが動くと表示されます</p></div></div></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="sh"><b class="dn no">IX</b><p class="ey">Strengths &amp; Cautions</p><h2>向いているところ／気をつけるところ</h2></div>
+<div class="pc2">
+<article class="pt2"><p class="ey">Strengths</p><h3>向いているところ</h3><ol>
+<li><b>配信の1本1本が「残すもの」になる</b>記番号と彩紋があるので、あとから探して、番号で指して話せます。保管庫とも相性がよい形です。</li>
+<li><b>会員であることに、静かな誇り</b>会員証と肩書きが、落ち着いた議論の空気をつくります。少人数の濃いコミュニティ向き。</li>
+<li><b>色をしぼった画面は、数字と言葉に目が行く</b>朱が見えたら「印」か「速報」。金は線だけ。色の意味で迷いません。</li></ol></article>
+<article class="pt2"><p class="ey">Cautions</p><h3>気をつけるところ</h3><ol>
+<li><b>重厚なので、速さや気軽さと合わせにくい</b>速報は電報、ひとことは紙片と、軽い形を用意しましたが、全体の空気は重めです。気軽な書きこみが減るおそれがあります。</li>
+<li><b>飾りが増えやすい</b>彩紋・縁・印を全部のせると騒がしくなります。本文と議論の面では彩紋を使わない、という決まりが要ります。模様を描く処理も軽くはないので、古い端末では描いたものを使い回す工夫が必要です。</li>
+<li><b>金の小さな文字は読みにくい。色で上げ下げを見せない</b>金は 11px・太さ 600 を下限にしました。それでも明るい屋外では弱いかもしれません。上げ下げを符号で示すやり方は、相場の色に慣れた人には最初もの足りなく見えます。</li></ol></article>
+</div></div></section>
+<footer class="ft"><div class="wrap"><div class="wm"><svg aria-hidden="true"><use href="#mk"/></svg>ORCHARD</div>
+<blockquote>「たとえ明日、世界が滅びようとも、私は今日リンゴの木を植える」</blockquote>
+<p><b>画面の記事・数字・人の名前はすべて見本です。</b><br><b>特定の銘柄の売買をすすめるものではありません。</b><br>模様はすべてこのページの中で描いています。実在の紙幣・株券・会社の図柄は使っていません。<br>Orchard デザインのリニューアル案 4 / 6「Certificate（証券）」・2026年12月10日</p></div></footer>
+<script>
+(()=>{"use strict";
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* 1) 同じ画面を別の場所でも見せる枠：元の画面を写す（data-mode で明るい画面に） */
+$$('.pw[data-clone]').forEach(el=>{const src=document.getElementById(el.dataset.clone);if(!src)return;const c=src.cloneNode(true);c.removeAttribute('id');if(el.dataset.mode)c.classList.add(el.dataset.mode);el.replaceChildren(c)});
+/* 2) 人の紋・グループの紋：canvas を差し込む（JS なしでは CSS の地模様が残る） */
+$$('.av[data-p]').forEach(el=>{if(el.firstChild)return;const c=document.createElement('canvas');c.className='gl';c.dataset.g=el.classList.contains('g')?'lattice':'crest';c.dataset.seed=el.dataset.p;el.append(c)});
+/* 3) スマホの枠を入れ物の幅に合わせて縮める。data-max＝枠の最大の幅、data-fix＝横に並べる列で画面の幅から引く量 */
+const fit=()=>$$('.pw').forEach(el=>{const max=+el.dataset.max||320,d=el.dataset.fix,w=d?Math.min(max,innerWidth-(+d)):Math.min(max,el.parentElement.clientWidth||max);el.style.setProperty('--s',((Math.max(w,200)-16)/390).toFixed(4))});
+/* 4) 彩紋：記番号 → 乱数の種 → 花弁の数・線の本数・ねじれ。番号がちがえば模様もちがう */
+const dpr=Math.min(window.devicePixelRatio||1,3),TAU=Math.PI*2;
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const spec=seed=>{const r=rng(hash(seed)),pk=(a,b)=>a+Math.floor(r()*(b-a+1));
+ return{n:pk(7,16),k:pk(7,12),m:pk(4,9),j:pk(9,14),tw:+(r()*1.4-.7).toFixed(2),e:+(.09+r()*.15).toFixed(2),ph:+(r()*TAU).toFixed(2),f1:pk(1,4),f2:pk(3,6),cx:+(.6+r()*.28).toFixed(2)}};
+const ring=(c,cx,cy,fn,st)=>{c.beginPath();for(let i=0;i<=st;i++){const t=i/st*TAU,r=fn(t);c.lineTo(cx+r*Math.cos(t),cy+r*Math.sin(t))}c.closePath();c.stroke()};
+const braid=(c,cx,cy,rm,A,n,K,st)=>{for(let k=0;k<K;k++)ring(c,cx,cy,t=>rm+A*Math.sin(n*t+k*TAU/K),st)};
+const rosette=(c,cx,cy,R,p,o)=>{const st=Math.max(160,Math.min(900,Math.round(R*5))),hole=+o.hole||0;
+ c.lineWidth=o.lw;c.strokeStyle=o.a;c.globalAlpha=o.al;
+ ring(c,cx,cy,()=>R,st);ring(c,cx,cy,()=>R*.966,st);
+ if(hole){const rm=R*(1+hole)/2*.985,A=R*(1-hole)/2*.74;c.globalAlpha=o.al*.8;braid(c,cx,cy,rm,A,p.n*2,p.k,st);c.globalAlpha=o.al*.6;braid(c,cx,cy,rm,A*.62,p.n,Math.ceil(p.k/2),st);c.globalAlpha=o.al;ring(c,cx,cy,()=>R*hole,st);ring(c,cx,cy,()=>R*hole*.955,st)}
+ else{c.globalAlpha=o.al*.8;braid(c,cx,cy,R*.868,R*.074,p.n*2,p.k,st);ring(c,cx,cy,()=>R*.772,st);
+  c.globalAlpha=o.al*.7;const r0=R*.34,r1=R*.74;for(let j=0;j<p.j;j++){const u=j/(p.j-1),rr=r0+(r1-r0)*u,d=p.e*Math.sin(Math.PI*u)+.012;ring(c,cx,cy,t=>rr*(1+d*Math.cos(p.n*t+u*p.tw*TAU)),st)}
+  c.strokeStyle=o.b;c.globalAlpha=Math.min(1,o.al*1.1);for(let j=1;j<=6;j++){const u=j/6;ring(c,cx,cy,t=>R*.33*u*(.6+.4*Math.cos(p.m*t+j*.45+p.ph)),st)}}
+ c.globalAlpha=1};
+const field=(c,w,h,p,o)=>{const gap=o.gap||5,J=Math.ceil(h/gap)+6,L=70+p.f1*34;c.lineWidth=o.lw;c.strokeStyle=o.b;c.globalAlpha=o.al;
+ for(let j=-3;j<J;j++){c.beginPath();for(let x=-2;x<=w+2;x+=2){const u=x/L*TAU;c.lineTo(x,j*gap+gap*1.7*Math.sin(u+p.ph+j*.33)+gap*.7*Math.sin(u*p.f2/2+j*p.tw))}c.stroke()}c.globalAlpha=1};
+const band=(c,x0,x1,cy,A,p,o,v)=>{const L=A*(5+p.f1),K=Math.min(p.k,9);c.lineWidth=o.lw;c.strokeStyle=o.a;c.globalAlpha=o.al;
+ for(let k=0;k<K;k++){c.beginPath();for(let x=x0;x<=x1;x+=1.5){const u=(x-x0)/L*TAU,y=cy+A*Math.sin(u+k*TAU/K)*(.72+.28*Math.cos(u*.5+p.ph));v?c.lineTo(y,x):c.lineTo(x,y)}c.stroke()}c.globalAlpha=1};
+const modes={
+ rosette(c,w,h,p,o){rosette(c,w/2,h/2,Math.min(w,h)/2-1,p,o)},
+ stamp(c,w,h,p,o){field(c,w,h,p,{...o,gap:4.5,al:o.al*.55});rosette(c,w/2,h/2,Math.min(w,h)*.45,p,o)},
+ cover(c,w,h,p,o){field(c,w,h,p,{...o,al:o.al*.6});rosette(c,w*p.cx,h*.5,h*.8,p,{...o,al:o.al*.85})},
+ field(c,w,h,p,o){field(c,w,h,p,o)},
+ band(c,w,h,p,o){band(c,0,w,h/2,h/2-1,p,o)},
+ frame(c,w,h,p,o){const t=+o.t||14,A=t/2-1.5;band(c,t,w-t,t/2,A,p,o);band(c,t,w-t,h-t/2,A,p,o);band(c,t,h-t,t/2,A,p,o,1);band(c,t,h-t,w-t/2,A,p,o,1);
+  [[t/2,t/2],[w-t/2,t/2],[t/2,h-t/2],[w-t/2,h-t/2]].forEach(q=>rosette(c,q[0],q[1],t*.72,p,{...o,hole:.3}))},
+ cert(c,w,h,p,o){field(c,w,h,p,{...o,gap:6,al:o.al*.28});modes.frame(c,w,h,p,o)},
+ crest(c,w,h,p,o){const R=Math.min(w,h)/2;c.fillStyle=o.bg;c.fillRect(0,0,w,h);c.lineWidth=Math.max(.8,o.lw*1.3);c.strokeStyle=o.a;c.globalAlpha=.85;
+  for(let j=0;j<4;j++){const u=(j+1)/4;ring(c,w/2,h/2,t=>R*(.3+.6*u)*(1+(.08+p.e*.5)*Math.cos(p.m*t+j*p.tw*2+p.ph)),96)}
+  ring(c,w/2,h/2,t=>R*.27*(.5+.5*Math.cos((p.n%5+3)*t+p.ph)),96);c.globalAlpha=1},
+ lattice(c,w,h,p,o){c.fillStyle=o.bg;c.fillRect(0,0,w,h);field(c,w,h,p,{...o,gap:3.6,b:o.a,al:.75,lw:Math.max(.8,o.lw)});c.strokeStyle=o.a;c.lineWidth=1;c.globalAlpha=.9;c.strokeRect(w*.3,h*.3,w*.4,h*.4);c.globalAlpha=1}
+};
+const draw=cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const pw=cv.closest('.pw'),s=pw?Math.min(1,parseFloat(pw.style.getPropertyValue('--s'))||.8):1,d=cv.dataset,key=[w,h,s.toFixed(2),d.seed].join();
+ if(cv._k===key)return;cv._k=key;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.lineJoin='round';
+ const st=getComputedStyle(cv),v=n=>st.getPropertyValue(n).trim()||st.color;
+ (modes[d.g]||modes.rosette)(c,w,h,spec(d.seed||'OR'),{a:v('--gl-a'),b:v('--gl-b'),bg:v('--av-bg'),al:+d.al||.9,hole:d.hole,t:d.t,lw:(+d.lw||.62)/Math.max(.55,s)*(dpr<1.5?1.2:1)})};
+const drawAll=()=>$$('canvas.gl').forEach(draw);
+/* 5) 見本の小さな動き：番号を進めると彩紋が変わる／賛の印を押す */
+const demo=document.getElementById('gl-demo');
+if(demo){const cv=demo.querySelector('canvas'),sn=demo.querySelector('[data-sn]'),out=demo.querySelector('[data-out]');let i=3;
+ const show=()=>{const s='OR-1210-'+i,p=spec(s);cv.dataset.seed=s;draw(cv);sn.textContent=s;out.textContent='花弁 '+p.n+'枚・組みひも '+p.k+'本・輪 '+p.j+'本・ねじれ '+p.tw};
+ demo.querySelector('button').addEventListener('click',()=>{i=i%9+1;show()});show()}
+$$('button.san[data-n]').forEach(b=>b.addEventListener('click',()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.querySelector('b').textContent=(+b.dataset.n+(on?1:0)).toLocaleString('en-US')}));
+const run=()=>{fit();drawAll()};
+run();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+let tm;addEventListener('resize',()=>{fit();clearTimeout(tm);tm=setTimeout(drawAll,140)});
+})();
+</script>
