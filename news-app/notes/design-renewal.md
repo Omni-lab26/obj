@@ -247,4 +247,11 @@
   - 見本の中身の直し：きょう（12月10日）が日銀の会合なので、この先の話は「1月」にそろえた。速報の番号は時刻の順（02・03・04・06 は 3本目＝OR-1210-3、深掘りが午前にある 01・05 は 4本目＝OR-1210-4）
   - 未確認：実機のスマホ、Safari / Firefox、ボタンを押したあとの表示（色の向きの切り替え、付箋の開け閉め など）、「動きを減らす」設定での見え方
   - 作業用の部品ファイルは一時置き場にあり、リポジトリには入れていない。直すときは出力の HTML を直接直す
+- 2026-12-10：6つを見られるページとして出した（オーナーだけが開ける設定）。直したときは同じファイルを出し直すと、同じリンクのまま更新される
+  - 01 端末 https://claude.ai/artifact/3XoT63LMgMeHugoqaxTyLb
+  - 02 朝刊 https://claude.ai/artifact/Ec7Cdgn1mR6voqBrERiRRe
+  - 03 リサーチノート https://claude.ai/artifact/6NPF3Jf5EU7ZTYBm34cghN
+  - 04 証券 https://claude.ai/artifact/Do7Y6n2RvHRBzsp6CKzGJx
+  - 05 表計算 https://claude.ai/artifact/YAMBg2Pae7NQREB13wkH5e
+  - 06 株価ボード https://claude.ai/artifact/DsaP3NbetQfKwqqLxBxjKV
 - 次：オーナーが6つを見て、進む方向（1つ、または組み合わせ）を選ぶ。選んだら `docs/design.md` を書き換え、`docs/decisions.md` に日付と理由を書く
