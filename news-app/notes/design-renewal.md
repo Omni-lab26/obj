@@ -254,4 +254,5 @@
   - 04 証券 https://claude.ai/artifact/Do7Y6n2RvHRBzsp6CKzGJx
   - 05 表計算 https://claude.ai/artifact/YAMBg2Pae7NQREB13wkH5e
   - 06 株価ボード https://claude.ai/artifact/DsaP3NbetQfKwqqLxBxjKV
+- 2026-12-11：オーナーの言葉「今のデザイン案も同じ html にして」。いまのデザイン（`docs/design.md` と実装）を、6案と同じ形のページ `00-current.html`（`<title>` は「Orchard 現行」）にまとめる。新しく考えず、実装の色・文字・部品を忠実に写す。比べる相手として公平にするため
 - 次：オーナーが6つを見て、進む方向（1つ、または組み合わせ）を選ぶ。選んだら `docs/design.md` を書き換え、`docs/decisions.md` に日付と理由を書く
