@@ -2327,3 +2327,77 @@ c02・c07（意図ではなく形の話にする）、c03（アンドリュー�
 2. 公開の直前に、遺言の提出の報道、バークシャーのニュース一覧、SEC EDGAR をもう一度見る。
 3. 直したあとの画面を静止画で確かめる。f の場面は同じ位置に3つの文が順に出るので、切り替わりと、長くなった出典の小さい字がはみ出さないかを見る。h06c の赤字も長くなっている。
 4. アストリッドさんが健在であることは、報道1本（取得ツール経由）でしか確かめていない。
+
+
+---
+
+# 第4版（波）第10回-3　差し替えた写真と説明の文字（2026年12月11日）
+
+合格のあとに写真9枚と説明の文字を変えたので、その分だけを別の確認役に出した。確認役は台本・画面を書いた本人ではない。
+
+# 事実確認 第10回-3（差し替えた写真と、その説明の文字）
+
+- 確認した日：2026年12月11日
+- 対象：`src/talk/buffett4.shots.ts`、`public/line/photos/bf5_*.jpg`・`bf4_kiewit_plaza.jpg`、`src/line/credits.json`、`public/line/photo-credits.json`、`research/buffett/写真一覧.md`（最後の節）、`research/buffett/概要欄_第4版.md`
+- やり方：写真を1枚ずつ開いて見た。元のページ（Commons・Flickr）と、報道・公式のページを自分で開いた。リポジトリは読んだだけで、何も変えていない。
+- 画面の見え方は `out/st1211*` の静止画で見た（v2 の動画は書き出しの途中で、まだ無い）。
+
+## 総合判定：条件つき合格
+
+写真の中身・撮影年・ライセンスに誤りは見つからなかった。直す所は文字が4か所（下の「必ず直す」）。
+
+### 必ず直す
+1. **b10 の出典**（項目10）：「近所の人たち」は KETV の見出しだけ。WOWT は「people」。出典を「KETV、WOWT（12月2日）」にする。
+2. **概要欄のスージーさんの写真のクレジット**（項目12）：画面は「U.S. Navy」、概要欄は「U.S. Navy / National Museum of the U.S. Navy」。そろえる。
+3. **概要欄の加工の断り書き**（項目9）：「切り抜き・明るさの調整」としか書いていないが、ロゴを消した写真が2枚ある。書き足す。
+4. **概要欄の aysra の行**（項目11）：4行目の「未確認」を消す。36行目の「同じ当てはめ」は「約6割」だけに絞る（「年に約94億ドル」は aysra のページに無い）。
+
+## 項目ごとの表
+
+| 番号 | 対象 | 判定 | 根拠 | 直し方の提案 |
+|---|---|---|---|---|
+| 1 | bf4_kiewit_plaza「バークシャーの本社が入るビル（オマハ、写真は2010年）」 | **正しい** | Commons：説明「Photo of Kiewit Plaza in Omaha, Nebraska」、EXIF 2010-08-01、Ambirchfield1、CC BY-SA 4.0、「depicts」は Blackstone Plaza https://commons.wikimedia.org/wiki/File:Omaha_to_Sioux_Falls_151.jpg ／会社のサイト（12月1日更新）の住所は「3555 Farnam Street, Omaha, NE 68131」 https://www.berkshirehathaway.com/ ／2019年に売却、2020年からの改修で Kiewit の看板を外し Blackstone Plaza に改名 https://en.wikipedia.org/wiki/Blackstone_Plaza | そのままでよい。場面の最初（f2570）で、屋上の Kiewit のロゴの下の端（黄色い丸）が上の端に少しのぞく。社名は読めない。気になるなら focus を少し下げるか、説明に「看板は当時のもの」を足す |
+| 2 | bf5_buffett_2010_white_house「バフェットさん（2010年）」 | **正しい**（注意1つ） | Commons：2010-07-14、Pete Souza、米政府職員の職務上の作品でパブリックドメイン https://commons.wikimedia.org/wiki/File:President_Barack_Obama_and_Warren_Buffett_in_the_Oval_Office,_July_14,_2010.jpg | 権利の上では切り取ってよい。ただしページにホワイトハウスの注意書き「The photograph may not be manipulated in any way」「支持と見える使い方をしない」がある。大統領を切り落とした使い方でよいか、人が決める |
+| 3 | bf5_gates_fdn_sign_2012「ゲイツ財団の本部の入口（2012年）」「壁の文字は当時の名前」 | **正しい**（番地だけ未確認） | Flickr：題名「The Bill & Melinda Gates Foundation」、Nam-ho Park、撮影 2012-03-23、CC BY 2.0 https://www.flickr.com/photos/namho/7290407880/ ／改名は2025年1月 https://www.gatesfoundation.org/about/newsroom/press-releases/2025/01/annual-budget-name-change ／本部はシアトル・センターの隣、2011年6月に開いた https://en.wikipedia.org/wiki/Gates_Foundation | そのままでよい。壁の「500」は本部の番地と思われるが、番地を書いた公式ページは開けなかった（未確認）。Flickr のページに場所の記載はない |
+| 4 | bf5_nigeria_health_ministry_abuja_2026「ナイジェリアの保健省（2026年）」、ピン「約130億円（2025年）」 | **正しい** | Commons：説明「Federal Ministry of Health, Abuja」、EXIF 2026-07-21、掲載 2026-07-23、Uncle Bash007、CC BY-SA 4.0、位置 9.0607N 7.4970E（アブジャ中心部） https://commons.wikimedia.org/wiki/File:Federal_Ministry_of_Health,_Abuja.jpg ／写真の玄関に「FEDERAL MINISTRY OF HEALTH」の看板 ／政府のサイトの住所は「New Federal Secretariat Complex, Phase III ... Abuja」 https://nigeria.gov.ng/executive/federal-ministry-of-health/ ／助成先は申告の「FEDERAL MINISTRY OF HEALTH AND SOCIAL WELFARE NIGERIA」（R5 149行目、FACTCHECK-buffett.md 1218行目） | そのままでよい。同じ省と言ってよい（看板は前の名前のまま。改称の年は自分では開いていない＝未確認）。合同庁舎なので、ほかの省も入っている。写真に通行人と車のナンバーが小さく写る |
+| 5 | bf5_omaha_aerial_2026「オマハの中心部（2026年11月）」 | **正しい** | Commons：説明「Aerial view of downtown Omaha, Nebraska」、EXIF 2026-11-14、掲載 2026-11-25、Quintin Soloviev、CC BY 4.0 https://commons.wikimedia.org/wiki/File:Omaha,_Nebraska.jpg | そのままでよい。「WoodmenLife」は左の暗い帯の下になり、静止画（f16851）では読めない |
+| 6 | bf5_rwanda_terraced_hills_2016「ルワンダの段々畑（2016年。事業の現場ではない）」 | **正しい**（撮影地は未確認） | Commons：2016-03-02、Rwanda Green Fund、CC BY-SA 2.0（Flickr 審査済み） https://commons.wikimedia.org/wiki/File:Minister_Biruta_visits_Green_Fund_investments_-_25149971670.jpg ／Flickr の元ページ：題名だけで、説明も場所もない https://www.flickr.com/photos/127716409@N05/25149971670/ | そのままでよい。ルワンダと言える根拠は、投稿者と題名。国の中のどこかは書かれていない。「事業の現場ではない」は断り書きとして妥当（より固く言うなら「資料写真」） |
+| 7 | bf5_hgbf_fire_trucks_odesa_2023「オデーサに贈った消防車（2023年）」 | **正しい** | Commons の説明（ウクライナ語の原文を読んだ）：「きょう、オデーサの救助隊は、慈善基金 The Howard G. Buffett Foundation (HGBF) から、さらに3台を受け取った。消防の水槽車3台で、1台は水12トン…」、日付 2023-12-04、State Emergency Service of Ukraine、CC BY 4.0、分類「Fire engines of Odesa」「Renault Midliner M180 fire engines」「Kronenburg MAC 12」 https://commons.wikimedia.org/wiki/File:Odesan_rescuers_received_3_trucks,_2023.12.04_(1).jpg | そのままでよい。「消防車」でよい。写っているのは3台のうち2台。元の発表のページ（od.dsns.gov.ua）は 403 で開けなかった（Commons の説明文で確認） |
+| 8 | bf5_meeting_venue_2013「これまでの株主総会の会場（オマハ、2013年。看板は当時の名前）」 | **正しい** | Commons：2013-08-14、Bohao Zhao、CC BY 3.0、分類と「depicts」は CHI Health Center Omaha https://commons.wikimedia.org/wiki/File:Omaha_Convention_Center_-_panoramio.jpg ／名前は Qwest Center（2003–11）→ CenturyLink Center（2011–18）→ CHI Health Center（2018年9月から）。バークシャーの株主総会の会場 https://en.wikipedia.org/wiki/CHI_Health_Center_Omaha ／写真の看板は「CENTURYLINK CENTER OMAHA」 | そのままでよい。写真の右半分は隣のホテル（ヒルトン）。会場は奥のガラスの建物 |
+| 9 | bf5_padlock_three_keys_2021、bf5_susie_2015（ライセンスと加工）、「長女　スージーさん（73歳）」「写真は2015年、海軍の艦の命名式」 | ライセンス・説明は**正しい**。概要欄の断り書きは**言い足りない** | 南京錠：2021-08-15、W.carter、CC BY-SA 4.0。鍵は3本 https://commons.wikimedia.org/wiki/File:Small_padlock_with_three_keys_in_Holma_Marina.jpg ／スージーさん：「MOBILE, Ala. (Dec. 19, 2015) Susan A. Buffett, ship's sponsor ... christening ceremony at Austal USA shipyard」「U.S. Navy photo by MC1 Michael C. Barton/Released」、パブリックドメイン https://commons.wikimedia.org/wiki/File:151219-N-OR477-130_(23578002450).jpg ／1953年7月30日生まれ＝73歳 https://en.wikipedia.org/wiki/Susan_Alice_Buffett | 切り取りも、ロゴを消すのも、権利の上では許される（CC BY-SA は、変えたことを書き、同じライセンスにする。パブリックドメインは制限なし）。ただし概要欄は「切り抜き・明るさの調整」としか書いていない。「一部の写真は、写り込んだ会社のロゴを消しています」を足す（bf5_susie と bf_omaha_dusk）。記録写真の中身を消す加工を番組として認めるかは、人が決める |
+| 10a | b08–b10「家の前に、近所の人たちが花を」←「WOWT（12月2日）」 | **言い過ぎ**（出典がずれている） | WOWT 12/2：「First Alert 6 saw people leave flowers near the gate」。「neighbors」という言葉は無い https://www.wowt.com/2026/12/02/remembering-warren-buffett-family-encourages-charitable-donations-lieu-flowers/ ／KETV 12/2：見出し「Neighbors stop at Warren Buffett's home to leave flowers」、本文は「People」 https://www.ketv.com/article/warren-buffett-omaha-house-flower-tributes/74582782 | 出典を「KETV、WOWT（12月2日）」にする。概要欄の出典にも「KETV（2026年12月2日）」を足す（いまは12月4日だけ）。声を変えずに済む |
+| 10b | b11b–b11c「小さな式で埋葬」「花の代わりに寄付を」←「AP（12月5日）、WOWT（12月2日）」 | **正しい** | AP 12/5（Josh Funk）：木曜（＝12月3日）に「small ceremony」、「three children and surviving sister」。花や寄付の話は無い https://ca.finance.yahoo.com/news/warren-buffett-buried-small-ceremony-191350678.html ／WOWT 12/2：家族が看板で「a local charity or hospital」への寄付を、花の代わりに求めた（上の URL）。埋葬の話は無い | そのままでよい。埋葬＝AP、寄付＝WOWT で、表記と合う |
+| 11 | 概要欄の「aysra（2026年12月2日）」 | **正しい**（実在する）。36行目は一部**言い過ぎ** | aysra のページ「Where Buffett's estate goes」、日付「dec 2, 2026」。「Both gifts summed … 59.8% … $93.3B」 https://www.aysra.com/insights/buffett-estate-distribution ／Chronicle of Philanthropy 12/8 が「aysra, a philanthropic research and advisory firm」の分析として引用（創業者 Robert Sheehan） https://www.philanthropy.com/news/buffetts-secretive-foundation-is-remaking-itself-not-everyone-approves/ | 載せてよい。4行目の「未確認」は消せる。ただし (1) aysra のページに「年に約94億ドル」は無い（4財団合わせて年156億ドル、という数字だけ）。36行目は「『約6割』の当てはめは…が先に出しています」に絞る。(2) aysra 自身が「59.8% は2回の寄付を足しただけで、決まった計画ではない」と書いている。(3) ページはいま Chronicle の記事（12/8）に触れているので、12月2日のあとに書き直されている。12月2日の時点の中身は未確認 |
+| 12 | 概要欄の写真29行と、使っている29枚。画面のクレジットとの食い違い | 29対29で**合う**。クレジットの文字に**食い違い1件** | shots.ts の写真は29枚で重複なし。概要欄の29行の URL と1対1で合う（21枚は photo-credits.json の URL と一致。bf4_ の6枚は写真候補_第3版.md と credits.json で確認）。撮影者とライセンスの文字は、28枚が credits.json と同じ | 概要欄55行目「U.S. Navy / National Museum of the U.S. Navy」を、画面と同じ「U.S. Navy」にそろえる（前の写真 bf3_susie のクレジットが残っている）。記録の穴：bf4_ の6枚（kiewit・1947・form990pf・freezer・kitchen・munger）が public/line/photo-credits.json に無い |
+
+## 範囲の外で気づいたこと（概要欄）
+
+- 83行目「『番組の考え』（12:14〜）」は、チャプターの「17:01 番組の考え」と合わない。
+- 82行目「数字は2026年12月6日までに出た情報」は、出典の12月8日・9日・11日と合わない。
+
+## 人の目で確かめること
+
+1. a11 の始まり：画面の上の端に Kiewit のロゴの下の端がのぞかないか（v2 の動画で）。
+2. ホワイトハウスの写真：「加工しないこと」の注意書きがあるのに、大統領を切り落として使ってよいか。
+3. スージーさんの写真とオマハの夕景：ロゴを消した加工を認めるか。認めるなら概要欄に書く。
+4. ナイジェリアの保健省のカード：通行人と車のナンバーが、カードの大きさで読めないか。
+5. v2 の動画ができたら、差し替えた9枚が静止画と同じに見えるか（クレジットの文字が明るい空の上で読めるか）。
+6. aysra の行：公開の前に、ページをもう一度開く（書き直されるページなので）。
+
+## 開けなかったもの（未確認）
+
+- Commons の API（429）。かわりにページを1枚ずつ開いた。9枚とも読めた。
+- オデーサの救助隊の発表の元ページ（403）。
+- ゲイツ財団の本部の番地を書いた公式ページ。
+- ナイジェリアの保健省の改称の年。
+- aysra のページの、12月2日の時点の中身。
+
+## 直したこと（書き手）
+
+- b10 の出典を「KETV、WOWT（12月2日）」にした。概要欄に KETV（12月2日）を足した。
+- 概要欄：スージーさんの写真のクレジットを画面と同じ「U.S. Navy」にそろえた。ロゴを消した写真が2枚あることを断り書きに足した。aysra の当てはめは「約6割」だけと書き直した。お断りの日付（12月11日）と「番組の考え」の時刻（17:02〜）を直した。
+- `public/line/photo-credits.json` に bf4_ の6枚の記録を足した。
+- a11 の始まりで上の端にのぞいていた社名ロゴの端は、写真の位置を下げて画面の外に出した（静止画で確認）。
+- 直したのは出典の表記と記録だけで、台本の文と声は変えていない。
+
+この直しは、同じ確認役がもう一度確かめる（結果は下に追記）。

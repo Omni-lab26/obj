@@ -333,7 +333,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
     scene: {
       bg: "photo",
       photo: P.kiewit,
-      focus: "60% 30%",
+      focus: "60% 45%",
       motion: "up",
       dim: 0.3,
       items: [
@@ -460,7 +460,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 140, y: 600, text: "家の前に、近所の人たちが花を", size: 60, scrim: true, cue: "b10" },
         taken("写真は2010年", { cue: "b08" }),
         { kind: "source", text: "バフェットの株主への手紙（2011年2月）", cue: "b09", until: "b10" },
-        { kind: "source", text: "WOWT（12月2日）", cue: "b10" },
+        { kind: "source", text: "KETV、WOWT（12月2日）", cue: "b10" },
       ],
     },
   },
