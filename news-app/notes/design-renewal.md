@@ -248,6 +248,7 @@
   - 未確認：実機のスマホ、Safari / Firefox、ボタンを押したあとの表示（色の向きの切り替え、付箋の開け閉め など）、「動きを減らす」設定での見え方
   - 作業用の部品ファイルは一時置き場にあり、リポジトリには入れていない。直すときは出力の HTML を直接直す
 - 2026-12-10：6つを見られるページとして出した（オーナーだけが開ける設定）。直したときは同じファイルを出し直すと、同じリンクのまま更新される
+  - 00 いまのデザイン（現行） https://claude.ai/artifact/Ch68ca2cbNZTYDRrWotsG7
   - 01 端末 https://claude.ai/artifact/3XoT63LMgMeHugoqaxTyLb
   - 02 朝刊 https://claude.ai/artifact/Ec7Cdgn1mR6voqBrERiRRe
   - 03 リサーチノート https://claude.ai/artifact/6NPF3Jf5EU7ZTYBm34cghN
