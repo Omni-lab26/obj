@@ -762,7 +762,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
       bg: "dark",
       items: [
         kicker(146, 110, "CNBC のインタビュー　2026年1月放送", { cue: "c26", until: "c28b" }),
-        { kind: "text", x: 140, y: 420, text: "3人の気持ち", size: 84, cue: "c26", until: "c27" },
+        { kind: "text", x: 140, y: 420, text: "子どもたちの言葉", size: 84, cue: "c26", until: "c27" },
         {
           kind: "clip",
           x: 120,
@@ -804,7 +804,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
           markDelay: 220,
           cue: "c28b",
         },
-        ...translation(132, 420, "父の遺産のほぼ全部が、\n父に好きなことをさせてくれた社会へ返される", "c28c", { size: 40, word: "社会" }),
+        ...translation(132, 420, "父の遺産のほぼ全部が、\n父に好きなことをさせてくれた社会へ返される", "c28c", { size: 40 }),
         {
           kind: "clip",
           x: 120,
@@ -816,8 +816,8 @@ export const BUFFETT4_SHOTS: Shot[] = [
           color: "brass",
           cue: "c28d",
         },
-        ...translation(132, 790, "どう配るかは、正直、気が進まない仕事だ", "c28d", { size: 40, word: "気が進まない" }),
-        small(146, 950, "寄稿の転載（GV Wire、12月3日）から。読み上げは番組の声", { cue: "c28c" }),
+        ...translation(132, 790, "どう配るかは、正直、気が進まない仕事だ", "c28d", { size: 40 }),
+        small(146, 950, "寄稿の転載（GV Wire、12月3日）から。読み上げは番組の声で、本人の声ではありません", { cue: "c28c" }),
       ],
     },
   },
