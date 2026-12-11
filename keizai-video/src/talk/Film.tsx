@@ -10,7 +10,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import credits from "../line/credits.json";
-import { LOAN, NO_SHOW, NO_SUBS, SCENEDEMO, TALKY } from "./episode";
+import { GOTHIC, LOAN, NO_SHOW, NO_SUBS, SCENEDEMO, TALKY } from "./episode";
 import "../line/fonts";
 import { GraphView } from "./Graphs";
 import { EN, script, t, voiceDir, voiceSeconds } from "./lang";
@@ -31,6 +31,7 @@ import {
   INK,
   MINCHO,
   NIGHT,
+  outline,
   READER,
   SANS,
   tone,
@@ -59,7 +60,9 @@ const bigSize = (o: { text: string; size?: number }) => {
 };
 // The scene demo is silent: its manifest only estimates line lengths.
 const hasAudio: Record<string, number> = SCENEDEMO ? {} : voiceSeconds;
-const SHADOW = "0 2px 24px rgba(0,0,0,0.7), 0 0 4px rgba(0,0,0,0.55)";
+const SHADOW = GOTHIC
+  ? `${outline()}, 0 0.06em 0.12em rgba(0,0,0,0.4)`
+  : "0 2px 24px rgba(0,0,0,0.7), 0 0 4px rgba(0,0,0,0.55)";
 
 /** Full-bleed photograph that drifts slowly for the whole shot. */
 const Photo: React.FC<{ shot: Shot; length: number }> = ({ shot, length }) => {
@@ -782,12 +785,14 @@ const Phrase: React.FC<{ text: string; length: number; high?: boolean }> = ({
         left: 7 * U,
         right: 16 * U,
         bottom: (high ? 21 : 6.4) * U,
-        fontFamily: MINCHO,
-        fontWeight: 500,
-        fontSize: (EN ? 4.3 : 5.2) * U,
-        lineHeight: 1.5,
-        color: INK,
-        textShadow: SHADOW,
+        // Subtitle face (owner's reference, 2026-12-11): bold gothic, white, thick black outline.
+        fontFamily: SANS,
+        fontWeight: 700,
+        fontSize: (EN ? 4.3 : 5.0) * U,
+        lineHeight: 1.45,
+        letterSpacing: "0.02em",
+        color: "#FFFFFF",
+        textShadow: `${outline(0.09)}, 0 0.06em 0.12em rgba(0,0,0,0.4)`,
         wordBreak: "auto-phrase",
         textWrap: "balance",
         opacity: interpolate(
