@@ -580,7 +580,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
           markDelay: 40,
           cue: "g05",
         },
-        ...translation(132, 470, "遺贈の1つで、（いまの）妻のために、現金を管理人に渡すと定めている", "g05", { word: "現金", size: 38 }),
+        ...translation(132, 470, "遺贈の1つで、（再婚した）妻のために、現金を管理人に渡すと定めている", "g05", { word: "現金", size: 38 }),
         { kind: "text", x: 140, y: 700, text: "株は全部、慈善へ", size: 54, color: GIVE_DARK, cue: "g06" },
         { kind: "text", x: 140, y: 790, text: "個人に残すのは、現金だけ", size: 54, cue: "g06", word: "現金だけ" },
         reader({ cue: "g05" }),
@@ -1358,7 +1358,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 1150, y: 410, text: "B株に換えると、議決権は85%減る", size: 36, cue: "f08e", word: "85%" },
         { kind: "text", x: 170, y: 500, text: "持っていたのは、ほぼすべて、議決権の大きい「A株」", size: 40, color: "navy", cue: "f08c", until: "f08d" },
         { kind: "text", x: 170, y: 500, text: "財団への寄付は、議決権の小さい「B株」に換えて渡してきた", size: 40, color: "navy", cue: "f08d", word: "B株", until: "f08f" },
-        { kind: "text", x: 170, y: 500, text: "2020年の手紙：遺産の株も、毎年少しずつ「B株」に換えて渡す", size: 40, color: "navy", cue: "f08f", word: "少しずつ" },
+        { kind: "text", x: 170, y: 500, text: "2020年の手紙（当時の遺言）：遺産の株も、毎年少しずつ「B株」に換えて渡す", size: 40, color: "navy", cue: "f08f", word: "少しずつ" },
         { kind: "text", x: 170, y: 572, text: "売られる前に、もう小さくなるかもしれない", size: 44, color: "shu", cue: "f09b", word: "売られる前" },
         small(172, 644, "出典：バークシャーの資料（A株とB株の比べ）、バフェットの届け出（2026年11月17日）。株主への手紙（2020年2月）。約6%は、遺産の株を全部換え、ほかの株主は動かない場合の番組の計算", { cue: "f08", word: "約3割", light: true, size: 20 }),
         {
