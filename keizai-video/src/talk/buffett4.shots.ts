@@ -217,7 +217,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
   // ================================================================ a つかみ
   // a1 Omaha at dusk, the date typed; then Buffett himself
   {
-    lines: ["a01", "a02", "a04"],
+    lines: ["a01", "a02"],
     scene: {
       bg: "photo",
       photos: [
@@ -232,7 +232,6 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "scrim", side: "bottom", strength: 0.7, size: 0.4, cue: "a02" },
         { kind: "lower", label: "バークシャー・ハサウェイ 名誉会長", text: "ウォーレン・バフェット（96歳）", rule: 520, cue: "a02", word: "ウォーレン" },
         taken("写真は2015年", { cue: "a02" }),
-        { kind: "text", x: 140, y: 140, text: "心から、お悔やみを申し上げます", size: 60, scrim: true, cue: "a04", word: "お悔やみ" },
       ],
     },
   },
@@ -475,7 +474,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
         kicker(146, 200, "12月3日", { cue: "b11b" }),
         { kind: "text", x: 140, y: 250, text: "3人の子どもと妹が立ち会い、小さな式で埋葬", size: 52, cue: "b11b" },
         { kind: "text", x: 140, y: 440, text: "家族は、花の代わりに", size: 60, cue: "b11", word: "花の代わり" },
-        { kind: "text", x: 140, y: 540, text: "地元の慈善団体や病院への寄付を求めた", size: 60, color: GIVE_DARK, cue: "b11", word: "寄付" },
+        { kind: "text", x: 140, y: 540, text: "地元の慈善団体や病院への寄付をお願いした", size: 60, color: GIVE_DARK, cue: "b11", word: "寄付" },
         { kind: "text", x: 146, y: 730, text: "ただ、寄付に回る25兆円は、いまはまだ株のまま", size: 46, color: FAINT, cue: "b11c", word: "株のまま" },
         { kind: "source", text: "AP（12月5日）、WOWT（12月2日）", cue: "b11b" },
       ],
