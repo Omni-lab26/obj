@@ -1,8 +1,20 @@
+import { GOTHIC } from "./episode";
 import { EN, script } from "./lang";
 import palettes from "./palettes.json";
 
-export const MINCHO =
-  "'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif";
+/**
+ * The lead face. Mincho by default; on GOTHIC episodes the bold gothic
+ * ("Plotline Gothic" = Noto Sans JP Bold at 500, ExtraBold at 800, see line/fonts.ts).
+ */
+export const MINCHO = GOTHIC
+  ? "'Plotline Gothic', 'Noto Sans JP', sans-serif"
+  : "'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif";
+/** A round black outline as a ring of shadows, `r` in em (text-stroke gives spiky corners). */
+export const outline = (r = 0.085, color = "#000", n = 28) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2;
+    return `${(Math.cos(a) * r).toFixed(3)}em ${(Math.sin(a) * r).toFixed(3)}em 0 ${color}`;
+  }).join(", ");
 export const SANS = "'Noto Sans JP', sans-serif";
 /** One layout unit. The design was drawn on a 128 x 72 unit grid. */
 export const U = 15;

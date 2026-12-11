@@ -11,7 +11,8 @@ import {
 } from "remotion";
 import { script } from "./lang";
 import { LonLat, MapView, SceneMap, sceneMap } from "./sceneGeo";
-import { MINCHO, SANS } from "./theme";
+import { GOTHIC } from "./episode";
+import { MINCHO, SANS, outline } from "./theme";
 import { lineTiming } from "./timeline";
 
 /*
@@ -608,7 +609,11 @@ export const sceneCornerIsLight = (spec: SceneSpec) =>
 const fg = (light: boolean) => (light ? INK : CREAM);
 const fgSoft = (light: boolean) => (light ? SOFT : "rgba(251,246,236,0.78)");
 const fgShadow = (light: boolean) =>
-  light ? undefined : "0 2px 14px rgba(0,0,0,0.45), 0 0 2px rgba(0,0,0,0.3)";
+  light
+    ? undefined
+    : GOTHIC
+      ? `${outline()}, 0 0.06em 0.12em rgba(0,0,0,0.4)`
+      : "0 2px 14px rgba(0,0,0,0.45), 0 0 2px rgba(0,0,0,0.3)";
 
 // ---------------------------------------------------------------- photos and credits
 
@@ -2184,7 +2189,7 @@ const TimelineView: View<TimelineItem> = ({ it, at }) => {
   const small: CSSProperties = {
     fontFamily: SANS,
     fontWeight: 500,
-    fontSize: 24,
+    fontSize: GOTHIC ? 30 : 24,
     color: fgSoft(light),
     textShadow: fgShadow(light),
     textAlign: "center",
@@ -2329,7 +2334,7 @@ const TimelineView: View<TimelineItem> = ({ it, at }) => {
                   style={{
                     fontFamily: SANS,
                     fontWeight: 500,
-                    fontSize: 22,
+                    fontSize: GOTHIC ? 28 : 22,
                     color: fgSoft(light),
                     whiteSpace: "pre",
                     marginTop: 2,
@@ -2461,9 +2466,9 @@ const PinView: View<PinItem> = ({ it, at }) => {
             <div
               style={{
                 fontFamily: SANS,
-                fontWeight: 500,
-                fontSize: 22,
-                color: SOFT,
+                fontWeight: GOTHIC ? 700 : 500,
+                fontSize: GOTHIC ? 30 : 22,
+                color: GOTHIC ? INK : SOFT,
                 textShadow: halo,
                 whiteSpace: "pre",
               }}

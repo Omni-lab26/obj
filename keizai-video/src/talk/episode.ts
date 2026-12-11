@@ -13,6 +13,8 @@ export const BUFFETT = EPISODE === "buffett";
 export const BUFFETT3 = EPISODE === "buffett3";
 /** Buffett, fourth version: the same money told as one wave (buffett4.shots.ts). */
 export const BUFFETT4 = EPISODE === "buffett4";
+/** Lead face is the bold gothic of the owner's reference (2026-12-11), not mincho. */
+export const GOTHIC = BUFFETT4;
 /** A silent demo of every scene item (scenedemo.shots.ts), on a placeholder script. */
 export const SCENEDEMO = EPISODE === "scenedemo";
 
