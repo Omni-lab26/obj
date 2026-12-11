@@ -615,7 +615,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
   // ================================================================ c 3人
   // c1 the three children, one by one
   {
-    lines: ["c03", "c04", "c05", "c06", "c06b", "c07", "c07b"],
+    lines: ["c03", "c04", "c05", "c05b", "c05c", "c06", "c06b", "c07", "c07b"],
     scene: {
       bg: "paper",
       items: [
@@ -623,10 +623,12 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 150, y: 150, text: "受け取るより、配ること", size: 60, color: "green", cue: "c03", word: "配る" },
         { kind: "card", photo: "bf3_susie_2015.jpg", x: 130, y: 270, w: 500, h: 470, rotate: -2, caption: "長女　スージーさん（73歳）", focus: "50% 30%", cue: "c04", word: "スージー" },
         small(150, 790, "オマハで2つの財団を率いる\n写真は2015年、海軍の艦の命名式", { cue: "c04", word: "オマハ", light: true }),
-        { kind: "card", photo: "bf3_howard_2016_stage.jpg", x: 700, y: 290, w: 560, h: 450, rotate: 1.5, caption: "長男　ハワードさん（71歳）", focus: "45% 35%", cue: "c05", word: "ハワード" },
+        { kind: "card", photo: "bf3_howard_2016_stage.jpg", x: 700, y: 290, w: 560, h: 450, rotate: 1.5, caption: "長男　ハワードさん（12月16日で72歳）", focus: "45% 35%", cue: "c05", word: "ハワード" },
         small(720, 790, "ことし9月から、バークシャーの会長\n写真は2016年", { cue: "c05", word: "会長", light: true }),
         { kind: "card", photo: "bf3_peter_2009.jpg", x: 1330, y: 250, w: 440, h: 520, rotate: -1.5, caption: "次男　ピーターさん（68歳）", focus: "50% 30%", cue: "c06", word: "ピーター" },
         small(1350, 830, "ニューヨーク州に住む作曲家\n写真は2009年", { cue: "c06", word: "作曲家", light: true }),
+        { kind: "text", x: 150, y: 930, text: "12月9日　ハワードさんは、コカ・コーラの取締役にも再び", size: 38, color: BRASS_PAPER, cue: "c05b", until: "c05c" },
+        { kind: "text", x: 150, y: 930, text: "コカ・コーラ：バークシャーが、いちばん多く株を持つ会社", size: 38, color: BRASS_PAPER, cue: "c05c", until: "c06" },
         { kind: "text", x: 150, y: 930, text: "ハワードさんも、ピーターさんも、それぞれ自分の財団を率いる", size: 38, color: BRASS_PAPER, cue: "c06b", until: "c07" },
         { kind: "text", x: 150, y: 930, text: "3人は、遺言を実行する役で、遺産を受け取る信託の管理役", size: 38, color: BRASS_PAPER, cue: "c07", word: "遺言", until: "c07b" },
         { kind: "text", x: 150, y: 930, text: "信託：財産を預かって、決められた目的のために管理する仕組み", size: 38, color: BRASS_PAPER, cue: "c07b", word: "財産" },
@@ -768,7 +770,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // c7 how the children feel (quote cards: no photos of them), and Peter's piece after the death
   {
-    lines: ["c26", "c27", "c28", "c28b"],
+    lines: ["c26", "c27", "c28", "c28b", "c28c", "c28d"],
     scene: {
       bg: "dark",
       items: [
@@ -800,10 +802,34 @@ export const BUFFETT4_SHOTS: Shot[] = [
         },
         ...translation(132, 730, "誰もやったことがない。家族としてはなおさらだ", "c28", { size: 38, until: "c28b" }),
         reader({ cue: "c27", until: "c28b" } as When & { until?: string }),
-        kicker(146, 300, "ピーターさんの新聞への寄稿（2026年12月3日）", { cue: "c28b" }),
-        { kind: "text", x: 140, y: 380, text: "父の遺産のほぼ全部が、", size: 70, cue: "c28b", word: "遺産" },
-        { kind: "text", x: 140, y: 490, text: "社会に返る", size: 110, color: GIVE_DARK, cue: "c28b", word: "社会" },
-        small(146, 680, "CNBC（12月5日）が伝えた寄稿の内容。番組の要約", { cue: "c28b" }),
+        kicker(146, 110, "亡くなったあと　ピーターさんの新聞への寄稿（2026年12月3日）", { cue: "c28b" }),
+        {
+          kind: "clip",
+          x: 120,
+          y: 180,
+          w: 1640,
+          kicker: "ピーターさん　ニューヨーク・タイムズへの寄稿",
+          text: "Now, nearly all of my father's estate will be returned to the society that allowed him to do what he loved.",
+          size: 40,
+          color: "brass",
+          mark: "returned to the society",
+          markDelay: 30,
+          cue: "c28c",
+        },
+        ...translation(132, 420, "父の遺産のほぼ全部が、\n父に好きなことをさせてくれた社会へ返される", "c28c", { size: 40, word: "社会" }),
+        {
+          kind: "clip",
+          x: 120,
+          y: 620,
+          w: 1640,
+          kicker: "同じ寄稿から",
+          text: "How that gets distributed is a task that, frankly, I'm not looking forward to …",
+          size: 40,
+          color: "brass",
+          cue: "c28d",
+        },
+        ...translation(132, 790, "どう配るかは、正直、気が進まない仕事だ", "c28d", { size: 40, word: "気が進まない" }),
+        small(146, 950, "寄稿の転載（GV Wire、12月3日）から。読み上げは番組の声", { cue: "c28c" }),
       ],
     },
   },
@@ -811,7 +837,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
   // ================================================================ d 4つの財団
   // d1 four kitchens, each cooking something different
   {
-    lines: ["d01", "d02", "d03"],
+    lines: ["d01", "d02", "d03", "d04", "d07"],
     scene: {
       chapter: "d",
       bg: "paper",
@@ -821,33 +847,14 @@ export const BUFFETT4_SHOTS: Shot[] = [
           { kind: "box", x: 150 + i * 420, y: 330, w: 380, h: 260, text: f.name, size: 30, color: "green", cue: "d02", word: "4つ", delay: 10 + i * 8 },
           { kind: "text", x: 150 + i * 420 + 190, y: 630, text: f.who, size: 34, align: "center", color: "soft", cue: "d02", delay: 20 + i * 8 },
         ]),
-        { kind: "text", x: 150, y: 820, text: "それぞれ、力を入れる分野が違う", size: 50, color: BRASS_PAPER, cue: "d03", word: "分野" },
+        { kind: "text", x: 150, y: 760, text: "それぞれ、力を入れる分野が違う", size: 50, color: BRASS_PAPER, cue: "d03", word: "分野" },
+        { kind: "text", x: 150, y: 870, text: "財団へ渡す期限", size: 36, font: "sans", weight: 700, color: BRASS_PAPER, cue: "d04" },
+        { kind: "text", x: 470, y: 850, text: "2034年の年末", size: 60, color: "shu", cue: "d04", word: "2034年" },
+        small(152, 960, "出典：バフェットの発表（2026年7月14日）", { cue: "d04", light: true, size: 20 }),
       ],
     },
   },
 
-  // d2 the deadline to hand over; the split and the will still unclear
-  {
-    lines: ["d04", "d05", "d06", "d06b", "d07"],
-    scene: {
-      bg: "photo",
-      photo: P.courthouse,
-      motion: "up",
-      dim: 0.35,
-      items: [
-        creditShade,
-        { kind: "scrim", side: "left", strength: 0.88, size: 0.78 },
-        kicker(146, 150, "財団へ渡す期限", { cue: "d04" }),
-        { kind: "text", x: 140, y: 200, text: "2034年の年末", size: 110, color: "#F0A08E", scrim: true, cue: "d04" },
-        { kind: "text", x: 146, y: 400, text: "4つにどう分けるかは、まだはっきりしない", size: 46, scrim: true, cue: "d05", word: "はっきり" },
-        { kind: "text", x: 146, y: 500, text: "遺言：12月9日の時点で、公開の報道なし", size: 46, scrim: true, cue: "d06", word: "遺言" },
-        { kind: "text", x: 146, y: 590, text: "バークシャーからも、手続きの発表はまだ", size: 46, scrim: true, cue: "d06b", word: "発表" },
-        { kind: "text", x: 146, y: 720, text: "→ 分け方はここまで。次は、4つの財団の中身", size: 46, color: FAINT, scrim: true, cue: "d07" },
-        taken("オマハのダグラス郡裁判所（2018年）", { cue: "d04" }),
-        { kind: "source", text: "バフェットの発表（2026年7月14日）、SEC EDGAR（12月9日に確認）", cue: "d04" },
-      ],
-    },
-  },
 
   // d3 the first: named after his first wife, chaired by Susie, the biggest
   {
@@ -889,7 +896,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // d5 the other pillar: pregnancy, childbirth, family planning (map, then a clinic)
   {
-    lines: ["d13", "d14", "d15"],
+    lines: ["d13", "d14", "d14b", "d14c", "d15"],
     scene: {
       bg: "map",
       map: { center: [-40, 22], scale: 330, proj: "natural" },
@@ -899,6 +906,10 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "pin", at: ABUJA, label: "ナイジェリアの保健省", sub: "約130億円（2025年）", side: "right", cue: "d14", word: "ナイジェリア" },
         { kind: "card", photo: P.nigeria, x: 130, y: 560, w: 500, h: 330, rotate: -2, caption: "ナイジェリアの助産師学校", fixed: true, cue: "d14", delay: 30 },
         small(150, 950, "写真は助成先とは限らない", { cue: "d14", delay: 30, light: true, size: 20 }),
+        { kind: "region", ids: [854, 231, 646, 694, 768], color: "green", opacity: 0.6, cue: "d14b", word: "アフリカ" },
+        { kind: "text", x: 1010, y: 800, text: "アフリカの国の保健省へ、直接", size: 40, fixed: true, cue: "d14b", word: "直接" },
+        { kind: "text", x: 1010, y: 860, text: "政府あて上位6件　約440億円", size: 48, color: "green", fixed: true, cue: "d14c", word: "約440億円" },
+        { kind: "text", x: 1012, y: 930, text: "2025年。業界紙 Chronicle of Philanthropy（2026年12月8日）", size: 20, font: "sans", weight: 500, color: "soft", fixed: true, cue: "d14b" },
         { kind: "region", ids: [840], color: "green", opacity: 0.5, cue: "d15" },
         { kind: "pin", at: NEW_YORK, label: "アメリカの家族計画連盟", sub: "本部ニューヨーク　合わせて約120億円", side: "left", cue: "d15", word: "家族計画連盟" },
         { kind: "source", text: "財団の税務申告（2025年度）から番組が計算。地図：Natural Earth", cue: "d13" },
@@ -954,7 +965,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // d8 Ukraine: the biggest — Howard with President Zelensky, then the harvest
   {
-    lines: ["d22", "d23"],
+    lines: ["d22", "d23", "d23b"],
     scene: {
       bg: "photo",
       photo: "bf3_howard_zelensky.jpg",
@@ -967,6 +978,9 @@ export const BUFFETT4_SHOTS: Shot[] = [
         kicker(146, 748, "フォーブス・ウクライナの推定（2026年9月まで）", { cue: "d23" }),
         { kind: "text", x: 140, y: 790, text: "2,000億円超", size: 120, color: GIVE_DARK, scrim: true, cue: "d23", word: "2,000億円" },
         { kind: "card", photo: P.harvest, x: 1200, y: 170, w: 580, h: 400, rotate: 2, caption: "農業会議で　左から2人目（2024年）", focus: "30% 40%", cue: "d23", delay: 20 },
+        kicker(1206, 640, "ゼレンスキー大統領の投稿（2026年12月2日）", { cue: "d23b" }),
+        { kind: "text", x: 1200, y: 690, text: "ハワードさんに、\n心から感謝している", size: 50, scrim: true, cue: "d23b", word: "感謝" },
+        small(1206, 850, "Interfax-Ukraine、WOWT（12月2日）から。番組の訳", { cue: "d23b" }),
         taken("キーウで、ゼレンスキー大統領と（2023年）", { cue: "d22" }),
       ],
     },
@@ -991,6 +1005,55 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 140, y: 730, text: "地元の小麦をひく製粉所", size: 52, scrim: true, cue: "d26", word: "製粉所" },
         { kind: "card", photo: P.mill, x: 1300, y: 240, w: 460, h: 560, rotate: 2, caption: "ハドソン渓谷の製粉所（別の施設）", cue: "d26", word: "製粉所" },
         taken("キングストンのロンダウト地区（2021年）", { cue: "d25" }),
+      ],
+    },
+  },
+
+  // d7 how the 25 trillion is split: not announced; the will not public (the courthouse where it would be filed)
+  {
+    lines: ["d26b", "d05", "d06", "d06b"],
+    scene: {
+      bg: "photo",
+      photo: P.courthouse,
+      motion: "up",
+      dim: 0.35,
+      items: [
+        creditShade,
+        { kind: "scrim", side: "left", strength: 0.88, size: 0.78 },
+        kicker(146, 170, "25兆円は", { cue: "d26b" }),
+        { kind: "text", x: 140, y: 220, text: "4つに、どう分かれるのか", size: 84, scrim: true, cue: "d26b", word: "どう" },
+        { kind: "text", x: 146, y: 420, text: "分け方は、まだはっきりしない", size: 46, scrim: true, cue: "d05", word: "はっきり" },
+        { kind: "text", x: 146, y: 520, text: "遺言：12月11日の時点で、公開の報道なし", size: 46, scrim: true, cue: "d06", word: "遺言" },
+        { kind: "text", x: 146, y: 610, text: "バークシャーからも、手続きの発表はまだ", size: 46, scrim: true, cue: "d06b", word: "発表" },
+        taken("オマハのダグラス郡裁判所（2018年）", { cue: "d26b" }),
+        { kind: "source", text: "バークシャー・ハサウェイのニュース一覧、SEC EDGAR（12月11日に確認）", cue: "d06" },
+      ],
+    },
+  },
+
+  // d8 the one clue: this year's two gifts, and what the same share of the estate would be (our arithmetic)
+  {
+    lines: ["d26c", "d26d", "d26e", "d26f", "d26g", "d26h", "d26i"],
+    scene: {
+      bg: "paper",
+      items: [
+        { kind: "text", x: 150, y: 80, text: "手がかりは、ことし2回の寄付", size: 54, cue: "d26c" },
+        kicker(170, 190, "スーザン・トンプソン・バフェット財団の取り分", { cue: "d26d", light: true }),
+        ...([
+          { label: "7月", n: 15, value: "75%", cue: "d26d" },
+          { label: "11月", n: 8, value: "40%", cue: "d26e" },
+          { label: "合わせて", n: 12, value: "約6割", cue: "d26f" },
+        ] as const).flatMap((r, i): Item[] => [
+          { kind: "text", x: 170, y: 244 + i * 96, text: r.label, size: 40, cue: r.cue },
+          { kind: "grid", x: 400, y: 240 + i * 96, cols: 20, rows: 1, cell: 46, gap: 6, color: "grey", cue: r.cue, steps: [{ from: 0, n: r.n, color: "green", cue: r.cue, stagger: 1 }] },
+          { kind: "text", x: 1470, y: 232 + i * 96, text: r.value, size: 60, color: "green", cue: r.cue, delay: 12 },
+        ]),
+        { kind: "rule", from: [170, 560], to: [1750, 560], color: BRASS_PAPER, width: 2, cue: "d26g" },
+        kicker(170, 600, "もし遺産も同じ割合なら、この財団だけで", { cue: "d26g", light: true }),
+        { kind: "text", x: 164, y: 640, text: "約15兆円", size: 120, color: "green", cue: "d26g", word: "約15兆円" },
+        { kind: "text", x: 800, y: 690, text: "いま1年に使う額の、約60倍", size: 54, color: "navy", cue: "d26h", word: "約60倍" },
+        { kind: "text", x: 170, y: 850, text: "番組の計算。実際の分け方は、まだ分からない", size: 44, color: "shu", cue: "d26i" },
+        small(172, 950, "出典：バークシャー・ハサウェイの発表（2026年7月14日、11月16日）の株数から番組が計算。株は12月1日の時価、1ドル159.62円", { cue: "d26d", light: true, size: 20 }),
       ],
     },
   },
@@ -1264,37 +1327,42 @@ export const BUFFETT4_SHOTS: Shot[] = [
     },
   },
 
-  // f3 voting power: about 3 in 10 votes, and the block shrinks
+  // f3 the voting block: about 30%, and about 6% if the estate's A shares are converted to B as past gifts were
   {
-    lines: ["f07", "f08", "f08b", "f09", "f10"],
+    lines: ["f07", "f08", "f08b", "f08c", "f08d", "f08e", "f09", "f09b", "f10"],
     scene: {
       bg: "paper",
       items: [
-        { kind: "text", x: 150, y: 100, text: "株を売ると、もう1つ変わること", size: 52, cue: "f07" },
-        kicker(170, 230, "バークシャーの議決権", { cue: "f08", word: "議決権", light: true }),
-        { kind: "text", x: 520, y: 218, text: "＝会社の大事なことを決める、株主の投票の権利", size: 30, color: "soft", cue: "f08b", word: "投票" },
+        { kind: "text", x: 150, y: 70, text: "株を手放すと、もう1つ変わること", size: 52, cue: "f07" },
+        kicker(170, 180, "バークシャーの議決権", { cue: "f08", word: "議決権", light: true }),
+        { kind: "text", x: 520, y: 168, text: "＝会社の大事なことを決める、株主の投票の権利", size: 30, color: "soft", cue: "f08b", word: "投票" },
         {
           kind: "grid",
           x: 170,
-          y: 290,
-          cols: 10,
-          rows: 1,
-          cell: 110,
-          gap: 12,
+          y: 236,
+          cols: 20,
+          rows: 5,
+          cell: 40,
+          gap: 6,
           color: "grey",
           cue: "f08",
           steps: [
-            { from: 0, n: 3, color: "navy", cue: "f08", word: "約3割", stagger: 4 },
-            { list: [2], out: [0, 60], cue: "f09", word: "売る", delay: 10 },
-            { list: [1], out: [0, 60], cue: "f09", word: "小さく", delay: 6 },
+            { from: 0, n: 30, color: "navy", cue: "f08", word: "約3割", stagger: 1 },
+            { list: Array.from({ length: 24 }, (_, i) => 29 - i), out: [0, 50], cue: "f09", word: "約6%", stagger: 1 },
           ],
         },
-        { kind: "text", x: 170, y: 440, text: "バフェットさんの株　約3割", size: 56, color: "navy", cue: "f08", word: "約3割" },
-        { kind: "text", x: 170, y: 540, text: "財団が売るたびに、この塊は小さくなる", size: 44, cue: "f09" },
+        kicker(1150, 236, "バフェットさんの株", { cue: "f08", word: "約3割", light: true }),
+        { kind: "text", x: 1144, y: 270, text: "約3割", size: 84, color: "navy", cue: "f08", word: "約3割" },
+        { kind: "text", x: 1440, y: 270, text: "→ 約6%", size: 84, color: "shu", cue: "f09", word: "約6%" },
+        { kind: "text", x: 1150, y: 410, text: "B株に換えると、議決権は85%減る", size: 36, cue: "f08e", word: "85%" },
+        { kind: "text", x: 170, y: 500, text: "持っていたのは、議決権の大きい「A株」", size: 40, color: "navy", cue: "f08c", until: "f08d" },
+        { kind: "text", x: 170, y: 500, text: "寄付のときは毎回、議決権の小さい「B株」に換えて渡してきた", size: 40, color: "navy", cue: "f08d", word: "B株" },
+        { kind: "text", x: 170, y: 572, text: "売られる前に、もう小さくなるかもしれない", size: 44, color: "shu", cue: "f09b", word: "売られる前" },
+        small(172, 644, "出典：バークシャーの資料（A株とB株の比べ）、バフェットの届け出（2026年11月17日）。約6%は、遺産も同じように換えた場合の番組の計算", { cue: "f08", word: "約3割", light: true, size: 20 }),
         {
           kind: "clip",
           x: 150,
-          y: 660,
+          y: 710,
           w: 1640,
           kicker: "ハワードさん　CNBC のインタビュー（2026年1月放送）",
           text: "\"And then balancing that with how you lose control over Berkshire voting shares.\"",
@@ -1302,8 +1370,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
           color: "brass",
           cue: "f10",
         },
-        ...translation(162, 850, "それと、バークシャーの議決権をどう手放していくか、との兼ね合いだ", "f10", { word: "兼ね合い", size: 34, light: true }),
-        small(1100, 470, "出典：バフェットの届け出\n（2026年11月17日、米証券取引委員会）", { cue: "f08", word: "約3割", light: true, size: 20 }),
+        ...translation(162, 890, "それと、バークシャーの議決権をどう手放していくか、との兼ね合いだ", "f10", { word: "兼ね合い", size: 34, light: true }),
         reader({ cue: "f10", light: true }),
       ],
     },
@@ -1353,7 +1420,7 @@ export const BUFFETT4_SHOTS: Shot[] = [
 
   // h2 the Gates Foundation closes in 2045; the family's pace would be nearly twice as fast
   {
-    lines: ["h04", "h04b", "h05", "h06"],
+    lines: ["h04", "h04b", "h05", "h06", "h06b", "h06c"],
     scene: {
       bg: "paper",
       items: [
@@ -1361,11 +1428,13 @@ export const BUFFETT4_SHOTS: Shot[] = [
         { kind: "text", x: 164, y: 160, text: "2045年に閉じる", size: 100, color: "shu", cue: "h04", word: "2045年" },
         { kind: "text", x: 940, y: 205, text: "＝ ハワードさんの財団と同じ年", size: 44, color: "green", cue: "h04b", word: "同じ年" },
         { kind: "text", x: 170, y: 320, text: "これから20年で、約2,000億ドルを使う見込み", size: 46, cue: "h05", word: "2,000億ドル" },
-        kicker(170, 480, "1年に使う額で比べると（番組の計算）", { cue: "h06", light: true }),
-        { kind: "bar", x: 560, y: 540, w: 70, h: 538, dir: "right", color: "green", label: "ゲイツ財団（2025年）", value: "84.7億ドル", cue: "h06" },
-        { kind: "bar", x: 560, y: 680, w: 70, h: 1000, dir: "right", color: "navy", label: "25兆円を10年で", value: "157.5億ドル", cue: "h06", word: "2倍近い" },
-        { kind: "text", x: 170, y: 800, text: "2倍近い速さ", size: 80, color: "navy", cue: "h06", word: "2倍近い" },
-        small(172, 920, "出典：ゲイツ財団の発表（2025年5月8日）、年次報告（2025年）。1,575億ドル÷10年", { cue: "h04", light: true }),
+        kicker(170, 420, "1年に使う額で比べると（番組の計算）", { cue: "h06", light: true }),
+        { kind: "bar", x: 620, y: 470, w: 64, h: 484, dir: "right", color: "green", label: "ゲイツ財団（2025年）", value: "84.7億ドル", cue: "h06" },
+        { kind: "bar", x: 620, y: 570, w: 64, h: 900, dir: "right", color: "navy", label: "25兆円を10年で", value: "157.5億ドル", cue: "h06", word: "2倍近い" },
+        { kind: "bar", x: 620, y: 670, w: 64, h: 535, dir: "right", color: "navy", label: "うち約6割を、1つの財団が", value: "約94億ドル", cue: "h06b", word: "約94億ドル" },
+        { kind: "text", x: 170, y: 790, text: "2倍近い速さ", size: 80, color: "navy", cue: "h06", word: "2倍近い" },
+        { kind: "text", x: 760, y: 815, text: "1つの財団だけで、ゲイツ財団を上回る", size: 46, color: "shu", cue: "h06c", word: "上回" },
+        small(172, 930, "出典：ゲイツ財団の発表（2025年5月8日）、年次報告（2025年）。1,575億ドル÷10年。約94億ドルは、ことしの寄付と同じ割合で分けた場合", { cue: "h04", light: true, size: 20 }),
       ],
     },
   },
