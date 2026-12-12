@@ -31,7 +31,7 @@ out = {
     "host": "gemini",
     "palette": "株・決算・マーケット",
     "title": "バフェットの遺産25兆円はどこへ？　4つの財団と、配る3人の子ども",
-    "disclaimer": "※この動画は特定の銘柄の売買をすすめるものではありません。　※円の額は2026年12月1日のレート（1ドル159.62円）で計算しています。　※写真は資料写真です。",
+    "disclaimer": "※この動画は特定の銘柄の売買をすすめるものではありません。　※円の額は2026年12月1日のレート（1ドル159.62円）で計算しています。　※写真と映像は資料です。",
     "lines": lines,
 }
 json.dump(out, open("src/talk/buffett4.lines.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)

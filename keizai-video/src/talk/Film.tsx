@@ -691,7 +691,7 @@ const EndCard: React.FC<{
             ? "音声：" +
               HOST.credit +
               (drawnMap ? "　／　地図：Natural Earth" : "") +
-              (used ? "　／　写真：" : "")
+              (used ? (photos.some(isVideo) ? "　／　写真・映像：" : "　／　写真：") : "")
             : LOAN
             ? "音声：" + HOST.credit + "　／　写真："
             : EN

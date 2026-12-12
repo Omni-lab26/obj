@@ -50,6 +50,7 @@ export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }
   e23: { after: chapterEnd },
   // f 売られる株
   f06: { after: turn },
+  f06b: { after: breath },
   f06d: { after: turn },
   f10: { after: breath },
   f10d: { after: chapterEnd },
