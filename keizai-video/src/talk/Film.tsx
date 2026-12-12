@@ -22,6 +22,7 @@ import {
   sceneCornerIsLight,
   sceneIsLight,
   scenePhotos,
+  isVideo,
   scenePhotoWindows,
 } from "./Scene";
 import { Overlay, Shot } from "./shots";
@@ -188,7 +189,7 @@ const SceneCredits: React.FC<{ spec: SceneSpec; shotStart: number }> = ({
     new Set(
       scenePhotoWindows(spec, shotStart)
         .filter((w) => frame >= w.from && frame < w.to && photoCredits[w.photo])
-        .map((w) => credit(w.photo)),
+        .map((w) => t(isVideo(w.photo) ? "映像：" : "写真：") + credit(w.photo)),
     ),
   );
   if (names.length === 0) return null;
@@ -208,7 +209,7 @@ const SceneCredits: React.FC<{ spec: SceneSpec; shotStart: number }> = ({
       }}
     >
       {names.map((n) => (
-        <div key={n}>{t("写真：") + n}</div>
+        <div key={n}>{n}</div>
       ))}
     </div>
   );
@@ -690,7 +691,7 @@ const EndCard: React.FC<{
             ? "音声：" +
               HOST.credit +
               (drawnMap ? "　／　地図：Natural Earth" : "") +
-              (used ? "　／　写真：" : "")
+              (used ? (photos.some(isVideo) ? "　／　写真・映像：" : "　／　写真：") : "")
             : LOAN
             ? "音声：" + HOST.credit + "　／　写真："
             : EN

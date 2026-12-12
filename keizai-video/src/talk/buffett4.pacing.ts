@@ -50,7 +50,20 @@ export const BUFFETT4_PACING: Record<string, { before?: number; after?: number }
   e23: { after: chapterEnd },
   // f 売られる株
   f06: { after: turn },
-  f10: { after: chapterEnd },
+  f06b: { after: breath },
+  f06d: { after: turn },
+  f10: { after: breath },
+  f10d: { after: chapterEnd },
+  // 12月12日に足した行（疑問への答え）
+  g01b: { after: breath },
+  g01d: { after: turn },
+  e07b: { after: question },
+  e07c: { after: breath },
+  e07g: { after: breath },
+  e07k: { after: turn },
+  e07n: { after: turn },
+  e21e: { after: breath },
+  e22b: { after: breath },
   // h ゲイツ財団と、僕の見方
   f11: { after: breath },
   h01: { after: question },

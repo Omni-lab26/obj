@@ -5,7 +5,9 @@ import {
   Img,
   interpolate,
   interpolateColors,
+  OffthreadVideo,
   random,
+  Sequence,
   staticFile,
   useCurrentFrame,
 } from "remotion";
@@ -691,7 +693,10 @@ const kenBurns = (motion: Motion, sec: number, rate: number, max: number) => {
   }
 };
 
-/** A graded photo filling its parent, moving slowly from frame `from`. */
+/** Footage (public/line/video) can stand wherever a photo can: the file name ends in .mp4. */
+export const isVideo = (file: string) => file.endsWith(".mp4");
+
+/** A graded photo (or muted footage) filling its parent, moving slowly from frame `from`. */
 const Photo: React.FC<{
   file: string;
   from: number;
@@ -707,21 +712,35 @@ const Photo: React.FC<{
     full ? 0.008 : 0.006,
     full ? 0.1 : 0.08,
   );
+  const style: CSSProperties = {
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    objectPosition: focus ?? "50% 50%",
+    filter: GRADE,
+  };
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
-      <Img
-        src={staticFile(`line/photos/${file}`)}
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          objectPosition: focus ?? "50% 50%",
-          transform: `scale(${kb.scale}) translate(${kb.x}%, ${kb.y}%)`,
-          filter: GRADE,
-        }}
-      />
+      {isVideo(file) ? (
+        // Archive footage, muted: it plays from the moment it comes on (no Ken Burns on top of real motion).
+        <Sequence from={Math.max(0, Math.floor(from))} layout="none">
+          <OffthreadVideo
+            muted
+            src={staticFile(`line/video/${file}`)}
+            style={style}
+          />
+        </Sequence>
+      ) : (
+        <Img
+          src={staticFile(`line/photos/${file}`)}
+          style={{
+            ...style,
+            transform: `scale(${kb.scale}) translate(${kb.x}%, ${kb.y}%)`,
+          }}
+        />
+      )}
       <div
         style={{
           position: "absolute",

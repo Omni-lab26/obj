@@ -2822,3 +2822,82 @@ c02・c07（意図ではなく形の話にする）、c03（アンドリュー�
 ## 最後の判定
 
 **合格**（第12回の条件はすべて直っている。新しい問題は見つからなかった）。
+
+
+---
+
+# 第14回　第7版の台本（30行を足した）の事実確認（同じ確認役、2026年12月12日）
+
+- オーナーの指摘（12月12日）：「なんでお金を使うペースが問題視されてるのかが動画内で説明されてなかった。視聴者が疑問に思うところはしっかり回収してくれ」。
+- 見たもの：作業中の `research/buffett/script/台本_第4版_波.md` と `src/talk/buffett4.lines.json`（243行）、台本の「12月12日に足した行（第7版）」の表、調べのノート（R1・R3・R5・R6・R8）。
+- 声を録る前の関門。直したのはこのファイルだけ。
+
+## 最初に確かめたこと（機械で照らした）
+
+- コミット 8f56f91 の lines.json と比べて、足した行は30行（表のとおり）。これまでの213行は、文字も読み方も順番も変わっていない。消えた行はない。台本（md）と lines.json は243行とも同じ。
+- 確認を始めた時点では `shots.ts` は変わっておらず、足した30行は画面に割り当てられていなかった（確認の途中で作り手が直し始めた。画面は今回は見ていない）。
+
+## 頼まれた11の点
+
+| 番号 | 行 | 判定 | 根拠 |
+|---|---|---|---|
+| 1 | e07f–e07j（2024年の手紙） | **正しい** | 原文は2024年11月25日のバークシャーの発表（https://www.berkshirehathaway.com/news/nov2524.pdf 。PDF から文字を取り出して読んだ）。「I know the three well and trust them completely. Future generations are another matter.」「the massive wealth I've collected may take longer to deploy than my children live.」「As such, three potential successor trustees have been designated.」「But these successors are on the wait list. I hope Susie, Howie and Peter themselves disburse all of my assets.」。訳は原文より強くなっていない。「だから」も原文の「As such」どおり。e07j の「あとを継ぐ人」は、原文では「potential」（候補）で「順番待ち」の人（任意3） |
+| 2 | e07h「いま68歳から73歳」 | **正しい** | c04（73歳）、c05（12月16日で72歳。それまでは71歳）、c06（68歳）と合う。幅で言っているので、12月16日の前でも後でも成り立つ。次に誰かが年を取る来年の春以降に公開するなら見直す |
+| 3 | e07k「60年かかるペースのままだと…」 | **正しい（番組の推論と分かる形）** | e06 の「約60年分」（番組の計算。59.1年）を受けていて、「ペースのままだと」の条件つき。「ですよね」の形。注意：2024年の手紙の「配り終えてほしい」は遺産（信託）を配る話で、財団が使い切る話とは書いていない。この区別は、すぐあとの e09・e10 で言っているので、直さなくてよい |
+| 4 | e07m（職員102人、2,200人超） | **正しい** | Chronicle of Philanthropy 2026年7月15日（https://www.philanthropy.com/news/after-cutting-off-gates-buffett-family-foundations-move-to-center-stage/ ）を開いて確かめた。「Its 102 employees distributed $1.4 billion in 2025.」（スーザン・トンプソン・バフェット財団）「The Gates Foundation, with more than 2,200 employees, distributed $8.5 billion.」。ゲイツ財団は、公式のファクトシートでも2,215人（2025年12月31日時点。https://www.gatesfoundation.org/about/foundation-fact-sheet ）。102人のほうは、この記事のほかに出どころを見つけられなかった（**別の出どころでは未確認**。「業界紙によると」は付けたままにする）。「いちばん大きい財団」は d10 のとおりスーザン・トンプソン・バフェット財団で合う。ただ、すぐあとにゲイツ財団が出るので、何の中でいちばんかが聞き取りにくい（すすめる直し2） |
+| 5 | g01c–g01d（遺産税） | **正しい** | 税率：IRS の Form 706 の説明の税率表で、いちばん上の段は40%（https://www.irs.gov/instructions/i706 ）。慈善への遺贈：IRS「Estate tax」に、差し引けるものとして「property that passes to surviving spouses and qualified charities」（https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax ）。IRS のよくある質問にも「If the decedent leaves property to a qualifying charity, it is deductible from the gross estate.」。「対象にならないわけです」は、g01（株はすべて財団へ行く）と決まりからの帰結で、言い過ぎではない。遺言と申告は公開されていないので、画面には「税の決まり」として出し、実際の申告の話に見せない |
+| 6 | e21c–e21e（マドフさんの心配） | **正しい** | 記事では、発言のすぐ前に「財団から慈善団体へ届く時期がはっきりせず、財団の基金にとどまることもありうる」という趣旨の文がある（同じ記事を開いて確かめた。その文の一字一句は取れていない）。e21c はその範囲に収まっている。e21d・e21e は番組の説明で、理屈は正しい（5%は下限。運用の増え方がそれを上回れば元手は減らない）。マドフさんの言葉として画面に出さない |
+| 7 | f06c（数%） | 計算は**正しい**。**言い方を直す（必須1）** | 182,140×1,500＋1,162＝273,211,162株。2,036営業日で割ると1日約13万4,000株。460万株で割ると2.9%、12月1〜10日の売買（約279万〜491万株）で割ると2.7〜4.8%。「数%」で合う。株価の見通しには聞こえない。ただ「同じペースで売ったとしても」は、直前の f04〜f06（受け取って2日後に売った）の「ペース」とも取れる。その意味だと数字が合わない。また、均等に売るのはいちばん穏やかな場合なので、「としても」（〜でさえ）は向きが逆 |
+| 8 | f10b–f10d（兼ね合い） | **正しい** | Fortune 2026年12月1日（https://fortune.com/2026/12/01/warren-buffett-children-inheritance-160-billion-foundations-susie-howard-peter/ ）を開いて確かめた。2026年1月の CNBC でのハワードさんの言葉として「The biggest challenge will be balancing the fact that he wants to see this money spent in 10 years, more or less,」「And then balancing that with how you lose control over Berkshire voting shares.」。f10d の「使う速さと、会社への発言力」は中身と合う。「家族の発言力」は番組の言い換えだが、議決権を持つ遺産と財団を動かすのは3人なので、言い過ぎではない。f10b・f10c は番組の説明で、同じ記事の地の文「Every share the foundations get and sell to fund grants shrinks it.」とも合う |
+| 9 | c18b（全員一致） | **正しい** | 2023年11月21日の発表（https://www.berkshirehathaway.com/news/nov2123.pdf 。PDF から読んだ）「In administering the testamentary trust, the three must act unanimously.」 |
+| 10 | h14b（届け出と公開） | **正しい** | IRS の Form 990-PF の説明「Form 990-PF is an annual information return that must be filed by the following」（民間財団）。同じ説明に「Public Inspection Requirements」の節がある（https://www.irs.gov/instructions/i990pf ）。様式の役目は「to report charitable distributions and activities」（https://www.irs.gov/forms-pubs/about-form-990-pf ）。d 段で使った申告書がこれにあたる。公開の年数などの細かい決まりは読めていないが、台本は言っていない |
+| 11 | 前後のつじつま | **1か所を直す（必須2）**。ほかは崩れていない | e22b と e23 が続けて「でも、」で始まる（PLAYBOOK「同じ言い出しを続けて使わない」）。g01→g01b〜d→g02、c09→c09b→c10、c18→c18b→c19、c27→c27b→c28、e07→e07b〜n→e08、e19→e20、e21b→e21c〜e→e22、f06→f06b〜d→f07、f10→f10b〜d→f11、h14→h14b→h15 は、読んでつながる。e07c（ゆっくりは望んでいなかった）と e10（使い切る期限は書かれていない）は、望みと期限の話で、食い違わない |
+
+## そのほかの足した行
+
+| 行 | 判定 | 根拠 |
+|---|---|---|
+| c09b | 正しい | ビル・ゲイツさんはマイクロソフトの共同創業者で、財団の会長。「作った」でよい |
+| c27b | 正しい | CNBC 2026年1月15日（https://www.cnbc.com/2026/01/15/buffett-family-fortune-philanthropy.html ）を開いて確かめた。「I did not want it,」「It obviously puts an enormous amount of pressure on us.」 |
+| g01b、e07b、e07e、e07l、f06b | 問いやつなぎの行で、事実の主張はない | e07b は「すすめる直し3」 |
+| e07c | 正しい | 2010年の手紙「Nothing will go to endowments; I want the money spent on current needs.」、ハワードさんの「he wants to see this money spent in 10 years, more or less」 |
+| e07d | 正しい | a13b の呼び戻し（同じ2010年の手紙） |
+| e07l–e07n | 正しい。**言い方をすすめる直し1** | 急いで配る難しさは、本人も2024年の手紙で書いている（「the daunting problem of intelligently distributing many billions annually」）。反する事実：職員が少ないのは本人と家族の方針でもある（2023年の手紙「operate with a lean staff」。CNBC 1月15日でハワードさんは、少人数だから早く決められると話している）。台本は人数を「業界紙によると」で並べているだけなので、誤りではない |
+| e22b | 正しい | e06 の呼び戻し。「まだ分かりません」と言っている |
+| f06d | 正しい | 2034年は財団へ渡す期限（e09）。売る時期の決まりは見つかっていない |
+
+## 口調の決まり（PLAYBOOK 3章）
+
+- 「〜んです」が3行続く所はない。決まり文句は入っていない。
+- 同じ言い出しが続くのは e22b・e23 の1か所（必須2）。
+- 「見る人の思い込みを先に言ってひっくり返す」形は1本に1〜2回まで。a06→a07、b02→b03 に続いて、e07b→e07c が3回目になる（すすめる直し3）。
+
+## 台本で直す所
+
+**必ず直す（声を録る前に）**
+
+1. **f06c**　「計算してみると、2034年まで同じペースで売ったとしても、ふだんの1日の売買の、数%にあたる量です。」→ 案「計算してみると、2034年まで、毎日同じ量ずつ売ったとすると、ふだんの1日の売買の、数%にあたる量です。」
+2. **e22b**　言い出しを変える。「でも、それは、いまの大きさでの話です。」→ 案「とはいえ、それは、いまの大きさでの話です。」
+
+**すすめる直し**
+
+1. **e07n**　「毎日69億円」は「10年で使い切るなら」の数字（e02・e03）。102人は1つの財団の人数。案「少ない人数で、配る先を選んで、10年で使い切るなら毎日69億円。」
+2. **e07m**　「いちばん大きい財団でも」→ 案「4つの中でいちばん大きい財団でも」。
+3. **e07b・e07c**　思い込みを先に言ってひっくり返す形が3回目。問いと答えの形にする。案：e07b「じゃあ、時間をかけて、ゆっくり使ってはいけないのか。」、e07c「バフェットさんは、それを望んでいませんでした。理由は、2つあります。」（「でも、」を取るだけ。前後の行は「じゃあ」で始まっていない）
+
+**任意**
+
+1. e07l の出どころに、2024年の手紙の「the daunting problem of intelligently distributing many billions annually」を足す（表の出典の欄）。
+2. g01d は、画面の文字を「税の決まり」と分かる形にする（例：「慈善への遺贈は、遺産税がかからない（アメリカの税の決まり）」）。
+3. e07j「あとを継ぐ人も3人決めてあります」→「もしものときに代わる人も3人決めてあります」（原文の「potential」「on the wait list」、2025年の手紙の「alternate trustees」に近い）。
+
+## 画面と声を作るときに守ること（まだ作っていないので、次の確認で見る）
+
+- 引用の行（c27b、e07f、e07g、e07i、e07j）は、原文・出どころ・「番組の訳」をカードに出す。訳を足したり伸ばしたりしない。
+- e07m は出どころ（Chronicle of Philanthropy、2026年7月15日）を出す。f06c は「番組の計算」と、もとの数字（株の数、営業日、1日の売買）を出す。g01c・g01d は IRS を出どころにする。
+- 数字の読み方を指定して録る（e07h「68歳から73歳」、e07m「102人」「2,200人」、e07n「69億円」、g01c「40%」）。録ったあと、聞き取りの文を全行読む（PLAYBOOK の新しい決まり）。
+- 行が30行増えるので、概要欄の長さと章の時刻を作り直す。
+
+## 最後の判定
+
+**条件つき合格**（足した30行に事実の誤りはない。f06c の言い方と e22b の言い出しの2行を直せば、声を録ってよい。102人という数字は記事1本だけが出どころ）。

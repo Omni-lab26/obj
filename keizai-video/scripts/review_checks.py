@@ -116,7 +116,9 @@ def main():
     report(not dupes, f"写真を使い回していない（{len(photos)}枚）", f"重複: {dupes}" if dupes else "")
     credits = json.loads((ROOT / "src/line/credits.json").read_text())
     folder = ROOT / "public/line/photos"
-    report(all((folder / p).exists() for p in photos), "写真のファイルが全部ある")
+    # Footage (.mp4) stands where a photo can and lives in public/line/video.
+    report(all(((ROOT / "public/line/video") if p.endswith(".mp4") else folder).joinpath(p).exists() for p in photos),
+           "写真と映像のファイルが全部ある")
     uncredited = [p for p in photos if p not in credits]
     report(not uncredited, "全部の写真に撮影者とライセンスの記載がある", f"記載なし: {uncredited}" if uncredited else "")
     allowed = ("CC BY", "CC0", "Public Domain")
