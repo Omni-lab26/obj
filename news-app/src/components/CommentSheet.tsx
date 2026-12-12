@@ -131,7 +131,7 @@ export function CommentSheet({
   const sorted = sortComments(all, sort, (c) => isLiked(c.id));
   const list = [...sorted.filter((c) => mine.includes(c.id)), ...sorted.filter((c) => !mine.includes(c.id))];
   const total = countComments(all);
-  const halfH = Math.round(height * 0.56);
+  const halfH = Math.round(height * 0.66);
   const fullH = Math.round(height * 0.92);
 
   // 図を付けて開いたときは、全体に広げて入力欄を出す
