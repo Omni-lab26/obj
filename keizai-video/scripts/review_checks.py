@@ -39,7 +39,7 @@ EPISODES = {
     "buffett4": dict(
         lines="src/talk/buffett4.lines.json", shots="src/talk/buffett4.shots.ts", pacing="src/talk/buffett4.pacing.ts",
         manifest="src/talk/buffett4.voice-manifest.json", voice="public/talk/voice-buffett4",
-        video="out/buffett4-v1.mp4", factcheck="FACTCHECK-buffett.md",
+        video="out/buffett4-v5.mp4", factcheck="FACTCHECK-buffett.md",
     ),
 }
 results = []
