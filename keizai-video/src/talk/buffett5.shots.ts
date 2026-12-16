@@ -296,7 +296,8 @@ export const BUFFETT5_SHOTS: Shot[] = [
       bg: "paper",
       items: [
         kicker(150, 120, "遺言　第9条", { cue: "a05", light: true }),
-        { kind: "text", x: 144, y: 168, text: "奥さんのための信託　1億ドル（約160億円）", size: 56, cue: "a06", word: "1億ドル" },
+        { kind: "text", x: 144, y: 168, text: "奥さんのための信託", size: 56, cue: "a05" },
+        { kind: "text", x: 680, y: 168, text: "1億ドル（約160億円）", size: 56, cue: "a06", word: "1億ドル" },
         small(152, 252, "奥さん：アストリッドさん。1ドル＝159.62円で換算（2026年12月1日）", { cue: "a06", word: "1億ドル", light: true }),
         // the split, as a 10×10 grid: 90 blue, 10 grey
         {
@@ -482,8 +483,8 @@ export const BUFFETT5_SHOTS: Shot[] = [
       bg: "paper",
       items: [
         kicker(150, 110, "2026年9月18日　バフェットの手紙", { cue: "c05", light: true }),
-        { kind: "box", x: 150, y: 200, w: 760, h: 200, text: "グレッグ", sub: "会社を動かす", size: 64, color: "navy", cue: "c06" },
-        { kind: "box", x: 1010, y: 200, w: 760, h: 200, text: "ハワード", sub: "文化と価値観を守る", size: 64, color: "navy", outline: true, cue: "c06", word: "ハワード" },
+        { kind: "box", x: 150, y: 200, w: 760, h: 200, text: "グレッグ", sub: "会社を動かす", size: 64, color: "navy", cue: "c05" },
+        { kind: "box", x: 1010, y: 200, w: 760, h: 200, text: "ハワード", sub: "文化と価値観を守る", size: 64, color: "navy", outline: true, cue: "c05", delay: 10 },
         {
           kind: "clip",
           x: 150,
@@ -527,7 +528,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
       bg: "paper",
       items: [
         kicker(150, 110, "2026年1〜9月", { cue: "c13", light: true }),
-        { kind: "text", x: 144, y: 150, text: "自分の会社の株を買い戻し　144億ドル", size: 58, color: "navy", cue: "c13", word: "144億ドル" },
+        { kind: "text", x: 144, y: 150, text: "自分の会社の株を買い戻し　144億ドル", size: 58, color: "navy", cue: "c13" },
         small(152, 236, "約2.3兆円", { cue: "c13", word: "144億ドル", light: true }),
         // before / after: 10 shares among 10 owners → 8 shares, each owner's slice bigger
         { kind: "grid", x: 160, y: 330, cols: 10, rows: 1, cell: 90, gap: 14, color: "navy", cue: "c13b", steps: [{ from: 8, n: 2, out: [0, -80], cue: "c13b", word: "減って" }] },
@@ -583,7 +584,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
       bg: "dark",
       items: [
         kicker(150, 130, "バフェットさんの持ち分", { cue: "d05" }),
-        { kind: "text", x: 144, y: 176, text: "A株　18万株あまり", size: 72, cue: "d05", word: "18万株" },
+        { kind: "text", x: 144, y: 176, text: "A株　18万株あまり", size: 72, cue: "d05" },
         { kind: "grid", x: 150, y: 330, cols: 20, rows: 5, cell: 40, gap: 8, color: EMPTY, cue: "d06", steps: [{ from: 0, n: 30, color: NAVY_DARK, cue: "d06", word: "29.6%" }] },
         { kind: "text", x: 1170, y: 330, text: "票", font: "sans", size: 34, weight: 700, color: FAINT, cue: "d06" },
         { kind: "text", x: 1170, y: 380, text: "29.6%", size: 100, color: INDEX_DARK, cue: "d06", word: "29.6%" },
@@ -687,11 +688,11 @@ export const BUFFETT5_SHOTS: Shot[] = [
       bg: "dark",
       items: [
         kicker(150, 120, "これまでの寄付も、A株→B株に換えてから", { cue: "d16" }),
-        { kind: "grid", x: 150, y: 220, cols: 20, rows: 5, cell: 52, gap: 10, color: EMPTY, cue: "d16b", steps: [
-          { from: 0, n: 30, color: NAVY_DARK, cue: "d16b" },
+        { kind: "grid", x: 150, y: 220, cols: 20, rows: 5, cell: 52, gap: 10, color: EMPTY, cue: "d16", steps: [
+          { from: 0, n: 30, color: NAVY_DARK, cue: "d16" },
           { from: 6, n: 24, color: EMPTY, cue: "d16b", word: "約6%", stagger: 0.8 },
         ] },
-        { kind: "text", x: 150, y: 570, text: "29.6%", size: 88, color: INDEX_DARK, cue: "d16b", until: "d17" },
+        { kind: "text", x: 150, y: 570, text: "29.6%", size: 88, color: INDEX_DARK, cue: "d16", until: "d17" },
         { kind: "arrow", from: [470, 620], to: [700, 620], color: "cream", cue: "d16b", word: "約6%", until: "d17" },
         { kind: "text", x: 720, y: 570, text: "約6%", size: 88, color: "shu", cue: "d16b", word: "約6%" },
         small(152, 690, "残ったA株を全部B株に換えた場合の、番組の計算", { cue: "d16b" }),
@@ -771,7 +772,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
           ["住友商事", "bf6_sumitomo_corp_hq_2023.jpg", "住友"],
           ["丸紅", "bf6_marubeni_hq_2024.jpg", "丸紅"],
         ] as const).map(
-          ([name, photo, w], i): Item => ({ kind: "card", photo, x: 110 + i * 345, y: 230 + (i % 2) * 40, w: 320, h: 520, rotate: [-2, 1.5, -1, 2, -1.5][i], caption: name, cue: "e02", word: w }),
+          ([name, photo], i): Item => ({ kind: "card", photo, x: 110 + i * 345, y: 230 + (i % 2) * 40, w: 320, h: 520, rotate: [-2, 1.5, -1, 2, -1.5][i], caption: name, cue: "e02", delay: 6 + i * 8 }),
         ),
         small(152, 900, "写真は各社の本社ビル（東京）", { cue: "e02", light: true }),
       ],
@@ -895,7 +896,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
     scene: {
       bg: "dark",
       items: [
-        { kind: "text", x: 150, y: 120, text: "厳しい見方も", size: 60, color: "shu", cue: "f07" },
+        { kind: "text", x: 150, y: 120, text: "厳しい見方も", size: 84, color: "shu", cue: "f07" },
         kicker(150, 230, "IPS（アメリカの研究所。格差の問題を訴えてきた）", { cue: "f08" }),
         { kind: "text", x: 144, y: 280, text: "亡くなった署名者22人のうち", size: 48, cue: "f08" },
         { kind: "grid", x: 150, y: 380, cols: 22, rows: 1, cell: 64, gap: 10, color: "grey", cue: "f08", steps: [{ from: 0, n: 8, color: "green", cue: "f08", word: "8人" }] },
@@ -973,7 +974,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
       bg: "dark",
       items: [
         { kind: "text", x: 150, y: 100, text: "株主への手紙（2014年2月）", font: "sans", size: 30, weight: 700, color: "brass", cue: "g04" },
-        { kind: "letter", x: 150, y: 160, w: 1560, size: 40, head: "奥さんのお金について", text: LETTER_2014, underline: "very low-cost S&P 500 index fund", sign: "ウォーレン・バフェット", cue: "g05", speed: 1.2 },
+        { kind: "letter", x: 150, y: 160, w: 1560, size: 40, head: "奥さんのお金について", text: LETTER_2014, underline: "very low-cost S&P 500 index fund", sign: "ウォーレン・バフェット", cue: "g04", speed: 1.2 },
         ...translation(160, 640, "受託者への助言は、これ以上ないほど単純だ。\n現金の10%を短期の国債に、90%を、とても手数料の安いS&P500のインデックスファンドに。", "g05", { size: 36, delay: 40 }),
         { kind: "text", x: 160, y: 860, text: "受託者：奥さんのためにお金を預かって、管理する人", size: 36, color: "brass", cue: "g05b" },
         reader({ cue: "g05" }),
@@ -1020,7 +1021,8 @@ export const BUFFETT5_SHOTS: Shot[] = [
     scene: {
       bg: "paper",
       items: [
-        { kind: "text", x: 150, y: 220, text: "ふつうの人は、腕のいい選び手を探さなくていい", size: 60, cue: "g11", word: "選び手" },
+        { kind: "text", x: 150, y: 130, text: "バフェットさんの答えは", size: 44, color: "soft", cue: "g11" },
+        { kind: "text", x: 150, y: 220, text: "ふつうの人は、腕のいい選び手を探さなくていい", size: 60, cue: "g11", delay: 20 },
         { kind: "text", x: 150, y: 360, text: "1人の腕に頼らず、仕組みに任せればいい", size: 64, color: "blue", cue: "g12" },
         { kind: "rule", from: [150, 520], to: [1770, 520], color: BRASS_PAPER, width: 2, cue: "g13" },
         { kind: "text", x: 150, y: 570, text: "世界一の選び手が、最後に勧めたのは", size: 52, cue: "g13" },

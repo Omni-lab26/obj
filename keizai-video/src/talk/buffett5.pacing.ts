@@ -54,6 +54,7 @@ export const BUFFETT5_PACING: Record<string, { before?: number; after?: number }
   h04: { after: turn },
   h07: { after: breath },
   h10: { after: breath },
+  h12: { after: question },
   h13: { after: chapterEnd },
   // i 締め
   i01: { after: question },
