@@ -476,7 +476,42 @@ export type RouteItem = Base & {
   head?: boolean;
 };
 
+/** A node in a relationship map: a round photo or a coloured dot, with a label under it. */
+export type WebNode = Cue & {
+  id: string;
+  x: number;
+  y: number;
+  label: string;
+  sub?: string;
+  photo?: string;
+  /** Radius (default 62) */
+  r?: number;
+  color?: Color;
+};
+/** A link between two nodes, drawn when its cue fires. */
+export type WebEdge = Cue & {
+  from: string;
+  to: string;
+  label?: string;
+  color?: Color;
+  dashed?: boolean;
+  bow?: number;
+  /** Arrow head at `to` */
+  head?: boolean;
+};
+/**
+ * Relationship map: nodes appear and links draw in on their own cues (default: the item's cue).
+ * `focus` steps light some nodes (and the links between them) and dim the rest; an empty list lights all again.
+ */
+export type WebItem = Base & {
+  kind: "web";
+  nodes: WebNode[];
+  edges?: WebEdge[];
+  focus?: (Cue & { ids: string[] })[];
+};
+
 export type Item =
+  | WebItem
   | TextItem
   | BoxItem
   | ArrowItem
@@ -628,6 +663,8 @@ export const scenePhotos = (spec: SceneSpec): string[] => {
   else if (spec.photo) files.push(spec.photo);
   for (const it of spec.items) {
     if (it.kind === "card") files.push(it.photo);
+    if (it.kind === "web")
+      for (const n of it.nodes) if (n.photo) files.push(n.photo);
     if (it.kind === "collage") files.push(...it.photos.map((p) => p.photo));
     if (it.kind === "photos") files.push(...it.list.map((p) => p.photo));
   }
@@ -659,6 +696,14 @@ export const scenePhotoWindows = (
     const at = cueFrame(it, shotStart);
     const end = untilFrame(it, shotStart) + 10;
     if (it.kind === "card") out.push({ photo: it.photo, from: at, to: end });
+    if (it.kind === "web")
+      for (const n of it.nodes)
+        if (n.photo)
+          out.push({
+            photo: n.photo,
+            from: n.cue ? cueFrame(n, shotStart) : at,
+            to: end,
+          });
     if (it.kind === "photos") seq(it.list, at, end, it.fade);
     if (it.kind === "collage") {
       collageTimes(it, at, shotStart).forEach((t, i) =>
@@ -1331,6 +1376,163 @@ const BoxView: View<BoxItem> = ({ it, at }) => {
         </div>
       ) : null}
     </div>
+  );
+};
+
+const WebView: View<WebItem> = ({ it, at }) => {
+  const frame = useCurrentFrame();
+  const { light, shotStart } = useScene();
+  const when = (c: Cue) => (c.cue ? cueFrame(c, shotStart) : at + (c.delay ?? 0));
+  const byId = new Map(it.nodes.map((n) => [n.id, n]));
+  // which focus step is live, and how far it has faded in
+  const steps = (it.focus ?? []).map((f) => ({ ids: f.ids, at: when(f) }));
+  let lit: Set<string> | null = null;
+  let prev: Set<string> | null = null;
+  let k = 1;
+  for (const st of steps) {
+    if (frame < st.at) break;
+    prev = lit;
+    lit = st.ids.length ? new Set(st.ids) : null;
+    k = ramp(frame, st.at, 14);
+  }
+  const level = (set: Set<string> | null, id: string) =>
+    set === null || set.has(id) ? 1 : 0.22;
+  const dim = (id: string) => level(prev, id) * (1 - k) + level(lit, id) * k;
+  const ink = fg(light);
+  return (
+    <>
+      {(it.edges ?? []).map((e, i) => {
+        const a = byId.get(e.from);
+        const b = byId.get(e.to);
+        if (!a || !b) throw new Error(`web edge ${e.from}→${e.to}: unknown node`);
+        const t0 = when(e);
+        if (frame < t0) return null;
+        const p = ramp(frame, t0, 20, INOUT);
+        // stop at the rims, not the centres
+        const ra = (a.r ?? 62) + 10;
+        const rb = (b.r ?? 62) + (e.head ? 14 : 10);
+        const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+        const ux = (b.x - a.x) / len;
+        const uy = (b.y - a.y) / len;
+        const from: XY = [a.x + ux * ra, a.y + uy * ra];
+        const to: XY = [b.x - ux * rb, b.y - uy * rb];
+        const o = Math.min(dim(e.from), dim(e.to));
+        const color = paint(e.color, light ? SOFT : "rgba(251,246,236,0.7)");
+        const bow = e.bow ?? 0;
+        const mx = (from[0] + to[0]) / 2 + -uy * (bow * len * 1.0);
+        const my = (from[1] + to[1]) / 2 + ux * (bow * len * 1.0);
+        return (
+          <AbsoluteFill key={`e${i}`} style={{ opacity: o }}>
+            <Stroke
+              from={from}
+              to={to}
+              bow={bow}
+              p={p}
+              color={color}
+              width={4}
+              dashed={e.dashed}
+              head={e.head}
+            />
+            {e.label ? (
+              <div
+                style={{
+                  ...anchorBox(mx, my - 20, "center", 600),
+                  textAlign: "center",
+                  opacity: ramp(frame, t0 + 12, 12),
+                }}
+              >
+                <span
+                  style={{
+                    display: "inline-block",
+                    padding: "2px 14px",
+                    borderRadius: 6,
+                    background: light ? "rgba(243,236,222,0.94)" : "rgba(12,22,40,0.88)",
+                    fontFamily: SANS,
+                    fontWeight: 700,
+                    fontSize: 26,
+                    whiteSpace: "nowrap",
+                    color: paint(e.color, ink),
+                  }}
+                >
+                  {e.label}
+                </span>
+              </div>
+            ) : null}
+          </AbsoluteFill>
+        );
+      })}
+      {it.nodes.map((n) => {
+        const t0 = when(n);
+        if (frame < t0) return null;
+        const p = ramp(frame, t0, 16);
+        const r = n.r ?? 62;
+        const color = paint(n.color, light ? NAVY : BRASS);
+        return (
+          <div
+            key={n.id}
+            style={{
+              position: "absolute",
+              left: n.x - r,
+              top: n.y - r,
+              width: r * 2,
+              opacity: p * dim(n.id),
+              transform: `scale(${0.85 + 0.15 * p})`,
+              transformOrigin: `${r}px ${r}px`,
+            }}
+          >
+            <div
+              style={{
+                width: r * 2,
+                height: r * 2,
+                borderRadius: "50%",
+                overflow: "hidden",
+                boxSizing: "border-box",
+                border: `5px solid ${color}`,
+                background: n.photo ? DEEP : color,
+                boxShadow: "0 6px 22px rgba(0,0,0,0.28)",
+              }}
+            >
+              {n.photo ? (
+                <Img
+                  src={staticFile(`line/photos/${n.photo}`)}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              ) : null}
+            </div>
+            <div
+              lang="ja"
+              style={{
+                position: "absolute",
+                top: r * 2 + 10,
+                left: r - 200,
+                width: 400,
+                textAlign: "center",
+                fontFamily: SANS,
+                fontWeight: 800,
+                fontSize: 32,
+                lineHeight: 1.2,
+                color: ink,
+                textShadow: fgShadow(light),
+              }}
+            >
+              {n.label}
+              {n.sub ? (
+                <div
+                  style={{
+                    fontWeight: 500,
+                    fontSize: 22,
+                    marginTop: 4,
+                    color: fgSoft(light),
+                  }}
+                >
+                  {n.sub}
+                </div>
+              ) : null}
+            </div>
+          </div>
+        );
+      })}
+    </>
   );
 };
 
@@ -2547,6 +2749,8 @@ const ItemView: React.FC<{ item: Item }> = ({ item }) => {
         return <BoxView it={item} at={at} />;
       case "arrow":
         return <ArrowView it={item} at={at} />;
+      case "web":
+        return <WebView it={item} at={at} />;
       case "rule":
         return <RuleView it={item} at={at} />;
       case "bar":
