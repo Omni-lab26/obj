@@ -322,3 +322,109 @@
 3. **伊藤忠の10%超**と、日本の変更報告書の原本（EDINET）は見ていない。台本の e06b は CNBC と MoneyDJ の2本で B にしたが、画面に会社ごとの%を出すなら EDINET で確かめる。
 4. **A株の終値**は StockAnalysis だけ。もう1つ（取引所や Yahoo）で12月15日の値を確かめる。
 5. 画面の文字・写真はまだない。作ったら、d10 と d02b の直した文、i06b の「1.73%」（出すなら日付つき）に合っているか、もう一度確認する。
+
+---
+
+## 第3回（12月16日）
+
+- 確かめた行：台本の「## 第3稿の直し」に挙がった d02b、d02c（新しい行）、d10、d26、e01、g11、h09 だけ。
+- 確認役：台本を書いていない独立の校閲者。資料は自分で落として読んだ（遺言は p.16〜17 を画像にして目で読んだ）。
+
+### 1. 総合判定：**不合格**（直すのは e01 の1行だけ）
+
+d10・d02b・d02c・g11 は一次資料と合い、第2回の指摘は直った。ただ e01 の「長く持ち続けると**約束されている**株」は言い過ぎ。資料にあるのは「とても長い期間持つ」「何十年も持つと思う」「持つつもりだ」という見込み・意向で、約束ではない（第2回でも「言われている」を提案していたが、「約束」が残った）。e01 を直せば合格。
+
+### 2. 直す必要があるもの
+
+| 行 | いまの文 | 判定・問題 | 直した文の案 | 根拠 |
+| --- | --- | --- | --- | --- |
+| **e01** | 持ち主が変わっていく一方で、\|長く持ち続けると約束されている株もあります。日本の5大商社の株です。 | **G（言い過ぎ）**。バークシャーが約束したのは「持ち分を10%未満にとどめる」こと（のちに5社がゆるめた）で、持つ期間ではない。期間について本人は「very long term」「I expect … for many decades」、エイベル氏は「intend to hold」。「約束」は意味を強めている。 | 持ち主が変わっていく一方で、\|何十年も持ち続けるつもりだと、会社が言っている株もあります。（44字）＋「日本の5大商社の株です。」 | 2024年の手紙 https://www.berkshirehathaway.com/letters/2024ltr.pdf 「Our holdings of the five are for the very long term, and we are committed to supporting their boards of directors. From the start, we also agreed to keep Berkshire's holdings below 10% of each company's shares.」「I expect that Greg and his eventual successors will be holding this Japanese position for many decades」／CNBC 2026-09-02「a long-term investment that we intend to hold for many decades」（第2回で読んだ。今回は 403 で読めなかった） |
+
+直さなくても不合格にはしない提案：
+- **d02b・d02c**：続けて聞くと、1996年から「1,500分の1」だったように聞こえる。1996年は「30分の1」（1995年の手紙「Each share of the "B" will have the rights of 1/30th of an "A" share」）。足すなら d02c のあとに「最初は、A株の30分の1の株でした。」（15字）。
+- **d02c**「バークシャーのまね」のかぎかっこ：本人も「"clones"」と引用符つきで書いているので許せる。画面では「番組の訳」と添えるとよい。
+
+### 3. 確かめた主張の表
+
+| 行 | 主張 | 判定 | 証拠 | 読んだ |
+| --- | --- | --- | --- | --- |
+| d02b | A株は12月15日の終値で1株およそ1億3,000万円 | A | Yahoo Finance BRK-A 日足 2026-12-15 close 829,700.0 ／ StockAnalysis 同日 Close 829,700.00（2つで一致。第2回の「人の目で」4 は済み）。B株の終値 554.25 で 1,500倍の関係も合う | 読んだ |
+| d02b | B株は、その1,500分の1の値段で買える株 | A | compab.pdf（2010-01-20 更新）「A share of Class B common stock has the rights of 1/1,500th of a share of Class A」「The Class B can never sell for anything more than a tiny fraction above 1/1,500th of the price of A」（B株が割安になることはありうる、と同じ文書。「買える」はおおむねの意味で許せる）https://www.berkshirehathaway.com/compab.pdf | 読んだ |
+| d02c | 1996年に作られた | A | 1996年の手紙「the only stock that Berkshire had outstanding before May 1996」「first in May when we sold the B shares for cash」https://www.berkshirehathaway.com/letters/1996.html | 読んだ |
+| d02c | 手数料の高い「バークシャーのまね」の投資信託に対抗して | A | 1995年の手紙「We are making this move, though, for other reasons - having to do with the appearance of expense-laden unit trusts purporting to be low-priced "clones" of Berkshire」「They would be sold by brokers working for big commissions」「that is the reason we are creating the B stock」https://www.berkshirehathaway.com/letters/1995.html | 読んだ |
+| d02c | 少ない額でも直接買える株として | A | 同「Through our creation of the B stock - a low-denomination product far superior to Berkshire-only trusts - we hope to make the clones unmerchandisable.」 | 読んだ |
+| d10 | B株に換えるのはなるべく遅らせてA株で持つ。票が意味を持つあいだは取締役の席を2つ求める。勧めている | A（直った） | 遺言 第12条 D(9)（PDF p.16〜17、紙の -15-〜-16-）「The Foundation would be encouraged: (a) to hold as many Class A Berkshire Shares as long as possible before converting them into Class B Berkshire Shares; and (b) so long as the Berkshire Shares held by the Foundation have meaningful voting power, to request two seats on the Board of Directors of Berkshire」https://steinmetzltd.com/documents/warren-buffett-will.pdf 。主語（財団）は d07〜d09 の流れで分かる | 読んだ |
+| d26 | 去年の末の大株主の届け出で、お金で数えてバフェット氏の次はバンガード | A | 委任状説明書 2026-03-13（DEF 14A）「The Vanguard Group … reported on a Form 13F filed with the SEC for the quarter ended December 31, 2025, it was the beneficial owner of 157,103,196 shares of Class B Stock. Such shares represent 11.4%」、BlackRock 8.8%、State Street 5.3%、バフェット氏「Percentage of Aggregate Economic Interest」13.7 https://www.sec.gov/Archives/edgar/data/1067983/000119312526106253/d882687ddef14a.htm 。5%超の持ち主はこの4者だけなので、2番目はバンガード | 読んだ |
+| e01 | 長く持ち続けると約束されている | **G（言い過ぎ）** | 上の表 | 読んだ |
+| g11 | 番組なりにまとめると…腕のいい選び手を探さなくていい | D（断りあり、直った）。「天才」は消えた。g05・g08・g09 の内容から外れていない | — | — |
+| h09 | ことし2月に初めて書いた、年に1度の株主への手紙 | A（直った） | 2025年の手紙「as I write my first annual letter to you」「Gregory E. Abel Chief Executive Officer February 28, 2026」、h10 の原文「invest when others are tentative or fearful, and stand firm when financial storms roll through」https://www.berkshirehathaway.com/letters/2025ltr.pdf | 読んだ |
+
+### 4. 計算の確かめ
+
+| 行 | 式 | 結果 |
+| --- | --- | --- |
+| d02b | 829,700ドル × 159.62円（番組のレート、12/1） | 1億3,244万円 → およそ1億3,000万円 ✓ |
+| d02b | 829,700ドル × 161.76円（12/15 の終値レート、Yahoo JPY=X） | 1億3,421万円 → それでも「およそ1億3,000万円」✓ |
+| d02b | 829,700 ÷ 1,500 | 553.13ドル（B株終値 554.25ドル）✓ |
+| d26 | バンガード 157,103,196 ÷ 1,500 ＝ 104,736（A株換算）。全体 510,766 ＋ 1,390,722,404 ÷ 1,500 ＝ 1,437,914 | 約7.3%（BlackRock 約5.6%、State Street 約3.4%、バフェット氏 13.7%）→ 2番目 ✓。株数は委任状の基準日（2026年3月）の数なので、出典メモの「約7.4%」とは少し違う。台本は%を言っていないので問題なし |
+
+### 5. 人の目で確かめること
+
+1. e01 を直したら、画面の文字も同じ言い方にする（「約束」を出さない）。
+2. 第2回の「人の目で」1（公開直前の EDGAR と発表一覧の確認）は、まだ残っている。
+3. CNBC 2026-09-02 は今回 403 で読めなかった。e01 の案は2024年の手紙だけでも支えられる。
+
+---
+
+## 第4回（12月16日）
+
+- 確かめた所：台本の e01・e13（「## 第4稿の直し」）と、画面の文字の d26・d02c（`src/talk/buffett5.shots.ts` の 569行、747〜753行）。e01・e13 の場面の画面の文字も見た。
+- 確認役：台本を書いていない独立の校閲者。委任状説明書は第3回で落とした原本を読み直した。
+
+### 1. 総合判定：**不合格**（直すのは d26 の画面の日付の書き方だけ）
+
+e01・e13 の声と d02c の画面は資料と合う。ただ d26 の画面は、2つの数字を両方とも「2025年末の届け出」としている。バンガードの約7.3%は2025年末の13F によるが、バフェット氏の13.7%は委任状説明書の表にある**2026年3月4日時点**の数字。出典の書き方が資料と合わない（E）。画面の文字を2か所直せば合格。声（d26）は直さなくてよい。
+
+### 2. 直す必要があるもの
+
+| 所 | いまの文字 | 判定・問題 | 直した文の案 | 根拠 |
+| --- | --- | --- | --- | --- |
+| **d26 画面**（747行 kicker） | 大株主の届け出（2025年末）　お金で数えた割合 | **E**。13.7%は2025年末の数字ではない | 大株主の割合　お金で数えて | 委任状説明書 2026-03-13「Beneficial ownership of the Corporation's Class A and Class B Stock on March 4, 2026 by the executive officers and directors」（この表に Warren E. Buffett「Percentage of Aggregate Economic Interest」13.7）。バンガードは「reported on a Form 13F filed with the SEC for the quarter ended December 31, 2025 … 157,103,196 shares of Class B Stock … 11.4%」https://www.sec.gov/Archives/edgar/data/1067983/000119312526106253/d882687ddef14a.htm |
+| **d26 画面**（753行 出典） | 出典：バークシャーの2026年の委任状説明書（2025年末の届け出による） | **E**。同上 | 出典：バークシャーの2026年の委任状説明書（バフェットさんは26年3月4日、バンガードは25年末）（50字） | 同上 |
+
+（別のやり方：バフェット氏も2025年末の数字にそろえる。ただ委任状説明書には載っていないので、ほかの一次資料で探す必要がある。）
+
+直さなくても不合格にはしない提案：
+- **e13 画面**（832行）「1人の人ではなく、何十年も持つという会社の考えの上に」：声では「僕はそう見ています」と断っているが、画面の文字だけだと事実のまとめに見える。「（僕の見方）」を足すとより安全。
+
+### 3. 確かめた主張の表
+
+| 所 | 主張 | 判定 | 証拠 | 読んだ |
+| --- | --- | --- | --- | --- |
+| e01（声） | 何十年も持ち続けるつもりだと、会社が言っている株 | A（直った） | 2024年の手紙（CEO としてのバフェット氏）「Our holdings of the five are for the very long term」「I expect that Greg and his eventual successors will be holding this Japanese position for many decades」https://www.berkshirehathaway.com/letters/2024ltr.pdf ／ CNBC 2026-09-02 エイベル氏「intend to hold for many decades」（第2回で読んだ）。「約束」は消えた | 読んだ（第3回） |
+| e01（画面） | 章の題と写真（東京・丸の内）だけ。「約束」の文字はない | A | shots.ts 760〜775行 | 読んだ |
+| e13（声） | 商社の株は、1人ではなく、何十年も持つという会社の考えの上に乗っている。僕はそう見ています | D（断りあり、直った） | 「会社の考え」は e10（2024年の手紙）・e11（エイベル氏）の事実で支えられる。「約束」は消えた | 読んだ（第3回） |
+| e13（画面） | 1人の人ではなく、何十年も持つという会社の考えの上に | D（声の断りあり。上の提案） | shots.ts 832行 | 読んだ |
+| ほかの「約束」 | e06（10%未満）、f03b（寄付の約束）、f05・f08（ギビング・プレッジ）に残る | A（どれも資料にある約束。言い過ぎではない） | 2024年の手紙「we also agreed to keep … below 10%」、jun2824.pdf「lifetime commitments」 | 読んだ（第2回・第3回） |
+| d02c（画面） | 1996年、手数料の高い「まね」の投資信託に対抗して作られた（当時はA株の30分の1） | A | 1995年の手紙「Each share of the "B" will have the rights of 1/30th of an "A" share」「Their price, though, should be in the neighborhood of 1/30th of the price of the A shares」、1996年の手紙「Each Class B share has an economic interest equal to 1/30th of that possessed by a Class A share」 | 読んだ（第3回） |
+| d26（画面） | バフェットさん 13.7% | A（数字）／**E（時点の書き方）** | 委任状説明書の表（2026年3月4日時点） | 読んだ |
+| d26（画面） | バンガード 約7.3% | A（番組の計算として妥当） | 13F（2025年末）157,103,196株。下の計算 | 読んだ |
+| d26（画面） | 棒の長さ | A | 13.7×80＝1,096、7.3×80＝584。比が数字と合う | 読んだ |
+| d26（声） | 去年の末の届け出で、お金で数えてバフェット氏の次はバンガード | A（第3回のまま） | 5%超はバフェット氏・BlackRock 8.8%・Vanguard 11.4%・State Street 5.3%（B株の割合）。お金で数えるとバンガードが2番目 | 読んだ |
+
+### 4. 計算の確かめ
+
+| 所 | 式 | 結果 |
+| --- | --- | --- |
+| d26 画面 | 157,103,196 ÷ 1,500 ＝ 104,735（A株換算）÷（510,766 ＋ 1,390,722,404 ÷ 1,500 ＝ 1,437,914） | 7.28% |
+| d26 画面 | 委任状の11.4% × 927,148（B株のA株換算）÷ 1,437,914 | 7.35% → どちらでも「約7.3%」✓ |
+
+### 5. 人の目で確かめること
+
+1. d26 の画面を直したら、kicker と出典の行が両方とも直っているかを見る。
+2. 第2回の「人の目で」1（公開直前の EDGAR と発表一覧の確認）は、まだ残っている。
+
+### 第4回のあとの直し（制作側）
+- d26 の画面：kicker を「大株主の割合　お金で数えて」、出典を「バークシャーの2026年の委任状説明書（バフェットさんは26年3月4日、バンガードは25年末）」に。確認役の案のとおり。
+- e13 の画面に「（僕の見方）」を足した。
+- 台本（声）は第4回で合格。画面の2か所は確認役の文案をそのまま入れた。
