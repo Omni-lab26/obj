@@ -191,16 +191,16 @@ const P = {
   ticker: "bf_ticker_apparatus.jpg",
   kiewit: "bf4_kiewit_plaza.jpg",
   howard: "bf3_howard_2016_stage.jpg",
-  abel: "bf3_bh_meeting_2025.jpg", // 仮：エイベルさんの写真待ち
+  abel: "bf6_iowa_wind_2016.jpg", // no licensed photo of Abel himself
   certificate: "bf4_stock_certificate.jpg",
-  ford: "bf_edison_lab.jpg", // 仮：1950年代のフォードの写真待ち
-  marunouchi: "bf_jp_marunouchi.jpg",
+  ford: "bf6_ford_foundation_building_2022.jpg",
+  marunouchi: "bf6_mitsubishi_corp_hq_2024.jpg",
   tokyo: "bf_jp_tokyo_bluehour.jpg",
   tse: "bf_tse_exterior.jpg",
   gatesSign: "bf5_gates_fdn_sign_2012.jpg",
   ledger: "bf_ledger_blur.jpg",
   wallst: "bf_wallst_sign.jpg",
-  storm: "bf_missouri_ice.jpg", // 仮：嵐・危機の写真待ち
+  lehman: "bf6_lehman_hq_2008.jpg",
   dusk: "bf_omaha_dusk.jpg",
 };
 
@@ -448,7 +448,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
         { kind: "text", x: 144, y: 210, text: "グレッグ・エイベル", size: 88, cue: "c02", word: "グレッグ" },
         { kind: "text", x: 150, y: 360, text: "電力・エネルギー会社のトップ", size: 44, cue: "c03" },
         { kind: "text", x: 150, y: 440, text: "バフェットさんの隣で27年", size: 44, color: "brass", cue: "c03", word: "27年" },
-        taken("写真は仮", { cue: "c02" }),
+        taken("アイオワ州の風力発電所（写真は2016年）", { cue: "c02" }),
       ],
     },
   },
@@ -544,14 +544,13 @@ export const BUFFETT5_SHOTS: Shot[] = [
     lines: ["c17"],
     scene: {
       bg: "photo",
-      photo: P.meeting,
-      dim: 0.45,
-      focus: "50% 60%",
+      photo: "bf6_wh_buffett_interview.mp4",
+      dim: 0.35,
       items: [
         { kind: "scrim", side: "bottom", strength: 0.9, size: 0.55 },
         { kind: "text", x: 150, y: 640, text: "最後に決めるのは、株主の票", size: 64, scrim: true, cue: "c17" },
         { kind: "text", x: 150, y: 760, text: "その3割近くを、1人で持っていた", size: 64, color: "brass", scrim: true, cue: "c17", word: "3割" },
-        taken("バークシャーの株主総会（2025年5月）", { cue: "c17" }),
+        taken("資料映像　2011年2月、ホワイトハウスが公開した大統領自由勲章の受章者紹介", { cue: "c17" }),
       ],
     },
   },
@@ -717,7 +716,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
         { kind: "text", x: 150, y: 720, text: "当時のアメリカで、いちばん大きな株の売り出し", size: 42, color: "brass", scrim: true, cue: "d20" },
         { kind: "text", x: 150, y: 810, text: "持っていたのは88%。でも、票のない株", size: 42, scrim: true, cue: "d21" },
         { kind: "text", x: 150, y: 890, text: "理由：投資先を分けるため", size: 42, color: "brass", scrim: true, cue: "d21", word: "分ける" },
-        taken("写真は仮", { cue: "d18" }),
+        taken("ニューヨークのフォード財団の建物（写真は2022年）", { cue: "d18" }),
       ],
     },
   },
@@ -759,17 +758,22 @@ export const BUFFETT5_SHOTS: Shot[] = [
   {
     lines: ["e01", "e02"],
     scene: {
-      bg: "photo",
-      photo: P.marunouchi,
-      dim: 0.35,
+      bg: "paper",
+      photo: "bf6_mitsubishi_corp_hq_2024.jpg",
+      wash: 0.9,
       items: [
-        { kind: "scrim", side: "left", strength: 0.88, size: 0.72 },
-        ...chapter("4つ目の視点", "日本から", "商社の株は、どうなるのか", "e01", "e02"),
-        kicker(150, 160, "2019年7月から買ってきた5社", { cue: "e02" }),
-        ...["三菱商事", "三井物産", "伊藤忠商事", "住友商事", "丸紅"].map(
-          (n, i): Item => ({ kind: "box", x: 150, y: 220 + i * 120, w: 520, h: 96, text: n, size: 44, color: "orange", cue: "e02", word: n.slice(0, 2), delay: 2 }),
+        ...chapter("4つ目の視点", "日本から", "商社の株は、どうなるのか", "e01", "e02", true),
+        kicker(150, 140, "2019年7月から買ってきた5社　本社", { cue: "e02", light: true }),
+        ...([
+          ["三菱商事", "bf6_mitsubishi_corp_hq_2024.jpg", "三菱"],
+          ["三井物産", "bf6_mitsui_co_hq_2024.jpg", "三井"],
+          ["伊藤忠商事", "bf6_itochu_hq_2007.jpg", "伊藤"],
+          ["住友商事", "bf6_sumitomo_corp_hq_2023.jpg", "住友"],
+          ["丸紅", "bf6_marubeni_hq_2024.jpg", "丸紅"],
+        ] as const).map(
+          ([name, photo, w], i): Item => ({ kind: "card", photo, x: 110 + i * 345, y: 230 + (i % 2) * 40, w: 320, h: 520, rotate: [-2, 1.5, -1, 2, -1.5][i], caption: name, cue: "e02", word: w }),
         ),
-        taken("東京・丸の内", { cue: "e01" }),
+        small(152, 900, "写真は各社の本社ビル（東京）", { cue: "e02", light: true }),
       ],
     },
   },
@@ -1048,18 +1052,17 @@ export const BUFFETT5_SHOTS: Shot[] = [
     lines: ["h05", "h06", "h07"],
     scene: {
       bg: "photo",
-      photo: P.storm,
+      photo: P.lehman,
       dim: 0.5,
       items: [
         { kind: "scrim", side: "left", strength: 0.92, size: 0.75 },
         kicker(150, 130, "危機のとき、バークシャーが出したお金", { cue: "h05" }),
-        { kind: "bar", x: 560, y: 220, w: 80, h: 5 * 160, dir: "right", color: "navy", label: "ゴールドマン・サックス（2008年）", value: "50億ドル", cue: "h05" },
-        { kind: "bar", x: 560, y: 340, w: 80, h: 3 * 160, dir: "right", color: "navy", label: "GE（2008年）", value: "30億ドル", cue: "h05", word: "GE" },
-        { kind: "bar", x: 560, y: 460, w: 80, h: 5 * 160, dir: "right", color: "navy", label: "バンク・オブ・アメリカ（2011年）", value: "50億ドル", cue: "h06" },
+        { kind: "bar", x: 560, y: 220, w: 80, h: 5 * 160, dir: "right", color: NAVY_DARK, label: "ゴールドマン・サックス（2008年）", value: "50億ドル", cue: "h05" },
+        { kind: "bar", x: 560, y: 340, w: 80, h: 3 * 160, dir: "right", color: NAVY_DARK, label: "GE（2008年）", value: "30億ドル", cue: "h05", word: "GE" },
+        { kind: "bar", x: 560, y: 460, w: 80, h: 5 * 160, dir: "right", color: NAVY_DARK, label: "バンク・オブ・アメリカ（2011年）", value: "50億ドル", cue: "h06" },
         { kind: "text", x: 150, y: 640, text: "AP通信：大きな信任票", size: 56, color: "brass", scrim: true, cue: "h07" },
         { kind: "text", x: 150, y: 740, text: "「バフェットさんが出すなら大丈夫だ」という合図", size: 44, scrim: true, cue: "h07", word: "合図" },
-        small(152, 830, "条件は、優先株などで年10%（2011年は6%）の配当", { cue: "h05" }),
-        taken("写真は仮", { cue: "h05" }),
+        taken("2008年9月15日、破綻した日のリーマン・ブラザーズ本社前（ニューヨーク）", { cue: "h05" }),
       ],
     },
   },
