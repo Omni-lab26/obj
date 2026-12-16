@@ -774,7 +774,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
         ] as const).map(
           ([name, photo], i): Item => ({ kind: "card", photo, x: 110 + i * 345, y: 230 + (i % 2) * 40, w: 320, h: 520, rotate: [-2, 1.5, -1, 2, -1.5][i], caption: name, cue: "e02", delay: 6 + i * 8 }),
         ),
-        small(152, 900, "写真は各社の本社ビル（東京）", { cue: "e02", light: true }),
+        small(152, 900, "写真は各社の本社ビル（東京）。住友商事だけは、本社がある大手町プレイスの西側の棟（本社は東側の棟）", { cue: "e02", light: true }),
       ],
     },
   },
@@ -1021,7 +1021,7 @@ export const BUFFETT5_SHOTS: Shot[] = [
     scene: {
       bg: "paper",
       items: [
-        { kind: "text", x: 150, y: 130, text: "バフェットさんの答えは", size: 44, color: "soft", cue: "g11" },
+        { kind: "text", x: 150, y: 130, text: "番組なりにまとめると、バフェットさんの答えは", size: 44, color: "soft", cue: "g11" },
         { kind: "text", x: 150, y: 220, text: "ふつうの人は、腕のいい選び手を探さなくていい", size: 60, cue: "g11", delay: 20 },
         { kind: "text", x: 150, y: 360, text: "1人の腕に頼らず、仕組みに任せればいい", size: 64, color: "blue", cue: "g12" },
         { kind: "rule", from: [150, 520], to: [1770, 520], color: BRASS_PAPER, width: 2, cue: "g13" },
