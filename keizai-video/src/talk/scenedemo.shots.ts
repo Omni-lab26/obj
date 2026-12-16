@@ -234,6 +234,37 @@ export const SCENEDEMO_SHOTS: Shot[] = [
     },
   },
 
+  // S9 関係図: the web of people and companies around one man (WebItem)
+  {
+    lines: ["f01", "f02"],
+    scene: {
+      bg: "dark",
+      items: [
+        {
+          kind: "web",
+          cue: "f01",
+          nodes: [
+            { id: "wb", x: 960, y: 470, label: "バフェット", sub: "1930–2026", photo: "bf3_buffett_2015.jpg", r: 110, color: "brass" },
+            { id: "brk", x: 420, y: 230, label: "バークシャー", sub: "保険・鉄道・電力", color: "navy", cue: "f01", word: "会社" },
+            { id: "fd", x: 1500, y: 230, label: "4つの財団", sub: "3人の子どもが率いる", photo: "bf3_howard_2016.jpg", cue: "f01", word: "財団" },
+            { id: "jp", x: 420, y: 760, label: "日本の5大商社", sub: "約1割ずつ保有", color: "shu", cue: "f01", word: "日本" },
+            { id: "gf", x: 1500, y: 760, label: "ゲイツ財団", sub: "2045年に閉じる", photo: "bf3_gates_fdn_hq.jpg", cue: "f01", word: "商社", delay: 20 },
+          ],
+          edges: [
+            { from: "wb", to: "brk", label: "議決権 約3割", cue: "f01", word: "会社", delay: 14 },
+            { from: "wb", to: "fd", label: "株を寄付", head: true, cue: "f01", word: "財団", delay: 14 },
+            { from: "brk", to: "jp", label: "長く持つ", color: "shu", dashed: true, cue: "f01", word: "日本", delay: 14 },
+            { from: "wb", to: "gf", label: "寄付は終了", dashed: true, cue: "f01", word: "商社", delay: 34 },
+          ],
+          focus: [
+            { ids: ["wb", "brk", "jp"], cue: "f02" },
+            { ids: [], cue: "f02", word: "どう" },
+          ],
+        },
+      ],
+    },
+  },
+
   // S8 終わりに: a sunset, then back to the first picture for the end card
   {
     lines: ["e01", "e02", "e03", "e04"],
