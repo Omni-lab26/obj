@@ -484,6 +484,8 @@ export type WebNode = Cue & {
   label: string;
   sub?: string;
   photo?: string;
+  /** CSS object-position for the photo in the circle, e.g. "30% 20%" */
+  focus?: string;
   /** Radius (default 62) */
   r?: number;
   color?: Color;
@@ -1495,7 +1497,7 @@ const WebView: View<WebItem> = ({ it, at }) => {
               {n.photo ? (
                 <Img
                   src={staticFile(`line/photos/${n.photo}`)}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: n.focus ?? "50% 50%" }}
                 />
               ) : null}
             </div>
@@ -1520,7 +1522,7 @@ const WebView: View<WebItem> = ({ it, at }) => {
                 <div
                   style={{
                     fontWeight: 500,
-                    fontSize: 26,
+                    fontSize: 30,
                     marginTop: 4,
                     color: fgSoft(light),
                   }}
