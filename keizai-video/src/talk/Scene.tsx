@@ -1509,7 +1509,7 @@ const WebView: View<WebItem> = ({ it, at }) => {
                 textAlign: "center",
                 fontFamily: SANS,
                 fontWeight: 800,
-                fontSize: 32,
+                fontSize: 38,
                 lineHeight: 1.2,
                 color: ink,
                 textShadow: fgShadow(light),
@@ -1520,7 +1520,7 @@ const WebView: View<WebItem> = ({ it, at }) => {
                 <div
                   style={{
                     fontWeight: 500,
-                    fontSize: 22,
+                    fontSize: 26,
                     marginTop: 4,
                     color: fgSoft(light),
                   }}

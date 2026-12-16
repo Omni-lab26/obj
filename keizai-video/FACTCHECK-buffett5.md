@@ -200,3 +200,125 @@
 5. **e08 の円債**：12月1日〜公開日までに新しい円建て社債が出ていないか、公開の直前に SEC EDGAR で確かめる。
 6. **公開の直前に**：遺産による 13D/A、死去の 8-K、家族財団の設立の発表、エイベル氏の新しい発言が出ていないかを確かめる（出ていたら d07・d11・f12 の言い方が変わる）。
 7. 画面の文字（図、カード、出典の表記）と写真はまだない。作ったら、この報告の直した文と数字に合っているか、もう一度確認する。とくに g05・g09・h10 の訳のカードは「番組の訳」と原文を並べる。
+
+---
+
+## 第2回（12月16日）
+
+- 確認した日：2026-12-16（公開予定 12-20 ごろ）
+- 確認した台本：`research/buffett/script/台本_第5版_バフェット後.md`（第2稿）。初稿との差分を1行ずつ取り、第1回で指摘した行と、新しく足した行・書き換えた行だけを確かめた。
+- 確認役：台本を書いていない独立の校閲者。検索の要約は手がかりにだけ使い、主張は元のページ・PDF を自分で開いて該当の文を読んだ。
+- 遺言は同じ写し（steinmetzltd.com）をもう一度落とし、PDF の p.15（第12条 C・D）、p.16（D(3)〜(9)）、p.17（D(9)(a)(b)）、p.24（署名 2024年7月）、p.26（受付印）を画像で読んだ。
+
+### 1. 総合判定：**不合格**（直しは小さい）
+
+第1回の G・E はすべて直っていて、新しく足した主張もほとんどが一次資料で確かめられた（d04、d15b、d16、f03b、c13b・c14、e06・e06b、i06b・i06c ほか）。ただ、書き換えた d10 に、遺言にない条件（「配り終えるまでのあいだは」）が入り、遺言の「票が意味を持つあいだは」が落ちた（G）。また d02b の B株を出した理由は、本人の説明（手数料の高い「まねした投資信託」をつぶすため）と力点が違う。この2行を直し、g11 の断りを足せば合格になる。
+
+### 2. 直す必要があるもの
+
+| 行 | いまの文 | 判定・問題 | 直した文の案 | 根拠 |
+| --- | --- | --- | --- | --- |
+| **d10** | さらに、配り終えるまでのあいだは、A株をなるべく長く持ち、取締役の席を2つ求めるよう勧めています。 | **G**。遺言に「配り終えるまで」という条件はない。席を2つ求めるのは「財団の株の票が意味を持つあいだ」。A株のほうは「B株に換える前に、なるべく長く」。第1稿のほうが正しかった。 | さらに、B株に換えるのはなるべく遅らせてA株で持ち、票が意味を持つあいだは、取締役の席を2つ求めるよう勧めています。 | 遺言 第12条 D(9)（PDF p.16〜17）「(a) to hold as many Class A Berkshire Shares as long as possible before converting them into Class B Berkshire Shares; and (b) so long as the Berkshire Shares held by the Foundation have meaningful voting power, to request two seats on the Board of Directors of Berkshire」 |
+| **d02b** | A株は、1株がおよそ1億3,000万円。ふつうの人でも買いやすいように、小さく分けたのがB株です。 | 値段は確認（A）。理由は**本人の説明と力点が違う**（G寄りの D）。1996年の B株について、本人は、贈り物に便利・自分で分割できる、という点に触れたうえで「We are making this move, though, for other reasons」と書き、理由を、手数料の高い「バークシャーのまね」の投資信託が売り込まれるのを防ぐため、としている。B株はそのための「少額の商品」。「ふつうの人が買いやすいように」だけだと、本人が否定した理由に聞こえる。また、いまの1,500分の1は2010年の50分割から。 | A株は、12月15日の終値で、1株およそ1億3,000万円。B株は、その1,500分の1の値段で買える株です。|1996年に、手数料の高い「バークシャーのまね」の投資信託が売り込まれそうになり、それに対抗して、少ない額で直接買える株として作られました。（短くするなら2文目だけ「B株は、その1,500分の1の値段で買える株です。」） | 1995年の手紙（1996年公開）https://www.berkshirehathaway.com/letters/1995.html 「We are making this move, though, for other reasons - having to do with the appearance of expense-laden unit trusts purporting to be low-priced "clones" of Berkshire」「Through our creation of the B stock - a low-denomination product far superior to Berkshire-only trusts - we hope to make the clones unmerchandisable.」「that is the reason we are creating the B stock」。株価：StockAnalysis BRK.A 12/15 終値 829,700.00 https://stockanalysis.com/stocks/brk.a/history/ |
+| **g11** | つまり、バフェットさんの答えはこうです。ふつうの人は、自分のような天才を探さなくていい。 | **D（断り不足）**。番組のまとめなのに、本人の答えとして言い切り、「自分のような天才」という、本人が言っていない自画自賛の言葉を本人の口に入れている（初稿は「自分のような人」）。 | つまり、番組なりにまとめると、バフェットさんの答えはこうです。ふつうの人は、腕のいい選び手を探さなくていい。 | 2013年の手紙・2016年の手紙・2017年の手紙に「天才」に当たる自称はない（第1回で読んだ範囲） |
+
+小さな言い回しの提案（直さなくても不合格にはしない）：
+- **e01**「『変えない』と約束されている株」：かぎかっこは誰かの発言に見える。本人の言葉は「for the very long term」「committed to supporting their boards」、エイベル氏は「intend to hold」。→「長く持ち続けると言われている株もあります」。
+- **h09**「ことし2月に初めて書いた株主への手紙」：原文は「my first annual letter」。→「ことし2月、初めて書いた年に1度の株主への手紙で」。
+- **d26**：「大きかった」と過去形にしたので許せるが、第1回の案どおり「去年の末の届け出では」と時点を言うほうが確か。
+- **h07** 後半「という合図になったわけです」：8章は「僕の見方」と断ってあるので許せる。「という合図になった、と僕は見ています」ならより安全。
+- **d15b**：年に1度の株を受け取っていたのは正確には「ビル&メリンダ・ゲイツ財団信託」。d15 で「信託」と言っているので「財団」でも大きな誤解はない。
+
+### 3. 確かめた主張の表
+
+「読んだ」は自分で開いて該当の文を読んだか。
+
+**第1回で指摘した行**
+
+| 行 | 第2稿の文（要点） | 判定 | 証拠 | 読んだ |
+| --- | --- | --- | --- | --- |
+| f03 | 7月の寄付から、もう止まっていた | A（直った） | jul1426.pdf：寄付先は4財団だけ「to four foundations: 9,000,000 shares to the Susan Thompson Buffett Foundation and 1,000,000 shares to each of the Sherwood Foundation, Howard G. Buffett Foundation and Novo Foundation」https://www.berkshirehathaway.com/news/jul1426.pdf 。jun2725.pdf では Gates Foundation Trust が入っていた | 読んだ |
+| g08 | 1年あたり 8.5%、5本は 0.3〜6.5% | A（直った） | 2017年の手紙の表（第1回で読んだ） | 第1回 |
+| d23 | 票の約77%、過半数を持ち続けるのが決まり | A（直った） | 財団「Ownership」（第1回で読んだ）「must maintain a majority of the votes」「about 77.3% of the votes」 | 第1回 |
+| f13 | たとえば12年以内といった期間で、使い切ってほしい | A（直った） | 遺言 第12条 C(2)（PDF p.15）「such as not longer than 12 years」 | 読んだ |
+| d07 | 遺産の整理が終わったとき、残っている株は家族財団へ | A（直った） | 遺言 第12条 C(1)（PDF p.15）「All Berkshire Shares and the sum of Ten million Dollars ($10,000,000) shall be distributed to the BUFFETT FAMILY FOUNDATION」。第12条 B の整理中の寄付と合わせ、言い方は妥当 | 読んだ |
+| f12 | 7月の発表：残りの株は2034年末までに4つの財団へ。子どもたちの財団など | A（直った） | jul1426.pdf「my remaining shares will be donated to the four foundations one way or the other by December 31, 2034」「each of the three foundations managed by each of my children」 | 読んだ |
+| e07 | 買った額とほぼ同じだけ円で借りる | A（直った） | 2025年の手紙「Berkshire has borrowed in Japan an amount roughly equivalent to the yen invested (cost basis)」https://www.berkshirehathaway.com/letters/2025ltr.pdf | 読んだ |
+| e05 | いまのレートで円にすると | D（断りあり、直った） | 計算 | — |
+| e06 | 最初は10%未満にとどめると約束 | A | 2024年の手紙「From the start, we also agreed to keep Berkshire's holdings below 10% of each company's shares.」https://www.berkshirehathaway.com/letters/2024ltr.pdf | 読んだ |
+| e12 | 翌日の朝、5社の株は小さく動いただけ | B（直った） | 第1回のロイター | 第1回 |
+| d13 | 関係する人の分と合わせて、20%より多く持つと重い税 | A（直った） | §4943（第1回で読んだ） | 第1回 |
+| d17 | 配るたびに票は軽くなり市場に散る。僕は本人が選んだ道だと思う | D（断りあり、直った）。前半の仕組みは d04・d16 の事実どおり | — | — |
+| d21 | 88%、票のない株、投資先を分けるため | B（直った） | TIME 1955-11-14（第1回で読んだ）「do not include voting shares」「to diversify its investments」 | 第1回 |
+| d26 | 大株主の届け出で、次に大きかったのはバンガード | C（時点は言っていないが過去形。上の提案） | 委任状説明書（2025年末の13F） | 第1回 |
+| h07 | 当時の AP は、大きな信任票だと伝えた | A（直った） | AP 2008-09-24（MPR 掲載）。記者の地の文で、ゴールドマンへの出資を「a huge vote of confidence for one of the survivors of the credit crisis」。同じ記事で、ゴールドマン株と株価指数先物が時間外で上げた https://www.mprnews.org/story/2008/09/24/buffet | 読んだ |
+| c12 | ことしの予算、約122兆円の半分近く | A（直った） | 財務省 令和8年度 1,223,092億円（第1回で読んだ） | 第1回 |
+| c03 | 電力・エネルギー会社のトップを務め、27年間 | A（直った） | 委任状説明書・追悼文（第1回） | 第1回 |
+| a06 | 奥さんのために、信託に入れる1億ドル | A（直った） | 遺言 第9条 | 第1回 |
+| a14 | 亡くなって2週間あまり | A（直った） | 12/1→12/20 で19日 | — |
+| b08 | 利上げや物価高への不安などで | B（直った） | 第1回のロイター・AP | 第1回 |
+| g03 | 2014年2月の手紙 | A（直った） | 2013年の手紙（2014-02-28） | 第1回 |
+| g09 | 手数料は決して止まらない | A（直った） | 「Fees never falter.」 | 第1回 |
+| h10 | ためらい、恐れているときに投資し、嵐で踏みとどまる | A | 2025年の手紙「invest when others are tentative or fearful, and stand firm when financial storms roll through」 | 読んだ |
+
+**新しく足した行・書き換えた行**
+
+| 行 | 主張 | 判定 | 証拠 | 読んだ |
+| --- | --- | --- | --- | --- |
+| a08 | S&P500＝アメリカの代表的な500社の株価をまとめた指数。インデックスファンド＝会社を選ばず指数に連動させる投資信託 | A（用語。一般的な定義どおり。正確には約500社・時価総額で重みづけ） | S&P DJI の公式ページは 403 で読めなかった | 読めなかった |
+| d02b | A株1株およそ1億3,000万円 | A（計算） | StockAnalysis BRK.A 12/15 終値 829,700.00。B株の終値 554.25 と 1,500倍の関係が合う | 読んだ |
+| d02b | ふつうの人が買いやすいように、小さく分けたのがB株 | G寄りの D→直す | 1995年の手紙（上の表） | 読んだ |
+| d03 | いつでもB株1,500株に換えられる | A | compab.pdf「convertible at any time, at the holder's option, into 1,500 shares of Class B」「This conversion privilege does not extend in the opposite direction.」https://www.berkshirehathaway.com/compab.pdf | 読んだ |
+| d04 | A株をB株に換えると、票はもとの15% | A（計算） | compab.pdf「a Class B share has 1/10,000th of the voting rights of a Class A share」。1,500×1/10,000＝0.15 | 読んだ |
+| d09 | 票は多数決、それ以外は全員一致 | A | 遺言 第12条 D(4)（PDF p.16）「shall exercise the authority to vote Berkshire Shares by majority decision, but shall exercise all other authority by unanimous decision」 | 読んだ |
+| d09b | 1人が反対しても家族が動けなくならないための書き分け | D（「僕は…と思います」で断りあり） | — | — |
+| d10 | 配り終えるまでのあいだは… | **G** | 上の表 | 読んだ |
+| d15b | バフェットさんが毎年株を贈っていた財団 | A（受け取ったのは「Bill & Melinda Gates Foundation Trust」） | jun2824.pdf「The schedule for annual grants was made on June 26, 2006」「9,930,357 to the Bill & Melinda Gates Foundation Trust」https://www.berkshirehathaway.com/news/jun2824.pdf 、jun2725.pdf も同じ | 読んだ |
+| d16 | これまでの寄付は毎回、A株をB株に換えてから財団に渡していた | A | jun2824.pdf・jun2725.pdf・jun2123.pdf の本人の言葉「I have converted A shares into B shares before making contributions.」。nov1626.pdf・jul1426.pdf も「convert … Class A shares into … Class B shares … and will donate」 | 読んだ |
+| d16b | 残ったA株を全部B株に換えたら、票は29.6%→約6% | A（計算。第1回と同じ。13D/A 2026-11-17 の 182,140株） | EDGAR で 11/17 より後の届け出なし | 読んだ |
+| d17 | 番組の見方 | D（断りあり） | — | — |
+| d28b | 家族が手を離したあとの見張り役は、まだ決まっていない | D（決めた資料・報道は見つからない） | — | — |
+| c04b | 取締役会の説明 | A（用語） | — | — |
+| c09 | ふだんは出番がない、道を外れそうなときに止める役。僕はそう受け取った | D（「僕は…受け取りました」で断りあり） | sep1826.pdf の原文は保険のたとえだけ | 第1回 |
+| c13 | 9月までに144億ドル買い戻し | A | 10-Q「Berkshire acquired $14.4 billion of treasury stock in the first nine months of 2026」https://www.sec.gov/Archives/edgar/data/1067983/000119312526452412/brka-20260930.htm | 読んだ |
+| c13b | 買い戻すと出回る株が減り、1人あたりの取り分が増える | A（仕組みの説明。持ち分の割合が増える、の意味で正しい） | 10-Q の1株あたり計算の説明（平均株数で割る） | 読んだ |
+| c14 | 本当の価値より安いと思うときに、社長が会長と相談して決める | A | 10-Q「any time that Berkshire's Chief Executive Officer, after consultation with the Chairman of the Board, believes that the repurchase price is below Berkshire's intrinsic value, conservatively determined」 | 読んだ |
+| e06b | 上限に近づくと、5社が上限をゆるめることに同意 | A | 2024年の手紙「But, as we approached this limit, the five companies agreed to moderately relax the ceiling.」 | 読んだ |
+| e06b | ことしまでに5社すべてで10%超 | B | CNBC 2026-09-02「Berkshire Hathaway has a greater than 10% stake in five of Japan's largest trading houses」https://www.cnbc.com/2026/09/02/berkshire-ceo-says-japanese-bond-yields-not-a-challenge-for-trading-houses.html ／ MoneyDJ（科技新報 転載）2026-07-02：日本の変更報告書で、三菱商事 9.67%→11.06%（4/30）、住友商事 9.29%→10.30%（5/12）、三井物産 9.82%→10.83%（6/24）、丸紅 9.30%→10.32%（6/25）https://finance.technews.tw/2026/07/02/berkshire-hathaway-boosts-mitsui-marubeni-stake-over-10-percent/ （伊藤忠は同社の3月の記事の見出しのみ。日本の EDINET の原本は見ていない） | 読んだ |
+| e08 | いちばん新しい円建て社債は11月の1,823億円 | A（12/16 時点も） | EDGAR：バークシャーの届け出は 2026-11-19 の 8-K が最後で、そのあと 424B5 なし | 読んだ |
+| e09b | 為替の先は読まない、だから打ち消し合う形をめざす、と書いた | A | 2024年の手紙「Greg and I have no view on future foreign exchange rates and therefore seek a position approximating currency-neutrality.」 | 読んだ |
+| e10 | 去年2月の手紙：グレッグと後継者が何十年も | A | 2024年の手紙「I expect that Greg and his eventual successors will be holding this Japanese position for many decades」 | 読んだ |
+| e11 | エイベル氏も9月に何十年も | A | CNBC 2026-09-02「a long-term investment that we intend to hold for many decades」 | 読んだ |
+| f03b | 2024年に本人が、この約束は自分が死んだら終わる、と書いていた | A | jun2824.pdf（2024-06-28）「The lifetime commitments expire upon my death or at an earlier time if certain conditions set forth in the 2006 letter occur.」（5つの財団への約束全体の話。2025年の発表も同じ文） | 読んだ |
+| f11 | 2024年に書いた遺言、20年のうちに配り終えるのが望み | A | 遺言 署名「this 24th day of July 2024」（PDF p.24）、第12条 D(2)「general preference … within 20 years of my death」（PDF p.15） | 読んだ |
+| f12b | 遺言の家族財団と4つの財団のつながりは、まだ発表されていない | A（12/16 時点） | バークシャーの発表は dec0126.pdf が最後 https://www.berkshirehathaway.com/news/2026news.html 。EDGAR に遺産の届け出なし。報道（AP 12/14 系列、Startup Fortune 12/15）は「家族財団が2034年末までに配る」とまとめているが、遺産・家族・会社の説明の引用はない | 読んだ |
+| g05b | 受託者＝奥さんのためにお金を預かって管理する人 | A（用語） | 2013年の手紙「My advice to the trustee」（奥さんのための信託） | 第1回 |
+| g11 | バフェットさんの答え：自分のような天才を探さなくていい | **D（断り不足）** | 上の表 | — |
+| h09 | ことし2月に初めて書いた株主への手紙 | A（言い方の提案あり） | 2025年の手紙「as I write my first annual letter to you」「Gregory E. Abel … February 28, 2026」 | 読んだ |
+| i06 | 家族の票が散り、選ばない投資の割合が大きくなる | D（8章の「僕の見方」の続き。S&P500 は浮動株で重みづけるので、家族の株が市場に出るほど指数ファンドの持ち分が増える、という筋は通る） | — | — |
+| i06b・i06c | S&P500 の指数ファンドを持つ人は、少しだけバークシャーの持ち主。バークシャーも500社に入っている | A | S&P 2010-01-26「Berkshire Hathaway Inc. (NYSE: BRK.B) will replace Burlington Northern Santa Fe Corp. (NYSE: BNI) in the S&P 100 and S&P 500 indices」https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-82725322.html ／ CNBC 2010-02-12「Index mutual funds that mimic the performance of the S&P had to buy Berkshire Class B shares」／ いま：SPDR S&P 500 ETF の上位10銘柄（2026-12-15 時点）に「Berkshire Hathaway Inc Class B 1.73%」https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy | 読んだ |
+
+### 4. 計算の確かめ
+
+| 行 | 式 | 結果 |
+| --- | --- | --- |
+| d02b | 829,700ドル × 159.62円 | 1億3,244万円 →「およそ1億3,000万円」✓（12月1日の終値 859,800ドルなら約1億3,700万円。日付を言うとよい） |
+| d02b | 829,700 ÷ 1,500 | 553.13ドル（B株の終値 554.25ドルとほぼ同じ）✓ |
+| d04 | 1,500 × 1/10,000 ÷ 1 | 0.15 → 15% ✓ |
+| d16b | 第1回の計算（182,140株、29.6%） | 5.93% → 約6% ✓ |
+| i06b | 1万円 × 1.73% | S&P500 の指数ファンド1万円のうち、約173円分がバークシャー（参考） |
+
+### 5. 台本に足りない視点
+
+1. **B株の生い立ち**：B株はもともと、高い手数料の「まね投信」から小口の投資家を守るために作られた。「選ばない投資・手数料」の章（g）とつながる話で、d02b を直すときに使える。
+2. **報道のまとめ方の食い違い**：AP 系列やほかのサイトは「家族財団が2034年末までに配る」と、遺言と2026年の発表を1つにまとめて書いている。台本の f12b（つながりは未発表）は正しいが、視聴者がこうした報道を見て「台本と違う」と思うかもしれない。概要欄で「遺言は20年が望み、2034年は本人の2026年の発表」と分けて書くとよい。
+3. **日本の届け出とバークシャーの手紙の割合の違い**：バークシャーの2025年の手紙では、三菱商事・伊藤忠・三井物産は2025年末に10%超。日本の変更報告書では、三菱商事・三井物産が10%を超えたのは2026年（4月・6月）。計算のもとの株数が違うとみられる。台本は「ことしまでに」なのでどちらでも正しいが、画面に%を出すなら出どころを1つに決める。
+4. **ゲイツ財団を外した理由**：f03・f03b は理由を決めつけていない（よい）。視聴者が「なぜ早めたのか」と思うので、言うなら「本人は理由をくわしく説明していません」程度にとどめる。
+
+### 6. 人の目で確かめること
+
+1. **公開の直前（12月19日ごろ）に、もう一度**：EDGAR（バフェット氏 CIK 315090、バークシャー CIK 1067983）に、遺産による 13D/A・Form 4、死去の 8-K、新しい円建て社債（424B5）が出ていないか。バークシャーの発表一覧（2026news.html）に家族財団の発表がないか。出ていたら d07・d16・d28b・f12b・e08 の言い方が変わる。12月16日の時点では、どちらにも11月19日より後の届け出・12月1日より後の発表はなかった。
+2. **S&P DJI の公式ページ**（a08 の定義、i06c の構成銘柄）は 403 で読めなかった。SPDR の保有一覧と S&P の2010年の発表で代わりに確かめた。
+3. **伊藤忠の10%超**と、日本の変更報告書の原本（EDINET）は見ていない。台本の e06b は CNBC と MoneyDJ の2本で B にしたが、画面に会社ごとの%を出すなら EDINET で確かめる。
+4. **A株の終値**は StockAnalysis だけ。もう1つ（取引所や Yahoo）で12月15日の値を確かめる。
+5. 画面の文字・写真はまだない。作ったら、d10 と d02b の直した文、i06b の「1.73%」（出すなら日付つき）に合っているか、もう一度確認する。
