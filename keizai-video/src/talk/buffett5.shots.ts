@@ -606,14 +606,14 @@ export const BUFFETT5_SHOTS: Shot[] = [
           kind: "web",
           cue: "d07",
           nodes: [
-            { id: "st", x: 330, y: 330, label: "遺産", sub: "A株 18万株あまり", color: "navy", r: 90 },
+            { id: "st", x: 330, y: 330, label: "遺産", sub: "A株 18万株あまり", color: NAVY_DARK, r: 90 },
             { id: "bff", x: 960, y: 330, label: "バフェット家族財団", sub: "新しく作る", color: "green", r: 110, cue: "d07", word: "バフェット家族財団" },
             { id: "su", x: 640, y: 720, label: "スージーさん", sub: "長女", photo: "bf5_susie_2015.jpg", r: 78, cue: "d08" },
             { id: "ho", x: 960, y: 760, label: "ハワードさん", sub: "長男", photo: "bf3_howard_2016.jpg", r: 78, cue: "d08", delay: 6 },
             { id: "pe", x: 1280, y: 720, label: "ピーターさん", sub: "次男", photo: "bf3_peter_2009.jpg", r: 78, cue: "d08", delay: 12 },
           ],
           edges: [
-            { from: "st", to: "bff", label: "整理が終わったら", head: true, color: "navy", cue: "d07", word: "バフェット家族財団", delay: 10 },
+            { from: "st", to: "bff", label: "整理が終わったら", head: true, color: NAVY_DARK, cue: "d07", word: "バフェット家族財団", delay: 10 },
             { from: "su", to: "bff", color: "green", cue: "d08", delay: 14 },
             { from: "ho", to: "bff", color: "green", cue: "d08", delay: 18 },
             { from: "pe", to: "bff", color: "green", cue: "d08", delay: 22 },
