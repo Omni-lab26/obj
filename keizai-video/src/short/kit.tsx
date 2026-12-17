@@ -55,8 +55,15 @@ export const Txt: React.FC<{
   outDur?: number;
 }> = ({ f, at, children, entry = "blur", style, out, outDur = 10 }) => {
   const gone = out === undefined ? 0 : prog(f, out, outDur, IN);
-  if (f < at - 1 || gone >= 1) return null;
-  const base: React.CSSProperties = { fontFamily: GOTHIC, fontWeight: 800, lineHeight: 1.25, ...style };
+  if (gone >= 1) return null;
+  // before its cue the text keeps its place (hidden), so nothing below it jumps when it arrives
+  const base: React.CSSProperties = {
+    fontFamily: GOTHIC,
+    fontWeight: 800,
+    lineHeight: 1.25,
+    ...style,
+    ...(f < at - 1 ? { visibility: "hidden" as const } : {}),
+  };
   const fade = 1 - gone;
   if (entry === "blur") {
     const chunks = children.split("|");
@@ -65,7 +72,7 @@ export const Txt: React.FC<{
         {chunks.map((c, i) => {
           const p = prog(f, at + i * 3, 9);
           return (
-            <span key={i} style={{ opacity: p * fade, filter: `blur(${(1 - p) * 8}px)`, whiteSpace: "pre-wrap" }}>
+            <span key={i} style={{ opacity: p * fade, filter: `blur(${(1 - p) * 8}px)` }}>
               {c}
             </span>
           );
@@ -166,7 +173,10 @@ export const Source: React.FC<{ children: string; dark?: boolean; f: number; at:
       fontFamily: GOTHIC,
       fontWeight: 500,
       fontSize: 28,
-      color: dark ? "rgba(255,255,255,0.85)" : "rgba(21,23,27,0.72)",
+      color: dark ? "rgba(255,255,255,0.95)" : "rgba(21,23,27,0.72)",
+      background: dark ? "rgba(0,0,0,0.5)" : undefined,
+      padding: dark ? "4px 12px" : undefined,
+      borderRadius: 4,
       opacity: prog(f, at, 12),
     }}
   >
