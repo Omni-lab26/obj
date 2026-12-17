@@ -53,7 +53,7 @@ const browser = await openBrowser("chrome", {
 try {
   const composition = await selectComposition({
     serveUrl,
-    id: "Talk",
+    id: process.env.COMP ?? "Talk",
     envVariables,
     browserExecutable,
     puppeteerInstance: browser,
