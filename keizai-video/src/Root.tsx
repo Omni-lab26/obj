@@ -5,6 +5,7 @@ import { LineThumbnail } from "./line/LineThumbnail";
 import { Film } from "./route/Film";
 import { totalFrames as routeFrames } from "./route/timeline";
 import { TalkFilm } from "./talk/Film";
+import { Short, SHORT_TOTAL } from "./short/Short";
 import { MapBasePacific, MapBaseUs } from "./talk/MapBase";
 import { totalFrames as talkFrames } from "./talk/timeline";
 import { totalFrames as lineFrames } from "./line/timeline";
@@ -23,6 +24,14 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* The same film under a neutral name; REMOTION_EPISODE picks the episode. */}
+      <Composition
+        id="BuffettShort"
+        component={Short}
+        durationInFrames={SHORT_TOTAL}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Composition
         id="Talk"
         component={TalkFilm}
