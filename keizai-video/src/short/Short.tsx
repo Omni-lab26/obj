@@ -581,7 +581,7 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
           <Txt f={f} at={cue("c17", "会社を最後に")} entry="wipe" style={{ fontSize: 34, fontWeight: 500, color: C.gray }}>
             会社を最後に決める
           </Txt>
-          <Txt f={f} at={ringAt} entry="wipe" style={{ fontSize: 44 }}>
+          <Txt f={f} at={Math.min(ringAt, L("c17").start + 22)} entry="wipe" style={{ fontSize: 44 }}>
             株を持つ人の票
           </Txt>
         </div>
