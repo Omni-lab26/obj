@@ -157,6 +157,9 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
           </Txt>
         </div>
         <Credit>写真：U.S. International Trade Administration（Public Domain）</Credit>
+        <Source f={f} at={cue("a02", "12月1日")} dark bottom={76}>
+          バークシャーの発表（2026年12月1日）
+        </Source>
       </div>
       <div
         style={{
@@ -169,6 +172,9 @@ const Hook: React.FC<{ f: number }> = ({ f }) => {
         }}
       >
         <WillPage f={f} ringAt={ringAt} lineAt={lineAt} />
+      </div>
+      <div style={{ position: "absolute", left: 60, bottom: 26, fontFamily: GOTHIC, fontWeight: 500, fontSize: 30, color: "rgba(21,23,27,0.75)", opacity: prog(f, zoomAt + 20, 12) }}>
+        説明のためのイメージ（遺言の実物ではありません）
       </div>
     </AbsoluteFill>
   );
@@ -224,7 +230,7 @@ const Bar: React.FC<{ f: number }> = ({ f }) => {
       )}
       <div style={{ position: "absolute", left: BAR.x, top: BAR.y - 250, color: C.ink, opacity: 1 - prog(f, shatterAt, 10, IN) }}>
         <Txt f={f} at={cue("a07", "90%")} entry="land" style={{ fontSize: 220, lineHeight: 1 }}>
-          90%
+          約90%
         </Txt>
       </div>
       <div style={{ position: "absolute", left: BAR.x, top: BAR.y + BAR.h + 26, color: C.ink, opacity: 1 - prog(f, shatterAt, 10, IN) }}>
@@ -251,10 +257,15 @@ const Bar: React.FC<{ f: number }> = ({ f }) => {
         }}
       >
         <Txt f={f} at={cue("a07", "10%")} entry="land" style={{ fontSize: 72, transformOrigin: "right top" }}>
-          10%
+          約10%
         </Txt>
         <Txt f={f} at={cue("a07", "国債")} entry="wipe" style={{ fontSize: 40, fontWeight: 500 }}>
-          国債（2年以内）
+          米国債（満期2年以内）
+        </Txt>
+      </div>
+      <div style={{ position: "absolute", left: BAR.x, top: 90, color: C.gray }}>
+        <Txt f={f} at={L("a07").start + 4} entry="wipe" out={cue("a09", "株を選ぶ人") - 8} style={{ fontSize: 44, fontWeight: 500 }}>
+          奥さんのための信託の預け方
         </Txt>
       </div>
       {/* a09: the stock picker, and the turn to "not picking" */}
@@ -281,7 +292,7 @@ const Bar: React.FC<{ f: number }> = ({ f }) => {
         </Txt>
       </div>
       <Grid f={f} from={shatterAt} />
-      {!sh && <Source f={f} at={cue("a07", "90%")}>遺言 第9条（AP通信の報道から）</Source>}
+      {!sh && <Source f={f} at={cue("a07", "90%")}>バフェットの遺言 第9条（2024年7月署名、2026年12月11日提出）</Source>}
     </AbsoluteFill>
   );
 };
@@ -368,7 +379,7 @@ const Grid: React.FC<{ f: number; from: number; diveAt?: number }> = ({ f, from,
             </div>
           );
         })}
-        <div style={{ position: "absolute", left: cell(BRK).x - 340, top: cell(BRK).y + 54, color: C.white, textShadow: outline(0.07, C.green), textAlign: "right", width: 400 }}>
+        <div style={{ position: "absolute", left: cell(BRK).x - 440, top: cell(BRK).y + 54, color: C.white, textShadow: outline(0.07, C.green), textAlign: "right", width: 500, whiteSpace: "nowrap" }}>
           <Txt f={f} at={brkAt} entry="wipe" style={{ fontSize: 34, fontWeight: 500 }}>
             バークシャー・ハサウェイ
           </Txt>
@@ -435,7 +446,7 @@ const Company: React.FC<{ f: number }> = ({ f }) => {
   const chairAt = cue("c04", "取締役会の会長");
   return (
     <AbsoluteFill style={{ background: C.paper }}>
-      <div style={{ position: "absolute", inset: 0, transform: `translateY(${camY}px)` }}>
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${camY}px) scale(${1 + 0.03 * interpolate(f, [from, L("d28").end], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})`, transformOrigin: `960px ${540 + H * tilt}px` }}>
         <div style={{ position: "absolute", left: 0, top: 90, width: W, height: H }}>
         {/* the empty seat */}
         <Box f={f} at={from} x={700} y={90} w={520} h={150} dashed color={C.gray}>
@@ -540,7 +551,7 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
   const scatterAt = cue("d17", "市場に散って");
   const vgAt = L("d28").start - 8;
   const fadeOld = prog(f, vgAt, 14, IN);
-  const ring = prog(f, ringAt - 6, 22, INOUT);
+  const ring = prog(f, L("c17").start + 12, 26, INOUT);
   const wedge = prog(f, wedgeAt, 18, INOUT);
   const move = prog(f, moveAt, 26, INOUT);
   const thin = prog(f, thinAt, 30, INOUT);
@@ -567,14 +578,14 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
           )}
         </svg>
         <div style={{ position: "absolute", left: DONUT.x - 220, top: DONUT.y - 60, width: 440, textAlign: "center", color: C.ink, opacity: 1 - move }}>
+          <Txt f={f} at={cue("c17", "会社を最後に")} entry="wipe" style={{ fontSize: 34, fontWeight: 500, color: C.gray }}>
+            会社を最後に決める
+          </Txt>
           <Txt f={f} at={ringAt} entry="wipe" style={{ fontSize: 44 }}>
             株を持つ人の票
           </Txt>
-          <Txt f={f} at={ringAt + 6} entry="wipe" style={{ fontSize: 34, fontWeight: 500, color: C.gray }}>
-            会社を最後に決める
-          </Txt>
         </div>
-        <div style={{ position: "absolute", left: 1000, top: 180, color: C.red, opacity: 1 - move }}>
+        <div style={{ position: "absolute", left: 1000, top: 180, color: C.red, opacity: 1 - prog(f, cue("d07", "遺言では") - 10, 10, IN) }}>
           <Txt f={f} at={wedgeAt} entry="land" style={{ fontSize: 150, lineHeight: 1 }}>
             3割近く
           </Txt>
@@ -583,7 +594,7 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
             <div style={{ fontFamily: GOTHIC, fontWeight: 800, fontSize: 48, color: C.ink }}>バフェットさん1人で</div>
           </div>
         </div>
-        <Box f={f} at={fdnAt} x={FDN.x} y={FDN.y} w={FDN.w} h={FDN.h}>
+        <Box f={f} at={cue("d07", "遺言では")} x={FDN.x} y={FDN.y} w={FDN.w} h={FDN.h}>
           <div style={{ position: "absolute", left: 36, top: 30, color: C.ink }}>
             <Txt f={f} at={cue("d07", "遺言では")} entry="wipe" style={{ fontSize: 34, fontWeight: 500, color: C.gray }}>
               遺言：遺産の整理が終わったら
@@ -611,13 +622,10 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
           const ty = 120 + random(`y${i}`) * 840;
           const scatter = prog(f, scatterAt + Math.floor(random(`s${i}`) * 14), 30, INOUT);
           const leave = prog(f, splitAt + (i % 30), 20, OUT);
-          // d28: the dots gather into the Vanguard block
-          const gx = 1050 + (i % 15) * 50;
-          const gy = 400 + Math.floor(i / 15) * 50;
-          const gather = prog(f, vgAt + 6 + Math.floor(random(`g${i}`) * 16), 28, INOUT);
-          const x = mix(mix(sx, tx, scatter), gx, gather);
-          const y = mix(mix(sy, ty, scatter), gy, gather);
-          const size = mix(14, 40, gather);
+          const gone = prog(f, vgAt + Math.floor(random(`g${i}`) * 10), 14, IN);
+          const x = mix(sx, tx, scatter);
+          const y = mix(sy, ty, scatter);
+          const size = 14;
           return (
             <div
               key={i}
@@ -627,13 +635,14 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
                 top: y - size / 2,
                 width: size,
                 height: size,
-                borderRadius: mix(7, 3, gather),
-                background: gather > 0.5 ? C.greenSq : C.red,
-                opacity: leave * mix(1, 0.75, scatter * (1 - gather)),
+                borderRadius: 7,
+                background: C.red,
+                opacity: leave * mix(1, 0.75, scatter) * (1 - gone),
               }}
             />
           );
         })}
+      {f < cue("d07", "遺言では") && <Source f={f} at={wedgeAt}>バフェットさんの届け出（2026年11月、米証券取引委員会）</Source>}
       <div style={{ position: "absolute", left: 120, top: 860, color: C.ink, opacity: 1 - fadeOld }}>
         <Txt f={f} at={scatterAt + 8} entry="wipe" style={{ fontSize: 44 }}>
           配るたびに、票は市場へ
@@ -642,10 +651,32 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
           本人が選んだ道（番組の見方）
         </Txt>
       </div>
+      {/* d28: Vanguard, a separate holder (counted in money, not votes): grey blocks come in from the right */}
+      {f >= vgAt &&
+        Array.from({ length: 90 }, (_, i) => {
+          const gx = 1210 + (i % 15) * 42;
+          const gy = 420 + Math.floor(i / 15) * 42;
+          const p = prog(f, vgAt + 4 + Math.floor(random(`v${i}`) * 16), 26, OUT);
+          return (
+            <div
+              key={`v${i}`}
+              style={{
+                position: "absolute",
+                left: mix(W + 40 + random(`vx${i}`) * 300, gx, p),
+                top: mix(gy + (random(`vy${i}`) - 0.5) * 300, gy, p),
+                width: 34,
+                height: 34,
+                borderRadius: 3,
+                background: "#6E7774",
+                opacity: p,
+              }}
+            />
+          );
+        })}
       {/* d28: Vanguard */}
       <div style={{ position: "absolute", left: 160, top: 360, color: C.ink }}>
         <Txt f={f} at={vgAt + 20} entry="wipe" style={{ fontSize: 40, fontWeight: 500, color: C.gray }}>
-          インデックスファンドの会社
+          インデックスファンドを広めた会社
         </Txt>
         <Txt f={f} at={vgAt + 24} style={{ fontSize: 120, lineHeight: 1.1 }}>
           バンガード
@@ -658,8 +689,11 @@ const Votes: React.FC<{ f: number }> = ({ f }) => {
         <Txt f={f} at={cue("d28", "大きな持ち主")} entry="blur" style={{ fontSize: 72 }}>
           バークシャーの|大きな持ち主に
         </Txt>
+        <Txt f={f} at={cue("d28", "大きな持ち主") + 10} entry="wipe" style={{ fontSize: 36, fontWeight: 500, color: C.gray, marginTop: 10 }}>
+          お金で数えて、バフェットさんの次（2025年末）
+        </Txt>
       </div>
-      {f >= vgAt + 10 && <Source f={f} at={vgAt + 20}>大株主の届け出（2025年末）</Source>}
+      {f >= vgAt + 10 && <Source f={f} at={vgAt + 20}>バークシャーの2026年の委任状説明書（バンガードの2025年末の届け出）</Source>}
     </AbsoluteFill>
   );
 };
@@ -680,7 +714,7 @@ const Bet: React.FC<{ f: number }> = ({ f }) => {
   const collapse = prog(f, endAt, 20, INOUT);
   const yv = (v: number) => CHART.y + CHART.h - (v / CHART.max) * CHART.h;
   return (
-    <AbsoluteFill style={{ background: C.paper, transform: `translateY(${(1 - enter) * H}px)` }}>
+    <AbsoluteFill style={{ background: C.paper, transform: `translateY(${(1 - enter) * H}px) scale(${1 + 0.03 * interpolate(f, [from, L("g12").end], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})` }}>
       <div style={{ position: "absolute", left: 120, top: 120, color: C.ink, opacity: 1 - collapse }}>
         <Txt f={f} at={cue("g06", "なぜ")} style={{ fontSize: 76, maxWidth: 760 }}>
           なぜ、|選ばないほうが|いいのか
@@ -815,8 +849,11 @@ const Bet: React.FC<{ f: number }> = ({ f }) => {
           );
         })}
         <div style={{ position: "absolute", left: 0, right: 0, top: 420, textAlign: "center", color: C.ink, textShadow: outline(0.05, C.paper) }}>
-          <Txt f={f} at={cue("g12", "1人の腕")} style={{ fontSize: 110 }}>
+          <Txt f={f} at={cue("g12", "1人の腕")} style={{ fontSize: 110 }} out={L("h03").start - 14} outDur={12}>
             1人の腕より、|仕組み
+          </Txt>
+          <Txt f={f} at={cue("g12", "1人の腕") + 12} entry="wipe" out={L("h03").start - 14} outDur={12} style={{ fontSize: 36, fontWeight: 500, color: C.gray, marginTop: 10, textShadow: "none" }}>
+            （番組のまとめ）
           </Txt>
         </div>
       </div>
@@ -865,15 +902,18 @@ const Trust: React.FC<{ f: number }> = ({ f }) => {
             <Video src={staticFile("line/video/bf6_wh_buffett_interview.mp4")} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </Sequence>
           <div style={{ position: "absolute", left: 110, top: 300, color: C.white, textShadow: outline(0.06) }}>
-            <Txt f={f} at={cue("h04", "危ない")} style={{ fontSize: 80 }}>
-              危ないときに、|お金を出す人への
+            <Txt f={f} at={cue("h04", "危ない")} style={{ fontSize: 68 }}>
+              危ないときに、
+            </Txt>
+            <Txt f={f} at={cue("h04", "お金を出す")} style={{ fontSize: 68 }}>
+              お金を出す人への
             </Txt>
             <Txt f={f} at={cue("h04", "信用")} entry="land" style={{ fontSize: 180, color: C.white }}>
               信用
             </Txt>
           </div>
           <div style={{ position: "absolute", left: 0, top: 0 }}>
-            <PencilLine f={f} at={cue("h04", "信用") + 10} x1={110} x2={480} y={760} w={9} />
+            <PencilLine f={f} at={cue("h04", "信用") + 10} x1={110} x2={480} y={718} w={9} />
           </div>
           <Credit>映像：The White House（Public Domain）</Credit>
         </AbsoluteFill>
@@ -914,9 +954,9 @@ const Trust: React.FC<{ f: number }> = ({ f }) => {
       {/* h08: the open question, set as a poster */}
       {f >= paperAt && f < stormAt + 20 && (
         <AbsoluteFill style={{ background: C.paper, clipPath: `inset(0 0 0 ${(1 - prog(f, paperAt, 18, INOUT)) * 100}%)` }}>
-          <div style={{ position: "absolute", left: 160, top: 300, color: C.ink }}>
-            <Txt f={f} at={cue("h08", "ロイター通信")} entry="wipe" style={{ fontSize: 40, fontWeight: 500, color: C.gray }}>
-              ロイター通信（亡くなった翌日）
+          <div style={{ position: "absolute", left: 160, top: 300, color: C.ink, transformOrigin: "0 0", transform: `scale(${1 + 0.04 * interpolate(f, [paperAt, stormAt], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })})` }}>
+            <Txt f={f} at={paperAt + 10} entry="wipe" style={{ fontSize: 56, color: C.gray }}>
+              亡くなった翌日、ロイター通信
             </Txt>
             <Txt f={f} at={cue("h08", "エイベルさんが")} style={{ fontSize: 100, marginTop: 20 }}>
               エイベルさんに、|この役は|担えるか
@@ -979,8 +1019,8 @@ const Close: React.FC<{ f: number }> = ({ f }) => {
         <AbsoluteFill style={{ clipPath: `inset(0 ${(1 - split) * 0}% 0 0)`, opacity: split }}>
           <div style={{ position: "absolute", left: 0, top: 0, width: W / 2, height: H, overflow: "hidden" }}>
             <Photo src="bf3_buffett_2015.jpg" f={f} from={splitAt} to={endAt} pos="60% 30%" dim={0.25} />
-            <div style={{ position: "absolute", left: 0, right: 0, top: 760, textAlign: "center", color: C.white, textShadow: outline(0.06) }}>
-              <Txt f={f} at={cue("i09", "人を信じますか")} entry="land" style={{ fontSize: 120, transformOrigin: "center bottom" }}>
+            <div style={{ position: "absolute", left: 70, top: 800, color: C.white, textShadow: outline(0.06) }}>
+              <Txt f={f} at={cue("i09", "人を信じますか")} entry="land" style={{ fontSize: 120 }}>
                 人
               </Txt>
             </div>
@@ -1002,7 +1042,7 @@ const Close: React.FC<{ f: number }> = ({ f }) => {
               </Txt>
             </div>
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 140, textAlign: "center", color: C.white, textShadow: outline(0.06) }}>
+          <div style={{ position: "absolute", left: W / 2, right: 0, top: 140, textAlign: "center", color: C.white, textShadow: outline(0.06, C.green) }}>
             <Txt f={f} at={cue("i09", "あなたは")} style={{ fontSize: 72 }}>
               お金を任せるとき、|あなたは
             </Txt>
@@ -1022,9 +1062,15 @@ const Close: React.FC<{ f: number }> = ({ f }) => {
             <Txt f={f} at={endAt + 40} entry="wipe" style={{ fontSize: 34, fontWeight: 500, marginTop: 40, color: C.gray }}>
               この動画は、特定の銘柄の売買をすすめるものではありません。
             </Txt>
-            <Txt f={f} at={endAt + 46} entry="wipe" style={{ fontSize: 28, fontWeight: 500, marginTop: 24, color: C.gray, lineHeight: 1.6 }}>
-              声：AI（Google Gemini）　写真・映像：U.S. International Trade Administration／USDA / Lance Cheung／The White House（いずれも Public Domain）／Robert Scoble（CC BY 2.0）／Christian Ferrer（CC BY 4.0）
-            </Txt>
+            {[
+              "声：AI（Google Gemini）　音楽・効果音：番組が作ったもの",
+              "写真・映像：U.S. International Trade Administration／USDA / Lance Cheung",
+              "The White House（ここまで Public Domain）／Robert Scoble（CC BY 2.0）／Christian Ferrer（CC BY 4.0）",
+            ].map((c, k) => (
+              <Txt key={k} f={f} at={endAt + 46 + k * 3} entry="wipe" style={{ fontSize: 28, fontWeight: 500, marginTop: k ? 4 : 24, color: "#4A4D52" }}>
+                {c}
+              </Txt>
+            ))}
           </div>
           <div style={{ position: "absolute", left: 160, top: 250, width: 120 * prog(f, endAt + 16, 14), height: 10, background: C.red }} />
         </AbsoluteFill>
@@ -1083,7 +1129,7 @@ const Sound: React.FC = () => {
         volume={(fr: number) => {
           // ducked under the voice (about 20 dB below it), up a little in the gaps
           let v = 0;
-          for (let k = -8; k <= 8; k++) v += inVoice(fr + k) ? 0.075 : 0.14;
+          for (let k = -8; k <= 8; k++) v += inVoice(fr + k) ? 0.075 : 0.105;
           return v / 17;
         }}
       />
