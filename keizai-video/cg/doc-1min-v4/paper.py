@@ -27,8 +27,8 @@ S1Y=3639/2847;
 def open_(t,D):
     """5(C). Dark -> the light of a window moves up the page and reaches the sentence as it is read."""
     e=sm(t/D); g=1-(1-min(t/2.6,1))**3; C=(.40+.05*e,S1Y+.62-.10*e,-(1.02-.26*e)); T=(.47+.02*e,S1Y+.02-.0*e,0)
-    r=float(sm((t-.3)/2.0)); f=S1Y+.55*(1-float(sm((t-.5)/1.7)))
-    def light(X,Y): c=S1Y+.9*(1-r); band=np.exp(-((Y-c-(X-.5)*.28)/.17)**2); return .95*band*(.42+.58*slats(X,Y,t*.012))*min(1,t/.8)
+    r=.30+.70*float(sm((t+.1)/1.9)); f=S1Y+.55*(1-float(sm((t-.5)/1.7)))
+    def light(X,Y): c=S1Y+.9*(1-r); band=np.exp(-((Y-c-(X-.5)*.28)/.17)**2); return .95*band*(.42+.58*slats(X,Y,t*.012))*min(1,.25+t/.5)
     return shoot(5,C,T,36,.036,f,light)
 def amount(k,tz):
     """8(A). The same desk later in the day, from the other side: the camera is already close and comes down to the amount."""
