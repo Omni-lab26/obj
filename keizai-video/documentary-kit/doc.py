@@ -6,7 +6,7 @@
   python doc.py still  project.json 1.5,8,20   stills at these seconds  -> stills.jpg
   python doc.py sheet  project.json            two stills of every shot -> sheet.jpg
   python doc.py mix    project.json            sound only               -> mix.wav
-  python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small]
+  python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small] [--to 20]
   python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, flicker
   python doc.py srt    project.json [out.srt]  subtitles from the lines
   python doc.py thumb  project.json            the picture described under "thumb" -> thumb.jpg (1280x720)
@@ -17,6 +17,7 @@ Needs: ffmpeg, python3, pip install numpy scipy opencv-python-headless pillow
 import glob, hashlib, json, os, re, subprocess, sys, wave
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, fftconvolve, sosfilt
 
 W, H, SR = 1920, 1080, 48000
@@ -25,7 +26,7 @@ TONES = {
     "dark":     dict(lum=(.05, .24), gam=1.35, gain=.95, sat=.82, vig=.45, grain=.030, shade=.65, black=(.006, .010, .017)),
     "low":      dict(lum=(.10, .34), gam=1.18, gain=1.0, sat=.90, vig=.34, grain=.024, shade=.58, black=(.006, .008, .012)),
     "balanced": dict(lum=(.18, .48), gam=1.04, gain=1.0, sat=.98, vig=.22, grain=.016, shade=.50, black=(.004, .004, .006)),
-    "bright":   dict(lum=(.30, .66), gam=.94,  gain=1.03, sat=1.05, vig=.10, grain=.008, shade=.42, black=(0, 0, 0)),
+    "bright":   dict(lum=(.30, .66), gam=.94,  gain=1.03, sat=1.05, vig=.10, grain=.008, shade=.28, black=(0, 0, 0)),
 }
 yy, xx = np.mgrid[0:H, 0:W].astype("float32")
 rad = ((xx / W - .5) * 2) ** 2 * .75 + ((yy / H - .5) * 2) ** 2 * .8
@@ -64,9 +65,9 @@ class Project:
         s.fps = d.get("fps", 24); s.box = d.get("letterbox", 0); s.rate = d.get("voice_rate", 1.0)
         s.tone_name = d.get("tone", "low"); s.lines = d["lines"]; s.shots = d["shots"]
         s.at, s.end, t = {}, {}, 0.
-        for l in s.lines:                                     # the voice is the clock: every line starts after its own gap
+        for l in s.lines:                                     # the voice is the clock. take = the reader's own pause (split writes it), hold = room added to it; without a take, gap
             l["ss"] = l.get("ss", 0.); l["to"] = l.get("to") or (duration(l["file"]) if l.get("file") and os.path.exists(l["file"]) else l["ss"] + len(re.sub(r"[\s、。…「」]", "", l["text"])) / 6.5)
-            t += l.get("gap", .8); s.at[l["id"]] = t; t += (l["to"] - l["ss"]) / s.rate; s.end[l["id"]] = t
+            t += l["take"] / s.rate + l.get("hold", 0) if "take" in l else l.get("gap", .8); s.at[l["id"]] = t; t += (l["to"] - l["ss"]) / s.rate; s.end[l["id"]] = t
         s.total = s.T(d["total"]) if "total" in d else t + d.get("tail", 2.5)
         for i, h in enumerate(s.shots):
             h["a"] = s.T(h.get("from", 0)); h.setdefault("id", f"s{i+1}")
@@ -95,7 +96,7 @@ class Project:
         key = hashlib.md5(f"{os.path.abspath(p)}{s.fps}{off}{int(need) + 1}{os.path.getmtime(p)}".encode()).hexdigest()[:12]; d = f".cache/{key}"
         if key not in s.cache:
             if not os.path.exists(f"{d}/done"):
-                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(off), "-t", str(int(need) + 1), "-i", p, "-vf", f"fps={s.fps},scale='if(gt(iw,1920),1920,iw)':-2", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
+                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(off), "-t", str(int(need) + 1), "-i", p, "-vf", f"fps={s.fps},scale='trunc(min(iw*if(sar,sar,1),1920)/2)*2':'trunc(ow/dar/2)*2',setsar=1", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
             s.cache[key] = sorted(glob.glob(f"{d}/*.jpg"))
         fs = s.cache[key]
         if not fs: raise SystemExit(f"{h['id']}: {off}秒から先の映像がない（{p}）")
@@ -176,6 +177,18 @@ class Project:
                     if m >= i - .01: d.text((X(i), Y(V[i]) - 40), fmt.format(V[i]), font=F(42), fill=ink, anchor="mm", stroke_width=5, stroke_fill=bg)
         return np.asarray(im).astype("float32") / 255
 
+    def desk(s, h, t):
+        """The paper lies on a desk: a low camera leans in, window light creeps up to the passage, focus finds it. Nothing slides."""
+        a = s.image(h["src"]); ph, pw = a.shape[:2]; x0, y0, x1, y1 = h["focus"]; ar = ph / pw; fx, fy = (x0 + x1) / 2, (y0 + y1) / 2 * ar; k = t - h["a"]; L = max(h["b"] - h["a"], .01)
+        go = s.T(h.get("focus_at", h["a"] + 1.2)) - h["a"]; e = float(smooth(k / L)); r = float(smooth((k - max(go - 1.6, 0)) / 1.6)); side = h.get("side", -1); d = max((x1 - x0) * h.get("room", 1.5), .32)
+        C = np.float64([fx + side * d * (.16 - .06 * e), fy + d * (.86 - .14 * e), -d * (1.42 - .30 * e)]); T_ = np.float64([fx, fy + .04 * d, 0]); f = T_ - C; f /= np.linalg.norm(f); up = np.float64([.036 * -side, -1, 0]); R = np.cross(f, up); R *= np.sign(R[0]) / np.linalg.norm(R); U = np.cross(R, f); U *= np.sign(U @ up)
+        F = W / 2 / np.tan(np.radians(18)); M = np.float64([[F, 0, W / 2], [0, F, H / 2], [0, 0, 1]]) @ np.stack([R, -U, f]); M = np.stack([M[:, 0], M[:, 1], -M @ C], 1); q = np.stack([xx, yy, np.ones_like(xx)], -1) @ np.linalg.inv(M).T.astype("float32"); X, Y, dist = q[..., 0] / q[..., 2], q[..., 1] / q[..., 2], 1 / np.abs(q[..., 2])
+        im = cv2.warpPerspective(a, M @ np.diag([1 / pw, 1 / pw, 1.]), (W, H), flags=cv2.INTER_AREA, borderValue=(.03, .028, .025)) * .84; at = lambda y: float((M @ np.float64([fx, y, 1]))[2])
+        coc = np.clip(np.abs(1 - at(fy + .45 * d * (1 - r)) / dist) * 105, 0, 26); V = [0, 2.2, 5, 10, 18, 26]; out = 0          # shallow focus, travelling to the passage
+        for i, v in enumerate(V): out = out + (cv2.GaussianBlur(im, (0, 0), v) if v else im) * np.minimum(np.clip((coc - V[i - 1]) / (v - V[i - 1]), 0, 1) if i else 1., np.clip((V[i + 1] - coc) / (V[i + 1] - v), 0, 1) if i + 1 < len(V) else 1.)[..., None]
+        v = (X * .41 * -side + Y * .91 + k * .010 - fy * .91 - fx * .41 * -side) / (.62 * d) + .5; bars = smooth((.62 - np.abs(v % 1 - .5) * 2) / .22 + .5); g = np.exp(-(((Y - fy) - (1 - r) * .8 * d) / (.36 * d)) ** 2) * (.42 + .58 * bars) * min(1., k / .6 + .15)
+        lit = r * np.exp(-((X - fx) / (.62 * (x1 - x0) + .05)) ** 4 - ((Y - fy) / (.9 * (y1 - y0) * ar + .012)) ** 4) * .85; g = np.maximum(g, lit)[..., None]; out = out * g * np.float32(h.get("light_color", [1.05, .96, .82])) + out * np.float32([.022, .030, .044]); return np.clip(out + cv2.GaussianBlur(np.clip(out - .5, 0, 1), (0, 0), 28) * .45, 0, 1)
+
     def picture(s, h, t):
         k, e = t - h["a"], (t - h["a"]) / max(h["b"] - h["a"], .01); kind = h["kind"]; c = h.get("cam", {}); g = lambda n, d: (lambda v: lerp(v[0], v[-1], smooth(e)))(np.atleast_1d(c.get(n, d)))
         T_ = dict(TONES[h.get("tone", s.tone_name)]); T_.update(h.get("grade", {}))
@@ -186,7 +199,7 @@ class Project:
             if kind == "clip": im = s.cover(s.clip(h, k), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
             elif kind == "photo": im = s.cover(s.image(h["src"]), g("z", [1.0, 1.08]), g("x", .5), g("y", .5))
             elif kind == "frames": fs = s.cache.setdefault(h["src"], sorted(glob.glob(h["src"]))); im = s.cover(cv2.imread(fs[min(int(k * s.fps), len(fs) - 1)])[:, :, ::-1].astype("float32") / 255, g("z", 1.), g("x", .5), g("y", .5))
-            elif kind == "page": im = s.page(h, t)
+            elif kind == "page": im = s.desk(h, t) if h.get("desk") else s.page(h, t)
             else: raise SystemExit(f"知らない kind: {kind}")
             y = im @ np.float32([.3, .59, .11]); look = h.get("look", "color")
             im = y[..., None] * np.float32(h.get("tint", [1.02, .98, .91])) if look == "bw" else np.clip(y[..., None] + (im - y[..., None]) * T_["sat"], 0, 1)
@@ -221,7 +234,7 @@ class Project:
             X = {"left": x.get("x", 120), "right": x.get("x", W - 120) - w, "center": x.get("x", W / 2) - w / 2}[x.get("align", "left")]
             for c in x["s"]: d.text((X, x.get("y", 900)), c, font=f, fill=col + (int(255 * al),)); X += d.textlength(c, font=f) + sp
         if lay is not None:
-            q = np.asarray(lay).astype("float32") / 255; al = q[..., 3:]; im = im if h["kind"] in ("map", "chart") else im * (1 - np.clip(cv2.GaussianBlur(al, (0, 0), 7), 0, 1)[..., None] * .8); im = im * (1 - al) + q[..., :3] * al
+            q = np.asarray(lay).astype("float32") / 255; al = q[..., 3:]; lite = (q[..., :3] @ np.float32([.3, .59, .11]) > .4)[..., None]; im = im if h["kind"] in ("map", "chart") else im * (1 - np.clip(cv2.GaussianBlur(al * lite, (0, 0), 7), 0, 1)[..., None] * .8); im = im * (1 - al) + q[..., :3] * al
         if s.box: im[:s.box] = 0; im[-s.box:] = 0
         return (np.clip(im, 0, 1) * 255 + np.random.default_rng(n).uniform(-.5, .5, im.shape)).round().clip(0, 255).astype("uint8")
 
@@ -236,9 +249,12 @@ class Project:
             return sosfilt(butter(2, hi, "low", fs=SR, output="sos"), x) if hi else x
         def rev(x, sec, bright=2600, seed=1):
             n = int(sec * SR); r = np.random.default_rng(seed); ir = np.stack([filt(r.standard_normal(n), 90, bright) * np.exp(-np.arange(n) / SR * 6.9 / sec) for _ in "ab"], 1); ir /= np.sqrt((ir ** 2).sum(0)); return np.stack([fftconvolve(x, ir[:, c])[:N] for c in (0, 1)], 1)
-        def put(x, at): z = np.zeros(N); a = max(int(at * SR), 0); b = min(N, a + len(x)); z[a:b] = x[:b - a]; return z
+        def put(x, at): z = np.zeros(N); a = min(max(int(at * SR), 0), N); b = min(N, a + len(x)); z[a:b] = x[:b - a]; return z
         st = lambda x: np.stack([x, x], 1); lev = lambda x, db: x / (np.sqrt((x ** 2).mean()) + 1e-9) * 10 ** (db / 20)
         def env(n, f): e = np.ones(n); q = np.arange(n) / SR; return e * np.clip(q / max(f[0], .005), 0, 1) * np.clip((n / SR - q) / max(f[-1], .005), 0, 1)
+        def place(kind, sec):                                 # wind / rain / sea, made here: write 「音は合成」 on real footage
+            n = int(sec * SR); u = np.arange(n) / SR; w = rng.standard_normal(n); slow = lambda f, k: .5 + .5 * np.sin(2 * np.pi * f * u + k + 1.7 * np.sin(2 * np.pi * f * .37 * u))
+            return filt(w, 120, 520) * (.35 + slow(.11, 0)) + filt(w, 500, 1300) * .35 * slow(.17, 2) ** 2 if kind == "wind" else filt(w, 900, 7000) * (.8 + .2 * slow(.2, 1)) if kind == "rain" else filt(w, 90, 2200) * (.12 + slow(.12, 0) ** 3) + filt(w, 2000, 6000) * .25 * slow(.12, -.6) ** 5
         dry, room = np.zeros(N), np.zeros(N)
         for l in s.lines:
             if l.get("file") and os.path.exists(l["file"]):
@@ -247,7 +263,7 @@ class Project:
                 else: dry += x
         voice = st(dry) + rev(dry, .5, 3500) * .03 + st(filt(room, 110, 5200)) + rev(room, 1.5, 2600, 7) * .13; bed, mus = np.zeros((N, 2)), np.zeros((N, 2))
         for q in snd.get("amb", []):                          # the sound of a place
-            x = filt(raw(q["src"], q.get("ss", 0), q.get("to")), q.get("lo", 80), q.get("hi", 7000)); x = lev(x, q.get("db", -36)) * env(len(x), q.get("fade", [.6, .8])); z = put(x, s.T(q["at"])); bed += st(z) + rev(z, .9) * .25
+            x = filt(raw(q["src"], q.get("ss", 0), q.get("to")), q.get("lo", 80), q.get("hi", 7000)) if "src" in q else place(q["synth"], s.T(q.get("to", "end")) - s.T(q["at"])); x = lev(x, q.get("db", -36)) * env(len(x), q.get("fade", [.6, .8])); z = put(x, s.T(q["at"])); bed += st(z) + rev(z, .9) * .25
         for q in snd.get("fx", []):                           # one thing making one sound
             if "src" in q: x = raw(q["src"], q.get("ss", 0), q.get("to"))
             else:
@@ -269,9 +285,14 @@ class Project:
         air = rev(filt(rng.standard_normal(N), 90, 1100), .4, 1500, 17); air = air / air.std() * 10 ** (snd.get("room_db", -54) / 20); gate = np.ones(N)
         for a, b in snd.get("silence", []): gate[(t >= s.T(a)) & (t < s.T(b))] = 0           # true silence: everything but the voice
         gate = np.convolve(gate, np.ones(240) / 240, "same"); act = np.clip(np.convolve(np.abs(dry + room), np.ones(9600) / 9600, "same") * 14, 0, 1); duck = 1 - (1 - 10 ** (snd.get("duck_db", -6) / 20)) * act
+        talk = np.abs(dry + room) > .02                       # music may never come nearer to the voice than music_under dB
+        if talk.any() and np.abs(mus).max() > 0:
+            vr = np.sqrt(((dry + room)[talk] ** 2).mean()); lv = np.sqrt(uniform_filter1d((mus.mean(1) * duck) ** 2, int(1.5 * SR), mode="constant").clip(0).max()); cap = vr * 10 ** (-snd.get("music_under", 20) / 20)
+            if lv > cap: mus *= cap / lv
+            print(f"音楽は、いちばん大きい所で声より{20 * np.log10(vr / min(lv, cap)):.0f}dB小さい{'（大きすぎたので下げた）' if lv > cap else ''}")
         m = np.tanh((voice + (mus * duck[:, None] + bed * (.6 + .4 * duck)[:, None] + air) * gate[:, None]) * 1.02); m[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))[:, None]
         with wave.open("raw.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m, -1, 1) * 32000).astype("<i2").tobytes())
-        i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
+        i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5 if talk.any() else -23) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
 
     # ---------- subtitles ----------
     def cues(s, shift=0.):
@@ -287,7 +308,7 @@ class Project:
         return out
 
     # ---------- checks ----------
-    def gaps(s): return [(l["id"], round(l.get("gap", .8), 2)) for l in s.lines]
+    def gaps(s): return [(l["id"], round(l["take"] / s.rate + l.get("hold", 0) if "take" in l else l.get("gap", .8), 2)) for l in s.lines]
 
     def check(s):
         bad, warn = [], []; seen = {}; prev = None; col = bw = 0.
@@ -318,17 +339,19 @@ class Project:
             prev = h
         g = [v for _, v in s.gaps()][1:]
         for i in range(len(g) - 2):
-            if max(g[i:i + 3]) - min(g[i:i + 3]) < .12: warn.append(f"間: {s.lines[i+1]['id']}〜{s.lines[i+3]['id']} の前が同じくらいの長さ {g[i:i+3]}。棒読みに聞こえる")
+            if not all("take" in l for l in s.lines[i + 1:i + 4]) and max(g[i:i + 3]) - min(g[i:i + 3]) < .12: warn.append(f"間: {s.lines[i+1]['id']}〜{s.lines[i+3]['id']} の前が同じくらいの長さ {g[i:i+3]}。棒読みに聞こえる")
         for l in s.lines:
             if len(l["text"]) > 60: warn.append(f"{l['id']}: 1文が{len(l['text'])}字。60字まで")
             if l.get("file") and not os.path.exists(l["file"]): warn.append(f"{l['id']}: 声がまだない（長さは字数からの見積もり）")
+        k = sum(not l.get("file") for l in s.lines)
+        if k: warn.append(f"声がまだない行が{k}つ。長さは字数からの見積もり（声なしの見本なら \"burn\": true で字幕を出す）")
         chars = sum(len(re.sub(r"[\s、。…「」]", "", l["text"])) for l in s.lines); print(f"長さ {s.total:.1f}秒 / 語り {chars}字（1分あたり{chars/s.total*60:.0f}字） / 場面 {len(s.shots)}（平均{s.total/len(s.shots):.1f}秒） / カラー {col/max(col+bw,.01)*100:.0f}%・白黒 {bw/max(col+bw,.01)*100:.0f}%（黒と題名を除く） / 明暗の型 {s.tone_name}")
         print("\n直す（このままでは渡せない）:"); [print(" ×", b) for b in bad] or print("  なし"); print("\n見直す（理由があれば残してよい）:"); [print(" △", w) for w in warn] or print("  なし"); return not bad
 
     def brightness(s, ims):
-        lo, hi = TONES[s.tone_name]["lum"]; print(f"\n明るさ（0〜1。{s.tone_name} の目安は {lo}〜{hi}。外してよいのは、わざとの所だけ）"); vs = []
+        print("\n明るさ（0〜1。場面ごとの型の目安と比べる。外してよいのは、わざとの所だけ。暗すぎたら grade の gam を0.7〜0.8、gain を1.1に）"); vs = []
         for h, im in ims:
-            v = float((im.astype("float32") @ np.float32([.3, .59, .11])).mean() / 255); vs.append(v); print(f"  {h['a']:6.1f}秒 {h['id']:<8}{h['kind']:<7}{v:.2f} {'#' * int(v * 50)}{'' if h['kind'] in ('black','title','map','chart') or lo <= v <= hi else '  ← 目安の外'}")
+            tn = h.get("tone", s.tone_name); lo, hi = TONES[tn]["lum"]; v = float((im.astype("float32") @ np.float32([.3, .59, .11])).mean() / 255); vs.append(v); print(f"  {h['a']:6.1f}秒 {h['id']:<8}{h['kind']:<7}{v:.2f} {'#' * int(v * 50)}{'' if h['kind'] in ('black','title','map','chart','frames') or lo <= v <= hi else f'  ← {tn} の目安 {lo}〜{hi} の外'}")
         run_ = 0
         for (h, _), v in zip(ims, vs):
             run_ = run_ + h["b"] - h["a"] if v < .12 else 0
@@ -365,19 +388,19 @@ def loud(p):
 
 
 def main():
-    if len(sys.argv) < 3: raise SystemExit(__doc__)
+    if len(sys.argv) < 3 or "--help" in sys.argv: raise SystemExit(__doc__)
     if sys.argv[1] == "join": return join(sys.argv[2], sys.argv[3:])
     cmd, args = sys.argv[1], sys.argv[3:]; opt = lambda n, d: args[args.index(n) + 1] if n in args else d; out = os.path.abspath(args[0]) if args and not args[0].startswith("--") and cmd in ("render", "scan", "part") else None
-    p = Project(sys.argv[2]); N = int(p.total * p.fps)
+    p = Project(sys.argv[2]); p.total = min(p.total, float(opt("--to", 1e9))); N = int(p.total * p.fps)
     if cmd == "times":
-        for l in p.lines: print(f"{p.at[l['id']]:7.2f} -{p.end[l['id']]:7.2f}  前の間 {l.get('gap', .8):.2f}  {l['id']} {l['text']}")
+        for l in p.lines: print(f"{p.at[l['id']]:7.2f} -{p.end[l['id']]:7.2f}  前の間 {dict(p.gaps())[l['id']]:.2f}  {l['id']} {l['text']}")
         print(); [print(f"{h['a']:7.2f} -{h['b']:7.2f}  {h['b']-h['a']:5.2f}秒  {h['id']} {h['kind']} {h.get('src','')}") for h in p.shots]; print(f"\n合計 {p.total:.2f}秒")
     elif cmd == "check": sys.exit(0 if p.check() else 1)
     elif cmd in ("still", "sheet"):
         ts = [float(v) for v in args[0].split(",")] if cmd == "still" else [h["a"] + (h["b"] - h["a"]) * q for h in p.shots for q in (.35, .85)]
         ims = [cv2.resize(p.frame(min(N - 1, int(v * p.fps))), (800, 450) if cmd == "still" else (480, 270), interpolation=cv2.INTER_AREA) for v in ts]; c = 2 if cmd == "still" else 4
         if cmd == "sheet": p.brightness(list(zip(p.shots, ims[0::2])))
-        [cv2.putText(i, f"{v:.1f}", (8, 26), 0, .7, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
+        ims = [cv2.putText(np.vstack([np.zeros((26, i.shape[1], 3), i.dtype), i]), f"{v:.1f}", (8, 20), 0, .6, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
     elif cmd == "srt": write_srt(p.cues(), args[0] if args else "subtitles.srt")
     elif cmd == "thumb":
         h = dict(p.d["thumb"], id="thumb", a=0., b=4.); p.shots = [h]; cv2.imwrite("thumb.jpg", cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, "thumb.jpg"))
@@ -406,4 +429,5 @@ def main():
             if abs(m[i] - (m[i - 1] + m[i + 1]) / 2) > .025 and (m[i] - m[i - 1]) * (m[i + 1] - m[i]) < 0 and min(abs(i / p.fps - c) for c in cuts) > .12: print(f"  ちらつき: {i / p.fps:.2f}秒")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL); main()
