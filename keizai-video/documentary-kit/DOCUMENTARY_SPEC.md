@@ -1,6 +1,6 @@
 # ドキュメンタリー動画 制作仕様書
 
-版：1.2（2026年12月23日）
+版：1.3（2026年12月23日）
 
 **この1ファイルを Claude に渡せば、調べる・台本・声・画・音・点検まで通して、ドキュメンタリー動画を1本作れる。** ジャンルは問わない（歴史、科学、自然、人物、事件、経済、技術、文化、社会）。最後に、そのまま動く道具（コード）も付いている。
 
@@ -36,7 +36,7 @@
 声　　　：（AIの声／自分で録る／あとで録る／声なし・文字だけ）
 言ってほしいこと・言わないでほしいこと：
 手元の素材：（写真、映像、資料があれば場所を書く）
-どこまで：（案だけ／台本まで／見本20秒／完成まで）　　空欄なら「台本でいったん見せる」
+どこまで：（案だけ／台本まで／見本20秒／完成まで）　　空欄なら「台本でいったん見せる」。ジャンルだけの注文なら「2分版の完成まで」
 ```
 
 ---
@@ -79,8 +79,10 @@
 | 9 組む | `project.json` を書く → `check` → `sheet` で止め絵を見る → 直す | 「直す」が0。止め絵を**全部自分の目で見た** |
 | 10 書き出し・点検 | `render` → `scan` → `hear`（17章） | 17-1 が全部通った |
 | 11 審査 | 17-2 を、できれば別のエージェントに | ★が全部「はい」 |
-| 12 渡す | 動画、概要欄、短い報告（18-5、18-6） | ― |
+| 12 渡す | 動画、サムネイル2案と題名5案（5-6）、字幕、概要欄、短い報告（18-5、18-6） | ― |
 
+- 5の「初見の読み手」に渡す文：
+  > あなたは、この題材を何も知らない視聴者です。下の台本を1回だけ、上から順に読んでください。①分からない言葉、②「なぜ？」「誰が？」「それの何が問題？」と思ったのに答えがなかった所、③退屈した所、④話がつながらなかった所を、行を引用して全部あげてください。ほめ言葉と、書き直し案はいりません。
 - 6のあとに語りや画面の文字を1字でも変えたら、変えた所を6に戻す。
 - 10分以上の動画は、7〜10の前に**冒頭の1分だけ**を完成させて見せる。明暗、声、テンポの好みは、そこで決まる。**先に2分版でOKが出ていれば、これは省く。**
 - ジャンルだけの注文では、台本で止まらず、2分版の完成まで進む。止まるのは2分版を渡したとき（5-5）。
@@ -117,10 +119,11 @@
 
 ねらいは、**多くの人が見たくなり、最後まで見て満足する話題**を1つに決めること。何が当たるかは、誰にも約束できない。「必ずバズる」とは言わず、選んだ理由を証拠で示す。
 
-**手順**（30〜45分で終える）
+**手順**（20分ほどで終える）
 
 1. **広げる**：ジャンルから言葉を10個出す（物、場所、人、事件、道具、問題）。`python3 tools.py buzz 言葉1 言葉2 …` で、続けて検索されている言葉、急上昇、読まれている記事を見る。
-2. **伸びた物を見る**：Web検索で、直近1年に**チャンネルの大きさのわりに**よく見られた動画や、広く読まれた記事を10〜20本集める。目安は、そのチャンネルのふだんの3倍以上。再生数だけで比べない（大きいチャンネルは何でも伸びる）。`YOUTUBE_API_KEY` があれば `buzz` が一覧にする。なくても進める。
+2. **伸びた物を見る**：Web検索で、直近1年に**チャンネルの大きさのわりに**よく見られた動画や、広く読まれた記事を10〜20本集める。目安は、そのチャンネルのふだんの3倍以上。再生数だけで比べない（大きいチャンネルは何でも伸びる）。`YOUTUBE_API_KEY` があれば `buzz` が一覧にする。
+   **鍵がなければ倍率は測れない。** 代わりに、次のうち2つ以上を証拠にする：検索の候補に「なぜ」などの問いの形で出る／Wikipedia で1年を通して読まれている／直近1年に、別々の媒体の記事が2本以上ある。測れなかったことは、報告に書く。
 3. **なぜ伸びたかを1行ずつ書く**：題材か、切り口か、時期か、題名か。写してよいのは「人が何を知りたがっているか」だけ。★ **題名・構成・言い回し・サムネイルをまねない。**
 4. **候補を8つ作る**：必ず「なぜ」「どうやって」の問いの形にする。すでにある動画と同じ問いなら、別の入口（物、場所、1人の人、反対側）に変える。
 5. **素材を先に当てる**：上位4つは `find` で、使ってよい映像・写真・文書が本当にあるか見る。30分なら、別々の素材が100以上要る。足りない話題は落とす。
@@ -136,11 +139,12 @@
 | ★ 画がある | 使ってよい素材が、種類も数もある |
 | 長くできる | 山が5つ以上あり、30分でも水増しにならない |
 | 長持ちする | 半年後に見ても古くない |
-| すきま | 日本語で、同じ問いにきちんと答えた動画が少ない |
+| すきま | 日本語で、同じ問いにきちんと答えた動画が少ない（数えられなければ「推測」と書く） |
 | ★ 安全 | 遺族、裁判、病気、選挙、子どもで、人を傷つけない |
 
-7. **1位で始める**。オーナーには、上位3つを「題名案／なぜ今これか／気になる所」の3行ずつで伝え、**返事を待たずに1位で進む**。合わないと言われたら、2位に替える。
+7. **1位で始める**。オーナーには、上位3つを「題名案／なぜ今これか／気になる所」の3行ずつで伝え、**返事を待たずに1位で進む**。途中の文は読まれないことがあるので、2分版を渡すときにも、もう一度のせる。合わないと言われたら、2位に替える。
 
+- `buzz` の「きょうの急上昇」は全国の話題なので、ジャンルに合う物がなくてもふつう。
 - 急上昇の話題は、2分版が出るころには冷めている。出来事そのものではなく、その奥の**長持ちする問い**に変える（「〇〇が沈没」→「なぜ、いまの船でも沈むのか」）。
 - 人の不幸や、いま裁判中の人で数字を取りにいかない。
 - 伸びた理由が「うそ」や「大げさ」の動画は、手本にしない。
@@ -194,12 +198,13 @@
 | | 1分 | 2分 | 3分 | 10分 | 20分 | 30分 |
 |---|---|---|---|---|---|---|
 | 章 | なし。冒頭だけの作り | なし。問い→ひっくり返し→答え | 3つ | 4〜5 | 6〜8 | 8〜9。1章は3〜4分 |
-| 語り | 210〜240字 | 440〜520字 | 700〜850字 | 2,400〜2,900字 | 4,600〜5,600字 | 7,000〜8,400字 |
+| 語り（句読点は数えない） | 260〜290字 | 540〜600字 | 830〜900字 | 2,700〜3,000字 | 5,400〜6,000字 | 8,000〜9,000字 |
 | 場面の数 | 12〜16 | 22〜30 | 30〜42 | 90〜130 | 170〜240 | 240〜340 |
-| 語りのない時間 | 合計18〜26秒 | 合計30〜42秒 | 合計30〜45秒 | 1章に1か所、5〜12秒 | 1章に1か所、8〜20秒 | 1章に1〜2か所、8〜20秒 |
-| いちばん大きな驚き | 30〜40秒 | 1分15秒ごろ | 1分50秒ごろ | 6分ごろ | 11〜12分ごろ | 16〜18分ごろ（小さな驚きは章ごと） |
+| 画だけの時間（文と文の間は入れない） | 合計5〜8秒 | 合計8〜14秒 | 合計15〜20秒 | 1章に1か所、5〜12秒 | 1章に1か所、8〜20秒 | 1章に1〜2か所、8〜20秒 |
+| いちばん大きな驚き | 30〜40秒 | 1分10〜20秒 | 1分50秒ごろ | 6分ごろ | 11〜12分ごろ | 16〜18分ごろ（小さな驚きは章ごと） |
 | 固有名詞と数字（語りの中で） | 名前3つ、数字2つ | 名前4つ、数字4つ | 名前5つ、数字6つ | 1分に数字4つまで | 同じ | 同じ |
 
+- 字数の元：通しで読んだ声は、文の間も含めて1分に約320字（この道具とAIの声で測った値）。声ができる前は `doc.py times` の見積もりで合わせ、声が入ったら実際の長さで見直す。
 - 10分以上では、6分より短いかたまりに分ける〔根拠あり〕。章の終わりは、次の問いが生まれる一言で閉じる。
 - 長い動画ほど、同じ調子を続けない。「速い章」「静かな章」を交互に置く。
 
@@ -207,7 +212,7 @@
 
 **2分版は、予告編ではない。それだけで問いに答える1本**にする。話の面白さ、声、明暗、テンポを、ここで決めてもらうための物でもある。
 
-2分版の骨組み（目安）：0:00〜0:12 不思議な物か一言 → 〜0:30 ふつうの思い込みと、合わない事実、問い → 〜1:10 手がかり2つ → 〜1:30 ひっくり返し（いちばん大事な一言。直後に止まる）→ 〜1:50 答え → 〜2:00 最初の物に戻る。30分で広げられる、まだ答えていない大きな問いを1つだけ残してもよい。
+2分版の骨組み（目安）：0:00〜0:12 不思議な物か一言 → 〜0:30 ふつうの思い込みと、合わない事実、問い → 〜1:10 手がかり2つ → 〜1:25 ひっくり返し（いちばん大事な一言。直後に止まる）→ 〜1:50 答え → 〜2:00 最初の物に戻る。30分で広げられる、まだ答えていない大きな問いを1つだけ残してもよい。
 
 ◆ **2分版を渡したら止まる。** 聞くことは1つだけ：「この話題と雰囲気で、30分版を作ってよいですか」。直してほしい所が返ってきたら、2分版を直してもう一度見せる。
 
@@ -238,7 +243,7 @@
 - 題名案を5つ書く。形を変える：問い／食い違い／物の名前＋謎／数字1つ／静かな言い切り。28字まで。前半15字で分かるようにする（途中で切れて見えるため）。
 - ★ **動画が答えていないことを約束しない。** 「衝撃」「ヤバい」「閲覧注意」や、うその数字を使わない。題名の約束は30秒までに触れる。
 - サムネイル：主役は1つ、文字は題名とちがう言葉を12字まで。スマホの大きさ（横160px）に縮めて読めるか見る。明るさは本編の型に合わせるが、主役だけは明るくする。
-- `project.json` に `"thumb"`（場面と同じ書き方）を書き、`python3 doc.py thumb project.json`。案は2つ作る。
+- `project.json` に `"thumb"`（場面と同じ書き方）を書き、`python3 doc.py thumb project.json`。案は2つ作る：`"thumb": [{…}, {…}]` と並べると、`thumb1.jpg` と `thumb2.jpg` ができる。
 - ★ 実在の人の表情を変えたり、していないことをさせたりしない。
 - 公開したら、反応は「題名とサムネイルが押されたか」と「最後まで見られたか」を分けて見る。押されないなら題名、途中で離れるなら中身を直す。
 
@@ -502,7 +507,7 @@
 A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写／F 再現・CG／G 地図／H 図・グラフ／I 文字だけ／J 黒・無音
 
 - 1分に6種類以上。同じ種類を2回続けない（続けるなら、寄り→引きのように役目を変える）。
-- 図・グラフは、1分に1つまで。棒グラフの目盛りは0から。1つのグラフで言うことは1つ。
+- 数字のグラフは、1分に1つまで。仕組みを見せる模式図は別に数え、科学や技術では1分に3つまで。棒グラフの目盛りは0から。1つのグラフで言うことは1つ。
 - 地図は「どこか」ではなく「どう動いたか」を見せる。
 - 文書は、必ず**読ませたい1行だけ**を残し、ほかを暗くするかぼかす。訳を付けるなら「番組訳」。
 
@@ -569,7 +574,7 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 | 昔の映像・宣伝映画・ニュース映画 | Internet Archive（Prelinger Archives など）、米国立公文書館 |
 | 写真、人物、場所、図 | Wikimedia Commons、米議会図書館、Smithsonian Open Access、Europeana |
 | 日本の歴史 | 国立国会図書館デジタルコレクション、国立公文書館、ジャパンサーチ、ColBase（条件を1つずつ確かめる） |
-| 宇宙・地球・海・天気 | NASA、NOAA、USGS、ESA（条件は個別） |
+| 宇宙・地球・海・天気 | NASA、NOAA、USGS、ESA（条件は個別）。**深海は `find "英語の言葉" --where noaa`**（Internet Archive にある NOAA の探査映像。500本以上） |
 | 生き物 | Wikimedia Commons、USFWS、iNaturalist（写真ごとに条件が違う） |
 | 医学 | NIH・CDC の画像庫、Wellcome Collection |
 | 音 | Wikimedia Commons、Freesound（CC0・CC BY だけ）、米国立公園局 |
@@ -577,6 +582,8 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 | 統計 | 各国の統計局、世界銀行、OECD |
 
 - サイトの制限（403、429）に当たったら、**回り道で破らない**。時間を空けるか、別の所を探す。
+- `find` は、英語の短い言葉のほうが当たる。Commons は429になりやすいので、`--where archive,loc,nasa` や `--where noaa` で先に進める。
+- **権利に問題がなくても、使わない物がある**：差別や宣伝を目的にした映画、文字・ロゴ・飾りが焼き込まれた物、名札や子どもの名前が読める物。ページの説明だけで決めず、必ず開いて見る。
 - 1つの題材で、使う数の2〜3倍を集める。`look` で必ず開いて見る。
 - 国、年代、場所が話と合うか。関係のない人の顔が大きくないか。子どもの顔は避けるか、ぼかす。
 
@@ -584,6 +591,7 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 
 - 記録映像・写真：「資料映像　1957年　米国『作品名』（Public Domain）」。場所や年が分からなければ「年代不明」と書く。
 - 話の本人や場所でない素材は、**大きめに**「※〇〇とは別の家です」。
+- **主役の映像が使えず、代役で見せるとき**：近い仲間・同じ種類の物に限り、画面に「※近い仲間の〇〇（深さ1,365m）」と、何がちがうかまで出す。いちばん大事な場面を代役だけで見せない。代役しかなければ、図か文字にする。
 - 別の年の写真：「2021年撮影」。音を足したら「音は別に録音」、作った音なら「音は合成」。札は12字までにし、詳しくは概要欄へ。
 - 加工（切り出し、色、ぼかし）は書く。
 
@@ -901,6 +909,8 @@ python3 tools.py setup
 ```text
 できました。長さは〇分〇秒です。
 ・どんな話か（1〜2行）
+・この話題を選んだ理由と、ほかの候補2つ（ジャンルだけの注文のとき。各1行）
+・題名案とサムネイル2案：
 ・明暗をどうしたか、その理由（1行）
 ・確かめたこと：
 ・未確認：声は耳で聞いていません。〇秒の「〇〇」を聞いてください。
@@ -964,6 +974,7 @@ python3 tools.py setup
 | 2026-12-23 | 「ジャンルだけ入力すれば動画づくり始めてくれる」「最初は２分で作ってみて、その後おｋが出たら３０分くらいの動画に」 | 5-0、5-5、5-6、16-5 |
 | 2026-12-23 | 「人の言葉を読み上げる時声を変えるのやめて」「間が変に感じる　自然な間の取り方して」「Bgm の大きさも考えて少し大きい」「横スライド違うものにして　ダサい」 | 9、10、11、13、19章、道具（`take` `hold` `music_under`） |
 | 2026-12-23 | 仕様書だけで別のジャンル（雲）を試作 | 声なし・見本の手順、1分の秒割り、道具の直し |
+| 2026-12-23 | 最初のプロンプトを、ジャンル「深海」だけで試した | 5-0（鍵がないときの証拠）、5-4（字数を実際の声で測り直し）、初見の読み手の文、12章、`--where noaa` |
 
 ---
 
@@ -984,7 +995,7 @@ python3 tools.py setup
   python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small] [--to 20]
   python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, flicker
   python doc.py srt    project.json [out.srt]  subtitles from the lines
-  python doc.py thumb  project.json            the picture described under "thumb" -> thumb.jpg (1280x720)
+  python doc.py thumb  project.json            the picture described under "thumb" (one, or a list of them) -> thumb.jpg / thumb1.jpg, thumb2.jpg (1280x720)
   python doc.py join   film.mp4 ch1/project.json ch2/project.json ...   chapters into one film (+ film.srt, chapter times)
 
 Needs: ffmpeg, python3, pip install numpy scipy opencv-python-headless pillow
@@ -1378,7 +1389,9 @@ def main():
         ims = [cv2.putText(np.vstack([np.zeros((26, i.shape[1], 3), i.dtype), i]), f"{v:.1f}", (8, 20), 0, .6, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
     elif cmd == "srt": write_srt(p.cues(), args[0] if args else "subtitles.srt")
     elif cmd == "thumb":
-        h = dict(p.d["thumb"], id="thumb", a=0., b=4.); p.shots = [h]; cv2.imwrite("thumb.jpg", cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, "thumb.jpg"))
+        L = p.d["thumb"]; L = L if isinstance(L, list) else [L]
+        for i, x in enumerate(L):
+            o = "thumb.jpg" if len(L) == 1 else f"thumb{i + 1}.jpg"; p.shots = [dict(x, id=o, a=0., b=4.)]; cv2.imwrite(o, cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, o))
     elif cmd == "mix": print(p.mix(), "%.1f LUFS, 最大 %.1f dB" % loud("mix.wav"))
     elif cmd == "part":
         cv2.setNumThreads(1); a, b = int(args[1]), int(args[2]); q = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(p.fps), "-i", "-", "-c:v", "libx264", "-threads", "1", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
@@ -1445,8 +1458,9 @@ def get(url, params=None, raw=False):
 def setup():
     for c in ("ffmpeg", "ffprobe", "fc-list"): print(("ok   " if subprocess.run(["which", c], capture_output=True).returncode == 0 else "なし ") + c)
     for m in ("numpy", "scipy", "cv2", "PIL", "faster_whisper"):
-        r = subprocess.run([sys.executable, "-c", f"import {m}"], capture_output=True); print(("ok   " if r.returncode == 0 else "なし ") + m)
+        r = subprocess.run([sys.executable, "-c", f"import {m}"], capture_output=True); print(("ok   " if r.returncode == 0 else "なし ") + m + ("" if r.returncode == 0 else f"  → python3 -m pip install {dict(cv2='opencv-python-headless', PIL='pillow').get(m, m)}"))
     try: import doc; print("ok   日本語の書体", doc.japanese_font())
+    except ImportError: print("？   日本語の書体（上の「なし」を入れてから、もう一度 setup）")
     except BaseException as e: print("なし 日本語の書体", e)
     print("ok   " if os.environ.get("GEMINI_API_KEY") else "なし ", "GEMINI_API_KEY（AIの声を使うときだけ）")
 
@@ -1463,7 +1477,7 @@ def buzz():
     if b: print("■ きょうの急上昇（ジャンルに合う物だけ拾う）\n  " + " / ".join(re.findall(r"<item>\s*<title>([^<]+)", b.decode("utf8", "ignore"))[:20]))
     print("■ Wikipedia で月に読まれた回数（直近12か月の平均 → 先月）")
     for w in W:
-        y, m = (now.tm_year, now.tm_mon - 1) if now.tm_mon > 1 else (now.tm_year - 1, 12); d = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/{urllib.parse.quote(w.replace(' ', '_'), safe='')}/monthly/{y - 1}{m:02d}0100/{y}{m:02d}2800"); v = [x["views"] for x in (d or {}).get("items", [])]; time.sleep(1)
+        y, m = (now.tm_year, now.tm_mon - 1) if now.tm_mon > 1 else (now.tm_year - 1, 12); d = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/{urllib.parse.quote(w.replace(' ', '_'), safe='')}/monthly/{y - 1}{m:02d}0100/{y}{m:02d}2800"); v = [x["views"] for x in (d or {}).get("items", [])]; time.sleep(6)
         print(f"  {w}: " + (f"{sum(v) // len(v):,} → {v[-1]:,}" if v else "取れない（記事名が違うか、制限中）"))
     key = os.environ.get("YOUTUBE_API_KEY")
     if not key: print("■ 伸びた動画の一覧は、YOUTUBE_API_KEY がないので省略。Web検索で補う"); return
@@ -1482,6 +1496,9 @@ def find():
     if "archive" in where:
         t = dict(video="movies", image="image", audio="audio")[kind]; d = get("https://archive.org/advancedsearch.php", {"q": f"({q}) AND mediatype:{t}", "fl[]": ["identifier", "title", "date", "licenseurl", "collection"], "rows": n, "output": "json", "sort[]": "downloads desc"})
         for x in (d or {}).get("response", {}).get("docs", []): print(f"archive  {str(x.get('date', '?'))[:10]}  {x['title']}\n         権利: {x.get('licenseurl', '記載なし → ページで確かめる')}\n         https://archive.org/details/{x['identifier']}")
+    if "noaa" in where:
+        d = get("https://archive.org/advancedsearch.php", {"q": f"identifier:noaa-oe-video* AND ({q})", "fl[]": ["identifier", "title", "date", "description"], "rows": n, "output": "json"})
+        for x in (d or {}).get("response", {}).get("docs", []): print(f"noaa     {str(x.get('date', '?'))[:10]}  {x['title']}\n         {re.sub('<[^>]+>', '', str(x.get('description', '')))[:140]}\n         権利: 原則自由（ページの表示を確かめる）\n         https://archive.org/details/{x['identifier']}")
     if "commons" in where:
         t = dict(video="filetype:video", image="filetype:bitmap", audio="filetype:audio")[kind]; d = get("https://commons.wikimedia.org/w/api.php", dict(action="query", format="json", generator="search", gsrsearch=f"{q} {t}", gsrnamespace=6, gsrlimit=n, prop="imageinfo", iiprop="url|size|extmetadata")); time.sleep(1)
         for x in (d or {}).get("query", {}).get("pages", {}).values():

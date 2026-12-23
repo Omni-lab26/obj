@@ -32,8 +32,9 @@ def get(url, params=None, raw=False):
 def setup():
     for c in ("ffmpeg", "ffprobe", "fc-list"): print(("ok   " if subprocess.run(["which", c], capture_output=True).returncode == 0 else "なし ") + c)
     for m in ("numpy", "scipy", "cv2", "PIL", "faster_whisper"):
-        r = subprocess.run([sys.executable, "-c", f"import {m}"], capture_output=True); print(("ok   " if r.returncode == 0 else "なし ") + m)
+        r = subprocess.run([sys.executable, "-c", f"import {m}"], capture_output=True); print(("ok   " if r.returncode == 0 else "なし ") + m + ("" if r.returncode == 0 else f"  → python3 -m pip install {dict(cv2='opencv-python-headless', PIL='pillow').get(m, m)}"))
     try: import doc; print("ok   日本語の書体", doc.japanese_font())
+    except ImportError: print("？   日本語の書体（上の「なし」を入れてから、もう一度 setup）")
     except BaseException as e: print("なし 日本語の書体", e)
     print("ok   " if os.environ.get("GEMINI_API_KEY") else "なし ", "GEMINI_API_KEY（AIの声を使うときだけ）")
 
@@ -50,7 +51,7 @@ def buzz():
     if b: print("■ きょうの急上昇（ジャンルに合う物だけ拾う）\n  " + " / ".join(re.findall(r"<item>\s*<title>([^<]+)", b.decode("utf8", "ignore"))[:20]))
     print("■ Wikipedia で月に読まれた回数（直近12か月の平均 → 先月）")
     for w in W:
-        y, m = (now.tm_year, now.tm_mon - 1) if now.tm_mon > 1 else (now.tm_year - 1, 12); d = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/{urllib.parse.quote(w.replace(' ', '_'), safe='')}/monthly/{y - 1}{m:02d}0100/{y}{m:02d}2800"); v = [x["views"] for x in (d or {}).get("items", [])]; time.sleep(1)
+        y, m = (now.tm_year, now.tm_mon - 1) if now.tm_mon > 1 else (now.tm_year - 1, 12); d = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/{urllib.parse.quote(w.replace(' ', '_'), safe='')}/monthly/{y - 1}{m:02d}0100/{y}{m:02d}2800"); v = [x["views"] for x in (d or {}).get("items", [])]; time.sleep(6)
         print(f"  {w}: " + (f"{sum(v) // len(v):,} → {v[-1]:,}" if v else "取れない（記事名が違うか、制限中）"))
     key = os.environ.get("YOUTUBE_API_KEY")
     if not key: print("■ 伸びた動画の一覧は、YOUTUBE_API_KEY がないので省略。Web検索で補う"); return
@@ -69,6 +70,9 @@ def find():
     if "archive" in where:
         t = dict(video="movies", image="image", audio="audio")[kind]; d = get("https://archive.org/advancedsearch.php", {"q": f"({q}) AND mediatype:{t}", "fl[]": ["identifier", "title", "date", "licenseurl", "collection"], "rows": n, "output": "json", "sort[]": "downloads desc"})
         for x in (d or {}).get("response", {}).get("docs", []): print(f"archive  {str(x.get('date', '?'))[:10]}  {x['title']}\n         権利: {x.get('licenseurl', '記載なし → ページで確かめる')}\n         https://archive.org/details/{x['identifier']}")
+    if "noaa" in where:
+        d = get("https://archive.org/advancedsearch.php", {"q": f"identifier:noaa-oe-video* AND ({q})", "fl[]": ["identifier", "title", "date", "description"], "rows": n, "output": "json"})
+        for x in (d or {}).get("response", {}).get("docs", []): print(f"noaa     {str(x.get('date', '?'))[:10]}  {x['title']}\n         {re.sub('<[^>]+>', '', str(x.get('description', '')))[:140]}\n         権利: 原則自由（ページの表示を確かめる）\n         https://archive.org/details/{x['identifier']}")
     if "commons" in where:
         t = dict(video="filetype:video", image="filetype:bitmap", audio="filetype:audio")[kind]; d = get("https://commons.wikimedia.org/w/api.php", dict(action="query", format="json", generator="search", gsrsearch=f"{q} {t}", gsrnamespace=6, gsrlimit=n, prop="imageinfo", iiprop="url|size|extmetadata")); time.sleep(1)
         for x in (d or {}).get("query", {}).get("pages", {}).values():
