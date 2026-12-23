@@ -2,6 +2,7 @@
 """tools.py - everything around doc.py: material, maps, voice, listening back.
 
   python tools.py setup                          what is missing on this machine
+  python tools.py buzz 深海 深海生物 沈没船 ...  what people look for around these words (YouTube suggestions, daily trends, Wikipedia views)
   python tools.py find "omaha 1957" [--where archive,commons,loc,nasa] [--kind video|image|audio]
   python tools.py look file.mp4 [n]              n stills of a clip (or a photo) -> look.jpg
   python tools.py map land.geojson               the coastlines of the world (Natural Earth, public domain)
@@ -35,6 +36,31 @@ def setup():
     try: import doc; print("ok   日本語の書体", doc.japanese_font())
     except BaseException as e: print("なし 日本語の書体", e)
     print("ok   " if os.environ.get("GEMINI_API_KEY") else "なし ", "GEMINI_API_KEY（AIの声を使うときだけ）")
+
+
+def buzz():
+    """Signals of interest, not a forecast. With YOUTUBE_API_KEY: also videos that did far better than their channel's size."""
+    W = [a for a in sys.argv[2:] if not a.startswith("--")]; seen = set(); now = time.gmtime()
+    print("■ YouTube の検索で、続けて打たれている言葉")
+    for w in W:
+        for tail in ("", " なぜ", " 理由", " 謎", " その後", " ドキュメンタリー"):
+            d = get("https://suggestqueries.google.com/complete/search", dict(client="firefox", ds="yt", hl="ja", q=w + tail)); new = [x for x in (d or [0, []])[1] if x not in seen and x != w]; seen.update(new); time.sleep(.4)
+            if new: print(f"  {w + tail}: " + " / ".join(new[:10]))
+    b = get("https://trends.google.com/trending/rss", dict(geo=opt("--geo", "JP")), raw=True)
+    if b: print("■ きょうの急上昇（ジャンルに合う物だけ拾う）\n  " + " / ".join(re.findall(r"<item>\s*<title>([^<]+)", b.decode("utf8", "ignore"))[:20]))
+    print("■ Wikipedia で月に読まれた回数（直近12か月の平均 → 先月）")
+    for w in W:
+        y, m = (now.tm_year, now.tm_mon - 1) if now.tm_mon > 1 else (now.tm_year - 1, 12); d = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/{urllib.parse.quote(w.replace(' ', '_'), safe='')}/monthly/{y - 1}{m:02d}0100/{y}{m:02d}2800"); v = [x["views"] for x in (d or {}).get("items", [])]; time.sleep(1)
+        print(f"  {w}: " + (f"{sum(v) // len(v):,} → {v[-1]:,}" if v else "取れない（記事名が違うか、制限中）"))
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key: print("■ 伸びた動画の一覧は、YOUTUBE_API_KEY がないので省略。Web検索で補う"); return
+    print("■ チャンネルの大きさのわりに、よく見られた動画（倍率＝再生数÷登録者数）"); A = "https://www.googleapis.com/youtube/v3/"; R = []
+    for w in W:
+        q = get(A + "search", dict(part="snippet", q=w, type="video", order="viewCount", videoDuration=opt("--length", "any"), relevanceLanguage="ja", maxResults=25, publishedAfter=f"{now.tm_year - 1}-{now.tm_mon:02d}-01T00:00:00Z", key=key)); I = [x["id"]["videoId"] for x in (q or {}).get("items", [])]
+        if not I: continue
+        v = get(A + "videos", dict(part="snippet,statistics", id=",".join(I), key=key)); c = get(A + "channels", dict(part="statistics", id=",".join({x["snippet"]["channelId"] for x in v["items"]}), key=key)); S = {x["id"]: int(x["statistics"].get("subscriberCount", 0)) for x in c["items"]}
+        R += [(int(x["statistics"].get("viewCount", 0)) / max(S.get(x["snippet"]["channelId"], 0), 1000), int(x["statistics"].get("viewCount", 0)), x["snippet"]["publishedAt"][:10], x["snippet"]["title"]) for x in v["items"]]
+    for k, n, d, t in sorted(set(R), reverse=True)[:25]: print(f"  {k:6.1f}倍  {n:>11,}回  {d}  {t}")
 
 
 def find():
@@ -135,6 +161,6 @@ def hear():
 
 
 if __name__ == "__main__":
-    c = sys.argv[1] if len(sys.argv) > 1 else ""; f = dict(setup=setup, find=find, look=look, map=lambda: world(sys.argv[2]), voice=voice, split=split, hear=hear).get(c)
+    c = sys.argv[1] if len(sys.argv) > 1 else ""; f = dict(setup=setup, buzz=buzz, find=find, look=look, map=lambda: world(sys.argv[2]), voice=voice, split=split, hear=hear).get(c)
     if not f: raise SystemExit(__doc__)
     f()

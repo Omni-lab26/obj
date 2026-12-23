@@ -7,7 +7,10 @@
   python doc.py sheet  project.json            two stills of every shot -> sheet.jpg
   python doc.py mix    project.json            sound only               -> mix.wav
   python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small]
-  python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, brightness
+  python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, flicker
+  python doc.py srt    project.json [out.srt]  subtitles from the lines
+  python doc.py thumb  project.json            the picture described under "thumb" -> thumb.jpg (1280x720)
+  python doc.py join   film.mp4 ch1/project.json ch2/project.json ...   chapters into one film (+ film.srt, chapter times)
 
 Needs: ffmpeg, python3, pip install numpy scipy opencv-python-headless pillow
 """
@@ -80,24 +83,33 @@ class Project:
         return base + (float(m[3].replace(" ", "")) if m[3] else 0.)
 
     # ---------- pictures ----------
-    def clip(s, p, t, rate):
+    def keep(s, k, v):
+        """A long film has hundreds of pictures: hold only the last few in memory."""
+        s.cache[k] = v; old = [q for q in s.cache if str(q).startswith("img:")]
+        for q in old[:-4]: del s.cache[q]
+        return v
+
+    def clip(s, h, t):
+        p, rate, off = h["src"], h.get("rate", 1), h.get("off", 0); need = round((h["b"] - h["a"]) * rate + 1, 2)
         if not os.path.exists(p): raise SystemExit(f"映像がありません: {p}")
-        key = hashlib.md5((os.path.abspath(p) + str(s.fps)).encode()).hexdigest()[:12]; d = f".cache/{key}"
+        key = hashlib.md5(f"{os.path.abspath(p)}{s.fps}{off}{int(need) + 1}{os.path.getmtime(p)}".encode()).hexdigest()[:12]; d = f".cache/{key}"
         if key not in s.cache:
             if not os.path.exists(f"{d}/done"):
-                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", p, "-vf", f"fps={s.fps},scale='if(gt(iw,1920),1920,iw)':-2", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
+                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(off), "-t", str(int(need) + 1), "-i", p, "-vf", f"fps={s.fps},scale='if(gt(iw,1920),1920,iw)':-2", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
             s.cache[key] = sorted(glob.glob(f"{d}/*.jpg"))
-        fs = s.cache[key]; j = min(max(t * s.fps * rate, 0), len(fs) - 1); a = int(j); r = j - a if rate < 1 else 0
+        fs = s.cache[key]
+        if not fs: raise SystemExit(f"{h['id']}: {off}秒から先の映像がない（{p}）")
+        j = min(max(t * s.fps * rate, 0), len(fs) - 1); a = int(j); r = j - a if rate < 1 else 0
         g = lambda q: cv2.imread(fs[min(q, len(fs) - 1)])[:, :, ::-1].astype("float32") / 255
         return g(a) if r < .05 else g(a) * (1 - r) + g(a + 1) * r
 
     def image(s, p):
-        if p not in s.cache:
+        if "img:" + p not in s.cache:
             a = cv2.imread(p)
             if a is None: raise SystemExit(f"画像が開けません: {p}")
             m = max(a.shape[:2]); a = cv2.resize(a, None, fx=5200 / m, fy=5200 / m, interpolation=cv2.INTER_AREA) if m > 5200 else a
-            s.cache[p] = a[:, :, ::-1].astype("float32") / 255
-        return s.cache[p]
+            s.keep("img:" + p, a[:, :, ::-1].astype("float32") / 255)
+        return s.cache["img:" + p]
 
     def cover(s, a, z, cx, cy):
         h, w = a.shape[:2]; h2 = H - 2 * s.box; k = max(W / w, h2 / h) * z
@@ -171,7 +183,7 @@ class Project:
         elif kind in ("black", "title"): im = np.zeros((H, W, 3), "float32"); im += np.float32(h.get("bg", [0, 0, 0])); raw = True
         else:
             raw = False
-            if kind == "clip": im = s.cover(s.clip(h["src"], k * 1. + h.get("off", 0) / max(h.get("rate", 1), .01), h.get("rate", 1)), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
+            if kind == "clip": im = s.cover(s.clip(h, k), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
             elif kind == "photo": im = s.cover(s.image(h["src"]), g("z", [1.0, 1.08]), g("x", .5), g("y", .5))
             elif kind == "frames": fs = s.cache.setdefault(h["src"], sorted(glob.glob(h["src"]))); im = s.cover(cv2.imread(fs[min(int(k * s.fps), len(fs) - 1)])[:, :, ::-1].astype("float32") / 255, g("z", 1.), g("x", .5), g("y", .5))
             elif kind == "page": im = s.page(h, t)
@@ -200,7 +212,8 @@ class Project:
 
     def frame(s, n):
         t = n / s.fps; h = next((q for q in s.shots if q["a"] <= t < q["b"]), s.shots[-1]); im = s.picture(h, t); lay = None
-        for x, a, b in s.texts(h):
+        burn = [(dict(s=row, y=s.d.get("burn_y", 950) - 58 * (len(q.split("\n")) - 1 - i), size=44, align="center"), a, b) for a, b, q in (s.cues() if s.d.get("burn") else []) if a - .1 <= t < b for i, row in enumerate(q.split("\n"))]
+        for x, a, b in list(s.texts(h)) + burn:
             al = float(smooth((t - a) / .4) * smooth((b - t) / .25)) * x.get("alpha", 1.)
             if al <= .01: continue
             if lay is None: lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
@@ -260,6 +273,19 @@ class Project:
         with wave.open("raw.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m, -1, 1) * 32000).astype("<i2").tobytes())
         i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
 
+    # ---------- subtitles ----------
+    def cues(s, shift=0.):
+        """At most 2 rows of 22 letters; a long line is cut at its commas, timed by letters."""
+        out = []
+        for l in s.lines:
+            a, b = s.at[l["id"]], s.end[l["id"]]; bits = [q for q in re.findall(r"[^、。？！]*[、。？！」]*", l["text"]) if q]; rows = [""]
+            for q in bits:
+                if rows[-1] and len(rows[-1] + q) > 40: rows.append("")
+                rows[-1] += q
+            n = sum(map(len, rows)); t = a
+            for q in rows: d = (b - a) * len(q) / max(n, 1); out.append((t + shift, t + d + (.25 if q is rows[-1] else 0) + shift, q if len(q) <= 22 else wrap(q))); t += d
+        return out
+
     # ---------- checks ----------
     def gaps(s): return [(l["id"], round(l.get("gap", .8), 2)) for l in s.lines]
 
@@ -309,6 +335,30 @@ class Project:
             if run_ > 20: print(f"  △ {h['a']:.0f}秒まで、暗い画が{run_:.0f}秒続く。明るい画を1つはさむ"); run_ = 0
 
 
+def wrap(q):
+    m = len(q) // 2; c = [i + 1 for i, x in enumerate(q[:-1]) if x in "、。？！」"]; i = min(c, key=lambda v: abs(v - m)) if c and min(abs(v - m) for v in c) < 9 else m; return q[:i] + "\n" + q[i:]
+
+
+def write_srt(cues, out):
+    f = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000); open(out, "w", encoding="utf8").write("".join(f"{i}\n{f(a)} --> {f(b)}\n{q}\n\n" for i, (a, b, q) in enumerate(cues, 1))); print("->", out)
+
+
+def join(out, projects):
+    """Chapters rendered as chN/out.mp4 (next to their project.json) become one film."""
+    here = os.getcwd(); t = 0.; cues, seen, lst, chap = [], {}, [], []
+    for q in projects:
+        os.chdir(here); d = os.path.dirname(os.path.abspath(q)); mp4 = os.path.join(d, "out.mp4"); p = Project(q); L = duration(mp4) if os.path.exists(mp4) else 0
+        if not L: raise SystemExit(f"{mp4} がない。先に各章を out.mp4 に書き出す")
+        if abs(L - p.total) > .3: raise SystemExit(f"{q}: 書き出した長さ {L:.1f}秒と、設計図の {p.total:.1f}秒が違う。書き出し直す")
+        for h in p.shots:
+            k = os.path.realpath(h["src"]) if h.get("src") else None
+            if k and k in seen and seen[k] != q and not h.get("again"): print(f"  △ {os.path.basename(k)}: 前の章と同じ素材。2回目の意味（again）がない")
+            if k: seen.setdefault(k, q)
+        cues += p.cues(t); chap.append((t, p.d.get("title", d))); lst.append(mp4); t += L
+    os.chdir(here); open("join.txt", "w").write("".join(f"file '{m}'\n" for m in lst)); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "join.txt", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True); os.remove("join.txt")
+    print("->", out, f"{duration(out) / 60:.1f}分 / 音量 %.1f LUFS, 最大 %.1f dB" % loud(out)); write_srt(cues, os.path.splitext(out)[0] + ".srt"); [print(f"{int(a // 60)}:{int(a % 60):02d} {n}") for a, n in chap]
+
+
 def loud(p):
     if not os.path.exists(p): raise SystemExit(f"ファイルがありません: {p}")
     e = run("ffmpeg", "-nostdin", "-i", p, "-af", "ebur128=peak=true", "-f", "null", "-").stderr.split("Summary")[-1]; g = lambda k: float(re.search(k + r":\s+(-?[\d.]+|-inf)", e)[1]); return g("I"), g("Peak")
@@ -316,6 +366,7 @@ def loud(p):
 
 def main():
     if len(sys.argv) < 3: raise SystemExit(__doc__)
+    if sys.argv[1] == "join": return join(sys.argv[2], sys.argv[3:])
     cmd, args = sys.argv[1], sys.argv[3:]; opt = lambda n, d: args[args.index(n) + 1] if n in args else d; out = os.path.abspath(args[0]) if args and not args[0].startswith("--") and cmd in ("render", "scan", "part") else None
     p = Project(sys.argv[2]); N = int(p.total * p.fps)
     if cmd == "times":
@@ -327,6 +378,9 @@ def main():
         ims = [cv2.resize(p.frame(min(N - 1, int(v * p.fps))), (800, 450) if cmd == "still" else (480, 270), interpolation=cv2.INTER_AREA) for v in ts]; c = 2 if cmd == "still" else 4
         if cmd == "sheet": p.brightness(list(zip(p.shots, ims[0::2])))
         [cv2.putText(i, f"{v:.1f}", (8, 26), 0, .7, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
+    elif cmd == "srt": write_srt(p.cues(), args[0] if args else "subtitles.srt")
+    elif cmd == "thumb":
+        h = dict(p.d["thumb"], id="thumb", a=0., b=4.); p.shots = [h]; cv2.imwrite("thumb.jpg", cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, "thumb.jpg"))
     elif cmd == "mix": print(p.mix(), "%.1f LUFS, 最大 %.1f dB" % loud("mix.wav"))
     elif cmd == "part":
         cv2.setNumThreads(1); a, b = int(args[1]), int(args[2]); q = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(p.fps), "-i", "-", "-c:v", "libx264", "-threads", "1", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
@@ -334,7 +388,7 @@ def main():
         q.stdin.close(); sys.exit(q.wait())
     elif cmd == "render":
         if not p.check(): raise SystemExit("\n「直す」を0にしてから書き出す")
-        p.mix(); [p.clip(h["src"], 0, 1) for h in p.shots if h["kind"] == "clip"]; j = int(opt("--jobs", min(4, os.cpu_count() or 1))); k = j * 2; os.makedirs(".parts", exist_ok=True); me = os.path.abspath(__file__); todo = list(range(k)); live = {}
+        p.mix(); [p.clip(h, 0) for h in p.shots if h["kind"] == "clip"]; j = int(opt("--jobs", min(4, os.cpu_count() or 1))); k = j * 2; os.makedirs(".parts", exist_ok=True); me = os.path.abspath(__file__); todo = list(range(k)); live = {}
         while todo or live:
             while todo and len(live) < j: i = todo.pop(0); live[i] = subprocess.Popen([sys.executable, me, "part", p.path, f".parts/{i:02d}.mp4", str(N * i // k), str(N * (i + 1) // k)])
             i = next(iter(live)); r = live.pop(i).wait()

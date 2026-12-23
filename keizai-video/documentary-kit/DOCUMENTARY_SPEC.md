@@ -1,6 +1,6 @@
 # ドキュメンタリー動画 制作仕様書
 
-版：1.0（2026年12月23日）
+版：1.1（2026年12月23日）
 
 **この1ファイルを Claude に渡せば、調べる・台本・声・画・音・点検まで通して、ドキュメンタリー動画を1本作れる。** ジャンルは問わない（歴史、科学、自然、人物、事件、経済、技術、文化、社会）。最後に、そのまま動く道具（コード）も付いている。
 
@@ -14,7 +14,7 @@
 あなたは、この動画の監督・記者・編集者を兼ねる。次の順で動く。
 
 1. この文書を**最後まで**読む。付録のコードは中身を読まなくてよい。使い方は16章にある。
-2. 頼んだ人（以下「オーナー」）の言葉から、注文票（1章）を埋める。空欄は、ジャンルの既定値で埋めて「こう決めました」と1行で伝える。**題材が分からないときだけ質問する。**
+2. 頼んだ人（以下「オーナー」）の言葉から、注文票（1章）を埋める。空欄は、ジャンルの既定値で埋めて「こう決めました」と1行で伝える。**題材が分からないときだけ質問する。** ジャンルだけ渡されたら、質問せずに 5-0 で話題を選んで始める。
 3. 16-1 の手順で道具を取り出し、`setup` で足りない物を確かめる。
 4. 3章の工程どおりに進む。**止まる所（◆）では必ず止まる。**
 5. 渡すときは、18-6 の形で、短く報告する。
@@ -28,8 +28,8 @@
 ## 1. 注文票（オーナーが書くのはここだけ。1行目だけでもよい）
 
 ```text
-題材　　：（例）富士山の測候所はなぜ無人になったのか
-長さ　　：（1分／3分／10分／20分）　　空欄なら3分
+題材　　：（例）富士山の測候所はなぜ無人になったのか　　ジャンルだけでもよい（例：深海）
+長さ　　：（1分／2分／3分／10分／20分／30分）　　空欄なら、まず2分。OKが出たら30分
 見る人　：（例）歴史が好きな大人。予備知識なし
 明暗　　：（おまかせ／暗め／やや暗め／ふつう／明るめ）　　おまかせなら7章のジャンル表で決める
 残したい気持ち：（例）静かな驚き
@@ -82,7 +82,8 @@
 | 12 渡す | 動画、概要欄、短い報告（18-5、18-6） | ― |
 
 - 6のあとに語りや画面の文字を1字でも変えたら、変えた所を6に戻す。
-- 10分以上の動画は、7〜10の前に**冒頭の1分だけ**を完成させて見せる。明暗、声、テンポの好みは、そこで決まる。
+- 10分以上の動画は、7〜10の前に**冒頭の1分だけ**を完成させて見せる。明暗、声、テンポの好みは、そこで決まる。**先に2分版でOKが出ていれば、これは省く。**
+- ジャンルだけの注文では、台本で止まらず、2分版の完成まで進む。止まるのは2分版を渡したとき（5-5）。
 - 見本を頼まれたら、軽く、早く。時間のかかる3Dや高画質の書き出しは、方向が決まってから。
 - 別のエージェントを使えない環境では、台本を書き終えてから、14章の指示文を頭から読み直し、「反対の立場の校閲者」として自分で確かめる。報告に「独立した確認はしていない」と書く。
 
@@ -111,6 +112,38 @@
 ---
 
 ## 5. 企画
+
+### 5-0 ジャンルだけ渡されたとき：話題を選ぶ
+
+ねらいは、**多くの人が見たくなり、最後まで見て満足する話題**を1つに決めること。何が当たるかは、誰にも約束できない。「必ずバズる」とは言わず、選んだ理由を証拠で示す。
+
+**手順**（30〜45分で終える）
+
+1. **広げる**：ジャンルから言葉を10個出す（物、場所、人、事件、道具、問題）。`python3 tools.py buzz 言葉1 言葉2 …` で、続けて検索されている言葉、急上昇、読まれている記事を見る。
+2. **伸びた物を見る**：Web検索で、直近1年に**チャンネルの大きさのわりに**よく見られた動画や、広く読まれた記事を10〜20本集める。目安は、そのチャンネルのふだんの3倍以上。再生数だけで比べない（大きいチャンネルは何でも伸びる）。`YOUTUBE_API_KEY` があれば `buzz` が一覧にする。なくても進める。
+3. **なぜ伸びたかを1行ずつ書く**：題材か、切り口か、時期か、題名か。写してよいのは「人が何を知りたがっているか」だけ。★ **題名・構成・言い回し・サムネイルをまねない。**
+4. **候補を8つ作る**：必ず「なぜ」「どうやって」の問いの形にする。すでにある動画と同じ問いなら、別の入口（物、場所、1人の人、反対側）に変える。
+5. **素材を先に当てる**：上位4つは `find` で、使ってよい映像・写真・文書が本当にあるか見る。30分なら、別々の素材が100以上要る。足りない話題は落とす。
+6. **採点する**（0〜3点。★が0点なら落とす）
+
+| 見る所 | 3点の状態 |
+|---|---|
+| 求められている | 検索や伸びた動画など、証拠が2種類以上ある |
+| 止まる | 題名だけで「え、なぜ？」と思う。知っている物の、知らない面 |
+| 気持ちが動く | 驚き、畏れ、わくわく、怒り、しんみりのどれかが強い。気持ちが強く動く話ほど人に伝えられる〔根拠あり〕 |
+| 食い違い | ふつうの思い込みと、事実がはっきりずれている |
+| ★ 確かめられる | 一次資料で、問いに答えられる |
+| ★ 画がある | 使ってよい素材が、種類も数もある |
+| 長くできる | 山が5つ以上あり、30分でも水増しにならない |
+| 長持ちする | 半年後に見ても古くない |
+| すきま | 日本語で、同じ問いにきちんと答えた動画が少ない |
+| ★ 安全 | 遺族、裁判、病気、選挙、子どもで、人を傷つけない |
+
+7. **1位で始める**。オーナーには、上位3つを「題名案／なぜ今これか／気になる所」の3行ずつで伝え、**返事を待たずに1位で進む**。合わないと言われたら、2位に替える。
+
+- 急上昇の話題は、2分版が出るころには冷めている。出来事そのものではなく、その奥の**長持ちする問い**に変える（「〇〇が沈没」→「なぜ、いまの船でも沈むのか」）。
+- 人の不幸や、いま裁判中の人で数字を取りにいかない。
+- 伸びた理由が「うそ」や「大げさ」の動画は、手本にしない。
 
 ### 5-1 先に書く6行
 
@@ -157,17 +190,56 @@
 
 ### 5-4 長さ別の設計
 
-| | 1分 | 3分 | 10分 | 20分 |
-|---|---|---|---|---|
-| 章 | なし。冒頭だけの作り | 3つ（問い・ひっくり返し・答え） | 4〜5 | 6〜8。1章は2〜4分 |
-| 語り | 220〜260字 | 700〜850字 | 2,400〜2,900字 | 4,600〜5,600字 |
-| 場面の数 | 12〜16 | 30〜42 | 90〜130 | 170〜240 |
-| 語りのない時間 | 合計12〜20秒 | 合計30〜45秒 | 1章に1か所、5〜12秒 | 1章に1か所、8〜20秒 |
-| いちばん大きな驚き | 30〜40秒 | 1分50秒ごろ | 6分ごろ | 11〜12分ごろ |
-| 固有名詞と数字 | 名前3つ、数字2つ | 名前5つ、数字6つ | 1分に数字4つまで | 1分に数字4つまで |
+| | 1分 | 2分 | 3分 | 10分 | 20分 | 30分 |
+|---|---|---|---|---|---|---|
+| 章 | なし。冒頭だけの作り | なし。問い→ひっくり返し→答え | 3つ | 4〜5 | 6〜8 | 8〜9。1章は3〜4分 |
+| 語り | 220〜260字 | 460〜540字 | 700〜850字 | 2,400〜2,900字 | 4,600〜5,600字 | 7,000〜8,400字 |
+| 場面の数 | 12〜16 | 22〜30 | 30〜42 | 90〜130 | 170〜240 | 240〜340 |
+| 語りのない時間 | 合計12〜20秒 | 合計20〜30秒 | 合計30〜45秒 | 1章に1か所、5〜12秒 | 1章に1か所、8〜20秒 | 1章に1〜2か所、8〜20秒 |
+| いちばん大きな驚き | 30〜40秒 | 1分15秒ごろ | 1分50秒ごろ | 6分ごろ | 11〜12分ごろ | 16〜18分ごろ（小さな驚きは章ごと） |
+| 固有名詞と数字 | 名前3つ、数字2つ | 名前4つ、数字4つ | 名前5つ、数字6つ | 1分に数字4つまで | 同じ | 同じ |
 
 - 10分以上では、6分より短いかたまりに分ける〔根拠あり〕。章の終わりは、次の問いが生まれる一言で閉じる。
 - 長い動画ほど、同じ調子を続けない。「速い章」「静かな章」を交互に置く。
+
+### 5-5 2分で試して、30分にする
+
+**2分版は、予告編ではない。それだけで問いに答える1本**にする。話の面白さ、声、明暗、テンポを、ここで決めてもらうための物でもある。
+
+2分版の骨組み（目安）：0:00〜0:12 不思議な物か一言 → 〜0:30 ふつうの思い込みと、合わない事実、問い → 〜1:10 手がかり2つ → 〜1:30 ひっくり返し（いちばん大事な一言。直後に止まる）→ 〜1:50 答え → 〜2:00 最初の物に戻る。30分で広げられる、まだ答えていない大きな問いを1つだけ残してもよい。
+
+◆ **2分版を渡したら止まる。** 聞くことは1つだけ：「この話題と雰囲気で、30分版を作ってよいですか」。直してほしい所が返ってきたら、2分版を直してもう一度見せる。
+
+**OKが出たら、30分版**
+
+1. **引き延ばさない。** 2分版の答えの奥にある、より大きな問いを立て直す（「なぜ光るのか」→「光らないと、なぜ生きられないのか」）。調べ直し、筋書きを3つ書く。
+2. 章立てを決める。骨組みの例：
+
+| 章 | 時間 | 役目 |
+|---|---|---|
+| 冒頭 | 0〜2分 | 2分版でいちばん強かった入り方を、作り直して使う。大きな問い |
+| 1 | 2〜5分 | いちばん小さな例を、1つだけ最後まで追う |
+| 2 | 5〜9分 | 信じられてきた話。なぜ、みんなそう思ったのか |
+| 3 | 9〜13分 | 合わない事実。手がかりと、行き止まり |
+| 4 | 13〜17分 | 人の話。調べた人、巻き込まれた人 |
+| 5 | 17〜20分 | くつがえる事実（いちばん大きな驚き）と、長い間 |
+| 6 | 20〜24分 | 新しい目で、最初の例を見直す |
+| 7 | 24〜28分 | 反対の声、分かっていないこと、わたしたちとの関係 |
+| 結び | 28〜30分 | 最初の物に戻る。別の意味に見える |
+
+3. 台本は章ごとに書き、**最後に通しで読み直す**。同じ説明を2回していないか、章の終わりに次の問いがあるか。
+4. 事実確認は、章ごとに出してよい。最後に、題名・冒頭・結びをまとめてもう一度。
+5. 作るのも章ごと（16-5）。2章ごとに短く進み具合を伝える。途中で返事は待たない。
+6. オーナーが2分版で直した所を一覧にし、全部の章で守れているか見る。
+
+### 5-6 題名とサムネイル
+
+- 題名案を5つ書く。形を変える：問い／食い違い／物の名前＋謎／数字1つ／静かな言い切り。28字まで。前半15字で分かるようにする（途中で切れて見えるため）。
+- ★ **動画が答えていないことを約束しない。** 「衝撃」「ヤバい」「閲覧注意」や、うその数字を使わない。題名の約束は30秒までに触れる。
+- サムネイル：主役は1つ、文字は題名とちがう言葉を12字まで。スマホの大きさ（横160px）に縮めて読めるか見る。明るさは本編の型に合わせるが、主役だけは明るくする。
+- `project.json` に `"thumb"`（場面と同じ書き方）を書き、`python3 doc.py thumb project.json`。案は2つ作る。
+- ★ 実在の人の表情を変えたり、していないことをさせたりしない。
+- 公開したら、反応は「題名とサムネイルが押されたか」と「最後まで見られたか」を分けて見る。押されないなら題名、途中で離れるなら中身を直す。
 
 ---
 
@@ -392,13 +464,15 @@
 ## 10. 声
 
 - **語りは1人。文書や発言を読む声は、別の声**にする。画面に「読み上げはAI音声（本人の声ではありません）」と出す。★ 実在の人の声に似せない。
+- `GEMINI_API_KEY` が見つからなくても、環境の側で鍵が足されていることがある。`voice` を1回だけ試す。だめなら、声なし（字幕つき）の版を作り、「声を付けるには鍵の設定が要る」と伝える。**声がないことを理由に、手を止めない。**
+- 無料の枠には1日の回数の上限がある。上限に当たったら、ほかの作業を進め、続きは翌日と伝える。勝手に有料にしない。
 - AIの声は、台本をまとめて1回で読ませる（話し手ごとに1回）。1行ずつ読ませると、行ごとに調子が変わり、呼び出しの回数も使う。
 - 読み方の指示文は付けない（指示文まで読み上げることがある）。読み間違えそうな言葉は `say` にかなで書く。**人名、地名、金額、続柄、年号**は特に。
 - `split` で行に切り分ける。言葉の終わりが切れやすいので、「へ」「は」「です」の終わりを見る。
 - ★ 録ったら `hear` で**全行**を台本と見比べる。印が付いた行だけでは足りない。数字、名前、「〜ない」を1つずつ。
 - あなたは音を耳で聞けない。だから報告に必ず「声は耳で聞いていません。［怪しい所の秒数］を聞いてください」と書く。
 - 自分で録る人には、行番号つきの台本を渡し、「1行ごとに2秒あける。言い直しは、その行の頭から」と頼む。1本の録音でも `split` で切れる。
-- 声なし・文字だけの回：`lines` に `file` を付けない。長さは字数から決まる。文字は1画面に25字まで、1秒に4字で読める長さを出す。
+- 声なしの回：`lines` に `file` を付けず、`project.json` に `"burn": true` と書くと、語りが字幕として画面に焼き込まれる（位置は `"burn_y"`、ふつうは950）。長さは字数から決まる。読む速さに合わせ、`gap` を0.3秒ずつ長くする。ほかの文字は、字幕と重ならないよう上か左上へ置く。
 
 ---
 
@@ -582,6 +656,9 @@ E・F・G が残れば「不合格」。C・D の断りが足りなければ「�
 - **写っている人を守る。** 関係のない人の顔、住所、電話番号、車のナンバーを出さない。子どもは特に。
 - **亡くなった人とその家族を、驚かせる道具にしない。**
 - **裁判が終わっていない人を、犯人として扱わない。** 反論や、本人側の説明を入れる。
+- **AIで作ったことの申告**：YouTube では、本物らしく見えるAIの映像や、実在の人・場所・出来事を変えた映像は、投稿のときに「AIの使用」の欄で申告が要る（公式ヘルプで確認、2026年12月）。迷ったら申告する。
+- **量産しない。** 同じ型に話題だけ入れ替えた動画は、YouTube の収益の対象から外れる（「真正でないコンテンツ」。公式ヘルプで確認、2026年12月）。1本ごとに、独自に調べたこと、独自の見方、見せ方の決まりを変える。医療・政治・お金の話で、実在しない専門家のふりをした話し手を使わない。
+- 決まりは変わる。公開の前に、公式ヘルプを開いて確かめる。
 - **危険なこと（武器、薬物、犯罪の手口、自傷の方法）の作り方を教えない。**
 - **医療、法律、投資は、助言にしない。**
 - 迷ったら、「写っている本人がこれを見たら、間違いだと言うか」と考える。言うなら直す。
@@ -614,6 +691,7 @@ python3 tools.py setup
 
 | 命令 | すること |
 |---|---|
+| `python3 tools.py buzz 言葉1 言葉2` | 人が何を知りたがっているかを見る（話題選び） |
 | `python3 tools.py find "言葉" --kind video` | 素材を探す（`image` `audio` も）。`--where archive,commons,loc,nasa` |
 | `python3 tools.py look 素材 12` | 中身を12枚の止め絵にする → `look.jpg` を見る |
 | `python3 tools.py map land.geojson` | 世界の地図を取る |
@@ -627,10 +705,13 @@ python3 tools.py setup
 | `python3 tools.py hear project.json mix.wav` | 機械の耳で、全行を聞き直す |
 | `python3 doc.py render project.json 完成.mp4` | 書き出す。見本は `--small`、軽くするなら `--crf 26` |
 | `python3 doc.py scan project.json 完成.mp4` | 長さ・音量・黒・止まり・ちらつきを調べる |
+| `python3 doc.py srt project.json` | 字幕を作る |
+| `python3 doc.py thumb project.json` | サムネイル（`project.json` の `"thumb"`）→ `thumb.jpg` |
+| `python3 doc.py join 完成.mp4 ch1/project.json ch2/project.json …` | 章をつなぐ。字幕と、目次の時刻も出る |
 
 **声ができる前でも組める。** 声のない行は、字数から長さを見積もる。声が入ると、場面の時刻は自動でずれる。だから場面の時刻は、秒ではなく**行の名前**で書く。
 
-書き出しの時間の目安：4コアの機械で、1分の動画が5〜15分。長い動画は裏で走らせ、待つ間に概要欄を書く。
+書き出しの時間の目安：4コアの機械で、1分の動画が5〜8分、2分で10〜15分、30分は合計で2〜4時間。長い動画は裏で走らせ、待つ間に概要欄を書く。
 
 ### 16-3 project.json
 
@@ -699,6 +780,14 @@ python3 tools.py setup
 - 人の話（インタビュー）を使うときは、その音声を `lines` の `file` に、映像を `clip` に入れ、`from` をその行に合わせる。口の動きを合わせるため、`voice_rate` は1.0にする。
 - 直してよいが、`check` の「直す」を消すために点検のほうを緩めない。
 
+### 16-5 10分以上は、章ごとに作る
+
+- 章ごとにフォルダーを分ける：`ch1/project.json`、`ch2/project.json`…。`src/` と `fonts/` は共通の物へのリンクでよい。1章は5分まで（それより長いと、メモリーが足りなくなる）。
+- `title` に章の名前を入れる。目次になる。声の設定、`fps`、`letterbox`、`voice_rate` は全部の章で同じにする。
+- 章ごとに `check` → `sheet` → `render ch1/project.json ch1/out.mp4` → `scan`。**直すのは、その章だけ書き出し直せばよい。**
+- 章の頭は、前の章の終わりの音が消えてから始める（章の終わりの `tail` を2〜4秒）。
+- `join` は、章をまたいで同じ素材を使っていれば知らせる。つないだあとに、章の変わり目の前後5秒を止め絵で見る。
+
 ---
 
 ## 17. 点検と審査
@@ -729,6 +818,7 @@ python3 tools.py setup
 
 **見た目と音**
 - [ ] スライドショーに見えない。画の種類が混ざっている
+- [ ] 題名とサムネイルが、中身と合っている。大げさでない
 - [ ] 明暗が、ジャンルと話の中身に合っている。上げ下げがある
 - [ ] カラーと白黒の混ざり方に、理由がある
 - [ ] 2回目の画・音に、意味の変化がある
@@ -743,7 +833,9 @@ python3 tools.py setup
 
 ### 18-1 企画書
 ```text
-題名（案3つ）：
+題名（案5つ）：
+サムネイルの主役と文字：
+この話題を選んだ証拠（ジャンルだけの注文のとき）：
 線：
 問い：
 答え（1文）：
@@ -846,6 +938,7 @@ python3 tools.py setup
 | 日付 | 言われた言葉・起きたこと | 直した所 |
 |---|---|---|
 | 2026-12-23 | 最初の版 | ― |
+| 2026-12-23 | 「ジャンルだけ入力すれば動画づくり始めてくれる」「最初は２分で作ってみて、その後おｋが出たら３０分くらいの動画に」 | 5-0、5-5、5-6、16-5 |
 
 ---
 
@@ -864,7 +957,10 @@ python3 tools.py setup
   python doc.py sheet  project.json            two stills of every shot -> sheet.jpg
   python doc.py mix    project.json            sound only               -> mix.wav
   python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small]
-  python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, brightness
+  python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, flicker
+  python doc.py srt    project.json [out.srt]  subtitles from the lines
+  python doc.py thumb  project.json            the picture described under "thumb" -> thumb.jpg (1280x720)
+  python doc.py join   film.mp4 ch1/project.json ch2/project.json ...   chapters into one film (+ film.srt, chapter times)
 
 Needs: ffmpeg, python3, pip install numpy scipy opencv-python-headless pillow
 """
@@ -937,24 +1033,33 @@ class Project:
         return base + (float(m[3].replace(" ", "")) if m[3] else 0.)
 
     # ---------- pictures ----------
-    def clip(s, p, t, rate):
+    def keep(s, k, v):
+        """A long film has hundreds of pictures: hold only the last few in memory."""
+        s.cache[k] = v; old = [q for q in s.cache if str(q).startswith("img:")]
+        for q in old[:-4]: del s.cache[q]
+        return v
+
+    def clip(s, h, t):
+        p, rate, off = h["src"], h.get("rate", 1), h.get("off", 0); need = round((h["b"] - h["a"]) * rate + 1, 2)
         if not os.path.exists(p): raise SystemExit(f"映像がありません: {p}")
-        key = hashlib.md5((os.path.abspath(p) + str(s.fps)).encode()).hexdigest()[:12]; d = f".cache/{key}"
+        key = hashlib.md5(f"{os.path.abspath(p)}{s.fps}{off}{int(need) + 1}{os.path.getmtime(p)}".encode()).hexdigest()[:12]; d = f".cache/{key}"
         if key not in s.cache:
             if not os.path.exists(f"{d}/done"):
-                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", p, "-vf", f"fps={s.fps},scale='if(gt(iw,1920),1920,iw)':-2", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
+                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(off), "-t", str(int(need) + 1), "-i", p, "-vf", f"fps={s.fps},scale='if(gt(iw,1920),1920,iw)':-2", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
             s.cache[key] = sorted(glob.glob(f"{d}/*.jpg"))
-        fs = s.cache[key]; j = min(max(t * s.fps * rate, 0), len(fs) - 1); a = int(j); r = j - a if rate < 1 else 0
+        fs = s.cache[key]
+        if not fs: raise SystemExit(f"{h['id']}: {off}秒から先の映像がない（{p}）")
+        j = min(max(t * s.fps * rate, 0), len(fs) - 1); a = int(j); r = j - a if rate < 1 else 0
         g = lambda q: cv2.imread(fs[min(q, len(fs) - 1)])[:, :, ::-1].astype("float32") / 255
         return g(a) if r < .05 else g(a) * (1 - r) + g(a + 1) * r
 
     def image(s, p):
-        if p not in s.cache:
+        if "img:" + p not in s.cache:
             a = cv2.imread(p)
             if a is None: raise SystemExit(f"画像が開けません: {p}")
             m = max(a.shape[:2]); a = cv2.resize(a, None, fx=5200 / m, fy=5200 / m, interpolation=cv2.INTER_AREA) if m > 5200 else a
-            s.cache[p] = a[:, :, ::-1].astype("float32") / 255
-        return s.cache[p]
+            s.keep("img:" + p, a[:, :, ::-1].astype("float32") / 255)
+        return s.cache["img:" + p]
 
     def cover(s, a, z, cx, cy):
         h, w = a.shape[:2]; h2 = H - 2 * s.box; k = max(W / w, h2 / h) * z
@@ -1028,7 +1133,7 @@ class Project:
         elif kind in ("black", "title"): im = np.zeros((H, W, 3), "float32"); im += np.float32(h.get("bg", [0, 0, 0])); raw = True
         else:
             raw = False
-            if kind == "clip": im = s.cover(s.clip(h["src"], k * 1. + h.get("off", 0) / max(h.get("rate", 1), .01), h.get("rate", 1)), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
+            if kind == "clip": im = s.cover(s.clip(h, k), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
             elif kind == "photo": im = s.cover(s.image(h["src"]), g("z", [1.0, 1.08]), g("x", .5), g("y", .5))
             elif kind == "frames": fs = s.cache.setdefault(h["src"], sorted(glob.glob(h["src"]))); im = s.cover(cv2.imread(fs[min(int(k * s.fps), len(fs) - 1)])[:, :, ::-1].astype("float32") / 255, g("z", 1.), g("x", .5), g("y", .5))
             elif kind == "page": im = s.page(h, t)
@@ -1057,7 +1162,8 @@ class Project:
 
     def frame(s, n):
         t = n / s.fps; h = next((q for q in s.shots if q["a"] <= t < q["b"]), s.shots[-1]); im = s.picture(h, t); lay = None
-        for x, a, b in s.texts(h):
+        burn = [(dict(s=row, y=s.d.get("burn_y", 950) - 58 * (len(q.split("\n")) - 1 - i), size=44, align="center"), a, b) for a, b, q in (s.cues() if s.d.get("burn") else []) if a - .1 <= t < b for i, row in enumerate(q.split("\n"))]
+        for x, a, b in list(s.texts(h)) + burn:
             al = float(smooth((t - a) / .4) * smooth((b - t) / .25)) * x.get("alpha", 1.)
             if al <= .01: continue
             if lay is None: lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
@@ -1117,6 +1223,19 @@ class Project:
         with wave.open("raw.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m, -1, 1) * 32000).astype("<i2").tobytes())
         i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
 
+    # ---------- subtitles ----------
+    def cues(s, shift=0.):
+        """At most 2 rows of 22 letters; a long line is cut at its commas, timed by letters."""
+        out = []
+        for l in s.lines:
+            a, b = s.at[l["id"]], s.end[l["id"]]; bits = [q for q in re.findall(r"[^、。？！]*[、。？！」]*", l["text"]) if q]; rows = [""]
+            for q in bits:
+                if rows[-1] and len(rows[-1] + q) > 40: rows.append("")
+                rows[-1] += q
+            n = sum(map(len, rows)); t = a
+            for q in rows: d = (b - a) * len(q) / max(n, 1); out.append((t + shift, t + d + (.25 if q is rows[-1] else 0) + shift, q if len(q) <= 22 else wrap(q))); t += d
+        return out
+
     # ---------- checks ----------
     def gaps(s): return [(l["id"], round(l.get("gap", .8), 2)) for l in s.lines]
 
@@ -1166,6 +1285,30 @@ class Project:
             if run_ > 20: print(f"  △ {h['a']:.0f}秒まで、暗い画が{run_:.0f}秒続く。明るい画を1つはさむ"); run_ = 0
 
 
+def wrap(q):
+    m = len(q) // 2; c = [i + 1 for i, x in enumerate(q[:-1]) if x in "、。？！」"]; i = min(c, key=lambda v: abs(v - m)) if c and min(abs(v - m) for v in c) < 9 else m; return q[:i] + "\n" + q[i:]
+
+
+def write_srt(cues, out):
+    f = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000); open(out, "w", encoding="utf8").write("".join(f"{i}\n{f(a)} --> {f(b)}\n{q}\n\n" for i, (a, b, q) in enumerate(cues, 1))); print("->", out)
+
+
+def join(out, projects):
+    """Chapters rendered as chN/out.mp4 (next to their project.json) become one film."""
+    here = os.getcwd(); t = 0.; cues, seen, lst, chap = [], {}, [], []
+    for q in projects:
+        os.chdir(here); d = os.path.dirname(os.path.abspath(q)); mp4 = os.path.join(d, "out.mp4"); p = Project(q); L = duration(mp4) if os.path.exists(mp4) else 0
+        if not L: raise SystemExit(f"{mp4} がない。先に各章を out.mp4 に書き出す")
+        if abs(L - p.total) > .3: raise SystemExit(f"{q}: 書き出した長さ {L:.1f}秒と、設計図の {p.total:.1f}秒が違う。書き出し直す")
+        for h in p.shots:
+            k = os.path.realpath(h["src"]) if h.get("src") else None
+            if k and k in seen and seen[k] != q and not h.get("again"): print(f"  △ {os.path.basename(k)}: 前の章と同じ素材。2回目の意味（again）がない")
+            if k: seen.setdefault(k, q)
+        cues += p.cues(t); chap.append((t, p.d.get("title", d))); lst.append(mp4); t += L
+    os.chdir(here); open("join.txt", "w").write("".join(f"file '{m}'\n" for m in lst)); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "join.txt", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out], check=True); os.remove("join.txt")
+    print("->", out, f"{duration(out) / 60:.1f}分 / 音量 %.1f LUFS, 最大 %.1f dB" % loud(out)); write_srt(cues, os.path.splitext(out)[0] + ".srt"); [print(f"{int(a // 60)}:{int(a % 60):02d} {n}") for a, n in chap]
+
+
 def loud(p):
     if not os.path.exists(p): raise SystemExit(f"ファイルがありません: {p}")
     e = run("ffmpeg", "-nostdin", "-i", p, "-af", "ebur128=peak=true", "-f", "null", "-").stderr.split("Summary")[-1]; g = lambda k: float(re.search(k + r":\s+(-?[\d.]+|-inf)", e)[1]); return g("I"), g("Peak")
@@ -1173,6 +1316,7 @@ def loud(p):
 
 def main():
     if len(sys.argv) < 3: raise SystemExit(__doc__)
+    if sys.argv[1] == "join": return join(sys.argv[2], sys.argv[3:])
     cmd, args = sys.argv[1], sys.argv[3:]; opt = lambda n, d: args[args.index(n) + 1] if n in args else d; out = os.path.abspath(args[0]) if args and not args[0].startswith("--") and cmd in ("render", "scan", "part") else None
     p = Project(sys.argv[2]); N = int(p.total * p.fps)
     if cmd == "times":
@@ -1184,6 +1328,9 @@ def main():
         ims = [cv2.resize(p.frame(min(N - 1, int(v * p.fps))), (800, 450) if cmd == "still" else (480, 270), interpolation=cv2.INTER_AREA) for v in ts]; c = 2 if cmd == "still" else 4
         if cmd == "sheet": p.brightness(list(zip(p.shots, ims[0::2])))
         [cv2.putText(i, f"{v:.1f}", (8, 26), 0, .7, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
+    elif cmd == "srt": write_srt(p.cues(), args[0] if args else "subtitles.srt")
+    elif cmd == "thumb":
+        h = dict(p.d["thumb"], id="thumb", a=0., b=4.); p.shots = [h]; cv2.imwrite("thumb.jpg", cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, "thumb.jpg"))
     elif cmd == "mix": print(p.mix(), "%.1f LUFS, 最大 %.1f dB" % loud("mix.wav"))
     elif cmd == "part":
         cv2.setNumThreads(1); a, b = int(args[1]), int(args[2]); q = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(p.fps), "-i", "-", "-c:v", "libx264", "-threads", "1", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
@@ -1191,7 +1338,7 @@ def main():
         q.stdin.close(); sys.exit(q.wait())
     elif cmd == "render":
         if not p.check(): raise SystemExit("\n「直す」を0にしてから書き出す")
-        p.mix(); [p.clip(h["src"], 0, 1) for h in p.shots if h["kind"] == "clip"]; j = int(opt("--jobs", min(4, os.cpu_count() or 1))); k = j * 2; os.makedirs(".parts", exist_ok=True); me = os.path.abspath(__file__); todo = list(range(k)); live = {}
+        p.mix(); [p.clip(h, 0) for h in p.shots if h["kind"] == "clip"]; j = int(opt("--jobs", min(4, os.cpu_count() or 1))); k = j * 2; os.makedirs(".parts", exist_ok=True); me = os.path.abspath(__file__); todo = list(range(k)); live = {}
         while todo or live:
             while todo and len(live) < j: i = todo.pop(0); live[i] = subprocess.Popen([sys.executable, me, "part", p.path, f".parts/{i:02d}.mp4", str(N * i // k), str(N * (i + 1) // k)])
             i = next(iter(live)); r = live.pop(i).wait()
@@ -1219,6 +1366,7 @@ if __name__ == "__main__": main()
 """tools.py - everything around doc.py: material, maps, voice, listening back.
 
   python tools.py setup                          what is missing on this machine
+  python tools.py buzz 深海 深海生物 沈没船 ...  what people look for around these words (YouTube suggestions, daily trends, Wikipedia views)
   python tools.py find "omaha 1957" [--where archive,commons,loc,nasa] [--kind video|image|audio]
   python tools.py look file.mp4 [n]              n stills of a clip (or a photo) -> look.jpg
   python tools.py map land.geojson               the coastlines of the world (Natural Earth, public domain)
@@ -1252,6 +1400,31 @@ def setup():
     try: import doc; print("ok   日本語の書体", doc.japanese_font())
     except BaseException as e: print("なし 日本語の書体", e)
     print("ok   " if os.environ.get("GEMINI_API_KEY") else "なし ", "GEMINI_API_KEY（AIの声を使うときだけ）")
+
+
+def buzz():
+    """Signals of interest, not a forecast. With YOUTUBE_API_KEY: also videos that did far better than their channel's size."""
+    W = [a for a in sys.argv[2:] if not a.startswith("--")]; seen = set(); now = time.gmtime()
+    print("■ YouTube の検索で、続けて打たれている言葉")
+    for w in W:
+        for tail in ("", " なぜ", " 理由", " 謎", " その後", " ドキュメンタリー"):
+            d = get("https://suggestqueries.google.com/complete/search", dict(client="firefox", ds="yt", hl="ja", q=w + tail)); new = [x for x in (d or [0, []])[1] if x not in seen and x != w]; seen.update(new); time.sleep(.4)
+            if new: print(f"  {w + tail}: " + " / ".join(new[:10]))
+    b = get("https://trends.google.com/trending/rss", dict(geo=opt("--geo", "JP")), raw=True)
+    if b: print("■ きょうの急上昇（ジャンルに合う物だけ拾う）\n  " + " / ".join(re.findall(r"<item>\s*<title>([^<]+)", b.decode("utf8", "ignore"))[:20]))
+    print("■ Wikipedia で月に読まれた回数（直近12か月の平均 → 先月）")
+    for w in W:
+        y, m = (now.tm_year, now.tm_mon - 1) if now.tm_mon > 1 else (now.tm_year - 1, 12); d = get(f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/ja.wikipedia/all-access/user/{urllib.parse.quote(w.replace(' ', '_'), safe='')}/monthly/{y - 1}{m:02d}0100/{y}{m:02d}2800"); v = [x["views"] for x in (d or {}).get("items", [])]; time.sleep(1)
+        print(f"  {w}: " + (f"{sum(v) // len(v):,} → {v[-1]:,}" if v else "取れない（記事名が違うか、制限中）"))
+    key = os.environ.get("YOUTUBE_API_KEY")
+    if not key: print("■ 伸びた動画の一覧は、YOUTUBE_API_KEY がないので省略。Web検索で補う"); return
+    print("■ チャンネルの大きさのわりに、よく見られた動画（倍率＝再生数÷登録者数）"); A = "https://www.googleapis.com/youtube/v3/"; R = []
+    for w in W:
+        q = get(A + "search", dict(part="snippet", q=w, type="video", order="viewCount", videoDuration=opt("--length", "any"), relevanceLanguage="ja", maxResults=25, publishedAfter=f"{now.tm_year - 1}-{now.tm_mon:02d}-01T00:00:00Z", key=key)); I = [x["id"]["videoId"] for x in (q or {}).get("items", [])]
+        if not I: continue
+        v = get(A + "videos", dict(part="snippet,statistics", id=",".join(I), key=key)); c = get(A + "channels", dict(part="statistics", id=",".join({x["snippet"]["channelId"] for x in v["items"]}), key=key)); S = {x["id"]: int(x["statistics"].get("subscriberCount", 0)) for x in c["items"]}
+        R += [(int(x["statistics"].get("viewCount", 0)) / max(S.get(x["snippet"]["channelId"], 0), 1000), int(x["statistics"].get("viewCount", 0)), x["snippet"]["publishedAt"][:10], x["snippet"]["title"]) for x in v["items"]]
+    for k, n, d, t in sorted(set(R), reverse=True)[:25]: print(f"  {k:6.1f}倍  {n:>11,}回  {d}  {t}")
 
 
 def find():
@@ -1352,7 +1525,7 @@ def hear():
 
 
 if __name__ == "__main__":
-    c = sys.argv[1] if len(sys.argv) > 1 else ""; f = dict(setup=setup, find=find, look=look, map=lambda: world(sys.argv[2]), voice=voice, split=split, hear=hear).get(c)
+    c = sys.argv[1] if len(sys.argv) > 1 else ""; f = dict(setup=setup, buzz=buzz, find=find, look=look, map=lambda: world(sys.argv[2]), voice=voice, split=split, hear=hear).get(c)
     if not f: raise SystemExit(__doc__)
     f()
 `````
