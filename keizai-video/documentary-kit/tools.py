@@ -83,13 +83,13 @@ def find():
 
 def look():
     import cv2
-    p, n = sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 12; c = cv2.VideoCapture(p); N = int(c.get(7)); fps = c.get(5) or 1; r = []
+    p, n = sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 12; c = cv2.VideoCapture(p); N = int(c.get(7)); fps = c.get(5) or 1; sar = (c.get(40) or 1) / (c.get(41) or 1); r = []
     if N < 2: r = [cv2.imread(p)]
     else:
         for i in range(n):
             f = int(N * (i + .5) / n); c.set(1, f); ok, a = c.read()
             if ok: cv2.putText(a, f"{f/fps:.1f}s", (10, 40), 0, a.shape[0] / 600, (80, 230, 255), 2); r.append(a)
-    r = [cv2.resize(a, (int(a.shape[1] * 270 / a.shape[0]), 270)) for a in r]; k = 4; r += [r[0] * 0] * (-len(r) % k if len(r) > 1 else 0); cv2.imwrite("look.jpg", np.vstack([np.hstack(r[i:i + k]) for i in range(0, len(r), k)]) if len(r) > 1 else r[0]); print(f"look.jpg / {N/fps:.1f}秒 / {int(c.get(3))}x{int(c.get(4))}")
+    r = [cv2.resize(a, (int(a.shape[1] * sar * 270 / a.shape[0]), 270)) for a in r]; k = 4; r += [r[0] * 0] * (-len(r) % k if len(r) > 1 else 0); cv2.imwrite("look.jpg", np.vstack([np.hstack(r[i:i + k]) for i in range(0, len(r), k)]) if len(r) > 1 else r[0]); print(f"look.jpg / {N/fps:.1f}秒 / {int(c.get(3))}x{int(c.get(4))}")
 
 
 def world(out):
@@ -119,7 +119,8 @@ def voice():
 
 
 def words(p, size=None):
-    from faster_whisper import WhisperModel
+    try: from faster_whisper import WhisperModel
+    except ImportError: raise SystemExit("faster_whisper がない。`python3 tools.py setup` で入れる")
     x = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "float32"); m = WhisperModel(size or opt("--ears", "small"), device="cpu", compute_type="int8"); W = []
     for s in m.transcribe(x, language=opt("--lang", "ja"), word_timestamps=True, condition_on_previous_text=False)[0]: W += [(w.word, w.start, w.end) for w in s.words]
     return x, W
@@ -150,17 +151,23 @@ def split():
         a, b = int(cut[i] * 100), int(cut[i + 1] * 100); on = [k for k in range(a, min(b, len(q))) if not q[k]]
         if not on: print(f"  × {l['id']}: 声が見つからない"); continue
         l["file"], l["ss"], l["to"] = wav, round(max(on[0] / 100 - .05, cut[i]), 2), round(min(on[-1] / 100 + .12, cut[i + 1]), 2); c = R[i][2] / max(len(plain(l.get("say") or l["text"])), 1); print(f"  {l['ss']:7.2f}-{l['to']:7.2f}  一致{c*100:3.0f}%  {l['id']} {l['text'][:30]}{'' if c > .55 else '   ← 読みを確かめる'}")
+    for a, b in zip(d["lines"], d["lines"][1:]):              # keep the reader's own pauses when both lines come from this take
+        b.pop("take", None)
+        if a.get("file") == b.get("file") == wav and b["ss"] >= a["to"]: b["take"] = round(b["ss"] - a["to"], 2)
     json.dump(d, open(path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
 
 def hear():
     import doc
-    here = os.path.abspath(sys.argv[3]); p = doc.Project(sys.argv[2]); _, W = words(here)
+    here = os.path.abspath(sys.argv[3]); p = doc.Project(sys.argv[2])
+    if not any(l.get("file") for l in p.lines): raise SystemExit("声のファイルがまだない。聞き取る物がありません")
+    _, W = words(here)
     for l in p.lines:
         a, b = p.at[l["id"]], p.end[l["id"]]; h = "".join(w for w, s, e in W if a - .25 <= (s + e) / 2 <= b + .25); t = l.get("say") or l["text"]; r = difflib.SequenceMatcher(None, plain(t), plain(h)).ratio(); num = re.findall(r"[\d０-９]+", l["text"]); print(f"{'  ' if r > .8 else '△ '}{l['id']} {r*100:3.0f}%\n    台本 {l['text']}\n    耳   {h}" + (f"\n    数字を確かめる: {num}" if num else ""))
 
 
 if __name__ == "__main__":
+    import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     c = sys.argv[1] if len(sys.argv) > 1 else ""; f = dict(setup=setup, buzz=buzz, find=find, look=look, map=lambda: world(sys.argv[2]), voice=voice, split=split, hear=hear).get(c)
     if not f: raise SystemExit(__doc__)
     f()

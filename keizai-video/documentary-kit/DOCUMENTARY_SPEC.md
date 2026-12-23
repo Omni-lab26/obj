@@ -1,6 +1,6 @@
 # ドキュメンタリー動画 制作仕様書
 
-版：1.1（2026年12月23日）
+版：1.2（2026年12月23日）
 
 **この1ファイルを Claude に渡せば、調べる・台本・声・画・音・点検まで通して、ドキュメンタリー動画を1本作れる。** ジャンルは問わない（歴史、科学、自然、人物、事件、経済、技術、文化、社会）。最後に、そのまま動く道具（コード）も付いている。
 
@@ -33,10 +33,10 @@
 見る人　：（例）歴史が好きな大人。予備知識なし
 明暗　　：（おまかせ／暗め／やや暗め／ふつう／明るめ）　　おまかせなら7章のジャンル表で決める
 残したい気持ち：（例）静かな驚き
-声　　　：（AIの声／自分で録る／声なし・文字だけ）
+声　　　：（AIの声／自分で録る／あとで録る／声なし・文字だけ）
 言ってほしいこと・言わないでほしいこと：
 手元の素材：（写真、映像、資料があれば場所を書く）
-どこまで：（案だけ／台本まで／見本10秒／完成まで）　　空欄なら「台本でいったん見せる」
+どこまで：（案だけ／台本まで／見本20秒／完成まで）　　空欄なら「台本でいったん見せる」
 ```
 
 ---
@@ -156,11 +156,11 @@
 
 良い題材は、①問いがある ②食い違いがある ③手で触れる物か、行ける場所がある ④人がいる ⑤使える記録が残っている、のうち4つ以上を満たす。足りないときは、題材を変えるより、**切り口を狭くする**（「戦争」ではなく「1通の電報」）。
 
-### 5-2 冒頭の型（最初の60秒。長さが違えば割合で縮める）
+### 5-2 冒頭の型（10分以上なら最初の60秒。1〜3分なら最初の15〜20秒に縮める）
 
 | 型 | 向く題材 | 順番 | 失敗しやすい所 |
 |---|---|---|---|
-| **W-01 物証から** | 文書、録音、道具、標本がある | 物の1か所（書かれた言葉をそのまま）→ 誰の何か → なぜ読むのか → 分かっている結果 → ところが → 問い → 題名 | 紙が動かず止まって見える。例外を省いて、怪しく見せすぎる |
+| **W-01 物証から** | 文書、録音、道具、標本がある | 物の1か所（書かれた言葉をそのまま）→ 誰の何か → なぜ読むのか → 分かっている結果 → ところが → 問い → 題名 | 紙が止まって見える（光とピントを動かす。紙は流さない）。例外を省いて、怪しく見せすぎる |
 | **W-02 終わりから** | 結果がはっきりしていて強い | 結末の一場面 → その前はどれだけ大きかったか → 結末の中身を短く3つ → 合わない1つ → なぜ → ［ ］年前へ | 人の死を客寄せに使う。戻ったあと年表になる |
 | **W-03 食い違いから** | 評判と事実がずれている | みんなが信じる一言 → 合わない事実 → では評判は間違いか → 数字1つ（直後に間）→ もっと合わない事実 → 問い | 誰も信じていない「思い込み」を作る |
 | **W-04 本人の声から** | 使える肉声か、確かな発言がある | 本人の一言（説明なし）→ 誰がいつどこで → 同じ人の別の行い → 合うのか → 確かめる材料 → 問い | 別の日の映像に言葉をかぶせる。訳を盛る |
@@ -169,6 +169,7 @@
 | **W-07 目の前の不思議から** | 自然、科学、技術 | ふつうの物をじっと見せる → 当たり前でない一点 → 手がかり1つ → 「では、なぜ」→ 題名 | 不思議を言葉で盛る。画がすでに答えている |
 
 **冒頭の決まり**
+- 1分の動画の秒割り：0〜4秒は物1つと語り1文 → 12秒までに問い → 15秒までに題名の約束に触れる → 20秒から答え始める。題名だけの画面は、置くなら最後に3〜4秒。
 - 0〜10秒：物1つ、音1つ、語りは1文まで。番組名、あいさつ、経歴は置かない。
 - 30秒まで：題名の約束に触れる〔根拠あり〕。訂正が要る題名なら、ここで言う。
 - 最後まで取っておいてよいのは「なぜ」だけ。「何が起きたか」は先に言う。
@@ -193,11 +194,11 @@
 | | 1分 | 2分 | 3分 | 10分 | 20分 | 30分 |
 |---|---|---|---|---|---|---|
 | 章 | なし。冒頭だけの作り | なし。問い→ひっくり返し→答え | 3つ | 4〜5 | 6〜8 | 8〜9。1章は3〜4分 |
-| 語り | 220〜260字 | 460〜540字 | 700〜850字 | 2,400〜2,900字 | 4,600〜5,600字 | 7,000〜8,400字 |
+| 語り | 210〜240字 | 440〜520字 | 700〜850字 | 2,400〜2,900字 | 4,600〜5,600字 | 7,000〜8,400字 |
 | 場面の数 | 12〜16 | 22〜30 | 30〜42 | 90〜130 | 170〜240 | 240〜340 |
-| 語りのない時間 | 合計12〜20秒 | 合計20〜30秒 | 合計30〜45秒 | 1章に1か所、5〜12秒 | 1章に1か所、8〜20秒 | 1章に1〜2か所、8〜20秒 |
+| 語りのない時間 | 合計18〜26秒 | 合計30〜42秒 | 合計30〜45秒 | 1章に1か所、5〜12秒 | 1章に1か所、8〜20秒 | 1章に1〜2か所、8〜20秒 |
 | いちばん大きな驚き | 30〜40秒 | 1分15秒ごろ | 1分50秒ごろ | 6分ごろ | 11〜12分ごろ | 16〜18分ごろ（小さな驚きは章ごと） |
-| 固有名詞と数字 | 名前3つ、数字2つ | 名前4つ、数字4つ | 名前5つ、数字6つ | 1分に数字4つまで | 同じ | 同じ |
+| 固有名詞と数字（語りの中で） | 名前3つ、数字2つ | 名前4つ、数字4つ | 名前5つ、数字6つ | 1分に数字4つまで | 同じ | 同じ |
 
 - 10分以上では、6分より短いかたまりに分ける〔根拠あり〕。章の終わりは、次の問いが生まれる一言で閉じる。
 - 長い動画ほど、同じ調子を続けない。「速い章」「静かな章」を交互に置く。
@@ -348,6 +349,8 @@
 | 社会、くらし | `balanced` | つらい証言は `low`。困っている人をいつも暗く撮らない |
 | 子ども向け、学び | `bright` | 謎を出す所だけ `low` |
 
+2つのジャンルにまたがるときは、**いちばん長く映る物**の型を全体に使い、もう一方は場面ごとの型で入れる。型を選んでも素材が暗ければ、`grade` で `gam` を0.7〜0.8、`gain` を1.1にする。
+
 同じジャンルでも、**中身が既定と合わなければ中身に合わせる**（明るく楽しい詐欺師の話、暗い海の生き物の話）。迷ったら、明暗だけを変えた止め絵を2枚作って見せる。
 
 ### 7-3 話の中での上げ下げ
@@ -436,14 +439,18 @@
 
 ## 9. 言葉の「間」
 
-**棒読みに聞こえる大きな原因は、間が短いことより、間がどれも同じくらいの長さなこと**〔根拠あり：落語の間を同じ長さにそろえた実験で、評価が下がった〕。
+★ **基本は、1回で通して読んだ声の間を、そのまま使う。** 行ごとに切って、決めた秒数で並べ直さない。並べ直すと、息と声の流れが切れて「間が変」に聞こえる〔作ってみた結果：オーナーに不自然と言われ、通し読みに戻した〕。
 
-- 間は3段で持つ：短い（約0.4秒）、ふつう（約0.8秒）、長い（約1.4秒）〔根拠あり〕。
-- 似た長さを3つ続けない（道具が知らせる）。
-- 大事な言葉は、**前より後ろを長く**あける〔根拠あり〕。
-- 長い間を1つ作ったら、近くに短い所も作る。全部を長くすると、ただの遅い話になる。
-- 1秒以上の間には、見る物か聞く物を1つ置く。置けなければ詰める。
-- 早口に聞こえたら、声の速さではなく間を足す〔根拠あり〕。声を機械で速めるのは1.1倍まで。
+- 間は**文章で作る**。長く止まってほしい所は段落を分ける。続けてほしい所は1文にする。「、」や「……」を増やすと、変な所で切れる。
+- 手を入れてよいのは、**1分に1か所まで**。画だけを見せる所や、いちばん大事な一言のあとに、`hold` で1〜2秒足す。
+- 通し読みの間が気に入らなければ、秒数をいじらず、文を直して**読み直す**。
+- 声を機械で速めるのは1.1倍まで。間も同じ割合で縮むので、自然さは残る。
+- 1秒以上の間には、見る物か聞く物を1つ置く。
+
+下の秒数は、**声がないときの見積もり**と、通し読みを聞き直すときの目安。通し読みを、この数字に合わせて切り貼りしない。
+
+- 人が「棒読み」と感じる大きな原因は、間がどれも同じ長さなこと〔根拠あり〕。短い（約0.4秒）、ふつう（約0.8秒）、長い（約1.4秒）が混ざっているかを見る。
+- 大事な言葉は、前より後ろが長いと残る〔根拠あり〕。
 
 | 場所 | 耳で聞こえる長さ |
 |---|---|
@@ -451,8 +458,8 @@
 | ふつうの文の終わり | 0.7〜1.0秒 |
 | 大事な言葉・答え・数字の前 | 0.7〜1.1秒 |
 | **数字や答え、強い一言のあと** | **1.0〜1.7秒** |
-| 発言や文書を読む声の前（文字は先に出す） | 0.7〜1.0秒 |
-| 発言や文書を読む声のあと | 1.2〜1.6秒 |
+| 発言や文書を読む所の前（文字は先に出す） | 0.7〜1.0秒 |
+| 発言や文書を読んだあと | 1.0〜1.4秒 |
 | 見る人への質問のあと | 1.4〜1.8秒 |
 | 場面の変わり目 | 1〜3分の動画で1.2〜1.6秒、10分以上で2〜4秒 |
 | 完全な無音（いちばん大事な一言の前か後） | 2〜3秒。1分に1回まで |
@@ -463,15 +470,16 @@
 
 ## 10. 声
 
-- **語りは1人。文書や発言を読む声は、別の声**にする。画面に「読み上げはAI音声（本人の声ではありません）」と出す。★ 実在の人の声に似せない。
+- **声は最初から最後まで1人。人の言葉や文書を読む所も、同じ声で読む。** 声を変えない、響きや音質も変えない（オーナーの好み）。誰の言葉かは、語りと画面の「」で分かるようにする。★ 実在の人の声に似せない。
 - `GEMINI_API_KEY` が見つからなくても、環境の側で鍵が足されていることがある。`voice` を1回だけ試す。だめなら、声なし（字幕つき）の版を作り、「声を付けるには鍵の設定が要る」と伝える。**声がないことを理由に、手を止めない。**
 - 無料の枠には1日の回数の上限がある。上限に当たったら、ほかの作業を進め、続きは翌日と伝える。勝手に有料にしない。
-- AIの声は、台本をまとめて1回で読ませる（話し手ごとに1回）。1行ずつ読ませると、行ごとに調子が変わり、呼び出しの回数も使う。
+- AIの声は、台本をまとめて**1回で**読ませる。章が長ければ、章ごとに1回。1行ずつ読ませると、行ごとに調子が変わり、呼び出しの回数も使う。
 - 読み方の指示文は付けない（指示文まで読み上げることがある）。読み間違えそうな言葉は `say` にかなで書く。**人名、地名、金額、続柄、年号**は特に。
-- `split` で行に切り分ける。言葉の終わりが切れやすいので、「へ」「は」「です」の終わりを見る。
+- `split` は、録音を切り貼りせず、**どの行が何秒目かを書き込む**だけ。間（`take`）は読んだままが残る。言葉の終わりが切れやすいので、「へ」「は」「です」の終わりを見る。
 - ★ 録ったら `hear` で**全行**を台本と見比べる。印が付いた行だけでは足りない。数字、名前、「〜ない」を1つずつ。
 - あなたは音を耳で聞けない。だから報告に必ず「声は耳で聞いていません。［怪しい所の秒数］を聞いてください」と書く。
 - 自分で録る人には、行番号つきの台本を渡し、「1行ごとに2秒あける。言い直しは、その行の頭から」と頼む。1本の録音でも `split` で切れる。
+- **声はあとで録る見本**：下の「声なし」と同じやり方で字幕を出し、長さは見積もりで組む。頭の20秒だけ見せるなら `render … --to 20`。報告に「声はまだ、長さは見積もり」と書く。
 - 声なしの回：`lines` に `file` を付けず、`project.json` に `"burn": true` と書くと、語りが字幕として画面に焼き込まれる（位置は `"burn_y"`、ふつうは950）。長さは字数から決まる。読む速さに合わせ、`gap` を0.3秒ずつ長くする。ほかの文字は、字幕と重ならないよう上か左上へ置く。
 
 ---
@@ -576,7 +584,7 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 
 - 記録映像・写真：「資料映像　1957年　米国『作品名』（Public Domain）」。場所や年が分からなければ「年代不明」と書く。
 - 話の本人や場所でない素材は、**大きめに**「※〇〇とは別の家です」。
-- 別の年の写真：「2021年撮影」。音を足したら「音は別に録音」。
+- 別の年の写真：「2021年撮影」。音を足したら「音は別に録音」、作った音なら「音は合成」。札は12字までにし、詳しくは概要欄へ。
 - 加工（切り出し、色、ぼかし）は書く。
 
 ---
@@ -591,14 +599,16 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 - 音楽は、外して見てみて、足りない所だけに入れる。ずっと流さない。**いちばん大事な一言の直前に切る。**
 - 不気味な音楽は、写っている人の印象まで悪くする〔根拠あり〕。疑いのある人に付けない。
 - 音楽の権利は、画と同じ厳しさで見る。道具の `pad`（低い持続音）と `piano` は自分で合成するので、権利の心配がない。
-- 声の下では、音楽を6dBほど下げる（道具がする）。仕上がりは −14.5 LUFS、最大 −1dB以下。
+- **音楽は、小さいと感じるくらいでちょうどよい。** いちばん大きい所でも、声より20dB以上小さくする（`music_under`。道具が測り、大きすぎれば下げる）。声の下では、さらに6dB下がる。迷ったら下げる。〔オーナーに「少し大きい」と言われた版は、声の切れ目で声より10〜14dB下しかなかった〕
+- 仕上がりは −14.5 LUFS、最大 −1dB以下。声がない見本は −23 LUFS（音楽や風だけを声の大きさまで上げない）。
+- 風・雨・波は、道具で作れる（`"synth": "wind"` `"rain"` `"sea"`）。★ 本物の映像に付けたら、画面に「音は合成」と出す。
 
 | ジャンル | 音楽の量 | 主役の音 |
 |---|---|---|
 | 自然、旅、食 | 少ない（2〜3割） | その場の音 |
 | 事件、謎 | 半分くらい。低い持続音 | 沈黙、紙、足音 |
 | 科学、技術 | 半分くらい。軽く | 機械、実験の音 |
-| 人物、歴史 | 半分くらい。ピアノなど | 文書の声、その時代の音 |
+| 人物、歴史 | 半分くらい。ピアノなど | 部屋の音、その時代の音 |
 
 ---
 
@@ -626,7 +636,7 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 
 # 判定（主張ごと）
 A 一次資料で確認／B 独立した2つ以上で確認／C 1つだけ（「〇〇によると」が要る）／D 解釈（解釈と分かる言い方が要る）／E 資料で食い違う／F 確認できず／G 誤り
-E・F・G が残れば「不合格」。C・D の断りが足りなければ「条件つき合格」。それ以外は「合格」。迷ったら厳しいほう。
+E・F・G が残れば「不合格」。C・D の断りが足りなければ「条件つき合格」。それ以外は「合格」。別のエージェントを使えず自分で確かめたときは、「自己確認では合格（独立の確認なし）」と書く。迷ったら厳しいほう。
 
 # 報告（日本語で短く）
 1. 総合判定
@@ -722,7 +732,7 @@ python3 tools.py setup
   "lines": [
     {"id": "a1", "text": "この島には、時計がありません。", "gap": 2.5},
     {"id": "a2", "text": "でも、誰も遅刻しないんです。", "gap": 0.5, "say": "でも、だれもちこくしないんです。"},
-    {"id": "q1", "text": "「潮が教えてくれる」", "gap": 0.9, "who": "doc", "room": true}
+    {"id": "q1", "text": "「潮が教えてくれる」", "gap": 0.9}
   ],
   "shots": [
     {"id": "s1", "from": 0, "kind": "clip", "src": "src/sea.mp4", "off": 3, "tone": "bright",
@@ -731,7 +741,7 @@ python3 tools.py setup
     {"id": "s2", "from": "a1.end+0.3", "kind": "black",
      "text": [{"s": "時計のない島", "y": 480, "size": 90, "align": "center", "at": "a2"}]},
     {"id": "s3", "from": "a2.end+0.2", "kind": "page", "src": "src/letter.jpg", "tone": "low",
-     "view0": [0.5, 0.4, 1.2], "view1": [0.5, 0.62, 0.6], "move": ["a2.end+0.2", "q1"],
+     "desk": true, "side": -1,
      "focus": [0.1, 0.60, 0.9, 0.64], "focus_at": "q1", "credit": "所蔵 / 権利 / URL"}
   ],
   "sound": {
@@ -745,7 +755,9 @@ python3 tools.py setup
 
 **時刻の書き方**：`12.5`（秒）、`"a1"`（行の始まり）、`"a1.end"`（行の終わり）、`"a1.end+0.6"`、`"end"`（動画の終わり）。
 
-**lines（声）**：`gap`＝前の行からの間（9章）。`who`＝話し手。`say`＝読み方。`room`＝少し響かせる（文書の声）。`file` `ss` `to` は `split` が書き込む。
+**lines（声）**：`gap`＝前の行からの間の見積もり（声が入るまで使う）。`take`＝読んだままの間（`split` が書き込む。あれば `gap` より優先）。`hold`＝読んだままの間に足す秒（1分に1か所まで）。`say`＝読み方。`file` `ss` `to` は `split` が書き込む。対談など、本当に2人いるときだけ `who`。
+
+**全体**：`total`＝全体の長さを決め打ちする（ふつうは書かない）。`tail`＝最後の声のあとの秒。`burn` `burn_y`＝字幕の焼き込み。`thumb`＝サムネイル。
 
 **shots（場面）**：`from` から次の場面の `from` まで続く。
 
@@ -762,9 +774,12 @@ python3 tools.py setup
 | `credit` | ★ 出どころと権利。空だと書き出せない |
 | `role` | この画の役目（11-3） |
 | `again` | 同じ素材の2回目。何が変わるか |
+| `shade` | 文字の下に敷く影の濃さ（0〜1）。明るい空では0.2ほど |
 | `label_needed` | `true` で、再現の札がないと止まる |
 
-**page（文書）**：`view0` `view1`＝`[中心x, 中心y, 見える幅]`（紙の幅が1）。`focus`＝残す行の四角 `[左, 上, 右, 下]`。`invert`＝白黒を反転（反転したと書く）。`snap`＝速く流れて止まる。
+**frames（連番画像）**：場面の始まりが1枚目で、`fps` の速さで進む。大きさ比べの図などは、Python で1枚ずつ描いて `cg/*.png` に置く。
+
+**page（文書）**：`view0` `view1`＝`[中心x, 中心y, 見える幅]`（紙の幅が1）。`focus`＝残す行の四角 `[左, 上, 右, 下]`。`invert`＝白黒を反転（反転したと書く）。★ **ふつうは `"desk": true` を使う**：紙が机に置かれ、カメラが斜めから寄り、窓の光とピントが `focus` の行（`focus_at` の時刻）に届く。`side`＝`-1` 左から／`1` 右から（2回目は変える）。`room`＝まわりをどれだけ見せるか（既定1.5）。紙が横や縦に流れる見せ方（`snap` や長い移動）は、安く見えるので使わない。
 
 **map**：`"geo": "land.geojson", "box": [西, 南, 東, 北], "points": [{"at": [経度, 緯度], "name": "名前", "from": "a2"}], "route": [[経度, 緯度], ...], "grow_at": "a2", "grow": 3`。`text` に「地図：Natural Earth」。
 
@@ -772,7 +787,7 @@ python3 tools.py setup
 
 **text（文字）**：画面は 1920×1080。`x` `y`、`size`、`align`（`left` `center` `right`）、`at` `to`、`color`、`space`（字の間）、`fine`（細かい出典で、読む長さの点検を外す）。
 
-**sound**：`amb`＝場所の音。`fx`＝効果音（`src` か、`synth` の `paper` `thud`）。`music`＝`src` か `pad`（低い持続音）か `piano`（`"notes": [["a1", "D4", 0.6], ...]`）。`silence`＝声のほかを全部消す時間。
+**sound**：`amb`＝場所の音。`fx`＝効果音（`src` か、`synth` の `paper` `thud`）。`music`＝`src` か `pad`（低い持続音）か `piano`（`"notes": [["a1", "D4", 0.6], ...]`）。`silence`＝声のほかを全部消す時間。`amb` の `synth`＝`wind` `rain` `sea`、`lo` `hi`＝残す音の高さ（Hz）、`fade`＝`[入り, 出]`秒、`db`＝大きさ。`room_db`＝部屋の空気（既定 −54）。`music_under`＝音楽を声より何dB下に抑えるか（既定20）。`lufs`＝仕上がりの大きさ。
 
 ### 16-4 道具で足りないとき
 
@@ -898,7 +913,11 @@ python3 tools.py setup
 
 | 起きること | 原因 | 直し方 |
 |---|---|---|
-| 「棒読み」と言われる | 間が同じ長さ。文が書き言葉 | 9章の表で間を散らす。8-1で書き直す |
+| 「棒読み」と言われる | 文が書き言葉。1行ずつ読ませた | 8-1で書き直し、通しで読み直す |
+| 「間が変」と言われる | 行ごとに切って、決めた秒数で並べた | 通し読みの間に戻す（9章） |
+| 「音楽が大きい」 | 声の切れ目で目立つ | `music_under` を24に。鳴らす場所を減らす |
+| 「声が変わって気になる」 | 引用だけ別の声にした | 全部を同じ声で |
+| 文書の場面が「ダサい」 | 紙を横や縦に流した。白黒を反転した | 流さない。机に置いた紙に斜めから寄り、光とピントで1行を見せる |
 | 「スライドみたい」 | 同じ種類の画、同じ長さ、同じ動き | 11-1 |
 | 「全部暗い」 | 型を `dark` のままにした | 7-3。人と場所の場面をカラーで明るく |
 | 「安っぽい」 | 素材サイトの写真、派手な切り替え、文字の飾り | 本物の記録と接写へ。飾りを消す |
@@ -931,6 +950,10 @@ python3 tools.py setup
 | 色 | カラーと白黒を、ほどよく混ぜる |
 | 素材 | 安っぽい素材写真は避ける。素材だけに頼らない |
 | くり返し | 使ってもよいが、使いどころを考える |
+| 声 | 最初から最後まで同じ声。人の言葉を読むときも変えない |
+| 間 | 自然に。秒数で並べ直さない |
+| 音楽 | 小さめ |
+| 文書の見せ方 | 横に流さない |
 | 見本 | 軽く、早く |
 
 ### 記録
@@ -939,6 +962,8 @@ python3 tools.py setup
 |---|---|---|
 | 2026-12-23 | 最初の版 | ― |
 | 2026-12-23 | 「ジャンルだけ入力すれば動画づくり始めてくれる」「最初は２分で作ってみて、その後おｋが出たら３０分くらいの動画に」 | 5-0、5-5、5-6、16-5 |
+| 2026-12-23 | 「人の言葉を読み上げる時声を変えるのやめて」「間が変に感じる　自然な間の取り方して」「Bgm の大きさも考えて少し大きい」「横スライド違うものにして　ダサい」 | 9、10、11、13、19章、道具（`take` `hold` `music_under`） |
+| 2026-12-23 | 仕様書だけで別のジャンル（雲）を試作 | 声なし・見本の手順、1分の秒割り、道具の直し |
 
 ---
 
@@ -956,7 +981,7 @@ python3 tools.py setup
   python doc.py still  project.json 1.5,8,20   stills at these seconds  -> stills.jpg
   python doc.py sheet  project.json            two stills of every shot -> sheet.jpg
   python doc.py mix    project.json            sound only               -> mix.wav
-  python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small]
+  python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small] [--to 20]
   python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, flicker
   python doc.py srt    project.json [out.srt]  subtitles from the lines
   python doc.py thumb  project.json            the picture described under "thumb" -> thumb.jpg (1280x720)
@@ -967,6 +992,7 @@ Needs: ffmpeg, python3, pip install numpy scipy opencv-python-headless pillow
 import glob, hashlib, json, os, re, subprocess, sys, wave
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, fftconvolve, sosfilt
 
 W, H, SR = 1920, 1080, 48000
@@ -975,7 +1001,7 @@ TONES = {
     "dark":     dict(lum=(.05, .24), gam=1.35, gain=.95, sat=.82, vig=.45, grain=.030, shade=.65, black=(.006, .010, .017)),
     "low":      dict(lum=(.10, .34), gam=1.18, gain=1.0, sat=.90, vig=.34, grain=.024, shade=.58, black=(.006, .008, .012)),
     "balanced": dict(lum=(.18, .48), gam=1.04, gain=1.0, sat=.98, vig=.22, grain=.016, shade=.50, black=(.004, .004, .006)),
-    "bright":   dict(lum=(.30, .66), gam=.94,  gain=1.03, sat=1.05, vig=.10, grain=.008, shade=.42, black=(0, 0, 0)),
+    "bright":   dict(lum=(.30, .66), gam=.94,  gain=1.03, sat=1.05, vig=.10, grain=.008, shade=.28, black=(0, 0, 0)),
 }
 yy, xx = np.mgrid[0:H, 0:W].astype("float32")
 rad = ((xx / W - .5) * 2) ** 2 * .75 + ((yy / H - .5) * 2) ** 2 * .8
@@ -1014,9 +1040,9 @@ class Project:
         s.fps = d.get("fps", 24); s.box = d.get("letterbox", 0); s.rate = d.get("voice_rate", 1.0)
         s.tone_name = d.get("tone", "low"); s.lines = d["lines"]; s.shots = d["shots"]
         s.at, s.end, t = {}, {}, 0.
-        for l in s.lines:                                     # the voice is the clock: every line starts after its own gap
+        for l in s.lines:                                     # the voice is the clock. take = the reader's own pause (split writes it), hold = room added to it; without a take, gap
             l["ss"] = l.get("ss", 0.); l["to"] = l.get("to") or (duration(l["file"]) if l.get("file") and os.path.exists(l["file"]) else l["ss"] + len(re.sub(r"[\s、。…「」]", "", l["text"])) / 6.5)
-            t += l.get("gap", .8); s.at[l["id"]] = t; t += (l["to"] - l["ss"]) / s.rate; s.end[l["id"]] = t
+            t += l["take"] / s.rate + l.get("hold", 0) if "take" in l else l.get("gap", .8); s.at[l["id"]] = t; t += (l["to"] - l["ss"]) / s.rate; s.end[l["id"]] = t
         s.total = s.T(d["total"]) if "total" in d else t + d.get("tail", 2.5)
         for i, h in enumerate(s.shots):
             h["a"] = s.T(h.get("from", 0)); h.setdefault("id", f"s{i+1}")
@@ -1045,7 +1071,7 @@ class Project:
         key = hashlib.md5(f"{os.path.abspath(p)}{s.fps}{off}{int(need) + 1}{os.path.getmtime(p)}".encode()).hexdigest()[:12]; d = f".cache/{key}"
         if key not in s.cache:
             if not os.path.exists(f"{d}/done"):
-                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(off), "-t", str(int(need) + 1), "-i", p, "-vf", f"fps={s.fps},scale='if(gt(iw,1920),1920,iw)':-2", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
+                os.makedirs(d, exist_ok=True); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(off), "-t", str(int(need) + 1), "-i", p, "-vf", f"fps={s.fps},scale='trunc(min(iw*if(sar,sar,1),1920)/2)*2':'trunc(ow/dar/2)*2',setsar=1", "-q:v", "2", f"{d}/%05d.jpg"], check=True); open(f"{d}/done", "w").close()
             s.cache[key] = sorted(glob.glob(f"{d}/*.jpg"))
         fs = s.cache[key]
         if not fs: raise SystemExit(f"{h['id']}: {off}秒から先の映像がない（{p}）")
@@ -1126,6 +1152,18 @@ class Project:
                     if m >= i - .01: d.text((X(i), Y(V[i]) - 40), fmt.format(V[i]), font=F(42), fill=ink, anchor="mm", stroke_width=5, stroke_fill=bg)
         return np.asarray(im).astype("float32") / 255
 
+    def desk(s, h, t):
+        """The paper lies on a desk: a low camera leans in, window light creeps up to the passage, focus finds it. Nothing slides."""
+        a = s.image(h["src"]); ph, pw = a.shape[:2]; x0, y0, x1, y1 = h["focus"]; ar = ph / pw; fx, fy = (x0 + x1) / 2, (y0 + y1) / 2 * ar; k = t - h["a"]; L = max(h["b"] - h["a"], .01)
+        go = s.T(h.get("focus_at", h["a"] + 1.2)) - h["a"]; e = float(smooth(k / L)); r = float(smooth((k - max(go - 1.6, 0)) / 1.6)); side = h.get("side", -1); d = max((x1 - x0) * h.get("room", 1.5), .32)
+        C = np.float64([fx + side * d * (.16 - .06 * e), fy + d * (.86 - .14 * e), -d * (1.42 - .30 * e)]); T_ = np.float64([fx, fy + .04 * d, 0]); f = T_ - C; f /= np.linalg.norm(f); up = np.float64([.036 * -side, -1, 0]); R = np.cross(f, up); R *= np.sign(R[0]) / np.linalg.norm(R); U = np.cross(R, f); U *= np.sign(U @ up)
+        F = W / 2 / np.tan(np.radians(18)); M = np.float64([[F, 0, W / 2], [0, F, H / 2], [0, 0, 1]]) @ np.stack([R, -U, f]); M = np.stack([M[:, 0], M[:, 1], -M @ C], 1); q = np.stack([xx, yy, np.ones_like(xx)], -1) @ np.linalg.inv(M).T.astype("float32"); X, Y, dist = q[..., 0] / q[..., 2], q[..., 1] / q[..., 2], 1 / np.abs(q[..., 2])
+        im = cv2.warpPerspective(a, M @ np.diag([1 / pw, 1 / pw, 1.]), (W, H), flags=cv2.INTER_AREA, borderValue=(.03, .028, .025)) * .84; at = lambda y: float((M @ np.float64([fx, y, 1]))[2])
+        coc = np.clip(np.abs(1 - at(fy + .45 * d * (1 - r)) / dist) * 105, 0, 26); V = [0, 2.2, 5, 10, 18, 26]; out = 0          # shallow focus, travelling to the passage
+        for i, v in enumerate(V): out = out + (cv2.GaussianBlur(im, (0, 0), v) if v else im) * np.minimum(np.clip((coc - V[i - 1]) / (v - V[i - 1]), 0, 1) if i else 1., np.clip((V[i + 1] - coc) / (V[i + 1] - v), 0, 1) if i + 1 < len(V) else 1.)[..., None]
+        v = (X * .41 * -side + Y * .91 + k * .010 - fy * .91 - fx * .41 * -side) / (.62 * d) + .5; bars = smooth((.62 - np.abs(v % 1 - .5) * 2) / .22 + .5); g = np.exp(-(((Y - fy) - (1 - r) * .8 * d) / (.36 * d)) ** 2) * (.42 + .58 * bars) * min(1., k / .6 + .15)
+        lit = r * np.exp(-((X - fx) / (.62 * (x1 - x0) + .05)) ** 4 - ((Y - fy) / (.9 * (y1 - y0) * ar + .012)) ** 4) * .85; g = np.maximum(g, lit)[..., None]; out = out * g * np.float32(h.get("light_color", [1.05, .96, .82])) + out * np.float32([.022, .030, .044]); return np.clip(out + cv2.GaussianBlur(np.clip(out - .5, 0, 1), (0, 0), 28) * .45, 0, 1)
+
     def picture(s, h, t):
         k, e = t - h["a"], (t - h["a"]) / max(h["b"] - h["a"], .01); kind = h["kind"]; c = h.get("cam", {}); g = lambda n, d: (lambda v: lerp(v[0], v[-1], smooth(e)))(np.atleast_1d(c.get(n, d)))
         T_ = dict(TONES[h.get("tone", s.tone_name)]); T_.update(h.get("grade", {}))
@@ -1136,7 +1174,7 @@ class Project:
             if kind == "clip": im = s.cover(s.clip(h, k), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
             elif kind == "photo": im = s.cover(s.image(h["src"]), g("z", [1.0, 1.08]), g("x", .5), g("y", .5))
             elif kind == "frames": fs = s.cache.setdefault(h["src"], sorted(glob.glob(h["src"]))); im = s.cover(cv2.imread(fs[min(int(k * s.fps), len(fs) - 1)])[:, :, ::-1].astype("float32") / 255, g("z", 1.), g("x", .5), g("y", .5))
-            elif kind == "page": im = s.page(h, t)
+            elif kind == "page": im = s.desk(h, t) if h.get("desk") else s.page(h, t)
             else: raise SystemExit(f"知らない kind: {kind}")
             y = im @ np.float32([.3, .59, .11]); look = h.get("look", "color")
             im = y[..., None] * np.float32(h.get("tint", [1.02, .98, .91])) if look == "bw" else np.clip(y[..., None] + (im - y[..., None]) * T_["sat"], 0, 1)
@@ -1171,7 +1209,7 @@ class Project:
             X = {"left": x.get("x", 120), "right": x.get("x", W - 120) - w, "center": x.get("x", W / 2) - w / 2}[x.get("align", "left")]
             for c in x["s"]: d.text((X, x.get("y", 900)), c, font=f, fill=col + (int(255 * al),)); X += d.textlength(c, font=f) + sp
         if lay is not None:
-            q = np.asarray(lay).astype("float32") / 255; al = q[..., 3:]; im = im if h["kind"] in ("map", "chart") else im * (1 - np.clip(cv2.GaussianBlur(al, (0, 0), 7), 0, 1)[..., None] * .8); im = im * (1 - al) + q[..., :3] * al
+            q = np.asarray(lay).astype("float32") / 255; al = q[..., 3:]; lite = (q[..., :3] @ np.float32([.3, .59, .11]) > .4)[..., None]; im = im if h["kind"] in ("map", "chart") else im * (1 - np.clip(cv2.GaussianBlur(al * lite, (0, 0), 7), 0, 1)[..., None] * .8); im = im * (1 - al) + q[..., :3] * al
         if s.box: im[:s.box] = 0; im[-s.box:] = 0
         return (np.clip(im, 0, 1) * 255 + np.random.default_rng(n).uniform(-.5, .5, im.shape)).round().clip(0, 255).astype("uint8")
 
@@ -1186,9 +1224,12 @@ class Project:
             return sosfilt(butter(2, hi, "low", fs=SR, output="sos"), x) if hi else x
         def rev(x, sec, bright=2600, seed=1):
             n = int(sec * SR); r = np.random.default_rng(seed); ir = np.stack([filt(r.standard_normal(n), 90, bright) * np.exp(-np.arange(n) / SR * 6.9 / sec) for _ in "ab"], 1); ir /= np.sqrt((ir ** 2).sum(0)); return np.stack([fftconvolve(x, ir[:, c])[:N] for c in (0, 1)], 1)
-        def put(x, at): z = np.zeros(N); a = max(int(at * SR), 0); b = min(N, a + len(x)); z[a:b] = x[:b - a]; return z
+        def put(x, at): z = np.zeros(N); a = min(max(int(at * SR), 0), N); b = min(N, a + len(x)); z[a:b] = x[:b - a]; return z
         st = lambda x: np.stack([x, x], 1); lev = lambda x, db: x / (np.sqrt((x ** 2).mean()) + 1e-9) * 10 ** (db / 20)
         def env(n, f): e = np.ones(n); q = np.arange(n) / SR; return e * np.clip(q / max(f[0], .005), 0, 1) * np.clip((n / SR - q) / max(f[-1], .005), 0, 1)
+        def place(kind, sec):                                 # wind / rain / sea, made here: write 「音は合成」 on real footage
+            n = int(sec * SR); u = np.arange(n) / SR; w = rng.standard_normal(n); slow = lambda f, k: .5 + .5 * np.sin(2 * np.pi * f * u + k + 1.7 * np.sin(2 * np.pi * f * .37 * u))
+            return filt(w, 120, 520) * (.35 + slow(.11, 0)) + filt(w, 500, 1300) * .35 * slow(.17, 2) ** 2 if kind == "wind" else filt(w, 900, 7000) * (.8 + .2 * slow(.2, 1)) if kind == "rain" else filt(w, 90, 2200) * (.12 + slow(.12, 0) ** 3) + filt(w, 2000, 6000) * .25 * slow(.12, -.6) ** 5
         dry, room = np.zeros(N), np.zeros(N)
         for l in s.lines:
             if l.get("file") and os.path.exists(l["file"]):
@@ -1197,7 +1238,7 @@ class Project:
                 else: dry += x
         voice = st(dry) + rev(dry, .5, 3500) * .03 + st(filt(room, 110, 5200)) + rev(room, 1.5, 2600, 7) * .13; bed, mus = np.zeros((N, 2)), np.zeros((N, 2))
         for q in snd.get("amb", []):                          # the sound of a place
-            x = filt(raw(q["src"], q.get("ss", 0), q.get("to")), q.get("lo", 80), q.get("hi", 7000)); x = lev(x, q.get("db", -36)) * env(len(x), q.get("fade", [.6, .8])); z = put(x, s.T(q["at"])); bed += st(z) + rev(z, .9) * .25
+            x = filt(raw(q["src"], q.get("ss", 0), q.get("to")), q.get("lo", 80), q.get("hi", 7000)) if "src" in q else place(q["synth"], s.T(q.get("to", "end")) - s.T(q["at"])); x = lev(x, q.get("db", -36)) * env(len(x), q.get("fade", [.6, .8])); z = put(x, s.T(q["at"])); bed += st(z) + rev(z, .9) * .25
         for q in snd.get("fx", []):                           # one thing making one sound
             if "src" in q: x = raw(q["src"], q.get("ss", 0), q.get("to"))
             else:
@@ -1219,9 +1260,14 @@ class Project:
         air = rev(filt(rng.standard_normal(N), 90, 1100), .4, 1500, 17); air = air / air.std() * 10 ** (snd.get("room_db", -54) / 20); gate = np.ones(N)
         for a, b in snd.get("silence", []): gate[(t >= s.T(a)) & (t < s.T(b))] = 0           # true silence: everything but the voice
         gate = np.convolve(gate, np.ones(240) / 240, "same"); act = np.clip(np.convolve(np.abs(dry + room), np.ones(9600) / 9600, "same") * 14, 0, 1); duck = 1 - (1 - 10 ** (snd.get("duck_db", -6) / 20)) * act
+        talk = np.abs(dry + room) > .02                       # music may never come nearer to the voice than music_under dB
+        if talk.any() and np.abs(mus).max() > 0:
+            vr = np.sqrt(((dry + room)[talk] ** 2).mean()); lv = np.sqrt(uniform_filter1d((mus.mean(1) * duck) ** 2, int(1.5 * SR), mode="constant").clip(0).max()); cap = vr * 10 ** (-snd.get("music_under", 20) / 20)
+            if lv > cap: mus *= cap / lv
+            print(f"音楽は、いちばん大きい所で声より{20 * np.log10(vr / min(lv, cap)):.0f}dB小さい{'（大きすぎたので下げた）' if lv > cap else ''}")
         m = np.tanh((voice + (mus * duck[:, None] + bed * (.6 + .4 * duck)[:, None] + air) * gate[:, None]) * 1.02); m[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))[:, None]
         with wave.open("raw.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m, -1, 1) * 32000).astype("<i2").tobytes())
-        i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
+        i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5 if talk.any() else -23) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
 
     # ---------- subtitles ----------
     def cues(s, shift=0.):
@@ -1237,7 +1283,7 @@ class Project:
         return out
 
     # ---------- checks ----------
-    def gaps(s): return [(l["id"], round(l.get("gap", .8), 2)) for l in s.lines]
+    def gaps(s): return [(l["id"], round(l["take"] / s.rate + l.get("hold", 0) if "take" in l else l.get("gap", .8), 2)) for l in s.lines]
 
     def check(s):
         bad, warn = [], []; seen = {}; prev = None; col = bw = 0.
@@ -1268,17 +1314,19 @@ class Project:
             prev = h
         g = [v for _, v in s.gaps()][1:]
         for i in range(len(g) - 2):
-            if max(g[i:i + 3]) - min(g[i:i + 3]) < .12: warn.append(f"間: {s.lines[i+1]['id']}〜{s.lines[i+3]['id']} の前が同じくらいの長さ {g[i:i+3]}。棒読みに聞こえる")
+            if not all("take" in l for l in s.lines[i + 1:i + 4]) and max(g[i:i + 3]) - min(g[i:i + 3]) < .12: warn.append(f"間: {s.lines[i+1]['id']}〜{s.lines[i+3]['id']} の前が同じくらいの長さ {g[i:i+3]}。棒読みに聞こえる")
         for l in s.lines:
             if len(l["text"]) > 60: warn.append(f"{l['id']}: 1文が{len(l['text'])}字。60字まで")
             if l.get("file") and not os.path.exists(l["file"]): warn.append(f"{l['id']}: 声がまだない（長さは字数からの見積もり）")
+        k = sum(not l.get("file") for l in s.lines)
+        if k: warn.append(f"声がまだない行が{k}つ。長さは字数からの見積もり（声なしの見本なら \"burn\": true で字幕を出す）")
         chars = sum(len(re.sub(r"[\s、。…「」]", "", l["text"])) for l in s.lines); print(f"長さ {s.total:.1f}秒 / 語り {chars}字（1分あたり{chars/s.total*60:.0f}字） / 場面 {len(s.shots)}（平均{s.total/len(s.shots):.1f}秒） / カラー {col/max(col+bw,.01)*100:.0f}%・白黒 {bw/max(col+bw,.01)*100:.0f}%（黒と題名を除く） / 明暗の型 {s.tone_name}")
         print("\n直す（このままでは渡せない）:"); [print(" ×", b) for b in bad] or print("  なし"); print("\n見直す（理由があれば残してよい）:"); [print(" △", w) for w in warn] or print("  なし"); return not bad
 
     def brightness(s, ims):
-        lo, hi = TONES[s.tone_name]["lum"]; print(f"\n明るさ（0〜1。{s.tone_name} の目安は {lo}〜{hi}。外してよいのは、わざとの所だけ）"); vs = []
+        print("\n明るさ（0〜1。場面ごとの型の目安と比べる。外してよいのは、わざとの所だけ。暗すぎたら grade の gam を0.7〜0.8、gain を1.1に）"); vs = []
         for h, im in ims:
-            v = float((im.astype("float32") @ np.float32([.3, .59, .11])).mean() / 255); vs.append(v); print(f"  {h['a']:6.1f}秒 {h['id']:<8}{h['kind']:<7}{v:.2f} {'#' * int(v * 50)}{'' if h['kind'] in ('black','title','map','chart') or lo <= v <= hi else '  ← 目安の外'}")
+            tn = h.get("tone", s.tone_name); lo, hi = TONES[tn]["lum"]; v = float((im.astype("float32") @ np.float32([.3, .59, .11])).mean() / 255); vs.append(v); print(f"  {h['a']:6.1f}秒 {h['id']:<8}{h['kind']:<7}{v:.2f} {'#' * int(v * 50)}{'' if h['kind'] in ('black','title','map','chart','frames') or lo <= v <= hi else f'  ← {tn} の目安 {lo}〜{hi} の外'}")
         run_ = 0
         for (h, _), v in zip(ims, vs):
             run_ = run_ + h["b"] - h["a"] if v < .12 else 0
@@ -1315,19 +1363,19 @@ def loud(p):
 
 
 def main():
-    if len(sys.argv) < 3: raise SystemExit(__doc__)
+    if len(sys.argv) < 3 or "--help" in sys.argv: raise SystemExit(__doc__)
     if sys.argv[1] == "join": return join(sys.argv[2], sys.argv[3:])
     cmd, args = sys.argv[1], sys.argv[3:]; opt = lambda n, d: args[args.index(n) + 1] if n in args else d; out = os.path.abspath(args[0]) if args and not args[0].startswith("--") and cmd in ("render", "scan", "part") else None
-    p = Project(sys.argv[2]); N = int(p.total * p.fps)
+    p = Project(sys.argv[2]); p.total = min(p.total, float(opt("--to", 1e9))); N = int(p.total * p.fps)
     if cmd == "times":
-        for l in p.lines: print(f"{p.at[l['id']]:7.2f} -{p.end[l['id']]:7.2f}  前の間 {l.get('gap', .8):.2f}  {l['id']} {l['text']}")
+        for l in p.lines: print(f"{p.at[l['id']]:7.2f} -{p.end[l['id']]:7.2f}  前の間 {dict(p.gaps())[l['id']]:.2f}  {l['id']} {l['text']}")
         print(); [print(f"{h['a']:7.2f} -{h['b']:7.2f}  {h['b']-h['a']:5.2f}秒  {h['id']} {h['kind']} {h.get('src','')}") for h in p.shots]; print(f"\n合計 {p.total:.2f}秒")
     elif cmd == "check": sys.exit(0 if p.check() else 1)
     elif cmd in ("still", "sheet"):
         ts = [float(v) for v in args[0].split(",")] if cmd == "still" else [h["a"] + (h["b"] - h["a"]) * q for h in p.shots for q in (.35, .85)]
         ims = [cv2.resize(p.frame(min(N - 1, int(v * p.fps))), (800, 450) if cmd == "still" else (480, 270), interpolation=cv2.INTER_AREA) for v in ts]; c = 2 if cmd == "still" else 4
         if cmd == "sheet": p.brightness(list(zip(p.shots, ims[0::2])))
-        [cv2.putText(i, f"{v:.1f}", (8, 26), 0, .7, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
+        ims = [cv2.putText(np.vstack([np.zeros((26, i.shape[1], 3), i.dtype), i]), f"{v:.1f}", (8, 20), 0, .6, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
     elif cmd == "srt": write_srt(p.cues(), args[0] if args else "subtitles.srt")
     elif cmd == "thumb":
         h = dict(p.d["thumb"], id="thumb", a=0., b=4.); p.shots = [h]; cv2.imwrite("thumb.jpg", cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, "thumb.jpg"))
@@ -1356,7 +1404,8 @@ def main():
             if abs(m[i] - (m[i - 1] + m[i + 1]) / 2) > .025 and (m[i] - m[i - 1]) * (m[i + 1] - m[i]) < 0 and min(abs(i / p.fps - c) for c in cuts) > .12: print(f"  ちらつき: {i / p.fps:.2f}秒")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL); main()
 `````
 <!-- END doc.py -->
 
@@ -1447,13 +1496,13 @@ def find():
 
 def look():
     import cv2
-    p, n = sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 12; c = cv2.VideoCapture(p); N = int(c.get(7)); fps = c.get(5) or 1; r = []
+    p, n = sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 12; c = cv2.VideoCapture(p); N = int(c.get(7)); fps = c.get(5) or 1; sar = (c.get(40) or 1) / (c.get(41) or 1); r = []
     if N < 2: r = [cv2.imread(p)]
     else:
         for i in range(n):
             f = int(N * (i + .5) / n); c.set(1, f); ok, a = c.read()
             if ok: cv2.putText(a, f"{f/fps:.1f}s", (10, 40), 0, a.shape[0] / 600, (80, 230, 255), 2); r.append(a)
-    r = [cv2.resize(a, (int(a.shape[1] * 270 / a.shape[0]), 270)) for a in r]; k = 4; r += [r[0] * 0] * (-len(r) % k if len(r) > 1 else 0); cv2.imwrite("look.jpg", np.vstack([np.hstack(r[i:i + k]) for i in range(0, len(r), k)]) if len(r) > 1 else r[0]); print(f"look.jpg / {N/fps:.1f}秒 / {int(c.get(3))}x{int(c.get(4))}")
+    r = [cv2.resize(a, (int(a.shape[1] * sar * 270 / a.shape[0]), 270)) for a in r]; k = 4; r += [r[0] * 0] * (-len(r) % k if len(r) > 1 else 0); cv2.imwrite("look.jpg", np.vstack([np.hstack(r[i:i + k]) for i in range(0, len(r), k)]) if len(r) > 1 else r[0]); print(f"look.jpg / {N/fps:.1f}秒 / {int(c.get(3))}x{int(c.get(4))}")
 
 
 def world(out):
@@ -1483,7 +1532,8 @@ def voice():
 
 
 def words(p, size=None):
-    from faster_whisper import WhisperModel
+    try: from faster_whisper import WhisperModel
+    except ImportError: raise SystemExit("faster_whisper がない。`python3 tools.py setup` で入れる")
     x = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", p, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, "float32"); m = WhisperModel(size or opt("--ears", "small"), device="cpu", compute_type="int8"); W = []
     for s in m.transcribe(x, language=opt("--lang", "ja"), word_timestamps=True, condition_on_previous_text=False)[0]: W += [(w.word, w.start, w.end) for w in s.words]
     return x, W
@@ -1514,17 +1564,23 @@ def split():
         a, b = int(cut[i] * 100), int(cut[i + 1] * 100); on = [k for k in range(a, min(b, len(q))) if not q[k]]
         if not on: print(f"  × {l['id']}: 声が見つからない"); continue
         l["file"], l["ss"], l["to"] = wav, round(max(on[0] / 100 - .05, cut[i]), 2), round(min(on[-1] / 100 + .12, cut[i + 1]), 2); c = R[i][2] / max(len(plain(l.get("say") or l["text"])), 1); print(f"  {l['ss']:7.2f}-{l['to']:7.2f}  一致{c*100:3.0f}%  {l['id']} {l['text'][:30]}{'' if c > .55 else '   ← 読みを確かめる'}")
+    for a, b in zip(d["lines"], d["lines"][1:]):              # keep the reader's own pauses when both lines come from this take
+        b.pop("take", None)
+        if a.get("file") == b.get("file") == wav and b["ss"] >= a["to"]: b["take"] = round(b["ss"] - a["to"], 2)
     json.dump(d, open(path, "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
 
 def hear():
     import doc
-    here = os.path.abspath(sys.argv[3]); p = doc.Project(sys.argv[2]); _, W = words(here)
+    here = os.path.abspath(sys.argv[3]); p = doc.Project(sys.argv[2])
+    if not any(l.get("file") for l in p.lines): raise SystemExit("声のファイルがまだない。聞き取る物がありません")
+    _, W = words(here)
     for l in p.lines:
         a, b = p.at[l["id"]], p.end[l["id"]]; h = "".join(w for w, s, e in W if a - .25 <= (s + e) / 2 <= b + .25); t = l.get("say") or l["text"]; r = difflib.SequenceMatcher(None, plain(t), plain(h)).ratio(); num = re.findall(r"[\d０-９]+", l["text"]); print(f"{'  ' if r > .8 else '△ '}{l['id']} {r*100:3.0f}%\n    台本 {l['text']}\n    耳   {h}" + (f"\n    数字を確かめる: {num}" if num else ""))
 
 
 if __name__ == "__main__":
+    import signal; signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     c = sys.argv[1] if len(sys.argv) > 1 else ""; f = dict(setup=setup, buzz=buzz, find=find, look=look, map=lambda: world(sys.argv[2]), voice=voice, split=split, hear=hear).get(c)
     if not f: raise SystemExit(__doc__)
     f()
