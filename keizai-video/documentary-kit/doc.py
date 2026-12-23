@@ -9,7 +9,7 @@
   python doc.py render project.json out.mp4 [--jobs 4] [--crf 22] [--small] [--to 20]
   python doc.py scan   project.json out.mp4    length, loudness, black, frozen parts, flicker
   python doc.py srt    project.json [out.srt]  subtitles from the lines
-  python doc.py thumb  project.json            the picture described under "thumb" -> thumb.jpg (1280x720)
+  python doc.py thumb  project.json            the picture described under "thumb" (one, or a list of them) -> thumb.jpg / thumb1.jpg, thumb2.jpg (1280x720)
   python doc.py join   film.mp4 ch1/project.json ch2/project.json ...   chapters into one film (+ film.srt, chapter times)
 
 Needs: ffmpeg, python3, pip install numpy scipy opencv-python-headless pillow
@@ -403,7 +403,9 @@ def main():
         ims = [cv2.putText(np.vstack([np.zeros((26, i.shape[1], 3), i.dtype), i]), f"{v:.1f}", (8, 20), 0, .6, (255, 230, 90), 2) for i, v in zip(ims, ts)]; ims += [ims[0] * 0] * (-len(ims) % c); o = "stills.jpg" if cmd == "still" else "sheet.jpg"; cv2.imwrite(o, np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])[:, :, ::-1]); print("->", os.path.join(p.dir, o))
     elif cmd == "srt": write_srt(p.cues(), args[0] if args else "subtitles.srt")
     elif cmd == "thumb":
-        h = dict(p.d["thumb"], id="thumb", a=0., b=4.); p.shots = [h]; cv2.imwrite("thumb.jpg", cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, "thumb.jpg"))
+        L = p.d["thumb"]; L = L if isinstance(L, list) else [L]
+        for i, x in enumerate(L):
+            o = "thumb.jpg" if len(L) == 1 else f"thumb{i + 1}.jpg"; p.shots = [dict(x, id=o, a=0., b=4.)]; cv2.imwrite(o, cv2.resize(p.frame(int(2 * p.fps)), (1280, 720), interpolation=cv2.INTER_AREA)[:, :, ::-1], [1, 92]); print("->", os.path.join(p.dir, o))
     elif cmd == "mix": print(p.mix(), "%.1f LUFS, 最大 %.1f dB" % loud("mix.wav"))
     elif cmd == "part":
         cv2.setNumThreads(1); a, b = int(args[1]), int(args[2]); q = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(p.fps), "-i", "-", "-c:v", "libx264", "-threads", "1", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
