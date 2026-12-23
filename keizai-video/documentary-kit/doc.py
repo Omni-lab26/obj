@@ -225,6 +225,8 @@ class Project:
 
     def frame(s, n):
         t = n / s.fps; h = next((q for q in s.shots if q["a"] <= t < q["b"]), s.shots[-1]); im = s.picture(h, t); lay = None
+        i = s.shots.index(h); x = h.get("dissolve", s.d.get("dissolve", 0)); o = s.shots[i - 1] if i else None         # soft change: the old picture keeps moving under the new one
+        if o and x and t < h["a"] + x and o["kind"] not in ("black", "title") and h["kind"] not in ("black", "title"): im = lerp(s.picture(o, t), im, float(smooth((t - h["a"]) / x)))
         burn = [(dict(s=row, y=s.d.get("burn_y", 950) - 58 * (len(q.split("\n")) - 1 - i), size=44, align="center"), a, b) for a, b, q in (s.cues() if s.d.get("burn") else []) if a - .1 <= t < b for i, row in enumerate(q.split("\n"))]
         for x, a, b in list(s.texts(h)) + burn:
             al = float(smooth((t - a) / .4) * smooth((b - t) / .25)) * x.get("alpha", 1.)
@@ -319,7 +321,7 @@ class Project:
             if h["kind"] == "clip":
                 need = (h.get("off", 0)) + L * h.get("rate", 1); have = duration(src)
                 if have + .05 < need: bad.append(f"{n}: 映像が{need-have:.1f}秒足りない（最後で止まって見える）")
-            if h["kind"] in ("map", "chart") and not any("出典" in x["s"] or "地図" in x["s"] for x in h.get("text", [])): bad.append(f"{n}: 画面に出典がない（「出典：」か「地図：」の行を text に）")
+            if h["kind"] in ("map", "chart") and not h.get("credit"): bad.append(f"{n}: credit（数字や地図の出どころ。概要欄に書く）が空")
             if h["kind"] == "map":
                 for p in h.get("points", []):
                     if not (h["box"][0] <= p["at"][0] <= h["box"][2] and h["box"][1] <= p["at"][1] <= h["box"][3]): bad.append(f"{n}: 地図の「{p['name']}」が枠の外（at は [経度, 緯度]、box は [西, 南, 東, 北]）")
@@ -329,7 +331,10 @@ class Project:
             if src: seen.setdefault(src, n)
             if h.get("label_needed") and not any(k in "".join(x["s"] for x in h.get("text", [])) for k in ("再現", "イメージ", "CG")): bad.append(f"{n}: 再現の札がない")
             if prev and prev["kind"] == h["kind"] and prev.get("look") == h.get("look") and h["kind"] not in ("black", "title"): warn.append(f"{prev['id']}→{n}: 同じ種類の画（{h['kind']}）が続く")
-            if L > 9 and h["kind"] not in ("page",): warn.append(f"{n}: {L:.1f}秒は長い。寄りを替えるか分ける")
+            if L > 13 and h["kind"] not in ("page",): warn.append(f"{n}: {L:.1f}秒は長い。寄りを替えるか分ける")
+            if L < 4 and h["kind"] not in ("black", "title"): warn.append(f"{n}: {L:.1f}秒は短い。画がせわしない")
+            for x in h.get("text", []):
+                if re.search("写真：|映像：|資料映像|出典|提供|CC BY|Public Domain|https?:", x["s"]): bad.append(f"{n}: 画面に出どころの文字「{x['s'][:14]}」。概要欄に移す")
             for x, a, b in s.texts(h):
                 c = len(re.sub(r"\s", "", x["s"])); need = c / (4 if x.get("size", 30) >= 28 else 6) + .3
                 if a < h["a"] - .01 or b > h["b"] + .01: bad.append(f"{n}: 文字「{x['s'][:12]}」が場面の外の時刻")
