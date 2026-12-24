@@ -14,7 +14,7 @@
 
 Needs: ffmpeg, python3, pip install numpy scipy opencv-python-headless pillow
 """
-import glob, hashlib, json, os, re, subprocess, sys, wave
+import glob, hashlib, json, os, re, subprocess, sys, time, wave
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import uniform_filter1d
@@ -292,6 +292,16 @@ class Project:
         return (np.clip(im, 0, 1) * 255 + np.random.default_rng(n).random(im.shape, "float32") - .5).round().clip(0, 255).astype("uint8")
 
     # ---------- sound ----------
+    def groups(s, N):
+        """cuts the film near every 30 s where a shot starts; a part is made again only when something in it changed"""
+        S = s.shots; cut = sorted({0} | {next((i for i, h in enumerate(S) if h["a"] >= 30 * k), 0) for k in range(1, int(s.total // 30) + 1)}); cut = [i for i in cut if not i or S[i]["a"] * s.fps < N - 1]; G = []; first = lambda i: int(-(-S[i]["a"] * s.fps // 1)) if i else 0
+        base = [Q, hashlib.md5(open(__file__, "rb").read()).hexdigest(), {k: v for k, v in s.d.items() if k not in ("lines", "shots", "sound", "thumb")}]
+        for i, j in zip(cut, cut[1:] + [len(S)]):
+            a, b = first(i), min(N, first(j)) if j < len(S) else N; near = [{x: v for x, v in h.items() if x not in ("id", "credit", "again", "role")} for h in S[max(i - 1, 0):j]]
+            m = [os.path.getmtime(h["src"]) for h in near if h.get("src") and os.path.exists(h["src"])]; at = {x: round(v, 3) for x, v in s.at.items() if S[i]["a"] - 30 < v < S[j - 1]["b"] + 30}
+            G.append((a, b, ".parts/" + hashlib.md5(json.dumps([base, near, a, b, m, at], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:12] + ".mp4"))
+        return G
+
     def mix(s, out="mix.wav"):
         N = int(s.total * SR); t = np.arange(N) / SR; snd = s.d.get("sound", {}); rng = np.random.default_rng(3)
         def raw(p, ss=0, to=None, af="anull"):
@@ -484,13 +494,17 @@ def main():
         q.stdin.close(); sys.exit(q.wait())
     elif cmd == "render":
         if not p.check(): raise SystemExit("\n「直す」を0にしてから書き出す")
-        p.mix(); [p.clip(h, 0) for h in p.shots if h["kind"] == "clip"]; j = int(opt("--jobs", min(4, os.cpu_count() or 1))); k = j * 2; os.makedirs(".parts", exist_ok=True); me = os.path.abspath(__file__); todo = list(range(k)); live = {}
+        p.mix(); [p.clip(h, 0) for h in p.shots if h["kind"] == "clip"]; j = int(opt("--jobs", min(4, os.cpu_count() or 1))); os.makedirs(".parts", exist_ok=True); me = os.path.abspath(__file__)
+        snap = os.path.join(p.dir, ".render.json"); json.dump(json.load(open(p.path, encoding="utf8")), open(snap, "w", encoding="utf8"), ensure_ascii=False)   # the parts read this copy, so project.json can be edited meanwhile
+        G = p.groups(N); todo = [g for g in G if not os.path.exists(g[2])]; k = len(todo); live = []; print(f"{len(G)}組のうち、作り直すのは{k}組", flush=True)
         while todo or live:
-            while todo and len(live) < j: i = todo.pop(0); live[i] = subprocess.Popen([sys.executable, me, "part", p.path, f".parts/{i:02d}.mp4", str(N * i // k), str(N * (i + 1) // k)] + (["--draft"] if Q < 1 else []))
-            i = next(iter(live)); r = live.pop(i).wait()
-            if r: raise SystemExit(f"書き出しに失敗（{i}番）")
-            print(f"{k-len(todo)-len(live)}/{k}", flush=True)
-        open(".parts/list.txt", "w").write("".join(f"file {i:02d}.mp4\n" for i in range(k)))
+            while todo and len(live) < j: g = todo.pop(0); live.append((g, subprocess.Popen([sys.executable, me, "part", snap, g[2] + ".tmp.mp4", str(g[0]), str(g[1])] + (["--draft"] if Q < 1 else []))))
+            time.sleep(.3)
+            for g, q in [x for x in live if x[1].poll() is not None]:
+                live.remove((g, q))
+                if q.returncode: [x[1].terminate() for x in live]; raise SystemExit(f"書き出しに失敗（{g[0] / p.fps:.0f}〜{g[1] / p.fps:.0f}秒）")
+                os.replace(g[2] + ".tmp.mp4", g[2]); print(f"{k-len(todo)-len(live)}/{k}", flush=True)
+        open(".parts/list.txt", "w").write("".join(f"file {os.path.basename(g[2])}\n" for g in G))
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-i", ".parts/list.txt", "-i", "mix.wav"] + (["-vf", "scale=1280:-2"] if "--small" in args else []) + ["-c:v", "libx264", "-crf", opt("--crf", "22"), "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", out], check=True); print("->", out, f"{os.path.getsize(out)/1e6:.0f}MB")
     elif cmd == "scan":
         i, pk = loud(out); d = duration(out); print(f"長さ {d:.1f}秒（予定 {p.total:.1f}） / 音量 {i:.1f} LUFS（-16〜-13） / 最大 {pk:.1f} dB（-1以下）")
