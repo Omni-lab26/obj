@@ -442,6 +442,7 @@ class Project:
 def wrap(q):
     m = len(q) // 2; c = [i + 1 for i, x in enumerate(q[:-1]) if x in "、。？！」"]; i = min(c, key=lambda v: abs(v - m)) if c and min(abs(v - m) for v in c) < 9 else m
     while i < len(q) and q[i] in "、。？！」』ーっゃゅょん": i += 1
+    while 0 < i < len(q) and "ぁ" <= q[i] <= "ん" and "一" <= q[i - 1] <= "龥": i += 1   # 扱｜う
     return q[:i] + "\n" + q[i:] if i < len(q) else q
 
 
