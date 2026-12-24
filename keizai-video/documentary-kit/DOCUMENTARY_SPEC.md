@@ -94,7 +94,7 @@
 ## 4. 準備
 
 - 道具：`ffmpeg`、`python3`、`pip install numpy scipy opencv-python-headless pillow faster-whisper`
-- 日本語の書体：明朝か太めのゴシックを `fonts/` に置く（例：Shippori Mincho B1 Bold、Noto Sans JP Bold。SIL Open Font License で、動画に使える）。`setup` が、本当に日本語が入っている書体かどうかまで確かめる。
+- 日本語の書体：`fonts/` に置く（例：Yusei Magic、Zen Maru Gothic Medium、Noto Sans JP Bold。SIL Open Font License で、動画に使える）。`setup` が、本当に日本語が入っている書体かどうかまで確かめる。
 - 声：AIの声を使うなら、オーナーが自分で鍵を環境に設定する。★ **鍵をチャットに貼らせない。** 動画の中や保存するファイルにも書かない。
 - 置き場所：作品ごとに1つのフォルダー。
 
@@ -546,7 +546,7 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 
 ### 11-6 画面の文字
 
-- 日本語の書体は明朝が基本（例：しっぽり明朝 B1 Bold）。英語は EB Garamond SemiBold。どちらも SIL Open Font License で、動画に使える。明るく軽い題材なら、太めのゴシックでもよい。
+- 日本語の書体は、映画の字幕のような丸い書体が基本（Yusei Magic）。英語の行と英語版は、同じ丸さの Zen Maru Gothic Medium。どちらも SIL Open Font License で、動画に使える。英語版は project.json に `"lang": "en"` を書く（日本語の入っていない書体でも使えるようになる）。
 - ★ 外国語の書類や発言を見せるときは、原文を上、日本語訳をすぐ下に置き、訳を “ ” で囲む。原文どおりの言葉だけに “ ” を付ける。
   - 書類（`desk`）では、`scrim`（マーカーの下を暗くする時刻）と、文字の `under`（マーカーの下からの距離。66が目安）を使う。訳がマーカーのすぐ下に来る。
   - 写真の上は左下に、原文（36前後、少し暗く）→ 訳（52前後）。黒い画面は、2つを1組にして真ん中に置く。原文の書体は、文字ごとに `font` で指定する。
@@ -1086,7 +1086,7 @@ class Project:
         for i, h in enumerate(s.shots):
             h["a"] = s.T(h.get("from", 0)); h.setdefault("id", f"s{i+1}")
         for i, h in enumerate(s.shots): h["b"] = s.shots[i + 1]["a"] if i + 1 < len(s.shots) else s.total
-        s.font = japanese_font(d.get("font"))
+        s.font = (d["font"] if d.get("lang", "ja") != "ja" else japanese_font(d.get("font")))
         s.cache = {}
 
     def T(s, e):

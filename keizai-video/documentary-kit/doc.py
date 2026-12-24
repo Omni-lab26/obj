@@ -73,7 +73,7 @@ class Project:
         for i, h in enumerate(s.shots):
             h["a"] = s.T(h.get("from", 0)); h.setdefault("id", f"s{i+1}")
         for i, h in enumerate(s.shots): h["b"] = s.shots[i + 1]["a"] if i + 1 < len(s.shots) else s.total
-        s.font = japanese_font(d.get("font"))
+        s.font = (d["font"] if d.get("lang", "ja") != "ja" else japanese_font(d.get("font")))
         s.cache = {}
 
     def T(s, e):
