@@ -94,7 +94,7 @@
 ## 4. 準備
 
 - 道具：`ffmpeg`、`python3`、`pip install numpy scipy opencv-python-headless pillow faster-whisper`
-- 日本語の書体：太めのゴシックを `fonts/` に置く（例：Noto Sans JP Bold。SIL Open Font License で、動画に使える）。`setup` が、本当に日本語が入っている書体かどうかまで確かめる。
+- 日本語の書体：明朝か太めのゴシックを `fonts/` に置く（例：Shippori Mincho B1 Bold、Noto Sans JP Bold。SIL Open Font License で、動画に使える）。`setup` が、本当に日本語が入っている書体かどうかまで確かめる。
 - 声：AIの声を使うなら、オーナーが自分で鍵を環境に設定する。★ **鍵をチャットに貼らせない。** 動画の中や保存するファイルにも書かない。
 - 置き場所：作品ごとに1つのフォルダー。
 
@@ -546,6 +546,10 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 
 ### 11-6 画面の文字
 
+- 日本語の書体は明朝が基本（例：しっぽり明朝 B1 Bold）。英語は EB Garamond SemiBold。どちらも SIL Open Font License で、動画に使える。明るく軽い題材なら、太めのゴシックでもよい。
+- ★ 外国語の書類や発言を見せるときは、原文を上、日本語訳をすぐ下に置き、訳を “ ” で囲む。原文どおりの言葉だけに “ ” を付ける。
+  - 書類（`desk`）では、`scrim`（マーカーの下を暗くする時刻）と、文字の `under`（マーカーの下からの距離。66が目安）を使う。訳がマーカーのすぐ下に来る。
+  - 写真の上は左下に、原文（36前後、少し暗く）→ 訳（52前後）。黒い画面は、2つを1組にして真ん中に置く。原文の書体は、文字ごとに `font` で指定する。
 - 書体は1つ、太さ2種類まで。大きさは4段（80以上の題名・数字／40前後の要点／30前後の説明／26前後の「再現イメージ」）。24より小さくしない。
 - 出す時刻は、その言葉を言う瞬間か、少し前。読む長さは、1秒に4字。
 - 1画面に、要点1つ＋説明1つまで。出どころは出さない。長い但し書きは、前の画面に移すか短くする。**短くしたら意味が変わっていないか、事実確認に戻す。**
@@ -1231,6 +1235,19 @@ class Project:
                     if m >= i - .01: d.text((X(i), Y(V[i]) - 40 * Q), fmt.format(V[i]), font=F(42), fill=ink, anchor="mm", stroke_width=5, stroke_fill=bg)
         return np.asarray(im).astype("float32") / 255
 
+    def under(s, h):
+        """Where the marked passage of a desk shot ends on screen: centre x, lowest y (0-1080), found over the whole time its translation is up."""
+        key = "under" + h["id"]
+        if key not in s.cache:
+            a = s.image(h["src"]); ar = a.shape[0] / a.shape[1]; x0, y0, x1, y1 = h["focus"]; fx, fy = (x0 + x1) / 2, (y0 + y1) / 2 * ar; L = max(h["b"] - h["a"], .01); side = h.get("side", -1); d = max((x1 - x0) * h.get("room", 1.5), h.get("near", .32)); m = h.get("under") or h.get("mark") or h["focus"]; m = m if isinstance(m[0], list) else [m]; P = []
+            for t in np.linspace(s.T(h["scrim"]), h["b"], 6):
+                e = float(smooth((t - h["a"]) / L)); C = np.float64([fx + side * d * (.16 - .06 * e), fy + d * (.86 - .14 * e), -d * (1.42 - .30 * e)]); T_ = np.float64([fx, fy + .04 * d, 0]); f = T_ - C; f /= np.linalg.norm(f); up = np.float64([.036 * -side, -1, 0]); R = np.cross(f, up); R *= np.sign(R[0]) / np.linalg.norm(R); U = np.cross(R, f); U *= np.sign(U @ up)
+                F = W / 2 / np.tan(np.radians(18)); M = np.float64([[F, 0, W / 2], [0, F, H / 2], [0, 0, 1]]) @ np.stack([R, -U, f]); M = np.stack([M[:, 0], M[:, 1], -M @ C], 1)
+                for r in m:
+                    for x in (r[0], r[2]): q = M @ np.float64([x, r[3] * ar, 1]); P.append((q[0] / q[2] / Q, q[1] / q[2] / Q))
+            X = [min(max(x, 0), 1920) for x, _ in P]; s.cache[key] = ((min(X) + max(X)) / 2, max(y for _, y in P), max(X) - min(X))
+        return s.cache[key]
+
     def desk(s, h, t):
         """The paper lies on a desk: a low camera leans in, window light creeps up to the passage, focus finds it. Nothing slides."""
         a = s.marked(h, t); ph, pw = a.shape[:2]; x0, y0, x1, y1 = h["focus"]; ar = ph / pw; fx, fy = (x0 + x1) / 2, (y0 + y1) / 2 * ar; k = t - h["a"]; L = max(h["b"] - h["a"], .01)
@@ -1245,7 +1262,9 @@ class Project:
             bl = im if not v else cv2.GaussianBlur(im, (0, 0), v * Q) if v < 6 else cv2.resize(cv2.GaussianBlur(small, (0, 0), v * Q / 4), (W, H), interpolation=cv2.INTER_CUBIC)
             wt = np.minimum(np.clip((coc - V[i - 1]) / (v - V[i - 1]), 0, 1) if i else np.float32(1), np.clip((V[i + 1] - coc) / (V[i + 1] - v), 0, 1) if i + 1 < len(V) else np.float32(1)).astype("float32"); out = out + bl * wt[..., None]
         v = (X * .41 * -side + Y * .91 + k * .010 - fy * .91 - fx * .41 * -side) / (.62 * d) + .5; bars = smooth((.62 - np.abs(v % 1 - .5) * 2) / .22 + .5); g = np.exp(-(((Y - fy) - (1 - r) * .8 * d) / (.36 * d)) ** 2) * (.42 + .58 * bars) * (1. if h.get("lit") else min(1., k / .6 + .15))
-        lit = r * np.exp(-((X - fx) / (.62 * (x1 - x0) + .05)) ** 4 - ((Y - fy) / (.9 * (y1 - y0) * ar + .012)) ** 4) * .85; g = np.maximum(g, lit)[..., None]; out = out * g * np.float32(h.get("light_color", [1.05, .96, .82])) + out * np.float32([.022, .030, .044]); return np.clip(out + cv2.resize(cv2.GaussianBlur(cv2.resize(np.clip(out - .5, 0, 1), (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), 28 * Q / 8), (W, H)) * .45, 0, 1)
+        lit = r * np.exp(-((X - fx) / (.62 * (x1 - x0) + .05)) ** 4 - ((Y - fy) / (.9 * (y1 - y0) * ar + .012)) ** 4) * .85; g = np.maximum(g, lit)[..., None]; out = out * g * np.float32(h.get("light_color", [1.05, .96, .82])) + out * np.float32([.022, .030, .044]); 
+        if h.get("scrim"): out = out * (1 - float(smooth((t - s.T(h["scrim"])) / .7)) * .95 * smooth((yy / Q - s.under(h)[1] - 6) / 62))[..., None].astype("float32")          # the paper below the passage sinks into shadow: room for the translation
+        return np.clip(out + cv2.resize(cv2.GaussianBlur(cv2.resize(np.clip(out - .5, 0, 1), (W // 8, H // 8), interpolation=cv2.INTER_AREA), (0, 0), 28 * Q / 8), (W, H)) * .45, 0, 1)
 
     def picture(s, h, t):
         k, e = t - h["a"], (t - h["a"]) / max(h["b"] - h["a"], .01); kind = h["kind"]; c = h.get("cam", {}); g = lambda n, d: (lambda v: lerp(v[0], v[-1], smooth(e)))(np.atleast_1d(c.get(n, d)))
@@ -1292,11 +1311,14 @@ class Project:
             al = float(smooth((t - a) / .4) * smooth((b - t) / .25)) * x.get("alpha", 1.)
             if al <= .01: continue
             if lay is None: lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
-            z = round(x.get("size", 30) * Q); f = ImageFont.truetype(x.get("font", s.font), z); sp = x.get("space", 1) * Q; flat = h["kind"] in ("map", "chart"); col = tuple(x.get("color", PAPER[h.get("tone", s.tone_name)][3] if flat else [238, 233, 222])); w = sum(d.textlength(c, font=f) + sp for c in x["s"]) - sp
+            if "under" in x:
+                ux, uy, uw = s.under(h); x = {**x, "y": uy + x["under"], "x": 960 if uw > 900 else ux, "align": "center"}; half = ImageDraw.Draw(Image.new("L", (4, 4))).textlength(x["s"], font=ImageFont.truetype(x.get("font", s.font), x["size"])) / 2 + len(x["s"]) * x.get("space", 1) / 2; x["x"] = min(max(x["x"], 120 + half), 1800 - half)
+            z = round(x.get("size", 30) * Q); f = ImageFont.truetype(x.get("font", s.font), z); sp = x.get("space", 1) * Q; flat = h["kind"] in ("map", "chart"); col = tuple(x.get("color", PAPER[h.get("tone", s.tone_name)][3] if flat else [238, 233, 222])); roman = not re.search("[ぁ-龥]", x["s"]); w = (d.textlength(x["s"], font=f) if roman else sum(d.textlength(c, font=f) + sp for c in x["s"]) - sp)
             X = {"left": x.get("x", 120) * Q, "right": x.get("x", 1800) * Q - w, "center": x.get("x", 960) * Q - w / 2}[x.get("align", "left")]
-            for c in x["s"]: d.text((X, x.get("y", 900) * Q), c, font=f, fill=col + (int(255 * al),)); X += d.textlength(c, font=f) + sp
+            if roman: d.text((X, x.get("y", 900) * Q), x["s"], font=f, fill=col + (int(255 * al),))
+            for c in "" if roman else x["s"]: d.text((X, x.get("y", 900) * Q), c, font=f, fill=col + (int(255 * al),)); X += d.textlength(c, font=f) + sp
         if lay is not None:
-            q = np.asarray(lay).astype("float32") / 255; al = q[..., 3:]; lite = (q[..., :3] @ np.float32([.3, .59, .11]) > .4)[..., None]; im = im if h["kind"] in ("map", "chart") else im * (1 - np.clip(cv2.GaussianBlur(al * lite, (0, 0), 7 * Q), 0, 1)[..., None] * .8); im = im * (1 - al) + q[..., :3] * al
+            q = np.asarray(lay).astype("float32") / 255; al = q[..., 3:]; lite = (q[..., :3] @ np.float32([.3, .59, .11]) > .4)[..., None]; im = im if h["kind"] in ("map", "chart") else im * (1 - np.clip(np.maximum(cv2.GaussianBlur(al * lite, (0, 0), 7 * Q) * .85, cv2.GaussianBlur(al * lite, (0, 0), 24 * Q) * 1.7), 0, .82)[..., None]); im = im * (1 - al) + q[..., :3] * al
         if s.box: im[:s.box] = 0; im[-s.box:] = 0
         return (np.clip(im, 0, 1) * 255 + np.random.default_rng(n).random(im.shape, "float32") - .5).round().clip(0, 255).astype("uint8")
 
