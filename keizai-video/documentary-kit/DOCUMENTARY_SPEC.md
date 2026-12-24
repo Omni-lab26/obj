@@ -450,7 +450,7 @@
 - 間は**文章で作る**。長く止まってほしい所は段落を分ける。続けてほしい所は1文にする。「、」や「……」を増やすと、変な所で切れる。
 - 手を入れてよいのは、**1分に1か所まで**。画だけを見せる所や、いちばん大事な一言のあとに、`hold` で1〜2秒足す。
 - 通し読みの間が気に入らなければ、秒数をいじらず、文を直して**読み直す**。
-- 声を機械で速めるのは1.1倍まで。間も同じ割合で縮むので、自然さは残る。
+- ★ 声を機械で速めない（1.06倍でも「早い」と言われた）。1.0倍か、少しゆっくり（0.96倍ほど）。話題が変わる所は、間が0.6〜0.9秒あるか見る。0.2秒しかなければ `hold` で足す。
 - 1秒以上の間には、見る物か聞く物を1つ置く。
 
 下の秒数は、**声がないときの見積もり**と、通し読みを聞き直すときの目安。通し読みを、この数字に合わせて切り貼りしない。
@@ -532,7 +532,8 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 - 声と画を同時に替えない。画を0.1〜0.3秒先か後にずらす。次の場面の音を0.3〜0.8秒先に鳴らすと、なめらかにつながる。
 - 重い話のときは、速く切らない。驚きの直後は、長めに見せる。
 - 動く物は、ゆっくり始まり、ゆっくり止まる。止まったあと、0.5秒は見せる。
-- 写真1枚を、細部 → 視線の先 → 全体、の3つに分けて見せると、1枚で場面になる。
+- ★ 写真1枚を、ゆっくり寄るだけで6秒より長く持たせない（退屈と言われた）。細部 → 視線の先 → 全体、と見せる所を動かすと、1枚で場面になる。道具では `views` を使う。例：手もとの紙 → 顔、錠を1つずつ → 3つ全部、旗 → 入口 → 建物。
+- 画だけ見ても小さな話になる組にする。例：玄関 → 家 → 家に帰る子ども。語りと関係の薄い景色で埋めない。
 
 ### 11-6 画面の文字
 
@@ -779,6 +780,7 @@ python3 tools.py setup
 | `light` | `[x, y, 広さ]`（0〜1）。そこだけ照らす |
 | `grade` | 細かい調整。`{"gam": 1.2, "gain": 1.0, "sat": 0.9}`。`gam` は大きいほど暗い |
 | `cam` | `z` 大きさ、`x` `y` 中心（0〜1）。`[始め, 終わり]` で動く |
+| `views` | 写真の中で見せる所を順に動かす。`[[0, x, y, 大きさ], ["a1+3", x, y, 大きさ], …]`。`glide` は移る秒数（1.8）、`creep` は止まっている間の寄り（0.007） |
 | `off` `rate` | 映像の何秒目から／速さ（0.5で半分） |
 | `fade` | `[入り, 出]` の秒。ふつうは書かない |
 | `dissolve` | 前の画と重ねて替える秒。全体にも場面ごとにも書ける |
@@ -1108,6 +1110,12 @@ class Project:
         if k < .5: f = max(k * 1.2, .05); a = cv2.resize(a, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); k /= f
         return np.clip(cv2.warpAffine(a, np.float32([[k, 0, W / 2 - x], [0, k, H / 2 - y]]), (W, H), flags=cv2.INTER_CUBIC if k > 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0, 1)
 
+    def travel(s, h, t):
+        """One photograph shown like a scene: views = [[when, x, y, zoom], ...]. It rests on each view (still creeping in), then glides to the next."""
+        V = [(s.T(q[0]) if i else h["a"], *q[1:4]) for i, q in enumerate(h["views"])]; x, y, z = V[0][1:]; mv = h.get("glide", 1.8)
+        for a, x1, y1, z1 in V[1:]: e = float(smooth((t - a) / mv)); x, y, z = lerp(x, x1, e), lerp(y, y1, e), z * (z1 / z) ** e
+        return z * (1 + h.get("creep", .007) * (t - h["a"])), x, y
+
     def page(s, h, t):
         """A document: the camera travels from view to view; the passage in focus stays sharp, the rest falls away."""
         a = s.image(h["src"]); a = 1 - a if h.get("invert") else a; ph, pw = a.shape[:2]
@@ -1187,7 +1195,7 @@ class Project:
         else:
             raw = False
             if kind == "clip": im = s.cover(s.clip(h, k), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
-            elif kind == "photo": im = s.cover(s.image(h["src"]), g("z", [1.0, 1.08]), g("x", .5), g("y", .5))
+            elif kind == "photo": im = s.cover(s.image(h["src"]), *(s.travel(h, t) if h.get("views") else (g("z", [1.0, 1.08]), g("x", .5), g("y", .5))))
             elif kind == "frames": fs = s.cache.setdefault(h["src"], sorted(glob.glob(h["src"]))); im = s.cover(cv2.imread(fs[min(int(k * s.fps), len(fs) - 1)])[:, :, ::-1].astype("float32") / 255, g("z", 1.), g("x", .5), g("y", .5))
             elif kind == "page": im = s.desk(h, t) if h.get("desk") else s.page(h, t)
             else: raise SystemExit(f"知らない kind: {kind}")
@@ -1321,6 +1329,11 @@ class Project:
             if src: seen.setdefault(src, n)
             if h.get("label_needed") and not any(k in "".join(x["s"] for x in h.get("text", [])) for k in ("再現", "イメージ", "CG")): bad.append(f"{n}: 再現の札がない")
             if prev and prev["kind"] == h["kind"] and prev.get("look") == h.get("look") and h["kind"] not in ("black", "title"): warn.append(f"{prev['id']}→{n}: 同じ種類の画（{h['kind']}）が続く")
+            if h["kind"] == "photo" and L > 6.5:
+                v = [h["a"]] + [s.T(q[0]) for q in h.get("views", [])[1:]] + [h["b"]]; r = max(y - x for x, y in zip(v, v[1:]))
+                if r > 6.5: warn.append(f"{n}: 写真1枚を同じ見せ方で{r:.1f}秒。退屈に見える。views で細部→視線→全体と動かす")
+            for q in h.get("views", [])[1:]:
+                if not h["a"] < s.T(q[0]) < h["b"] - .8: bad.append(f"{n}: views の時刻 {q[0]} が場面の外か、終わりに近すぎる")
             if L > 13 and h["kind"] not in ("page",): warn.append(f"{n}: {L:.1f}秒は長い。寄りを替えるか分ける")
             if L < 4 and h["kind"] not in ("black", "title"): warn.append(f"{n}: {L:.1f}秒は短い。画がせわしない")
             for x in h.get("text", []):
