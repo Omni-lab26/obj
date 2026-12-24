@@ -733,7 +733,7 @@ python3 tools.py setup
 | `python3 doc.py still project.json 3,12.5` | その秒だけを大きく見る → `stills.jpg` |
 | `python3 doc.py mix project.json` | 音だけ作る |
 | `python3 tools.py hear project.json mix.wav` | 機械の耳で、全行を聞き直す |
-| `python3 doc.py render project.json 完成.mp4` | 書き出す。見本は `--small`、軽くするなら `--crf 26` |
+| `python3 doc.py render project.json 完成.mp4` | 書き出す。見本は `--small`、軽くするなら `--crf 26`。**2回目からは、直した場面を含む約30秒ぶんだけを作り直す**（`.parts` を消さない） |
 | `python3 doc.py scan project.json 完成.mp4` | 長さ・音量・黒・止まり・ちらつきを調べる |
 | `python3 doc.py srt project.json` | 字幕を作る |
 | `python3 doc.py thumb project.json` | サムネイル（`project.json` の `"thumb"`）→ `thumb.jpg` |
