@@ -295,7 +295,7 @@ class Project:
         if o and x and t < h["a"] + x and o["kind"] not in ("black", "title") and h["kind"] not in ("black", "title"): im = lerp(s.picture(o, t), im, float(smooth((t - h["a"]) / x)))
         burn = [(dict(s=row, y=s.d.get("burn_y", 950) - 58 * (len(q.split("\n")) - 1 - i), size=44, align="center"), a, b) for a, b, q in (s.cues() if s.d.get("burn") else []) if a - .1 <= t < b for i, row in enumerate(q.split("\n"))]
         for x, a, b in list(s.texts(h)) + burn:
-            al = float(smooth((t - a) / .4) * smooth((b - t) / .25)) * x.get("alpha", 1.)
+            al = float((1. if x.get("stay") else smooth((t - a) / .4)) * smooth((b - t) / .25)) * x.get("alpha", 1.)
             if al <= .01: continue
             if lay is None: lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
             if "under" in x:
@@ -356,7 +356,10 @@ class Project:
             x = x / (np.abs(x).max() + 1e-9) * 10 ** (q.get("db", -20) / 20); lay(bed, st(x) * .7, s.T(q["at"])); lay(bed, rev(x, q.get("tail", .8), q.get("hi", 2800), 5) * .5, s.T(q["at"]))
         for q in snd.get("music", []):
             a, b = s.T(q.get("at", 0)), s.T(q.get("to", "end")); note = lambda n: 440 * 2 ** ((dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)[n[0]] + n.count("#") - n[1:].count("b") + 12 * (int(n[-1]) + 1) - 69) / 12)
-            if "src" in q: x = raw(q["src"], q.get("ss", 0), q.get("ss", 0) + b - a); lay(mus, st(lev(x, q.get("db", -30)) * env(len(x), q.get("fade", [1.5, 2]))), a)
+            if "src" in q:
+                x = raw(q["src"], q.get("ss", 0), q.get("ss", 0) + b - a); ride = q.get("ride", snd.get("ride", 0))
+                if ride: e = np.sqrt(uniform_filter1d(np.concatenate([x[:5 * SR][::-1], x, x[-5 * SR:][::-1]]).astype("f8") ** 2, 4 * SR).clip(0))[len(x[:5 * SR]):][:len(x)]; x = x * np.clip(np.sqrt((x ** 2).mean()) / (e + 1e-6), .3, 5) ** ride          # soft passages come up, loud ones down: a quiet opening does not vanish under the voice
+                lay(mus, st(lev(x, q.get("db", -30)) * env(len(x), q.get("fade", [1.5, 2]))), a)
             elif q["synth"] == "pad":                         # a low held chord, close to strings
                 a0 = max(a - .1, 0); T0 = t; t = t[int(a0 * SR):int(min(b + .1, s.total) * SR)] - 0; z = np.zeros(len(t))
                 for n in q["notes"]: f = note(n); p = 2 * np.pi * np.cumsum(f * (1 + .003 * np.sin(2 * np.pi * 4.6 * t + f))) / SR; z += sum(np.sin(k * p) / k ** 1.7 for k in range(1, 6))
@@ -381,6 +384,9 @@ class Project:
                 if b - a < 1.8 or any(x < b - .3 and y > a + .3 for x, y in quiet): continue
                 w = low[int((a + .4) * SR):int((b - .4) * SR)]; g = vr * 10 ** (-dict(snd.get("gap_at", [])).get(next((l["id"] for l in s.lines if s.at[l["id"]] == b), "end"), snd["gap_db"]) / 20) / (np.sqrt((w ** 2).mean()) + 1e-9); up = np.clip((t - a - .1) / 1., 0, 1) * np.clip((b - .1 - t) / 1., 0, 1); lift *= np.clip(g, 1, 12) ** (up * up * (3 - 2 * up))
         mus, bed = mus * lift[:, None], bed * lift[:, None]
+        if talk.any() and np.abs(mus).max() > 0:              # what the listener gets, measured: second by second, music against voice
+            vr = np.sqrt(((dry + room)[talk] ** 2).mean()); k = N // SR; mm = np.sqrt((((mus * (duck * gate)[:, None]).mean(1)[:k * SR]) ** 2).reshape(k, SR).mean(1)); tk = talk[:k * SR].reshape(k, SR).mean(1); D = lambda w: 20 * np.log10(vr / (np.median(mm[w]) + 1e-9)) if w.any() else 0
+            print(f"音楽の大きさ（真ん中の値）：語りの下 声−{D(tk > .15):.0f}dB／語りの休み 声−{D(tk < .02):.0f}dB／音楽が聞こえる時間 {(mm > vr * 10 ** (-26 / 20)).mean() * 100:.0f}%")
         m = np.tanh((voice + (mus * duck[:, None] + bed * (.6 + .4 * duck)[:, None] + air) * gate[:, None]) * 1.02); m[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))[:, None]
         with wave.open("raw.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m, -1, 1) * 32000).astype("<i2").tobytes())
         i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5 if talk.any() else -23) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
