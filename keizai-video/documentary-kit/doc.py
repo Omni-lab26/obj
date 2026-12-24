@@ -186,13 +186,13 @@ class Project:
     def desk(s, h, t):
         """The paper lies on a desk: a low camera leans in, window light creeps up to the passage, focus finds it. Nothing slides."""
         a = s.image(h["src"]); ph, pw = a.shape[:2]; x0, y0, x1, y1 = h["focus"]; ar = ph / pw; fx, fy = (x0 + x1) / 2, (y0 + y1) / 2 * ar; k = t - h["a"]; L = max(h["b"] - h["a"], .01)
-        go = s.T(h.get("focus_at", h["a"] + 1.2)) - h["a"]; e = float(smooth(k / L)); r = float(smooth((k - max(go - 1.6, 0)) / 1.6)); side = h.get("side", -1); d = max((x1 - x0) * h.get("room", 1.5), .32)
+        go = s.T(h.get("focus_at", h["a"] + 1.2)) - h["a"]; e = float(smooth(k / L)); r = 1. if h.get("lit") else float(smooth((k - max(go - 1.6, 0)) / 1.6)); side = h.get("side", -1); d = max((x1 - x0) * h.get("room", 1.5), h.get("near", .32))
         C = np.float64([fx + side * d * (.16 - .06 * e), fy + d * (.86 - .14 * e), -d * (1.42 - .30 * e)]); T_ = np.float64([fx, fy + .04 * d, 0]); f = T_ - C; f /= np.linalg.norm(f); up = np.float64([.036 * -side, -1, 0]); R = np.cross(f, up); R *= np.sign(R[0]) / np.linalg.norm(R); U = np.cross(R, f); U *= np.sign(U @ up)
         F = W / 2 / np.tan(np.radians(18)); M = np.float64([[F, 0, W / 2], [0, F, H / 2], [0, 0, 1]]) @ np.stack([R, -U, f]); M = np.stack([M[:, 0], M[:, 1], -M @ C], 1); q = np.stack([xx, yy, np.ones_like(xx)], -1) @ np.linalg.inv(M).T.astype("float32"); X, Y, dist = q[..., 0] / q[..., 2], q[..., 1] / q[..., 2], 1 / np.abs(q[..., 2])
         im = cv2.warpPerspective(a, M @ np.diag([1 / pw, 1 / pw, 1.]), (W, H), flags=cv2.INTER_AREA, borderValue=(.03, .028, .025)) * .84; at = lambda y: float((M @ np.float64([fx, y, 1]))[2])
         coc = np.clip(np.abs(1 - at(fy + .45 * d * (1 - r)) / dist) * 105, 0, 26); V = [0, 2.2, 5, 10, 18, 26]; out = 0          # shallow focus, travelling to the passage
         for i, v in enumerate(V): out = out + (cv2.GaussianBlur(im, (0, 0), v) if v else im) * np.minimum(np.clip((coc - V[i - 1]) / (v - V[i - 1]), 0, 1) if i else 1., np.clip((V[i + 1] - coc) / (V[i + 1] - v), 0, 1) if i + 1 < len(V) else 1.)[..., None]
-        v = (X * .41 * -side + Y * .91 + k * .010 - fy * .91 - fx * .41 * -side) / (.62 * d) + .5; bars = smooth((.62 - np.abs(v % 1 - .5) * 2) / .22 + .5); g = np.exp(-(((Y - fy) - (1 - r) * .8 * d) / (.36 * d)) ** 2) * (.42 + .58 * bars) * min(1., k / .6 + .15)
+        v = (X * .41 * -side + Y * .91 + k * .010 - fy * .91 - fx * .41 * -side) / (.62 * d) + .5; bars = smooth((.62 - np.abs(v % 1 - .5) * 2) / .22 + .5); g = np.exp(-(((Y - fy) - (1 - r) * .8 * d) / (.36 * d)) ** 2) * (.42 + .58 * bars) * (1. if h.get("lit") else min(1., k / .6 + .15))
         lit = r * np.exp(-((X - fx) / (.62 * (x1 - x0) + .05)) ** 4 - ((Y - fy) / (.9 * (y1 - y0) * ar + .012)) ** 4) * .85; g = np.maximum(g, lit)[..., None]; out = out * g * np.float32(h.get("light_color", [1.05, .96, .82])) + out * np.float32([.022, .030, .044]); return np.clip(out + cv2.GaussianBlur(np.clip(out - .5, 0, 1), (0, 0), 28) * .45, 0, 1)
 
     def picture(s, h, t):
@@ -298,6 +298,13 @@ class Project:
             vr = np.sqrt(((dry + room)[talk] ** 2).mean()); lv = np.sqrt(uniform_filter1d((mus.mean(1) * duck) ** 2, int(1.5 * SR), mode="constant").clip(0).max()); cap = vr * 10 ** (-snd.get("music_under", 20) / 20)
             if lv > cap: mus *= cap / lv
             print(f"音楽は、いちばん大きい所で声より{20 * np.log10(vr / min(lv, cap)):.0f}dB小さい{'（大きすぎたので下げた）' if lv > cap else ''}")
+        lift = np.ones(N); quiet = [(s.T(a), s.T(b)) for a, b in snd.get("silence", [])]; ends = [0.] + [s.end[l["id"]] for l in s.lines]; starts = [s.at[l["id"]] for l in s.lines] + [s.total]
+        if talk.any() and snd.get("gap_db"):                  # where nobody speaks, music and place come up to gap_db under the voice, and are down again before the next word
+            vr = np.sqrt(((dry + room)[talk] ** 2).mean()); low = (mus * duck[:, None] + bed).mean(1)
+            for a, b in zip(ends, starts):
+                if b - a < 1.8 or any(x < b - .3 and y > a + .3 for x, y in quiet): continue
+                w = low[int((a + .4) * SR):int((b - .4) * SR)]; g = vr * 10 ** (-dict(snd.get("gap_at", [])).get(next((l["id"] for l in s.lines if s.at[l["id"]] == b), "end"), snd["gap_db"]) / 20) / (np.sqrt((w ** 2).mean()) + 1e-9); up = np.clip((t - a - .1) / 1., 0, 1) * np.clip((b - .1 - t) / 1., 0, 1); lift *= np.clip(g, 1, 12) ** (up * up * (3 - 2 * up))
+        mus, bed = mus * lift[:, None], bed * lift[:, None]
         m = np.tanh((voice + (mus * duck[:, None] + bed * (.6 + .4 * duck)[:, None] + air) * gate[:, None]) * 1.02); m[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR))[:, None]
         with wave.open("raw.wav", "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(m, -1, 1) * 32000).astype("<i2").tobytes())
         i = loud("raw.wav")[0]; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", "raw.wav", "-af", f"volume={snd.get('lufs', -14.5 if talk.any() else -23) - i:.2f}dB,alimiter=limit=0.84:level=false", out], check=True); os.remove("raw.wav"); return out
