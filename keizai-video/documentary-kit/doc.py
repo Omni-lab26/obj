@@ -118,6 +118,12 @@ class Project:
         if k < .5: f = max(k * 1.2, .05); a = cv2.resize(a, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); k /= f
         return np.clip(cv2.warpAffine(a, np.float32([[k, 0, W / 2 - x], [0, k, H / 2 - y]]), (W, H), flags=cv2.INTER_CUBIC if k > 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0, 1)
 
+    def travel(s, h, t):
+        """One photograph shown like a scene: views = [[when, x, y, zoom], ...]. It rests on each view (still creeping in), then glides to the next."""
+        V = [(s.T(q[0]) if i else h["a"], *q[1:4]) for i, q in enumerate(h["views"])]; x, y, z = V[0][1:]; mv = h.get("glide", 1.8)
+        for a, x1, y1, z1 in V[1:]: e = float(smooth((t - a) / mv)); x, y, z = lerp(x, x1, e), lerp(y, y1, e), z * (z1 / z) ** e
+        return z * (1 + h.get("creep", .007) * (t - h["a"])), x, y
+
     def page(s, h, t):
         """A document: the camera travels from view to view; the passage in focus stays sharp, the rest falls away."""
         a = s.image(h["src"]); a = 1 - a if h.get("invert") else a; ph, pw = a.shape[:2]
@@ -197,7 +203,7 @@ class Project:
         else:
             raw = False
             if kind == "clip": im = s.cover(s.clip(h, k), g("z", [1.02, 1.07]), g("x", .5), g("y", .5))
-            elif kind == "photo": im = s.cover(s.image(h["src"]), g("z", [1.0, 1.08]), g("x", .5), g("y", .5))
+            elif kind == "photo": im = s.cover(s.image(h["src"]), *(s.travel(h, t) if h.get("views") else (g("z", [1.0, 1.08]), g("x", .5), g("y", .5))))
             elif kind == "frames": fs = s.cache.setdefault(h["src"], sorted(glob.glob(h["src"]))); im = s.cover(cv2.imread(fs[min(int(k * s.fps), len(fs) - 1)])[:, :, ::-1].astype("float32") / 255, g("z", 1.), g("x", .5), g("y", .5))
             elif kind == "page": im = s.desk(h, t) if h.get("desk") else s.page(h, t)
             else: raise SystemExit(f"知らない kind: {kind}")
@@ -331,6 +337,11 @@ class Project:
             if src: seen.setdefault(src, n)
             if h.get("label_needed") and not any(k in "".join(x["s"] for x in h.get("text", [])) for k in ("再現", "イメージ", "CG")): bad.append(f"{n}: 再現の札がない")
             if prev and prev["kind"] == h["kind"] and prev.get("look") == h.get("look") and h["kind"] not in ("black", "title"): warn.append(f"{prev['id']}→{n}: 同じ種類の画（{h['kind']}）が続く")
+            if h["kind"] == "photo" and L > 6.5:
+                v = [h["a"]] + [s.T(q[0]) for q in h.get("views", [])[1:]] + [h["b"]]; r = max(y - x for x, y in zip(v, v[1:]))
+                if r > 6.5: warn.append(f"{n}: 写真1枚を同じ見せ方で{r:.1f}秒。退屈に見える。views で細部→視線→全体と動かす")
+            for q in h.get("views", [])[1:]:
+                if not h["a"] < s.T(q[0]) < h["b"] - .8: bad.append(f"{n}: views の時刻 {q[0]} が場面の外か、終わりに近すぎる")
             if L > 13 and h["kind"] not in ("page",): warn.append(f"{n}: {L:.1f}秒は長い。寄りを替えるか分ける")
             if L < 4 and h["kind"] not in ("black", "title"): warn.append(f"{n}: {L:.1f}秒は短い。画がせわしない")
             for x in h.get("text", []):
