@@ -94,7 +94,7 @@
 ## 4. 準備
 
 - 道具：`ffmpeg`、`python3`、`pip install numpy scipy opencv-python-headless pillow faster-whisper`
-- 日本語の書体：`fonts/` に置く（例：Yusei Magic、Zen Maru Gothic Medium、Noto Sans JP Bold。SIL Open Font License で、動画に使える）。`setup` が、本当に日本語が入っている書体かどうかまで確かめる。
+- 日本語の書体：`fonts/` に置く（例：Kiwi Maru Medium、Zen Maru Gothic Bold と Medium、Noto Sans JP Bold。SIL Open Font License で、動画に使える）。`setup` が、本当に日本語が入っている書体かどうかまで確かめる。
 - 声：AIの声を使うなら、オーナーが自分で鍵を環境に設定する。★ **鍵をチャットに貼らせない。** 動画の中や保存するファイルにも書かない。
 - 置き場所：作品ごとに1つのフォルダー。
 
@@ -548,7 +548,7 @@ A 記録映像／B 人の写真／C 場所の写真／D 文書／E 物の接写�
 
 ### 11-6 画面の文字
 
-- 日本語の書体は、映画の字幕のような丸い書体が基本（Yusei Magic）。英語の行と英語版は、同じ丸さの Zen Maru Gothic Medium。どちらも SIL Open Font License で、動画に使える。英語版は project.json に `"lang": "en"` を書く（日本語の入っていない書体でも使えるようになる）。
+- 日本語の書体は、映画の字幕のような丸い書体が基本。番組の言葉（地名・年・金額・章の題・図）は Kiwi Maru Medium。英語から訳した人の言葉と書類の訳は Zen Maru Gothic Bold にして、番組の言葉と見分けがつくようにする（文字ごとに `font` を書く）。英語の原文と英語版は Zen Maru Gothic Medium。どれも SIL Open Font License で、動画に使える。英語版は project.json に `"lang": "en"` を書く（日本語の入っていない書体でも使えるようになる）。
 - ★ 外国語の書類や発言を見せるときは、原文を上、日本語訳をすぐ下に置き、訳を “ ” で囲む。原文どおりの言葉だけに “ ” を付ける。
   - 書類（`desk`）では、`scrim`（マーカーの下を暗くする時刻）と、文字の `under`（マーカーの下からの距離。66が目安）を使う。訳がマーカーのすぐ下に来る。
   - 写真の上は左下に、原文（44、少し暗く）→ 訳（60〜64）。黒い画面は、2つを1組にして真ん中に置く。原文の書体は、文字ごとに `font` で指定する。
