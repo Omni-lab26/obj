@@ -1,26 +1,37 @@
-import { useScrollToTop } from 'expo-router';
-import { useRef } from 'react';
-import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router, useScrollToTop } from 'expo-router';
+import { useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Face } from '@/components/Face';
+import { openApply, requireLogin } from '@/components/flows';
 import { Icon } from '@/components/Icon';
 import { Page } from '@/components/Page';
+import { PostCard } from '@/components/PostCard';
 import { StatusFade } from '@/components/StatusFade';
+import { Chips, Empty, MiniBtn, pressable } from '@/components/ui';
 import { useShrinkOnScroll } from '@/hooks/useTabBar';
-import { getPosts, roleOf } from '@/lib/data';
-import { ago, kfmt } from '@/lib/format';
+import { getComments, getPosts, ME, setLocal, useLocal } from '@/lib/data';
+import { countComments } from '@/lib/format';
 import { t } from '@/i18n';
-import { colors, feedback, fonts, space } from '@theme';
+import { colors, radius, space } from '@theme';
 
 // みんなの投稿。ページ左上の題名と説明は出さない（オーナー指定）。
 export default function People() {
+  const { me, apply } = useLocal();
   const insets = useSafeAreaInsets();
   const onScroll = useShrinkOnScroll();
   const ref = useRef<React.ComponentRef<typeof Animated.ScrollView>>(null);
   useScrollToTop(ref);
+  const [f, setF] = useState('hot');
   const posts = getPosts();
+  const tags = [...new Set(posts.map((p) => p.tag))];
+  const heat = (id: string, up: number) => up + countComments(getComments(id)) * 2;
+  const list = posts.filter((p) => f === 'hot' || f === 'new' || p.tag === f);
+  if (f === 'hot') list.sort((a, b) => heat(b.id, b.up) - heat(a.id, a.up));
+  else list.sort((a, b) => a.min - b.min);
+  const state = me ? apply : 'none';
   return (
     <Page>
       <Animated.ScrollView
@@ -29,39 +40,41 @@ export default function People() {
         scrollEventThrottle={16}
         contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 130 }}
         showsVerticalScrollIndicator={false}>
-        {posts.length ? null : <Text style={styles.empty}>{t('people.empty')}</Text>}
-        {posts.map((p) => (
-          <View key={p.id} style={styles.post}>
-            <View style={styles.by}>
-              <Face who={p.who} size={34} />
-              <View style={{ flex: 1 }}>
-                <Text style={styles.who}>{p.who}</Text>
-                <Text style={styles.meta}>
-                  {roleOf(p.who)} · {ago(p.min)}
-                </Text>
-              </View>
+        <Chips
+          items={[
+            { key: 'hot', label: t('post.hot') },
+            { key: 'new', label: t('post.new') },
+            ...tags.map((x) => ({ key: x, label: x.replace('#', '') })),
+          ]}
+          value={f}
+          onChange={setF}
+        />
+        {state === 'ok' ? (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/compose')} style={pressable(styles.gate)}>
+            <Face who={ME} size={34} />
+            <Text style={styles.write}>{t('gate.okT')}</Text>
+            <Icon name="pen" size={17} color={colors.accent} />
+          </Pressable>
+        ) : (
+          <View style={styles.gate}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.gateT}>{t(state === 'pending' ? 'gate.pendingT' : 'gate.askT')}</Text>
+              <Text style={styles.gateS}>{t(state === 'pending' ? 'gate.pendingS' : 'gate.askS')}</Text>
+              {/* サーバーがない間だけ：認められたあとの画面も試せるようにする */}
+              {state === 'pending' ? (
+                <MiniBtn label={t('gate.preview')} onPress={() => setLocal({ apply: 'ok' })} />
+              ) : null}
             </View>
-            <Text style={styles.t}>{p.t}</Text>
-            {p.link ? (
-              <Pressable
-                accessibilityRole="link"
-                onPress={() => p.link && Linking.openURL(`https://${p.link.dom}/`)}
-                style={({ pressed }) => [styles.link, pressed && { opacity: feedback.pressedOpacity }]}>
-                <Icon name="link" size={14} color={colors.muted} />
-                <Text style={styles.linkT} numberOfLines={1}>
-                  {p.link.title} · {p.link.dom}
-                </Text>
-              </Pressable>
+            {state === 'none' ? (
+              <MiniBtn on label={t('gate.ask')} onPress={() => requireLogin('write', openApply)} />
             ) : null}
-            <View style={styles.acts}>
-              <Text style={styles.tag}>{p.tag}</Text>
-              <View style={styles.act}>
-                <Icon name="up" size={14} color={colors.faint} />
-                <Text style={styles.actT}>{kfmt(p.up)}</Text>
-              </View>
-            </View>
           </View>
-        ))}
+        )}
+        {list.length ? (
+          list.map((p) => <PostCard key={p.id} p={p} />)
+        ) : (
+          <Empty title={t(posts.length ? 'post.emptyTag' : 'people.empty')} />
+        )}
       </Animated.ScrollView>
       <StatusFade />
     </Page>
@@ -69,38 +82,19 @@ export default function People() {
 }
 
 const styles = StyleSheet.create({
-  post: {
-    paddingHorizontal: space.page,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.hairline,
-    gap: 8,
-  },
-  by: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  av: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    backgroundColor: colors.surface2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avT: { color: colors.text, fontWeight: '700' },
-  who: { color: colors.text, fontSize: 13.5, fontWeight: '700' },
-  meta: { color: colors.muted, fontSize: 11 },
-  t: { color: colors.text, fontSize: 14, lineHeight: 22 },
-  link: {
+  gate: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    padding: 12,
-    borderRadius: 12,
+    gap: 11,
+    minHeight: 60,
+    marginHorizontal: space.page,
+    marginTop: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: radius.card,
     backgroundColor: colors.surface,
   },
-  linkT: { color: colors.text, fontSize: 12.5, flex: 1 },
-  acts: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  tag: { color: colors.tag, fontSize: 12 },
-  act: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  actT: { color: colors.faint, fontFamily: fonts.mono, fontSize: 12.5 },
-  empty: { color: colors.muted, fontSize: 13, padding: space.page },
+  gateT: { color: colors.text, fontSize: 13.5, fontWeight: '700' },
+  gateS: { color: colors.muted, fontSize: 11.5, lineHeight: 17, marginTop: 2 },
+  write: { flex: 1, color: colors.muted, fontSize: 13.5 },
 });

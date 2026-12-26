@@ -132,3 +132,34 @@ export const calcOut = (kind: CalcKind, v: number): { main: string; sub?: string
   // 電気代は 10円単位の目安にする（見出しの「+300円」とそろう）
   return { main: `+${yen(Math.round((v * CALC.power.perKwh) / 10) * 10)}` };
 };
+
+export const NAME_MAX = 20;
+/** はじめに入れておく表示名の例。あとで変えられる */
+export const sampleName = (r = Math.random(), n = Math.floor(Math.random() * 90)): string => {
+  const words = t('login.sampleNames').split('・');
+  return `${words[Math.floor(r * words.length) % words.length]}${10 + (n % 90)}`;
+};
+
+/** ホームの並び。フォローしたジャンルは同じ日の中で先に、興味なしは最後に回す（速報は動かさない） */
+export const arrangeFeed = <T extends { brk?: boolean }>(
+  list: T[],
+  dayOf: (a: T) => string,
+  followed: (a: T) => boolean,
+  hidden: (a: T) => boolean
+): T[] => {
+  const away = (a: T) => !a.brk && hidden(a);
+  const days: T[][] = [];
+  let last: string | undefined;
+  for (const a of list.filter((x) => !away(x))) {
+    if (dayOf(a) !== last) days.push([]);
+    last = dayOf(a);
+    days[days.length - 1].push(a);
+  }
+  return [...days.flatMap((d) => [...d.filter(followed), ...d.filter((a) => !followed(a))]), ...list.filter(away)];
+};
+
+/** ミュートした言葉を含むか */
+export const hasMuted = (text: string, words: string[]): boolean => {
+  const s = text.toLowerCase();
+  return words.some((w) => w.trim() && s.includes(w.trim().toLowerCase()));
+};

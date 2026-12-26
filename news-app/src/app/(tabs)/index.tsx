@@ -1,18 +1,26 @@
-import { router, useScrollToTop } from 'expo-router';
-import { useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { Redirect, router, useScrollToTop } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { Face } from '@/components/Face';
 import { FeedCard } from '@/components/FeedCards';
+import { GenreAsk } from '@/components/flows';
 import { Icon } from '@/components/Icon';
 import { Mark } from '@/components/Mark';
+import { NextUp } from '@/components/NextUp';
 import { Page } from '@/components/Page';
 import { TopBar, useTopInset } from '@/components/TopBar';
-import { JoinedChips } from '@/components/shapes/Controls';
-import { useBlocks } from '@/hooks/useLook';
+import { Btn, Chips } from '@/components/ui';
 import { useShrinkOnScroll } from '@/hooks/useTabBar';
-import { getFeed, hasUnreadNotices, useDataVersion } from '@/lib/data';
+import { getHomeFeed, getLocal, hasUnreadNotices, ME, setLocal, useLocal } from '@/lib/data';
 import { kindOf } from '@/lib/format';
 import { t } from '@/i18n';
 import { colors, feedback, space } from '@theme';
@@ -21,24 +29,38 @@ type Chip = 'latest' | 'slot' | 'breaking' | 'note' | 'deep' | 'hot';
 const CHIPS: Chip[] = ['latest', 'slot', 'breaking', 'note', 'deep', 'hot'];
 const chipLabel = (c: Chip) => (c === 'latest' ? t('chips.latest') : c === 'hot' ? t('chips.hot') : t(`kind.${c}`));
 
+let counted = false;
+
 export default function Home() {
-  useDataVersion();
+  const { me, welcomed, opens } = useLocal();
   const top = useTopInset();
-  const blocks = useBlocks();
   const ref = useRef<React.ComponentRef<typeof Animated.ScrollView>>(null);
   useScrollToTop(ref);
   const onScroll = useShrinkOnScroll();
   const [chip, setChip] = useState<Chip>('latest');
   const [brkClosed, setBrkClosed] = useState(false);
-  const feed = getFeed();
+  // ホームを開いた回数は、起動ごとに1回だけ数える
+  useEffect(() => {
+    if (counted || !welcomed) return;
+    counted = true;
+    setLocal({ opens: getLocal().opens + 1 });
+  }, [welcomed]);
+  const feed = getHomeFeed();
   const breaking = feed.find((a) => a.brk);
   const unread = hasUnreadNotices();
 
   const list = (() => {
+    // 初めて来た人には、いま議論がいちばん多い配信を先頭に見せる
+    if (chip === 'latest' && !me && opens <= 1) {
+      const hot = [...feed].sort((a, b) => b.c - a.c)[0];
+      return [hot, ...feed.filter((a) => a !== hot)].slice(0, 8);
+    }
     if (chip === 'latest') return feed.slice(0, 8);
     if (chip === 'hot') return [...feed].sort((a, b) => b.c - a.c).slice(0, 5);
     return feed.filter((a) => kindOf(a) === chip).slice(0, 8);
   })();
+
+  if (!welcomed) return <Redirect href="/welcome" />;
 
   // 絵を大きく見せるのは、絵のある最初の1本だけ
   const lead = list.find((a) => a.type !== 'note')?.id;
@@ -57,7 +79,7 @@ export default function Home() {
               accessibilityRole="button"
               onPress={() => router.push({ pathname: '/article/[id]', params: { id: breaking.id, c: '1' } })}
               style={({ pressed }) => [styles.brk, pressed && styles.pressed]}>
-              <View style={styles.pulse} />
+              <Pulse />
               <View style={{ flex: 1 }}>
                 <Text style={styles.brkK}>
                   {t('home.breaking')} · {breaking.tm}
@@ -80,46 +102,34 @@ export default function Home() {
           </View>
         ) : null}
 
-        {blocks ? (
-          <JoinedChips
-            items={CHIPS.map((c) => ({ key: c, label: chipLabel(c) }))}
-            value={chip}
-            onChange={setChip}
-            style={{ paddingHorizontal: space.page }}
-          />
-        ) : (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-            {CHIPS.map((c) => (
-              <Pressable
-                key={c}
-                accessibilityRole="button"
-                accessibilityState={{ selected: chip === c }}
-                onPress={() => setChip(c)}
-                style={styles.chipHit}>
-                <View style={[styles.chip, chip === c && styles.chipOn]}>
-                  <Text style={[styles.chipT, chip === c && styles.chipTOn]}>{chipLabel(c)}</Text>
-                </View>
-              </Pressable>
-            ))}
-          </ScrollView>
-        )}
+        <Chips items={CHIPS.map((c) => ({ key: c, label: chipLabel(c) }))} value={chip} onChange={setChip} />
+        <GenreAsk />
 
         {list.length ? (
           list.map((a) => <FeedCard key={a.id} a={a} small={a.id !== lead} />)
         ) : (
           <Text style={styles.empty}>{t('home.empty')}</Text>
         )}
+        {/* 終わりをはっきり見せる（いつまでも流さない） */}
+        <View style={styles.end}>
+          <View style={styles.endL}>
+            <View style={styles.endLine} />
+            <Text style={styles.endT}>{t('feed.end')}</Text>
+            <View style={styles.endLine} />
+          </View>
+          <NextUp />
+          <Btn tone="soft" icon="library" label={t('archive.open')} onPress={() => router.push('/archive')} />
+        </View>
       </Animated.ScrollView>
 
       <TopBar>
-        {/* プロフィールの画面はまだないので、設定（見た目）を開く */}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('settings.title')}
+          accessibilityLabel={t('home.profile')}
           hitSlop={6}
-          onPress={() => router.push('/settings')}
+          onPress={() => router.push('/me')}
           style={({ pressed }) => [styles.me, pressed && styles.pressed]}>
-          <Face who="あなた" size={30} />
+          {me ? <Face who={ME} size={30} /> : <Icon name="user" size={17} />}
         </Pressable>
         <View style={styles.wm}>
           <Mark height={15} />
@@ -136,6 +146,22 @@ export default function Home() {
         </Pressable>
       </TopBar>
     </Page>
+  );
+}
+
+/** 速報の赤い点。ゆっくり脈打つ（「動きを減らす」のときは止める） */
+function Pulse() {
+  const reduce = useReducedMotion();
+  const p = useSharedValue(0);
+  useEffect(() => {
+    if (!reduce) p.set(withRepeat(withTiming(1, { duration: 1600, easing: Easing.out(Easing.quad) }), -1));
+  }, [p, reduce]);
+  const ring = useAnimatedStyle(() => ({ opacity: 0.6 * (1 - p.get()), transform: [{ scale: 1 + p.get() * 1.6 }] }));
+  return (
+    <View>
+      {reduce ? null : <Animated.View style={[styles.pulse, StyleSheet.absoluteFill, ring]} />}
+      <View style={styles.pulse} />
+    </View>
   );
 }
 
@@ -167,12 +193,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  chips: { gap: 4, paddingHorizontal: space.page - 2, paddingTop: 2 },
-  chipHit: { minHeight: 44, paddingHorizontal: 2, justifyContent: 'center' },
-  chip: { paddingHorizontal: 13, paddingVertical: 9, borderRadius: 999, backgroundColor: colors.surface2 },
-  chipOn: { backgroundColor: colors.white },
-  chipT: { color: '#D7D8DC', fontSize: 11.5, fontWeight: '600' },
-  chipTOn: { color: '#111' },
+  end: { gap: 16, paddingHorizontal: space.page, paddingTop: 30 },
+  endL: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  endLine: { flex: 1, height: 1, backgroundColor: colors.hairline },
+  endT: { color: colors.muted, fontSize: 12, fontWeight: '600' },
   empty: { color: colors.muted, padding: 20 },
   me: {
     width: 32,

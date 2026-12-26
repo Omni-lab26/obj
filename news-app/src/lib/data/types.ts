@@ -84,7 +84,16 @@ export type Article = {
   blocks: Block[] | null;
 };
 
-export type Comment = { id: number; who: string; t: string; up: number; min: number; kids: Comment[] };
+export type Comment = {
+  id: number;
+  who: string;
+  t: string;
+  up: number;
+  min: number;
+  kids: Comment[];
+  gone?: boolean; // 消した。返信は残す
+  edited?: boolean;
+};
 
 export type UserPost = {
   id: string;
@@ -93,7 +102,8 @@ export type UserPost = {
   tag: string;
   up: number;
   t: string;
-  link?: { dom: string; title: string };
+  link?: { dom: string; title: string; url?: string };
+  quote?: string; // 引用した配信
 };
 
 export type Room = {
@@ -105,7 +115,22 @@ export type Room = {
   sub: string;
   n: number;
   members?: number;
-  msgs: { me?: number; who?: string; t: string; share?: string; sys?: string }[];
+  people?: string[]; // メンバー（自分を除く）
+  mine?: boolean; // 自分が作った（icon はサンプルのアイコンの番号）
+  code?: string; // 招待リンクの合言葉
+  quiet?: boolean; // お知らせをオフにした
+  msgs: Message[];
+};
+// post は共有したみんなの投稿、share は共有した配信、fig は配信の中の図の名前
+export type Message = {
+  me?: number;
+  who?: string;
+  t: string;
+  share?: string;
+  post?: string;
+  fig?: string;
+  sys?: string;
+  at?: number;
 };
 
 export type Notice = {

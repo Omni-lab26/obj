@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,20 +8,21 @@ import { blockColors, colors, layout } from '@theme';
 
 // 下（タブと「みんなの声」のバーの上）に短く出る知らせ。どこからでも toast('…') で出せる。
 // 上に出すと、記事の戻るボタンや右上のボタンにかぶるため下に置く。読み上げにも伝える。
-let show: ((s: string) => void) | null = null;
-export const toast = (s: string) => show?.(s);
+type Action = { label: string; onPress: () => void }; // 「元に戻す」など
+let show: ((s: string, a?: Action) => void) | null = null;
+export const toast = (s: string, a?: Action) => show?.(s, a);
 
 export function ToastHost() {
   const insets = useSafeAreaInsets();
   const blocks = useBlocks();
-  const [msg, setMsg] = useState<{ s: string; k: number } | null>(null);
+  const [msg, setMsg] = useState<{ s: string; k: number; a?: Action } | null>(null);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
-    show = (s) => {
-      setMsg({ s, k: Date.now() });
+    show = (s, a) => {
+      setMsg({ s, a, k: Date.now() });
       AccessibilityInfo.announceForAccessibility(s);
       clearTimeout(timer);
-      timer = setTimeout(() => setMsg(null), 1900);
+      timer = setTimeout(() => setMsg(null), a ? 4500 : 1900);
     };
     return () => {
       show = null;
@@ -34,14 +35,26 @@ export function ToastHost() {
       key={msg.k}
       entering={FadeInDown.duration(220)}
       exiting={FadeOutDown.duration(200)}
-      pointerEvents="none"
+      pointerEvents={msg.a ? 'auto' : 'none'}
       style={[
         styles.wrap,
+        msg.a && styles.withA,
         blocks && styles.wrapB,
         { bottom: insets.bottom + layout.tabBarBottom + layout.tabBarHeight + 10 + layout.voiceBar + 12 },
       ]}>
       {blocks ? <View style={styles.ball} /> : null}
       <Text style={[styles.t, blocks && styles.tB]}>{msg.s}</Text>
+      {msg.a ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            setMsg(null);
+            msg.a?.onPress();
+          }}
+          style={styles.a}>
+          <Text style={[styles.aT, blocks && { color: blockColors.ink }]}>{msg.a.label}</Text>
+        </Pressable>
+      ) : null}
     </Animated.View>
   );
 }
@@ -51,6 +64,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     maxWidth: layout.maxWidth - 32,
+    marginHorizontal: 16,
     zIndex: 100,
     paddingHorizontal: 16,
     paddingVertical: 10,
@@ -69,5 +83,8 @@ const styles = StyleSheet.create({
   },
   ball: { width: 14, height: 14, borderRadius: 7, backgroundColor: blockColors.dot },
   tB: { color: blockColors.ink, fontWeight: '700', flexShrink: 1 },
-  t: { color: colors.text, fontSize: 12.5, fontWeight: '600' },
+  t: { color: colors.text, fontSize: 12.5, lineHeight: 18, fontWeight: '600', flexShrink: 1 },
+  withA: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 2, paddingRight: 4 },
+  a: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 },
+  aT: { color: colors.accent, fontSize: 12.5, fontWeight: '700' },
 });

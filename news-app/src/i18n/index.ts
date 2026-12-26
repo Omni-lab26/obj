@@ -3,13 +3,21 @@ import { getLocales } from 'expo-localization';
 import { en } from './en';
 import { ja, type Dict } from './ja';
 
-// 言語の判定は expo-localization（Intl の既定に頼らない）。日本語以外は英語。
-const pick = (): Dict => (getLocales()[0]?.languageCode === 'ja' ? ja : en);
+// 言語の判定は expo-localization（Intl の既定に頼らない）。日本語以外は英語。設定で選んだら、そちらを使う。
+export type Lang = 'auto' | 'ja' | 'en';
+let chosen: Lang = 'auto';
+const pick = (): Dict => ((chosen === 'auto' ? getLocales()[0]?.languageCode : chosen) === 'ja' ? ja : en);
 
 let dict: Dict = pick();
 export const refreshLocale = () => {
   dict = pick();
 };
+export const setLang = (l: Lang) => {
+  chosen = l;
+  dict = pick();
+};
+
+export const getLang = (): 'ja' | 'en' => (dict === ja ? 'ja' : 'en');
 
 type Leaf<T, P extends string = ''> = {
   [K in keyof T & string]: T[K] extends string ? `${P}${K}` : Leaf<T[K], `${P}${K}.`>;

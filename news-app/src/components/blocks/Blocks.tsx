@@ -13,6 +13,7 @@ import { CALC, calcOut, calcSnap, calcStep, linePoints, num, splitMarks } from '
 import { t } from '@/i18n';
 import { blockColors, chartColors, colors, fonts, space, type } from '@theme';
 
+import { requireLogin } from '../flows';
 import { Icon } from '../Icon';
 import { JoinedChips } from '../shapes/Controls';
 import { Digits } from '../shapes/Lettering';
@@ -303,11 +304,14 @@ function Poll({ b }: { b: Extract<Block, { t: 'poll' }> }) {
           accessibilityRole="button"
           accessibilityState={{ selected: mine === i, disabled: mine !== undefined }}
           disabled={mine !== undefined}
-          onPress={() => {
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-            vote(b.id, i);
-            toast(t('blocks.pollThanks'));
-          }}
+          onPress={() =>
+            requireLogin('poll', () => {
+              if (voteOf(b.id) !== undefined) return;
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+              vote(b.id, i);
+              toast(t('blocks.pollThanks'));
+            })
+          }
           style={[s.pl, mine === i && s.plMine, blocks && s.plB, blocks && mine === i && s.plMineB]}>
           {mine !== undefined ? (
             <Animated.View

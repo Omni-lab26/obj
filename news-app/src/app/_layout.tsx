@@ -9,9 +9,11 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ErrorView } from '@/components/ErrorView';
 import { Page } from '@/components/Page';
+import { SheetHost } from '@/components/Sheet';
 import { ToastHost } from '@/components/Toast';
 import { loadPrefs } from '@/hooks/useLook';
 import { TabBarProvider } from '@/hooks/useTabBar';
+import { loadLocal } from '@/lib/data';
 import { colors } from '@theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -42,10 +44,10 @@ const theme = {
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ GeistMono_500Medium, GeistMono_600SemiBold });
-  // 選んだ見た目を読んでから出す（標準が一瞬見えて切りかわらないように）
+  // 選んだ見た目と、端末に残した値を読んでから出す（標準が一瞬見えて切りかわらないように）
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    loadPrefs().finally(() => setReady(true));
+    Promise.all([loadPrefs(), loadLocal()]).finally(() => setReady(true));
   }, []);
   useEffect(() => {
     if (ready && (loaded || error)) SplashScreen.hideAsync().catch(() => {});
@@ -63,7 +65,13 @@ export default function RootLayout() {
               <Stack.Screen name="search" options={{ animation: 'fade_from_bottom' }} />
               <Stack.Screen name="settings" options={{ animation: 'fade' }} />
               <Stack.Screen name="notifications" options={{ animation: 'fade' }} />
+              <Stack.Screen name="welcome" options={{ animation: 'fade' }} />
+              <Stack.Screen name="compose" options={{ animation: 'slide_from_bottom' }} />
+              <Stack.Screen name="edit" options={{ animation: 'slide_from_bottom' }} />
+              <Stack.Screen name="group/new" options={{ animation: 'slide_from_bottom' }} />
+              <Stack.Screen name="invite/[code]" options={{ animation: 'slide_from_bottom' }} />
             </Stack>
+            <SheetHost />
             <ToastHost />
           </TabBarProvider>
         </ThemeProvider>

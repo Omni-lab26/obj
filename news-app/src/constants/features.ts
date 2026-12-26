@@ -6,4 +6,8 @@ export const features = {
   subscription: false,
   /** 明るい画面。公開時に要るかは未決 */
   lightMode: false,
+  /** 図を画像として保存。端末の写真に書きこむ部品が要るので後回し（2026-12-26） */
+  saveFigure: false,
+  /** 記事の英語版。英語の本文ができたら出す */
+  englishArticles: false,
 } as const;

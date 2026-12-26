@@ -3,16 +3,29 @@ import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { useBlocks } from '@/hooks/useLook';
-import { faceOf } from '@/lib/data';
+import { faceOf, iconOf, nameOf } from '@/lib/data';
 import { refImage } from '@/lib/data/images';
 import { colors } from '@theme';
 
 import { quiltOf } from './shapes/quilt';
 
-/** 人やグループのアイコン。見本の画像があれば使い、なければ頭文字（着せ替えのときは名前から決まる模様） */
-export function Face({ who, size = 34, img, square }: { who: string; size?: number; img?: string; square?: boolean }) {
+/** 人やグループのアイコン。見本の画像があれば使い、なければ頭文字（着せ替えのときは名前から決まる模様）。自分で選んだアイコンはどの見た目でも模様 */
+export function Face({
+  who,
+  size = 34,
+  img,
+  square,
+  icon,
+}: {
+  who: string;
+  size?: number;
+  img?: string;
+  square?: boolean;
+  icon?: number; // 選んだサンプルのアイコン（番号から決まる模様）
+}) {
   const blocks = useBlocks();
-  const src = refImage(img ?? faceOf(who));
+  const picked = icon ?? iconOf(who);
+  const src = picked ? undefined : refImage(img ?? faceOf(who));
   const r = square ? size * 0.3 : size / 2;
   if (src) {
     return (
@@ -23,8 +36,8 @@ export function Face({ who, size = 34, img, square }: { who: string; size?: numb
       />
     );
   }
-  if (blocks) {
-    const q = quiltOf(who);
+  if (blocks || picked) {
+    const q = quiltOf(picked ? `icon${picked}` : who);
     return (
       <View
         style={{ width: size, height: size, borderRadius: r, overflow: 'hidden', backgroundColor: colors.surface2 }}>
@@ -37,7 +50,7 @@ export function Face({ who, size = 34, img, square }: { who: string; size?: numb
   }
   return (
     <View style={[styles.fallback, { width: size, height: size, borderRadius: r }]}>
-      <Text style={[styles.t, { fontSize: size * 0.4 }]}>{who.slice(0, 1).toUpperCase()}</Text>
+      <Text style={[styles.t, { fontSize: size * 0.4 }]}>{nameOf(who).slice(0, 1).toUpperCase()}</Text>
     </View>
   );
 }

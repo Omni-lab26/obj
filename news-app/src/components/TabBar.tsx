@@ -117,7 +117,11 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                     Haptics.selectionAsync().catch(() => {});
                     // 記事を読んでいるときは、記事を閉じてタブへ（戻るで記事が出てこないように履歴から外す）
                     if (inTab) navigateToTab(r.key);
-                    else router.replace(tab.href);
+                    else if (router.canDismiss()) {
+                      // ジャンルやプロフィールの上に重ねて開いた記事なら、重なりを全部たたんでからタブへ
+                      router.dismissAll();
+                      router.navigate(tab.href);
+                    } else router.replace(tab.href);
                   }}
                   style={[styles.tab, on && styles.tabOn, on && blocks && styles.tabOnB]}>
                   <Icon

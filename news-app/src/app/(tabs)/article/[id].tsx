@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useFocusEffect, useLocalSearchParams, useNavigation, type ErrorBoundaryProps } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   interpolate,
@@ -17,16 +17,28 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { BlockView, FigureCtx } from '@/components/blocks/Blocks';
 import { CommentSheet, type BarGeo } from '@/components/CommentSheet';
 import { onSave } from '@/components/FeedCards';
+import { openArticleMenu, openLang, openShare } from '@/components/flows';
+import { NextUp } from '@/components/NextUp';
 import { ErrorView } from '@/components/ErrorView';
 import { Glass } from '@/components/Glass';
 import { Icon } from '@/components/Icon';
 import { Page } from '@/components/Page';
 import { Poster } from '@/components/Poster';
-import { toast } from '@/components/Toast';
+import { Btn } from '@/components/ui';
 import { useBlocks } from '@/hooks/useLook';
 import { useScreen } from '@/hooks/useScreen';
 import { useShrinkOnScroll, useTabBar } from '@/hooks/useTabBar';
-import { getArticle, getComments, getRelated, isSaved, useDataVersion } from '@/lib/data';
+import {
+  firstGenreOf,
+  getArticle,
+  getComments,
+  getLocal,
+  getRelated,
+  isSaved,
+  nameOf,
+  setLocal,
+  useDataVersion,
+} from '@/lib/data';
 import type { Article } from '@/lib/data/types';
 import { countComments, kindOf, readingMinutes, sortComments } from '@/lib/format';
 import { t } from '@/i18n';
@@ -74,6 +86,11 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
   const miniP = useDerivedValue(() => withTiming(mini.get(), { duration: motion.tabShrink }));
   // 端末で「動きを減らす」がオンのときは、ふくらむ動きをせず、そのまま出し入れする
   const reduce = useReducedMotion();
+
+  // 共有リンクから記事を開いた人には、あとで「ようこそ」を出さない
+  useEffect(() => {
+    if (!getLocal().welcomed) setLocal({ welcomed: true });
+  }, []);
 
   const openSheet = useCallback(() => {
     setSheet(true);
@@ -202,6 +219,14 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
             {(a.blocks ?? []).map((b, i) => (
               <BlockView key={i} b={b} />
             ))}
+            {/* 読み終わったところで、議論へ案内する */}
+            <View style={styles.end}>
+              <Text style={styles.endK}>{t('feed.readEnd')}</Text>
+              <Text style={styles.endT}>{t('feed.think')}</Text>
+              <Text style={styles.endS}>{total ? t('feed.thinkSub', { n: total }) : t('feed.thinkFirst')}</Text>
+              <Btn icon="talk" label={t('comments.title')} onPress={openSheet} style={{ marginTop: 12 }} />
+            </View>
+            <NextUp />
             {k !== 'note' ? (
               <View style={{ marginTop: 10 }}>
                 <Text style={styles.relH}>{t('article.related')}</Text>
@@ -255,21 +280,21 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t('article.share')}
-              onPress={() => toast(t('article.shareSoon'))}
+              onPress={() => openShare({ art: a.id })}
               style={styles.pillBtn}>
               <Icon name="share" size={19} />
             </Pressable>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t('article.lang')}
-              onPress={() => toast(t('article.langSoon'))}
+              onPress={openLang}
               style={styles.pillBtn}>
               <Text style={styles.lang}>文A</Text>
             </Pressable>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t('common.more')}
-              onPress={() => toast(t('article.moreSoon'))}
+              onPress={() => openArticleMenu(a.id, firstGenreOf(a.id))}
               style={styles.pillBtn}>
               <Icon name="more" size={19} />
             </Pressable>
@@ -299,8 +324,7 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
               <Text style={styles.menuH}>{menu}</Text>
               {[
                 [t('figure.talk'), () => (setQuote(menu), openSheet())],
-                [t('figure.send'), () => toast(t('figure.sendSoon'))],
-                [t('figure.save'), () => toast(t('figure.saveSoon'))],
+                [t('figure.send'), () => openShare({ art: a.id, fig: menu ?? undefined })],
               ].map(([label, fn]) => (
                 <Pressable
                   key={label as string}
@@ -368,7 +392,7 @@ function VoiceBar({
         </Text>
         {top ? (
           <Animated.Text style={[styles.barS, sub]} numberOfLines={1}>
-            {t('article.teaser', { who: top.who, text: top.t })}
+            {t('article.teaser', { who: nameOf(top.who), text: top.t })}
           </Animated.Text>
         ) : (
           <View style={{ flex: 1 }} />
@@ -449,6 +473,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  end: { marginTop: 22, padding: 18, borderRadius: 22, backgroundColor: colors.surface },
+  endK: { color: colors.muted, fontSize: 11.5, fontWeight: '700' },
+  endT: { color: colors.text, fontSize: 20, lineHeight: 28, fontWeight: '800', marginTop: 4 },
+  endS: { color: colors.muted, fontSize: 12.5, lineHeight: 19, marginTop: 4 },
   menuScrim: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end', alignItems: 'center' },
   menu: {
     borderRadius: 22,
