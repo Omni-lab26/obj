@@ -1,0 +1,1930 @@
+<!doctype html>
+<html lang="ja">
+  <title>Orchard 表紙の案</title
+  ><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><style>
+    :root {
+      --bg: #000;
+      --cv: #050506;
+      --tx: #f2f2f3;
+      --mu: #9a9ca3;
+      --ac: #ff6a1a;
+      --al: #ff3b30;
+      --dp: #9b7bff;
+      --cr: #fff3c9;
+      color-scheme: dark;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    body {
+      background: var(--bg);
+      color: var(--tx);
+      font:
+        15px/1.75 -apple-system,
+        'Hiragino Sans',
+        'Noto Sans JP',
+        'Noto Sans CJK JP',
+        system-ui,
+        sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    button:focus-visible,
+    [data-open]:focus-visible {
+      outline: 2px solid var(--cr);
+      outline-offset: 3px;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(28px, 6vw, 72px) clamp(16px, 4vw, 40px) 90px;
+    }
+    .hero svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 4vw, 56px) clamp(18px, 4vw, 60px);
+      align-items: center;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.4;
+      margin: clamp(36px, 6vw, 64px) 0 8px;
+      text-wrap: balance;
+      word-break: auto-phrase;
+    }
+    .sub {
+      color: var(--mu);
+      max-width: 38em;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 0 0 6px;
+    }
+    .main {
+      display: grid;
+      grid-template-columns: 393px 1fr;
+      gap: 64px;
+      margin-top: 64px;
+      align-items: start;
+    }
+    .phone {
+      position: relative;
+      width: 100%;
+      max-width: 393px;
+      height: 800px;
+      background: #111214;
+      border-radius: 44px;
+      overflow: hidden;
+      border: 1px solid #2b2c30;
+      isolation: isolate;
+      margin: auto;
+    }
+    .feed {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      padding: 64px 0 90px;
+      scrollbar-width: none;
+    }
+    .feed::-webkit-scrollbar,
+    .art::-webkit-scrollbar {
+      display: none;
+    }
+    .top {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 18px;
+      z-index: 3;
+      background: linear-gradient(#111214 55%, #11121400);
+      pointer-events: none;
+    }
+    .mk {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .mk i {
+      width: 4px;
+      background: var(--ac);
+      border-radius: 1px;
+      height: 100%;
+    }
+    .mk i + i {
+      height: 62%;
+    }
+    .card {
+      position: relative;
+      padding: 18px 16px;
+      border-bottom: 1px solid #ffffff12;
+    }
+    .brk:before,
+    .deep:before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--al);
+    }
+    .deep:before {
+      background: var(--dp);
+    }
+    .by {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .by .mk {
+      height: 11px;
+      width: 26px;
+      justify-content: center;
+    }
+    .mono {
+      color: var(--mu);
+      font:
+        12px ui-monospace,
+        Menlo,
+        monospace;
+    }
+    .by em {
+      margin-left: auto;
+      font: 700 10px/1 inherit;
+      font-style: normal;
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #ffffff1a;
+    }
+    .brk .by em {
+      background: var(--al);
+    }
+    .deep .by em {
+      background: #9b7bff33;
+      color: #c4b0ff;
+    }
+    .cover {
+      position: relative;
+      overflow: hidden;
+      background: var(--cv);
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px #ffffff14;
+    }
+    .cover .new {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .big {
+      aspect-ratio: 16/10;
+      margin-bottom: 14px;
+    }
+    .big .new {
+      padding: 18px 20px 40px;
+    }
+    .sm {
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      flex: none;
+    }
+    .sm .new {
+      padding: 0 7px 14px;
+    }
+    .cover svg:not(.pl) {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .old {
+      position: absolute;
+      inset: 0;
+      display: none;
+      font-family: 'Hiragino Mincho ProN', 'Noto Serif JP', 'Noto Serif CJK JP', serif;
+    }
+    .old b {
+      position: absolute;
+      left: 8%;
+      bottom: 26%;
+      font-size: 27cqw;
+      line-height: 1;
+      z-index: 1;
+    }
+    .cover {
+      container-type: inline-size;
+    }
+    .old i {
+      position: absolute;
+      left: 8%;
+      bottom: 20%;
+      width: 26%;
+      height: 2px;
+      background: var(--a);
+    }
+    .old:before {
+      content: '';
+      position: absolute;
+      inset: 0 6% 0 52%;
+      background: repeating-linear-gradient(90deg, var(--s) 0 15%, #0000 15% 28%);
+    }
+    .isold .old {
+      display: block;
+    }
+    .isold .new {
+      visibility: hidden;
+    }
+    .len {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 99px;
+      background: #1b1b1fe0;
+    }
+    .sm .len {
+      left: 6px;
+      bottom: 6px;
+      font-size: 10px;
+      padding: 4px 7px;
+    }
+    .pl {
+      width: 8px;
+      height: 8px;
+      fill: #fff;
+    }
+    .row {
+      display: flex;
+      gap: 14px;
+    }
+    .row > div:first-child {
+      flex: 1;
+      min-width: 0;
+    }
+    .lab {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--mu);
+    }
+    .lab span {
+      color: #4aa3ff;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    h3 {
+      font-size: 17px;
+      line-height: 1.45;
+      margin-top: 4px;
+      cursor: pointer;
+      word-break: auto-phrase;
+      text-wrap: pretty;
+    }
+    .voice {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #1c1d20;
+      font-size: 12.5px;
+      line-height: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ffffffe0;
+    }
+    .voice b {
+      margin-right: 8px;
+      color: #fff;
+    }
+    .acts {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 8px 0 0 -8px;
+      color: #a5a6ab;
+      font:
+        12.5px ui-monospace,
+        Menlo,
+        monospace;
+    }
+    .up,
+    .act {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 44px;
+      padding: 0 9px;
+    }
+    .ic {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linejoin: round;
+    }
+    .up .ic {
+      transition: fill 0.15s;
+    }
+    .up[aria-pressed='true'] {
+      color: var(--ac);
+    }
+    .up[aria-pressed='true'] .ic {
+      fill: var(--ac);
+    }
+    .num {
+      display: inline-grid;
+      overflow: hidden;
+      height: 18px;
+      line-height: 18px;
+    }
+    .num span {
+      grid-area: 1/1;
+    }
+    .go {
+      margin-left: auto;
+      font:
+        600 12px/1 -apple-system,
+        'Hiragino Sans',
+        'Noto Sans JP',
+        'Noto Sans CJK JP',
+        sans-serif;
+      color: #fff;
+      border: 1px solid #ffffff2e;
+      border-radius: 99px;
+      padding: 11px 14px;
+    }
+    .brk .by .mono:before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9px;
+      background: var(--al);
+      margin-right: 7px;
+      animation: pu 1.8s infinite;
+    }
+    @keyframes pu {
+      0% {
+        box-shadow: 0 0 0 0 #ff3b3090;
+      }
+      70%,
+      100% {
+        box-shadow: 0 0 0 8px #ff3b3000;
+      }
+    }
+    .art {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      z-index: 5;
+      overflow-y: auto;
+      visibility: hidden;
+      scrollbar-width: none;
+    }
+    .art.on {
+      visibility: visible;
+    }
+    .art .cover {
+      border-radius: 0;
+      height: 300px;
+      aspect-ratio: auto;
+      box-shadow: none;
+      margin: 0;
+    }
+    .art .new {
+      padding: 60px 26px 26px !important;
+    }
+    .art .len {
+      display: none;
+    }
+    .body {
+      padding: 18px 18px 110px;
+    }
+    .body h3 {
+      font-size: 21px;
+      cursor: auto;
+    }
+    .body p.x {
+      margin: 14px 0 26px;
+      line-height: 1.9;
+      color: #ffffffe0;
+    }
+    .back {
+      position: absolute;
+      z-index: 7;
+      left: 14px;
+      top: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #26272bd9;
+      display: none;
+      place-items: center;
+    }
+    .back.on {
+      display: grid;
+    }
+    .back svg {
+      width: 18px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cm {
+      padding: 12px 12px;
+      border-radius: 12px;
+      margin: 0 -12px 4px;
+    }
+    .cm b {
+      font-size: 12.5px;
+    }
+    .cm small {
+      color: var(--mu);
+      margin-left: 7px;
+    }
+    .cm p {
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .cm.hi {
+      animation: hi 2.2s;
+    }
+    @keyframes hi {
+      0%,
+      35% {
+        background: #ff6a1a38;
+      }
+      100% {
+        background: #ff6a1a00;
+      }
+    }
+    form {
+      position: absolute;
+      z-index: 7;
+      inset: auto 0 0;
+      display: none;
+      gap: 8px;
+      padding: 10px 14px 18px;
+      background: #1c1d21;
+    }
+    form.on {
+      display: flex;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      border-radius: 22px;
+      border: 1px solid #34363b;
+      background: #26272b;
+      color: #fff;
+      padding: 0 16px;
+      font-size: 16px;
+    }
+    form button {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 22px;
+      background: var(--ac);
+      color: #160700;
+      font-weight: 700;
+    }
+    .sw {
+      display: inline-flex;
+      background: #1c1d20;
+      border-radius: 99px;
+      padding: 4px;
+      margin: 14px 0 30px;
+    }
+    .sw button {
+      padding: 9px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mu);
+    }
+    .sw [aria-pressed='true'] {
+      background: var(--cr);
+      color: #111;
+    }
+    .list {
+      display: grid;
+      gap: 22px;
+      padding: 0;
+      list-style: none;
+    }
+    .list li {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .list svg {
+      width: 100%;
+      height: 66px;
+    }
+    .list b {
+      display: block;
+      font-size: 14px;
+    }
+    .list span {
+      color: var(--mu);
+      font-size: 13.5px;
+    }
+    .try {
+      margin: 38px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid #2b2c30;
+    }
+    .try li {
+      padding: 13px 0;
+      border-bottom: 1px solid #2b2c30;
+      font-size: 14px;
+      color: #ffffffd0;
+    }
+    .try b {
+      color: var(--cr);
+      margin-right: 10px;
+    }
+    @media (max-width: 900px) {
+      .main {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        margin-top: 40px;
+      }
+      .phone {
+        height: min(800px, 86vh);
+      }
+      .hero {
+        grid-template-columns: 1fr 1fr;
+      }
+      .list li {
+        grid-template-columns: 118px 1fr;
+        gap: 16px;
+      }
+      .list svg {
+        height: 52px;
+      }
+      .side {
+        order: 2;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .d {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+        animation-delay: calc(var(--i) * 35ms + 150ms);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0);
+        }
+      }
+      .isold .d {
+        animation: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+    }
+  </style>
+  <div class="wrap">
+    <div class="hero" style="--cv: #000">
+      <svg
+        role="img"
+        aria-label="日銀"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.5 -0.5 16 7"
+        preserveAspectRatio="xMidYMid meet">
+        <path
+          d="M2.5,0L0.95,0Q0,0 0,0.95L0,5.05Q0,6 0.95,6L4.05,6Q5,6 5,5.05L5,0.95Q5,0 4.05,0L2.5,0"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M1,3L4,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <circle cx="2.5" cy="3" r="1.58" fill="#000" />
+        <circle class="d" style="--i: 2" cx="2.5" cy="3" r="1.45" fill="#FF6A1A" />
+        <path
+          d="M7,1L7,0.95Q7,0 7.95,0L10.05,0Q11,0 11,0.95L11,1"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M8,1L10,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M7,2L11,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M9,2L9,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M7,6L11,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <circle cx="7.5" cy="4" r="1.06" fill="#000" />
+        <circle class="d" style="--i: 8" cx="7.5" cy="4" r="0.93" fill="#FF6A1A" />
+        <circle cx="10.5" cy="4" r="1.06" fill="#000" />
+        <circle class="d" style="--i: 9" cx="10.5" cy="4" r="0.93" fill="#FF6A1A" />
+        <path
+          d="M12,0L14.05,0Q15,0 15,0.95L15,1.05Q15,2 14.05,2L12,2"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M13,1L14,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M12,0L12,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M13,3L13,4.3Q13,6 14.7,6L15,6"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path
+          d="M15,3L15,3.7Q15,4.5 14.2,4.5L14.2,4.5"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" /></svg
+      ><svg
+        role="img"
+        aria-label="株式"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.5 -0.5 16.6 7"
+        preserveAspectRatio="xMidYMid meet">
+        <path d="M0,1L2,1" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M1,0L1,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M0,6L0,2.95Q0,2 0.95,2L1.05,2Q2,2 2,2.95L2,6"
+          fill="none"
+          stroke="#C9E265"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path
+          d="M3.5,0L3.5,0.050000000000000044Q3.5,1 4.45,1L7.5,1"
+          fill="none"
+          stroke="#C9E265"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M5.5,0L5.5,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M3.5,3L7.5,3" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M3.5,6L3.5,4.95Q3.5,4 4.45,4L6.55,4Q7.5,4 7.5,4.95L7.5,6"
+          fill="none"
+          stroke="#C9E265"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M9,1L15,1" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M13,0L13,5Q13,6 14,6L14,6Q15,6 15,5L15,5"
+          fill="none"
+          stroke="#C9E265"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M9,3L12,3" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M10.5,3L10.5,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M9,6L12,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+        <circle cx="15" cy="3" r="1.08" fill="#000" />
+        <circle class="d" style="--i: 12" cx="15" cy="3" r="0.95" fill="#FF6A1A" /></svg
+      ><svg
+        role="img"
+        aria-label="為替"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.5 -0.5 14 7"
+        preserveAspectRatio="xMidYMid meet">
+        <circle cx="0.5" cy="0" r="0.56" fill="#000" />
+        <circle class="d" style="--i: 0" cx="0.5" cy="0" r="0.43" fill="#FFF3C9" />
+        <path d="M2.5,0L2.5,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M0,1L4,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M5,2L1.2,2Q0,2 0,3.2L0,6" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M1,3L4.8,3Q6,3 6,4.2L6,5.6Q6,6 5.6,6L5.6,6"
+          fill="none"
+          stroke="#5B7BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <circle cx="1.35" cy="5" r="0.5800000000000001" fill="#000" />
+        <circle class="d" style="--i: 5" cx="1.35" cy="5" r="0.45" fill="#FFF3C9" />
+        <circle cx="2.45" cy="5" r="0.5800000000000001" fill="#000" />
+        <circle class="d" style="--i: 6" cx="2.45" cy="5" r="0.45" fill="#FFF3C9" />
+        <circle cx="3.55" cy="5" r="0.5800000000000001" fill="#000" />
+        <circle class="d" style="--i: 7" cx="3.55" cy="5" r="0.45" fill="#FFF3C9" />
+        <circle cx="4.65" cy="5" r="0.5800000000000001" fill="#000" />
+        <circle class="d" style="--i: 8" cx="4.65" cy="5" r="0.45" fill="#FFF3C9" />
+        <path d="M8,1L10,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M9,0L9,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M8,3L8,2.95Q8,2 8.95,2L9.05,2Q10,2 10,2.95L10,3"
+          fill="none"
+          stroke="#5B7BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M11,1L13,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M12,0L12,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M11,3L11,2.95Q11,2 11.95,2L12.05,2Q13,2 13,2.95L13,3"
+          fill="none"
+          stroke="#5B7BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path
+          d="M10.5,4L8.95,4Q8,4 8,4.95L8,5.05Q8,6 8.95,6L12.05,6Q13,6 13,5.05L13,4.95Q13,4 12.05,4L10.5,4"
+          fill="none"
+          stroke="#5B7BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M9,5L12,5" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" /></svg
+      ><svg
+        role="img"
+        aria-label="賃金"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.5 -0.5 13 8.3"
+        preserveAspectRatio="xMidYMid meet">
+        <path
+          d="M1,0L1,0.050000000000000044Q1,1 0.050000000000000044,1L0,1"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M1,1L1,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M2,0L5,0" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M2,1L5,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M2,2L5,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M3.5,0L3.5,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M0,3L5,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M1,4L4,4" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M1,5L4,5" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M0,3L0,5.7Q0,6 0.3,6L4.7,6Q5,6 5,5.7L5,3"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <circle cx="0.6" cy="7.05" r="0.68" fill="#000" />
+        <circle class="d" style="--i: 10" cx="0.6" cy="7.05" r="0.55" fill="#2FA36B" />
+        <circle cx="4.4" cy="7.05" r="0.68" fill="#000" />
+        <circle class="d" style="--i: 11" cx="4.4" cy="7.05" r="0.55" fill="#2FA36B" />
+        <path
+          d="M7,2L7,2Q7,0 9,0L10,0Q12,0 12,2L12,2"
+          fill="none"
+          stroke="#FFF3C9"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M8.4,1.6L10.6,1.6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M7,3L12,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M9.5,1.6L9.5,7" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M7,7L12,7" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+        <circle cx="8" cy="5" r="1.13" fill="#000" />
+        <circle class="d" style="--i: 17" cx="8" cy="5" r="1" fill="#2FA36B" />
+        <circle cx="11" cy="5" r="1.13" fill="#000" />
+        <circle class="d" style="--i: 18" cx="11" cy="5" r="1" fill="#2FA36B" /></svg
+      ><svg
+        role="img"
+        aria-label="物価"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.5 -0.5 17 7"
+        preserveAspectRatio="xMidYMid meet">
+        <path
+          d="M0,0L0,0.050000000000000044Q0,1 0.95,1L2,1"
+          fill="none"
+          stroke="#FF8A3D"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M0,3L2,3" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M1,0L1,6" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M3.3,2L3.3,0" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M3.3,1L6,1Q7.3,1 7.3,2.3L7.3,5Q7.3,6 6.3,6L6.3,6"
+          fill="none"
+          stroke="#FF8A3D"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path
+          d="M5,1L5,1.6Q5,3.2 3.4,3.2L3.3,3.2"
+          fill="none"
+          stroke="#FF8A3D"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path
+          d="M6.2,1L6.2,2.1Q6.2,4.7 3.6,4.7L3.3,4.7"
+          fill="none"
+          stroke="#FF8A3D"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M10,0L10,1Q10,2 9,2L9,2" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M10,2L10,6" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M11,0L16,0" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M11,2L15.5,2Q16,2 16,2.5L16,5.5Q16,6 15.5,6L11.5,6Q11,6 11,5.5L11,2.5Q11,2 11.5,2L13,2"
+          fill="none"
+          stroke="#FF8A3D"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path d="M12.7,0L12.7,3.5" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M14.3,0L14.3,3.5" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+        <circle cx="13.5" cy="4.6" r="0.63" fill="#000" />
+        <circle class="d" style="--i: 13" cx="13.5" cy="4.6" r="0.5" fill="#FFF3C9" /></svg
+      ><svg
+        role="img"
+        aria-label="FRB"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="-0.5 -0.5 15 7"
+        preserveAspectRatio="xMidYMid meet">
+        <path d="M4,0L1.4,0Q0,0 0,1.4L0,6" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M1,1L4,1" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M1,1L1,6" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path d="M1,3L3.6,3" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+        <path
+          d="M6,6L6,1.5Q6,0 7.5,0L7.5,0Q9,0 9,1.5L9,1.5Q9,3 7.5,3L7,3"
+          fill="none"
+          stroke="#B79BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path
+          d="M7.2,3L7.2,3.1Q7.2,4 8.1,4L8.1,4Q9,4 9,4.9L9,6"
+          fill="none"
+          stroke="#B79BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <circle cx="7.5" cy="1.5" r="0.73" fill="#000" />
+        <circle class="d" style="--i: 6" cx="7.5" cy="1.5" r="0.6" fill="#FF6A1A" />
+        <path
+          d="M12.5,0L12.3,0Q11,0 11,1.3L11,4.7Q11,6 12.3,6L12.7,6Q14,6 14,4.7L14,4.3Q14,3 12.7,3L12,3"
+          fill="none"
+          stroke="#B79BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <path
+          d="M12.5,0L12.7,0Q14,0 14,1.3L14,1.7Q14,3 12.7,3L12,3"
+          fill="none"
+          stroke="#B79BFF"
+          stroke-width="0.87"
+          stroke-linecap="square" />
+        <circle cx="12.5" cy="1.5" r="0.73" fill="#000" />
+        <circle class="d" style="--i: 9" cx="12.5" cy="1.5" r="0.6" fill="#FF6A1A" />
+        <circle cx="12.5" cy="4.5" r="0.73" fill="#000" />
+        <circle class="d" style="--i: 10" cx="12.5" cy="4.5" r="0.6" fill="#FF6A1A" />
+      </svg>
+    </div>
+    <h1>話題の漢字を、そのまま表紙に。</h1>
+    <p class="sub">
+      太い面と丸だけで組んだ、Orchard のための文字です。話題ごとに形と色が決まっているので、読む前に何の話か分かります。
+    </p>
+    <div class="main">
+      <div class="phone" id="ph">
+        <div class="top">
+          <span class="mk"><i></i><i></i></span>Orchard
+        </div>
+        <div class="feed">
+          <article class="card">
+            <div class="by">
+              <span class="mk"><i></i><i></i></span><b>Orchard</b><span class="mono">15:30</span><em>解説</em>
+            </div>
+            <div class="cover big" data-open="nikkei">
+              <div class="new">
+                <svg
+                  role="img"
+                  aria-label="株式"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="-0.9 -0.9 17.400000000000002 7.8"
+                  preserveAspectRatio="xMidYMid meet">
+                  <path d="M0,1L2,1" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <path d="M1,0L1,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <path
+                    d="M0,6L0,2.95Q0,2 0.95,2L1.05,2Q2,2 2,2.95L2,6"
+                    fill="none"
+                    stroke="#C9E265"
+                    stroke-width="0.87"
+                    stroke-linecap="square" />
+                  <path
+                    d="M3.5,0L3.5,0.050000000000000044Q3.5,1 4.45,1L7.5,1"
+                    fill="none"
+                    stroke="#C9E265"
+                    stroke-width="0.87"
+                    stroke-linecap="square" />
+                  <path d="M5.5,0L5.5,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <path d="M3.5,3L7.5,3" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <path
+                    d="M3.5,6L3.5,4.95Q3.5,4 4.45,4L6.55,4Q7.5,4 7.5,4.95L7.5,6"
+                    fill="none"
+                    stroke="#C9E265"
+                    stroke-width="0.87"
+                    stroke-linecap="square" />
+                  <path d="M9,1L15,1" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <path
+                    d="M13,0L13,5Q13,6 14,6L14,6Q15,6 15,5L15,5"
+                    fill="none"
+                    stroke="#C9E265"
+                    stroke-width="0.87"
+                    stroke-linecap="square" />
+                  <path d="M9,3L12,3" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <path d="M10.5,3L10.5,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <path d="M9,6L12,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+                  <circle cx="15" cy="3" r="1.08" fill="var(--cv)" />
+                  <circle class="d" style="--i: 12" cx="15" cy="3" r="0.95" fill="#FF6A1A" />
+                </svg>
+              </div>
+              <div class="old" style="background: #efe9dc; color: #16161a; --s: #a9bb8e; --a: #ff3b30">
+                <b>株式</b><i></i>
+              </div>
+              <span class="len"
+                ><svg class="pl" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" /></svg>YouTube の解説 · 12:48</span
+              >
+            </div>
+            <p class="lab">アジアの取引終わり<span>#株式</span></p>
+            <h3 data-open="nikkei">日経平均は3日ぶりにひと休み。半導体株で利益確定の売りが出ました</h3>
+            <button class="voice" data-open="nikkei">
+              <b>a.ishii</b>下げたのは半導体だけで、値上がりした銘柄のほうが多い。指数だけ見ると間違えそう。
+            </button>
+            <div class="acts">
+              <button class="up" data-n="412" aria-pressed="false" aria-label="▲ 412">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 5 20 18H4Z" /></svg
+                ><span class="num"><span>412</span></span></button
+              ><span class="act"
+                ><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4Z" /></svg>3</span
+              ><button class="go" data-open="nikkei">議論をのぞく</button>
+            </div>
+          </article>
+          <article class="card brk">
+            <div class="by">
+              <span class="mk"><i></i><i></i></span><b>Orchard</b><span class="mono">12:18</span><em>速報</em>
+            </div>
+            <div class="row">
+              <div>
+                <p class="lab">金融政策<span>#日銀</span></p>
+                <h3 data-open="boj">日銀は金利0.75%で据え置き。でも声明にちょっと変化あり</h3>
+              </div>
+              <div class="cover sm" data-open="boj">
+                <div class="new">
+                  <svg
+                    role="img"
+                    aria-label="日銀"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="-0.9 -0.9 16.8 7.8"
+                    preserveAspectRatio="xMidYMid meet">
+                    <path
+                      d="M2.5,0L0.95,0Q0,0 0,0.95L0,5.05Q0,6 0.95,6L4.05,6Q5,6 5,5.05L5,0.95Q5,0 4.05,0L2.5,0"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M1,3L4,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <circle cx="2.5" cy="3" r="1.58" fill="var(--cv)" />
+                    <circle class="d" style="--i: 2" cx="2.5" cy="3" r="1.45" fill="#FF6A1A" />
+                    <path
+                      d="M7,1L7,0.95Q7,0 7.95,0L10.05,0Q11,0 11,0.95L11,1"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M8,1L10,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M7,2L11,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M9,2L9,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M7,6L11,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <circle cx="7.5" cy="4" r="1.06" fill="var(--cv)" />
+                    <circle class="d" style="--i: 8" cx="7.5" cy="4" r="0.93" fill="#FF6A1A" />
+                    <circle cx="10.5" cy="4" r="1.06" fill="var(--cv)" />
+                    <circle class="d" style="--i: 9" cx="10.5" cy="4" r="0.93" fill="#FF6A1A" />
+                    <path
+                      d="M12,0L14.05,0Q15,0 15,0.95L15,1.05Q15,2 14.05,2L12,2"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M13,1L14,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M12,0L12,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M13,3L13,4.3Q13,6 14.7,6L15,6"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M15,3L15,3.7Q15,4.5 14.2,4.5L14.2,4.5"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                  </svg>
+                </div>
+                <div class="old" style="background: #0d0d0f; color: #f2f2f3; --s: #1e1e22; --a: #ff6a1a">
+                  <b>日銀</b><i></i>
+                </div>
+                <span class="len"
+                  ><svg class="pl" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" /></svg>14:32</span
+                >
+              </div>
+            </div>
+            <button class="voice" data-open="boj">
+              <b>s.tanaka</b>「一部に」から「広がり」へ。12月を織り込みに行く動きは自然だと思う。
+            </button>
+            <div class="acts">
+              <button class="up" data-n="1204" aria-pressed="false" aria-label="▲ 1204">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 5 20 18H4Z" /></svg
+                ><span class="num"><span>1,204</span></span></button
+              ><span class="act"
+                ><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4Z" /></svg>12</span
+              ><button class="go" data-open="boj">議論をのぞく</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="by">
+              <span class="mk"><i></i><i></i></span><b>Orchard</b><span class="mono">11:30</span><em>解説</em>
+            </div>
+            <div class="row">
+              <div>
+                <p class="lab">お昼<span>#為替</span></p>
+                <h3 data-open="yen">ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました</h3>
+              </div>
+              <div class="cover sm" data-open="yen">
+                <div class="new">
+                  <svg
+                    role="img"
+                    aria-label="為替"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="-0.9 -0.9 14.8 7.8"
+                    preserveAspectRatio="xMidYMid meet">
+                    <circle cx="0.5" cy="0" r="0.56" fill="var(--cv)" />
+                    <circle class="d" style="--i: 0" cx="0.5" cy="0" r="0.43" fill="#FFF3C9" />
+                    <path d="M2.5,0L2.5,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M0,1L4,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M5,2L1.2,2Q0,2 0,3.2L0,6"
+                      fill="none"
+                      stroke="#5B7BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M1,3L4.8,3Q6,3 6,4.2L6,5.6Q6,6 5.6,6L5.6,6"
+                      fill="none"
+                      stroke="#5B7BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <circle cx="1.35" cy="5" r="0.5800000000000001" fill="var(--cv)" />
+                    <circle class="d" style="--i: 5" cx="1.35" cy="5" r="0.45" fill="#FFF3C9" />
+                    <circle cx="2.45" cy="5" r="0.5800000000000001" fill="var(--cv)" />
+                    <circle class="d" style="--i: 6" cx="2.45" cy="5" r="0.45" fill="#FFF3C9" />
+                    <circle cx="3.55" cy="5" r="0.5800000000000001" fill="var(--cv)" />
+                    <circle class="d" style="--i: 7" cx="3.55" cy="5" r="0.45" fill="#FFF3C9" />
+                    <circle cx="4.65" cy="5" r="0.5800000000000001" fill="var(--cv)" />
+                    <circle class="d" style="--i: 8" cx="4.65" cy="5" r="0.45" fill="#FFF3C9" />
+                    <path d="M8,1L10,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M9,0L9,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M8,3L8,2.95Q8,2 8.95,2L9.05,2Q10,2 10,2.95L10,3"
+                      fill="none"
+                      stroke="#5B7BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M11,1L13,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M12,0L12,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M11,3L11,2.95Q11,2 11.95,2L12.05,2Q13,2 13,2.95L13,3"
+                      fill="none"
+                      stroke="#5B7BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M10.5,4L8.95,4Q8,4 8,4.95L8,5.05Q8,6 8.95,6L12.05,6Q13,6 13,5.05L13,4.95Q13,4 12.05,4L10.5,4"
+                      fill="none"
+                      stroke="#5B7BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M9,5L12,5" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+                  </svg>
+                </div>
+                <div class="old" style="background: #2a1a14; color: #ffe9da; --s: #a34715; --a: #ffd25c">
+                  <b>為替</b><i></i>
+                </div>
+                <span class="len"
+                  ><svg class="pl" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" /></svg>11:05</span
+                >
+              </div>
+            </div>
+            <button class="voice" data-open="yen">
+              <b>k.mori</b>仲値までは買い、そのあとは様子見。月末らしい動きでした。
+            </button>
+            <div class="acts">
+              <button class="up" data-n="188" aria-pressed="false" aria-label="▲ 188">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 5 20 18H4Z" /></svg
+                ><span class="num"><span>188</span></span></button
+              ><span class="act"
+                ><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4Z" /></svg>2</span
+              ><button class="go" data-open="yen">議論をのぞく</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="by">
+              <span class="mk"><i></i><i></i></span><b>Orchard</b><span class="mono">7:00</span><em>解説</em>
+            </div>
+            <div class="row">
+              <div>
+                <p class="lab">米国の取引終わり<span>#FRB</span></p>
+                <h3 data-open="fomc">FOMCの議事要旨、12月の利下げには慎重な人が多めでした</h3>
+              </div>
+              <div class="cover sm" data-open="fomc">
+                <div class="new">
+                  <svg
+                    role="img"
+                    aria-label="FRB"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="-0.9 -0.9 15.8 7.8"
+                    preserveAspectRatio="xMidYMid meet">
+                    <path
+                      d="M4,0L1.4,0Q0,0 0,1.4L0,6"
+                      fill="none"
+                      stroke="#B79BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M1,1L4,1" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M1,1L1,6" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M1,3L3.6,3" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M6,6L6,1.5Q6,0 7.5,0L7.5,0Q9,0 9,1.5L9,1.5Q9,3 7.5,3L7,3"
+                      fill="none"
+                      stroke="#B79BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M7.2,3L7.2,3.1Q7.2,4 8.1,4L8.1,4Q9,4 9,4.9L9,6"
+                      fill="none"
+                      stroke="#B79BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <circle cx="7.5" cy="1.5" r="0.73" fill="var(--cv)" />
+                    <circle class="d" style="--i: 6" cx="7.5" cy="1.5" r="0.6" fill="#FF6A1A" />
+                    <path
+                      d="M12.5,0L12.3,0Q11,0 11,1.3L11,4.7Q11,6 12.3,6L12.7,6Q14,6 14,4.7L14,4.3Q14,3 12.7,3L12,3"
+                      fill="none"
+                      stroke="#B79BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M12.5,0L12.7,0Q14,0 14,1.3L14,1.7Q14,3 12.7,3L12,3"
+                      fill="none"
+                      stroke="#B79BFF"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <circle cx="12.5" cy="1.5" r="0.73" fill="var(--cv)" />
+                    <circle class="d" style="--i: 9" cx="12.5" cy="1.5" r="0.6" fill="#FF6A1A" />
+                    <circle cx="12.5" cy="4.5" r="0.73" fill="var(--cv)" />
+                    <circle class="d" style="--i: 10" cx="12.5" cy="4.5" r="0.6" fill="#FF6A1A" />
+                  </svg>
+                </div>
+                <div class="old" style="background: #0d0d0f; color: #f2f2f3; --s: #1e1e22; --a: #ff6a1a">
+                  <b>FRB</b><i></i>
+                </div>
+                <span class="len"
+                  ><svg class="pl" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z" /></svg>9:22</span
+                >
+              </div>
+            </div>
+            <button class="voice" data-open="fomc">
+              <b>Mia Chen</b>Dec cut is a coin toss now. Payrolls will decide.
+            </button>
+            <div class="acts">
+              <button class="up" data-n="236" aria-pressed="false" aria-label="▲ 236">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 5 20 18H4Z" /></svg
+                ><span class="num"><span>236</span></span></button
+              ><span class="act"
+                ><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4Z" /></svg>3</span
+              ><button class="go" data-open="fomc">議論をのぞく</button>
+            </div>
+          </article>
+          <article class="card deep">
+            <div class="by">
+              <span class="mk"><i></i><i></i></span><b>Orchard</b><span class="mono">昨日</span><em>深掘り</em>
+            </div>
+            <div class="row">
+              <div>
+                <p class="lab">読む時間 8分<span>#賃金</span></p>
+                <h3 data-open="wage">なぜ日本の賃金は30年上がりにくかったのか。グラフで振り返る</h3>
+              </div>
+              <div class="cover sm" data-open="wage">
+                <div class="new">
+                  <svg
+                    role="img"
+                    aria-label="賃金"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="-0.9 -0.9 13.8 9.100000000000001"
+                    preserveAspectRatio="xMidYMid meet">
+                    <path
+                      d="M1,0L1,0.050000000000000044Q1,1 0.050000000000000044,1L0,1"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M1,1L1,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M2,0L5,0" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M2,1L5,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M2,2L5,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M3.5,0L3.5,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M0,3L5,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M1,4L4,4" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M1,5L4,5" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M0,3L0,5.7Q0,6 0.3,6L4.7,6Q5,6 5,5.7L5,3"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <circle cx="0.6" cy="7.05" r="0.68" fill="var(--cv)" />
+                    <circle class="d" style="--i: 10" cx="0.6" cy="7.05" r="0.55" fill="#2FA36B" />
+                    <circle cx="4.4" cy="7.05" r="0.68" fill="var(--cv)" />
+                    <circle class="d" style="--i: 11" cx="4.4" cy="7.05" r="0.55" fill="#2FA36B" />
+                    <path
+                      d="M7,2L7,2Q7,0 9,0L10,0Q12,0 12,2L12,2"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M8.4,1.6L10.6,1.6"
+                      fill="none"
+                      stroke="#FFF3C9"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M7,3L12,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M9.5,1.6L9.5,7" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M7,7L12,7" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+                    <circle cx="8" cy="5" r="1.13" fill="var(--cv)" />
+                    <circle class="d" style="--i: 17" cx="8" cy="5" r="1" fill="#2FA36B" />
+                    <circle cx="11" cy="5" r="1.13" fill="var(--cv)" />
+                    <circle class="d" style="--i: 18" cx="11" cy="5" r="1" fill="#2FA36B" />
+                  </svg>
+                </div>
+                <div class="old" style="background: #efe9dc; color: #16161a; --s: #a9bb8e; --a: #ff3b30">
+                  <b>賃金</b><i></i>
+                </div>
+              </div>
+            </div>
+            <button class="voice" data-open="wage">
+              <b>n.sato</b>給料より雇用を守った、という説明がいちばん腑に落ちた。
+            </button>
+            <div class="acts">
+              <button class="up" data-n="640" aria-pressed="false" aria-label="▲ 640">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 5 20 18H4Z" /></svg
+                ><span class="num"><span>640</span></span></button
+              ><span class="act"
+                ><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4Z" /></svg>3</span
+              ><button class="go" data-open="wage">じっくり読む</button>
+            </div>
+          </article>
+          <article class="card">
+            <div class="by">
+              <span class="mk"><i></i><i></i></span><b>Orchard</b><span class="mono">昨日</span><em>解説</em>
+            </div>
+            <div class="row">
+              <div>
+                <p class="lab">家計<span>#物価</span></p>
+                <h3 data-open="rice">お米の値段、去年より2割高いまま。家計への影響は？</h3>
+              </div>
+              <div class="cover sm" data-open="rice">
+                <div class="new">
+                  <svg
+                    role="img"
+                    aria-label="物価"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="-0.9 -0.9 17.8 7.8"
+                    preserveAspectRatio="xMidYMid meet">
+                    <path
+                      d="M0,0L0,0.050000000000000044Q0,1 0.95,1L2,1"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M0,3L2,3" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M1,0L1,6" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M3.3,2L3.3,0" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M3.3,1L6,1Q7.3,1 7.3,2.3L7.3,5Q7.3,6 6.3,6L6.3,6"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M5,1L5,1.6Q5,3.2 3.4,3.2L3.3,3.2"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M6.2,1L6.2,2.1Q6.2,4.7 3.6,4.7L3.3,4.7"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M10,0L10,1Q10,2 9,2L9,2"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path d="M10,2L10,6" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+                    <path d="M11,0L16,0" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+                    <path
+                      d="M11,2L15.5,2Q16,2 16,2.5L16,5.5Q16,6 15.5,6L11.5,6Q11,6 11,5.5L11,2.5Q11,2 11.5,2L13,2"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M12.7,0L12.7,3.5"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <path
+                      d="M14.3,0L14.3,3.5"
+                      fill="none"
+                      stroke="#FF8A3D"
+                      stroke-width="0.87"
+                      stroke-linecap="square" />
+                    <circle cx="13.5" cy="4.6" r="0.63" fill="var(--cv)" />
+                    <circle class="d" style="--i: 13" cx="13.5" cy="4.6" r="0.5" fill="#FFF3C9" />
+                  </svg>
+                </div>
+                <div class="old" style="background: #efe9dc; color: #16161a; --s: #a9bb8e; --a: #ff3b30">
+                  <b>物価</b><i></i>
+                </div>
+              </div>
+            </div>
+            <div class="acts">
+              <button class="up" data-n="301" aria-pressed="false" aria-label="▲ 301">
+                <svg class="ic" viewBox="0 0 24 24"><path d="M12 5 20 18H4Z" /></svg
+                ><span class="num"><span>301</span></span></button
+              ><span class="act"
+                ><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4Z" /></svg>0</span
+              ><button class="go" data-open="rice">議論をのぞく</button>
+            </div>
+          </article>
+        </div>
+        <div class="art" id="art"></div>
+        <button class="back" id="bk" aria-label="戻る">
+          <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+        </button>
+        <form id="fm">
+          <input id="in" aria-label="コメント" placeholder="あなたはどう思う？" autocomplete="off" /><button>
+            送る
+          </button>
+        </form>
+      </div>
+      <div class="side">
+        <h2>いまの表紙と比べる</h2>
+        <div class="sw">
+          <button data-m="new" aria-pressed="true">新しい案</button
+          ><button data-m="old" aria-pressed="false">いまの表紙</button>
+        </div>
+        <ul class="list">
+          <li style="--cv: #000">
+            <svg
+              role="img"
+              aria-label="日銀"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-0.5 -0.5 16 7"
+              preserveAspectRatio="xMidYMid meet">
+              <path
+                d="M2.5,0L0.95,0Q0,0 0,0.95L0,5.05Q0,6 0.95,6L4.05,6Q5,6 5,5.05L5,0.95Q5,0 4.05,0L2.5,0"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M1,3L4,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <circle cx="2.5" cy="3" r="1.58" fill="#000" />
+              <circle class="d" style="--i: 2" cx="2.5" cy="3" r="1.45" fill="#FF6A1A" />
+              <path
+                d="M7,1L7,0.95Q7,0 7.95,0L10.05,0Q11,0 11,0.95L11,1"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M8,1L10,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M7,2L11,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M9,2L9,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M7,6L11,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <circle cx="7.5" cy="4" r="1.06" fill="#000" />
+              <circle class="d" style="--i: 8" cx="7.5" cy="4" r="0.93" fill="#FF6A1A" />
+              <circle cx="10.5" cy="4" r="1.06" fill="#000" />
+              <circle class="d" style="--i: 9" cx="10.5" cy="4" r="0.93" fill="#FF6A1A" />
+              <path
+                d="M12,0L14.05,0Q15,0 15,0.95L15,1.05Q15,2 14.05,2L12,2"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M13,1L14,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M12,0L12,6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M13,3L13,4.3Q13,6 14.7,6L15,6"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M15,3L15,3.7Q15,4.5 14.2,4.5L14.2,4.5"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+            </svg>
+            <div><b>日銀</b><span>「日」の真ん中を、太陽の丸に</span></div>
+          </li>
+          <li style="--cv: #000">
+            <svg
+              role="img"
+              aria-label="株式"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-0.5 -0.5 16.6 7"
+              preserveAspectRatio="xMidYMid meet">
+              <path d="M0,1L2,1" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M1,0L1,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M0,6L0,2.95Q0,2 0.95,2L1.05,2Q2,2 2,2.95L2,6"
+                fill="none"
+                stroke="#C9E265"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M3.5,0L3.5,0.050000000000000044Q3.5,1 4.45,1L7.5,1"
+                fill="none"
+                stroke="#C9E265"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M5.5,0L5.5,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M3.5,3L7.5,3" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M3.5,6L3.5,4.95Q3.5,4 4.45,4L6.55,4Q7.5,4 7.5,4.95L7.5,6"
+                fill="none"
+                stroke="#C9E265"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M9,1L15,1" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M13,0L13,5Q13,6 14,6L14,6Q15,6 15,5L15,5"
+                fill="none"
+                stroke="#C9E265"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M9,3L12,3" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M10.5,3L10.5,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M9,6L12,6" fill="none" stroke="#C9E265" stroke-width="0.87" stroke-linecap="square" />
+              <circle cx="15" cy="3" r="1.08" fill="#000" />
+              <circle class="d" style="--i: 12" cx="15" cy="3" r="0.95" fill="#FF6A1A" />
+            </svg>
+            <div><b>株式</b><span>「式」の点を、丸いひとつに</span></div>
+          </li>
+          <li style="--cv: #000">
+            <svg
+              role="img"
+              aria-label="為替"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-0.5 -0.5 14 7"
+              preserveAspectRatio="xMidYMid meet">
+              <circle cx="0.5" cy="0" r="0.56" fill="#000" />
+              <circle class="d" style="--i: 0" cx="0.5" cy="0" r="0.43" fill="#FFF3C9" />
+              <path d="M2.5,0L2.5,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M0,1L4,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M5,2L1.2,2Q0,2 0,3.2L0,6"
+                fill="none"
+                stroke="#5B7BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M1,3L4.8,3Q6,3 6,4.2L6,5.6Q6,6 5.6,6L5.6,6"
+                fill="none"
+                stroke="#5B7BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <circle cx="1.35" cy="5" r="0.5800000000000001" fill="#000" />
+              <circle class="d" style="--i: 5" cx="1.35" cy="5" r="0.45" fill="#FFF3C9" />
+              <circle cx="2.45" cy="5" r="0.5800000000000001" fill="#000" />
+              <circle class="d" style="--i: 6" cx="2.45" cy="5" r="0.45" fill="#FFF3C9" />
+              <circle cx="3.55" cy="5" r="0.5800000000000001" fill="#000" />
+              <circle class="d" style="--i: 7" cx="3.55" cy="5" r="0.45" fill="#FFF3C9" />
+              <circle cx="4.65" cy="5" r="0.5800000000000001" fill="#000" />
+              <circle class="d" style="--i: 8" cx="4.65" cy="5" r="0.45" fill="#FFF3C9" />
+              <path d="M8,1L10,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M9,0L9,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M8,3L8,2.95Q8,2 8.95,2L9.05,2Q10,2 10,2.95L10,3"
+                fill="none"
+                stroke="#5B7BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M11,1L13,1" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M12,0L12,2" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M11,3L11,2.95Q11,2 11.95,2L12.05,2Q13,2 13,2.95L13,3"
+                fill="none"
+                stroke="#5B7BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M10.5,4L8.95,4Q8,4 8,4.95L8,5.05Q8,6 8.95,6L12.05,6Q13,6 13,5.05L13,4.95Q13,4 12.05,4L10.5,4"
+                fill="none"
+                stroke="#5B7BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M9,5L12,5" fill="none" stroke="#5B7BFF" stroke-width="0.87" stroke-linecap="square" />
+            </svg>
+            <div><b>為替</b><span>「為」の4つの点を、4枚の硬貨に</span></div>
+          </li>
+          <li style="--cv: #000">
+            <svg
+              role="img"
+              aria-label="賃金"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-0.5 -0.5 13 8.3"
+              preserveAspectRatio="xMidYMid meet">
+              <path
+                d="M1,0L1,0.050000000000000044Q1,1 0.050000000000000044,1L0,1"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M1,1L1,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M2,0L5,0" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M2,1L5,1" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M2,2L5,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M3.5,0L3.5,2" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M0,3L5,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M1,4L4,4" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M1,5L4,5" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M0,3L0,5.7Q0,6 0.3,6L4.7,6Q5,6 5,5.7L5,3"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <circle cx="0.6" cy="7.05" r="0.68" fill="#000" />
+              <circle class="d" style="--i: 10" cx="0.6" cy="7.05" r="0.55" fill="#2FA36B" />
+              <circle cx="4.4" cy="7.05" r="0.68" fill="#000" />
+              <circle class="d" style="--i: 11" cx="4.4" cy="7.05" r="0.55" fill="#2FA36B" />
+              <path
+                d="M7,2L7,2Q7,0 9,0L10,0Q12,0 12,2L12,2"
+                fill="none"
+                stroke="#FFF3C9"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M8.4,1.6L10.6,1.6" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M7,3L12,3" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M9.5,1.6L9.5,7" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M7,7L12,7" fill="none" stroke="#FFF3C9" stroke-width="0.87" stroke-linecap="square" />
+              <circle cx="8" cy="5" r="1.13" fill="#000" />
+              <circle class="d" style="--i: 17" cx="8" cy="5" r="1" fill="#2FA36B" />
+              <circle cx="11" cy="5" r="1.13" fill="#000" />
+              <circle class="d" style="--i: 18" cx="11" cy="5" r="1" fill="#2FA36B" />
+            </svg>
+            <div><b>賃金</b><span>「貝」の足を、車輪のような丸に</span></div>
+          </li>
+          <li style="--cv: #000">
+            <svg
+              role="img"
+              aria-label="物価"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-0.5 -0.5 17 7"
+              preserveAspectRatio="xMidYMid meet">
+              <path
+                d="M0,0L0,0.050000000000000044Q0,1 0.95,1L2,1"
+                fill="none"
+                stroke="#FF8A3D"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M0,3L2,3" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M1,0L1,6" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M3.3,2L3.3,0" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M3.3,1L6,1Q7.3,1 7.3,2.3L7.3,5Q7.3,6 6.3,6L6.3,6"
+                fill="none"
+                stroke="#FF8A3D"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M5,1L5,1.6Q5,3.2 3.4,3.2L3.3,3.2"
+                fill="none"
+                stroke="#FF8A3D"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M6.2,1L6.2,2.1Q6.2,4.7 3.6,4.7L3.3,4.7"
+                fill="none"
+                stroke="#FF8A3D"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M10,0L10,1Q10,2 9,2L9,2"
+                fill="none"
+                stroke="#FF8A3D"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M10,2L10,6" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M11,0L16,0" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M11,2L15.5,2Q16,2 16,2.5L16,5.5Q16,6 15.5,6L11.5,6Q11,6 11,5.5L11,2.5Q11,2 11.5,2L13,2"
+                fill="none"
+                stroke="#FF8A3D"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M12.7,0L12.7,3.5" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M14.3,0L14.3,3.5" fill="none" stroke="#FF8A3D" stroke-width="0.87" stroke-linecap="square" />
+              <circle cx="13.5" cy="4.6" r="0.63" fill="#000" />
+              <circle class="d" style="--i: 13" cx="13.5" cy="4.6" r="0.5" fill="#FFF3C9" />
+            </svg>
+            <div><b>物価</b><span>「価」の箱に、小さな値札の点</span></div>
+          </li>
+          <li style="--cv: #000">
+            <svg
+              role="img"
+              aria-label="FRB"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-0.5 -0.5 15 7"
+              preserveAspectRatio="xMidYMid meet">
+              <path
+                d="M4,0L1.4,0Q0,0 0,1.4L0,6"
+                fill="none"
+                stroke="#B79BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path d="M1,1L4,1" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M1,1L1,6" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path d="M1,3L3.6,3" fill="none" stroke="#B79BFF" stroke-width="0.87" stroke-linecap="square" />
+              <path
+                d="M6,6L6,1.5Q6,0 7.5,0L7.5,0Q9,0 9,1.5L9,1.5Q9,3 7.5,3L7,3"
+                fill="none"
+                stroke="#B79BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M7.2,3L7.2,3.1Q7.2,4 8.1,4L8.1,4Q9,4 9,4.9L9,6"
+                fill="none"
+                stroke="#B79BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <circle cx="7.5" cy="1.5" r="0.73" fill="#000" />
+              <circle class="d" style="--i: 6" cx="7.5" cy="1.5" r="0.6" fill="#FF6A1A" />
+              <path
+                d="M12.5,0L12.3,0Q11,0 11,1.3L11,4.7Q11,6 12.3,6L12.7,6Q14,6 14,4.7L14,4.3Q14,3 12.7,3L12,3"
+                fill="none"
+                stroke="#B79BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <path
+                d="M12.5,0L12.7,0Q14,0 14,1.3L14,1.7Q14,3 12.7,3L12,3"
+                fill="none"
+                stroke="#B79BFF"
+                stroke-width="0.87"
+                stroke-linecap="square" />
+              <circle cx="12.5" cy="1.5" r="0.73" fill="#000" />
+              <circle class="d" style="--i: 9" cx="12.5" cy="1.5" r="0.6" fill="#FF6A1A" />
+              <circle cx="12.5" cy="4.5" r="0.73" fill="#000" />
+              <circle class="d" style="--i: 10" cx="12.5" cy="4.5" r="0.6" fill="#FF6A1A" />
+            </svg>
+            <div><b>FRB</b><span>文字の穴を、丸で埋める</span></div>
+          </li>
+        </ul>
+        <ul class="try">
+          <li><b>▲を押す</b>印が跳ねて、数字が入れ替わる</li>
+          <li><b>記事を押す</b>表紙がそのまま広がる</li>
+          <li><b>記事でコメントを送る</b>書いた声がしばらく光る</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    const F = [
+        {
+          id: 'nikkei',
+          t: '日経平均は3日ぶりにひと休み。半導体株で利益確定の売りが出ました',
+          lab: 'アジアの取引終わり',
+          w: '株式',
+          who: 'a.ishii',
+          v: '下げたのは半導体だけで、値上がりした銘柄のほうが多い。指数だけ見ると間違えそう。',
+          p: '日経平均は3日ぶりに下がり、終わり値は38,412円でした。ここ数日上がり続けていた半導体の会社の株に、「いったん利益を確定しておこう」という売りが出たのが大きな理由です。',
+          tm: '15:30',
+        },
+        {
+          id: 'boj',
+          t: '日銀は金利0.75%で据え置き。でも声明にちょっと変化あり',
+          lab: '金融政策',
+          w: '日銀',
+          who: 's.tanaka',
+          v: '「一部に」から「広がり」へ。12月を織り込みに行く動きは自然だと思う。',
+          p: '日銀は今回の会合で、政策金利を0.75%のまま変えないと決めました。市場の関心は「据え置くかどうか」ではなく、「次にいつ上げるのか」にすでに移っていました。',
+          tm: '12:18',
+        },
+        {
+          id: 'yen',
+          t: 'ドル円は152円台へ。お昼に輸入企業の買いがまた増えてきました',
+          lab: 'お昼',
+          w: '為替',
+          who: 'k.mori',
+          v: '仲値までは買い、そのあとは様子見。月末らしい動きでした。',
+          p: 'お昼のドル円は152円台。朝から、海外から物を買う会社の「ドルを買って円を売る」注文が多く入っています。',
+          tm: '11:30',
+        },
+        {
+          id: 'fomc',
+          t: 'FOMCの議事要旨、12月の利下げには慎重な人が多めでした',
+          lab: '米国の取引終わり',
+          w: 'FRB',
+          who: 'Mia Chen',
+          v: 'Dec cut is a coin toss now. Payrolls will decide.',
+          p: '米国の中央銀行（FRB）が、前回の会合での話し合いのメモを公表しました。12月にもう一度利下げするかについて、「急がなくていい」という声が多かったようです。',
+          tm: '7:00',
+        },
+        {
+          id: 'wage',
+          t: 'なぜ日本の賃金は30年上がりにくかったのか。グラフで振り返る',
+          lab: '読む時間 8分',
+          w: '賃金',
+          who: 'n.sato',
+          v: '給料より雇用を守った、という説明がいちばん腑に落ちた。',
+          p: '「日本の給料はなぜ上がらなかったのか」。よく聞く問いですが、答えはひとつではありません。データを見ながらゆっくり読み解きます。',
+          tm: '昨日',
+        },
+        {
+          id: 'rice',
+          t: 'お米の値段、去年より2割高いまま。家計への影響は？',
+          lab: '家計',
+          w: '物価',
+          who: '',
+          v: '',
+          p: 'お米の値段は、去年の同じころより2割ほど高いままです。',
+          tm: '昨日',
+        },
+      ],
+      $ = (s) => document.querySelector(s),
+      ph = $('#ph'),
+      art = $('#art'),
+      bk = $('#bk'),
+      fm = $('#fm'),
+      calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let from = null;
+    const mine = {};
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    const cm = (who, t, hi) =>
+      '<div class="cm' +
+      (hi ? ' hi' : '') +
+      '"><b>' +
+      who +
+      '</b><small>' +
+      (hi ? 'たった今' : '18分前') +
+      '</small><p>' +
+      esc(t) +
+      '</p></div>';
+    const clip = () => {
+      const r = from.getBoundingClientRect(),
+        p = ph.getBoundingClientRect();
+      return (
+        'inset(' +
+        Math.max(0, r.top - p.top) +
+        'px ' +
+        (p.right - r.right) +
+        'px ' +
+        Math.max(0, p.bottom - r.bottom) +
+        'px ' +
+        (r.left - p.left) +
+        'px round 14px)'
+      );
+    };
+    const fly = (back) => {
+      const c = art.querySelector('.cover'),
+        r = from.getBoundingClientRect(),
+        a = c.getBoundingClientRect();
+      const k = {
+        transform:
+          'translate(' +
+          (r.left + r.width / 2 - a.left - a.width / 2) +
+          'px,' +
+          (r.top + r.height / 2 - a.top - a.height / 2) +
+          'px) scale(' +
+          r.width / a.width +
+          ')',
+      };
+      const o = {
+        duration: calm ? 0 : back ? 300 : 420,
+        easing: 'cubic-bezier(.2,.85,.25,1)',
+        direction: back ? 'reverse' : 'normal',
+      };
+      c.animate([k, { transform: 'none' }], o);
+      return art.animate([{ clipPath: clip() }, { clipPath: 'inset(0 0 0 0 round 0px)' }], o);
+    };
+    function open(id, el) {
+      const f = F.find((x) => x.id === id);
+      from = el.closest('.card').querySelector('.cover');
+      const c = from.cloneNode(true);
+      c.className = 'cover big';
+      c.removeAttribute('data-open');
+      c.querySelectorAll('.d').forEach((d) => (d.style.animation = 'none'));
+      art.innerHTML = '';
+      art.append(c);
+      art.insertAdjacentHTML(
+        'beforeend',
+        '<div class="body"><p class="lab">' +
+          f.lab +
+          '<span>#' +
+          f.w +
+          '</span></p><h3>' +
+          f.t +
+          '</h3><p class="x">' +
+          f.p +
+          '</p><h2>みんなの声</h2><div id="cs">' +
+          (mine[id] || []).map((t) => cm('あなた', t)).join('') +
+          (f.v ? cm(f.who, f.v) : '') +
+          '</div></div>'
+      );
+      art.dataset.id = id;
+      art.scrollTop = 0;
+      art.classList.add('on');
+      bk.classList.add('on');
+      fm.classList.add('on');
+      fly();
+    }
+    bk.onclick = () => {
+      art.scrollTop = 0;
+      bk.classList.remove('on');
+      fm.classList.remove('on');
+      fly(true).onfinish = () => art.classList.remove('on');
+    };
+    fm.onsubmit = (e) => {
+      e.preventDefault();
+      const t = $('#in').value.trim();
+      if (!t) return;
+      (mine[art.dataset.id] ??= []).unshift(t);
+      $('#in').value = '';
+      $('#cs').insertAdjacentHTML('afterbegin', cm('あなた', t, 1));
+      $('#cs').firstChild.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    };
+    document.addEventListener('click', (e) => {
+      const u = e.target.closest('.up');
+      if (u) {
+        const on = u.getAttribute('aria-pressed') !== 'true',
+          n = +u.dataset.n + (on ? 1 : 0),
+          b = u.querySelector('.num'),
+          o = b.lastElementChild,
+          s = document.createElement('span');
+        u.setAttribute('aria-pressed', on);
+        u.setAttribute('aria-label', '▲ ' + n);
+        s.textContent = n.toLocaleString();
+        b.replaceChildren(o, s);
+        if (calm) {
+          o.remove();
+          return;
+        }
+        const y = on ? 18 : -18;
+        s.animate([{ transform: 'translateY(' + y + 'px)' }, { transform: 'none' }], {
+          duration: 260,
+          easing: 'cubic-bezier(.2,.8,.2,1)',
+        });
+        o.animate([{ transform: 'none' }, { transform: 'translateY(' + -y + 'px)' }], {
+          duration: 260,
+          easing: 'cubic-bezier(.2,.8,.2,1)',
+          fill: 'forwards',
+        }).onfinish = () => o.remove();
+        if (on)
+          u.querySelector('.ic').animate(
+            [{ transform: 'none' }, { transform: 'translateY(-6px) scale(1.25)' }, { transform: 'none' }],
+            { duration: 380, easing: 'cubic-bezier(.3,1.5,.5,1)' }
+          );
+        return;
+      }
+      const m = e.target.closest('[data-m]');
+      if (m) {
+        ph.classList.toggle('isold', m.dataset.m === 'old');
+        document.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b === m));
+        return;
+      }
+      const o = e.target.closest('[data-open]');
+      if (o) open(o.dataset.open, o);
+    });
+  </script>
+</html>
