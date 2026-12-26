@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { getNext } from '@/lib/data';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { colors } from '@theme';
 
@@ -19,7 +20,7 @@ export function NextUp() {
         <Text style={styles.k}>
           {t('feed.next')} · {n.when}
         </Text>
-        <Text style={styles.t}>{n.title}</Text>
+        <PhraseText style={styles.t} text={n.title} />
       </View>
     </View>
   );

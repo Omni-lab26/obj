@@ -25,8 +25,11 @@ import {
   roomIcon,
   setLocal,
   useLocal,
+  mostTalked,
+  getVoices,
 } from '@/lib/data';
 import { searchArticles } from '@/lib/format';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { noOutline } from '@/lib/noOutline';
 import { colors, space } from '@theme';
@@ -43,7 +46,7 @@ export default function Search() {
   const has = (...x: string[]) => x.some((v) => v.toLowerCase().includes(s.toLowerCase()));
   const keep = () => s && addRecent(s);
   const feed = getFeed();
-  const trends = [...feed].sort((a, b) => b.c - a.c).slice(0, 5);
+  const trends = mostTalked(feed).slice(0, 5);
 
   const all: { k: Exclude<Kind, 'everything'>; rows: React.ReactNode[] }[] = !s
     ? []
@@ -161,11 +164,9 @@ export default function Search() {
                 style={pressable(styles.trend)}>
                 <Text style={styles.no}>{i + 1}</Text>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.title} numberOfLines={2}>
-                    {a.title}
-                  </Text>
+                  <PhraseText style={styles.title} numberOfLines={2} text={a.title} />
                   <Text style={styles.sub}>
-                    {a.tag} · {t('search.voices', { n: a.c })}
+                    {a.tag} · {t('search.voices', { n: getVoices(a.id).n })}
                   </Text>
                 </View>
               </Pressable>

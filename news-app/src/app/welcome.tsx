@@ -19,7 +19,9 @@ import { Poster } from '@/components/Poster';
 import { Btn, Note, pressable } from '@/components/ui';
 import { useBlocks } from '@/hooks/useLook';
 import { useScreen } from '@/hooks/useScreen';
-import { getFeed, setLocal, useLocal } from '@/lib/data';
+import { getFeed, setLocal, useLocal, mostTalked, getVoices } from '@/lib/data';
+import { noOrphan } from '@/lib/phrase';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { colors, space, type } from '@theme';
 
@@ -46,7 +48,7 @@ export default function Welcome() {
   const down = useAnimatedStyle(() => ({ transform: [{ translateY: -DRIFT * (1 - p.get()) }] }));
 
   const art = getFeed().filter((a) => a.type !== 'note');
-  const live = [...getFeed()].sort((a, b) => b.c - a.c)[0];
+  const live = mostTalked(getFeed())[0];
   const w = (width - GAP * 2) / 3;
   return (
     <Page>
@@ -99,13 +101,15 @@ export default function Welcome() {
           {'\n'}
           {t('welcome.lead2')}
         </Text>
-        <Text style={styles.sub}>{t('welcome.sub')}</Text>
+        <PhraseText style={styles.sub} text={t('welcome.sub')} tail />
         {live ? (
           <View style={styles.live}>
             <View style={styles.dot} />
-            <Text style={styles.liveT} numberOfLines={2}>
-              {t('welcome.live', { n: live.c, title: live.title })}
-            </Text>
+            <PhraseText
+              style={styles.liveT}
+              numberOfLines={2}
+              text={t('welcome.live', { n: getVoices(live.id).n, title: live.title })}
+            />
           </View>
         ) : null}
         <Btn label={t('welcome.start')} icon={blocks ? 'next' : undefined} onPress={start} style={{ marginTop: 18 }} />
@@ -120,7 +124,7 @@ export default function Welcome() {
           <Text accessibilityRole="link" style={styles.a} onPress={() => router.push('/doc/privacy')}>
             {t('doc.privacy')}
           </Text>
-          {t('welcome.agreeC')}
+          {noOrphan(t('welcome.agreeC'))}
         </Text>
       </ScrollView>
     </Page>

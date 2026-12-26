@@ -1,7 +1,15 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import Animated, { FadeOut } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  interpolate,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useBlocks } from '@/hooks/useLook';
@@ -11,6 +19,7 @@ import {
   editComment,
   getLocal,
   isLiked,
+  isNewSince,
   ME,
   nameOf,
   roleOf,
@@ -22,16 +31,17 @@ import { ago, countComments, hasMuted, MAX_INDENT, replyLabel } from '@/lib/form
 import { copy } from '@/lib/copy';
 import { t } from '@/i18n';
 import { noOutline } from '@/lib/noOutline';
-import { blockColors, colors, fonts } from '@theme';
+import { blockColors, colors, fonts, motion } from '@theme';
 
 import { Face } from './Face';
 import { askAfterWrite, confirm, openMenu, openPerson, requireLogin, safetyRows } from './flows';
 import { Icon } from './Icon';
-import { VoteMark } from './shapes/Controls';
+import { PlainVote, VoteMark } from './shapes/Controls';
 import { toast } from './Toast';
 
 // 議論の部品。記事のコメント欄（CommentSheet）と、みんなの投稿の議論（post/[id]）で同じものを使う
 export type ReplyTo = { id: number; who: string };
+export type ViewRef = React.ComponentRef<typeof View>;
 export type Editing = { id: number; text: string };
 const EDIT_MIN = 5;
 
@@ -43,8 +53,31 @@ type ItemProps = {
   onReply: (to: ReplyTo) => void;
   onEdit: (e: Editing) => void;
   replying?: number;
-  fresh?: number; // いま書いた声。少しの間だけ明るくする
+  fresh?: number; // いま書いた声。入力欄から飛んできて、少しの間だけ明るくなる
+  onArrive?: (el: ViewRef) => void; // いま書いた声が並んだとき、見える所まで動かす
+  since?: number; // 前に議論を見た時刻。それより新しい声に印を付ける
 };
+
+// 送った声は、下の入力欄の方から一覧へ飛んでくる。
+// entering / exiting は使わない（ブラウザで、動いたあとの抜け殻が一覧に残ったため）
+function useFly(on: boolean) {
+  const [fly] = useState(on);
+  const p = useSharedValue(fly ? 0 : 1);
+  useEffect(() => {
+    if (fly) p.set(withTiming(1, { duration: motion.fly, easing: Easing.out(Easing.cubic) }));
+  }, [fly, p]);
+  return useAnimatedStyle(() => {
+    const v = p.get();
+    if (v >= 1) return { opacity: 1, transform: [] };
+    return {
+      opacity: interpolate(v, [0, 0.35], [0, 1], 'clamp'),
+      transform: [{ translateY: (1 - v) * 220 }, { scale: 0.94 + v * 0.06 }],
+    };
+  });
+}
+
+const contains = (c: Comment, id: number | undefined): boolean =>
+  id !== undefined && c.kids.some((k) => k.id === id || contains(k, id));
 
 const menuOf = ({ topic, c, onReply, onEdit }: ItemProps) => {
   const mine = c.who === ME && !!getLocal().me;
@@ -82,6 +115,18 @@ export function CommentItem(p: ItemProps) {
   const blocks = useBlocks();
   const [peek, setPeek] = useState(false);
   const lit = replying === c.id;
+  const path = lit || contains(c, replying); // 返信の相手から元の声まで、線をたどって光らせる
+  const reduce = useReducedMotion();
+  const box = useRef<ViewRef>(null);
+  const isFresh = fresh === c.id;
+  const fly = useFly(isFresh && c.min === 0 && !c.edited && !reduce);
+  const arrive = useRef(p.onArrive);
+  useEffect(() => {
+    arrive.current = p.onArrive;
+  });
+  useEffect(() => {
+    if (isFresh && box.current) arrive.current?.(box.current);
+  }, [isFresh]);
   const liked = isLiked(c.id);
   const ups = c.up + (liked ? 1 : 0);
   const indent = depth > 0 && depth <= MAX_INDENT;
@@ -96,9 +141,18 @@ export function CommentItem(p: ItemProps) {
         ? t('block.word')
         : null;
   return (
-    <View style={[indent && styles.kidWrap, indent && blocks && styles.kidB, indent && blocks && lit && styles.kidLit]}>
+    <Animated.View
+      ref={box}
+      style={[
+        indent && styles.kidWrap,
+        indent && blocks && styles.kidB,
+        indent && path && styles.kidLit,
+        contains(c, fresh) && styles.above,
+        isFresh && styles.above,
+        fly,
+      ]}>
       {/* 着せ替え：返信している相手の線を、オレンジの丸とともに光らせる */}
-      {indent && blocks ? <View style={[styles.knot, lit && { backgroundColor: colors.accent }]} /> : null}
+      {indent && blocks ? <View style={[styles.knot, path && { backgroundColor: colors.accent }]} /> : null}
       {folded ? (
         <View style={styles.fold}>
           <Text style={styles.foldT}>{folded}</Text>
@@ -110,7 +164,7 @@ export function CommentItem(p: ItemProps) {
         </View>
       ) : (
         <Pressable accessible={false} delayLongPress={420} onLongPress={() => menuOf(p)} style={styles.cm}>
-          {fresh === c.id ? <Glow /> : null}
+          {isFresh ? <Glow /> : null}
           <View style={styles.top}>
             <Pressable
               accessibilityRole="button"
@@ -125,6 +179,9 @@ export function CommentItem(p: ItemProps) {
                 {ago(c.min)}
                 {c.edited ? ` · ${t('comments.edited')}` : ''}
               </Text>
+              {isNewSince(c, p.since) ? (
+                <View accessible accessibilityLabel={t('comments.fresh')} style={styles.newDot} />
+              ) : null}
             </Pressable>
             <Pressable
               accessibilityRole="button"
@@ -135,7 +192,8 @@ export function CommentItem(p: ItemProps) {
               <Icon name="more" size={16} color={colors.muted} />
             </Pressable>
           </View>
-          <Text style={styles.cmT}>
+          {/* 人の文には印を入れず、iPhone の折り返しの機能で1文字だけの行を減らす */}
+          <Text style={styles.cmT} lineBreakStrategyIOS="push-out">
             {to ? <Text style={styles.to}>{to} </Text> : null}
             {c.t}
           </Text>
@@ -151,17 +209,10 @@ export function CommentItem(p: ItemProps) {
                 })
               }
               style={styles.act}>
-              {blocks ? (
-                <VoteMark on={liked} n={String(ups)} />
-              ) : (
-                <>
-                  <Icon name={liked ? 'upFilled' : 'up'} size={13} color={liked ? colors.accent : colors.muted} />
-                  <Text style={[styles.fT, liked && styles.fTOn]}>{ups}</Text>
-                </>
-              )}
+              {blocks ? <VoteMark on={liked} n={String(ups)} /> : <PlainVote on={liked} n={String(ups)} />}
             </Pressable>
             <Pressable accessibilityRole="button" onPress={() => onReply({ id: c.id, who: c.who })} style={styles.act}>
-              <Text style={[styles.fT, lit && blocks && { color: colors.accent }]}>{t('comments.reply')}</Text>
+              <Text style={[styles.fT, lit && { color: colors.accent }]}>{t('comments.reply')}</Text>
             </Pressable>
             {c.kids.length ? (
               <Text style={styles.fT}>{t('comments.replies', { n: countComments(c.kids) })}</Text>
@@ -172,18 +223,18 @@ export function CommentItem(p: ItemProps) {
       {c.kids.map((k) => (
         <CommentItem key={k.id} {...p} c={k} depth={depth + 1} parent={c.who} />
       ))}
-    </View>
+    </Animated.View>
   );
 }
 
 /** いま書いた声の後ろを、少しの間だけ明るくする */
 function Glow() {
-  const [on, setOn] = useState(true);
+  const o = useSharedValue(1);
   useEffect(() => {
-    const id = setTimeout(() => setOn(false), 1400);
-    return () => clearTimeout(id);
-  }, []);
-  return on ? <Animated.View pointerEvents="none" exiting={FadeOut.duration(900)} style={styles.glow} /> : null;
+    o.set(withDelay(1400, withTiming(0, { duration: 900 })));
+  }, [o]);
+  const style = useAnimatedStyle(() => ({ opacity: o.get() }));
+  return <Animated.View pointerEvents="none" style={[styles.glow, style]} />;
 }
 
 /** 書く・返信する・直す。送ったら onSent に、付いた声の番号を渡す */
@@ -314,6 +365,8 @@ const styles = StyleSheet.create({
   kidWrap: { marginLeft: 4, paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: colors.line },
   kidB: { marginLeft: 10, paddingLeft: 14, borderLeftWidth: 4 },
   kidLit: { borderLeftColor: colors.accent },
+  above: { zIndex: 2 },
+  newDot: { width: 6, height: 6, borderRadius: 3, alignSelf: 'center', backgroundColor: colors.accent },
   knot: {
     position: 'absolute',
     left: -8,
@@ -334,7 +387,6 @@ const styles = StyleSheet.create({
   // ▲と「返信する」は、見た目は小さいまま押せる高さを 44 にする
   act: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 8 },
   fT: { color: colors.muted, fontSize: 11.5, fontFamily: fonts.mono },
-  fTOn: { color: colors.accent, fontFamily: fonts.monoBold },
   composer: {
     paddingHorizontal: 12,
     paddingTop: 10,
@@ -399,6 +451,6 @@ const styles = StyleSheet.create({
     top: 2,
     bottom: 0,
     borderRadius: 14,
-    backgroundColor: 'rgba(255,106,26,0.16)',
+    backgroundColor: '#38261E', // 下の声が透けない濃さ,
   },
 });

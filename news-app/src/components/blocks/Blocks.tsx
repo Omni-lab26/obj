@@ -10,6 +10,8 @@ import { useDataVersion, vote, voteOf } from '@/lib/data';
 import { refImage } from '@/lib/data/images';
 import type { Block } from '@/lib/data/types';
 import { CALC, calcOut, calcSnap, calcStep, linePoints, num, splitMarks } from '@/lib/format';
+import { byPhrase, noOrphan } from '@/lib/phrase';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { blockColors, chartColors, colors, fonts, space, type } from '@theme';
 
@@ -18,6 +20,7 @@ import { Icon } from '../Icon';
 import { JoinedChips } from '../shapes/Controls';
 import { Digits } from '../shapes/Lettering';
 import { toast } from '../Toast';
+import { Trend } from '../Trend';
 
 // 記事の部品。図とグラフは色の付いた地を使わず、うすいガラスの面に置く（design.md）。
 // 文章が主役なので、図は小さめにまとめる。
@@ -56,7 +59,7 @@ function Obj({ title, tag, children, hint }: { title?: string; tag?: string; chi
             onAccessibilityAction={(e) => {
               if (e.nativeEvent.actionName === 'longpress') openMenu();
             }}>
-            <Text style={s.ohdT}>{title}</Text>
+            <Text style={s.ohdT}>{title ? byPhrase(title) : null}</Text>
             {tag ? <Text style={s.otag}>{tag}</Text> : null}
           </View>
         ) : null}
@@ -176,16 +179,19 @@ function LineChart({ b }: { b: Extract<Block, { t: 'line' }> }) {
   const ch = cur - first;
   const sign = ch >= 0 ? '+' : '−';
   return (
-    <Obj title={b.title} tag="PULL" hint={t('blocks.lineHint')}>
+    <Obj title={b.title} tag={t('fig.scrub')} hint={t('blocks.lineHint')}>
       <View style={s.bigRow}>
         <Big text={num(cur, b.dec)} />
         <Text style={s.unit}>{b.unit}</Text>
       </View>
-      <Text style={[s.chg, { color: ch >= 0 ? colors.ok : colors.accent }]}>
-        {ch >= 0 ? '▲' : '▼'} {sign}
-        {num(Math.abs(ch), b.dec)}（{sign}
-        {Math.abs((ch / first) * 100).toFixed(2)}%）
-      </Text>
+      <View style={s.chgRow}>
+        <Trend up={ch >= 0} color={ch >= 0 ? colors.ok : colors.accent} size={13} />
+        <Text style={[s.chg, { color: ch >= 0 ? colors.ok : colors.accent }]}>
+          {sign}
+          {num(Math.abs(ch), b.dec)}（{sign}
+          {Math.abs((ch / first) * 100).toFixed(2)}%）
+        </Text>
+      </View>
       <View {...scrub.view} style={{ height: H, marginTop: 10 }}>
         <Svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`}>
           <Polyline points={d} fill="none" stroke={chartColors.accent} strokeWidth={2} strokeLinejoin="round" />
@@ -206,7 +212,7 @@ function Bars({ b }: { b: Extract<Block, { t: 'bars' }> }) {
   // 割合（%）のグラフは、足すといつも 100 なので合計は出さない
   const showTotal = b.unit !== '%';
   return (
-    <Obj title={b.title} tag="SCRUB" hint={t('blocks.barsHint')}>
+    <Obj title={b.title} tag={t('fig.scrub')} hint={t('blocks.barsHint')}>
       {b.sub ? <Text style={s.osub}>{b.sub}</Text> : null}
       <View style={s.bigRow}>
         {showTotal ? (
@@ -253,7 +259,7 @@ function Compare({ b }: { b: Extract<Block, { t: 'compare' }> }) {
   const [side, setSide] = useState(b.a[0]);
   const text = side === b.a[0] ? b.a[1] : b.b[1];
   return (
-    <Obj title={b.title} tag="SWITCH" hint={t('blocks.compareHint')}>
+    <Obj title={b.title} tag={t('fig.switch')} hint={t('blocks.compareHint')}>
       <Seg items={[b.a[0], b.b[0]]} value={side} onChange={setSide} />
       <Animated.View key={side} entering={FadeIn.duration(260)} style={s.cmp}>
         <Text style={s.cmpT}>
@@ -271,7 +277,7 @@ function Compare({ b }: { b: Extract<Block, { t: 'compare' }> }) {
 function Steps({ b }: { b: Extract<Block, { t: 'steps' }> }) {
   const [on, setOn] = useState(0);
   return (
-    <Obj title={b.title} tag="STEPS">
+    <Obj title={b.title} tag={t('fig.steps')}>
       {b.items.map(([when, what], i) => (
         <Pressable
           key={when}
@@ -284,7 +290,7 @@ function Steps({ b }: { b: Extract<Block, { t: 'steps' }> }) {
           </View>
           <View style={{ flex: 1, paddingBottom: 12 }}>
             <Text style={[s.stepW, i === on && { color: colors.accent }]}>{when}</Text>
-            <Text style={[s.stepX, i === on && { color: colors.text }]}>{what}</Text>
+            <PhraseText style={[s.stepX, i === on && { color: colors.text }]} text={what} tail />
           </View>
         </Pressable>
       ))}
@@ -297,7 +303,7 @@ function Poll({ b }: { b: Extract<Block, { t: 'poll' }> }) {
   const blocks = useBlocks();
   const mine = voteOf(b.id);
   return (
-    <Obj title={b.q} tag="VOTE" hint={mine === undefined ? t('blocks.pollAfter', { n: num(b.n) }) : undefined}>
+    <Obj title={b.q} tag={t('fig.vote')} hint={mine === undefined ? t('blocks.pollAfter', { n: num(b.n) }) : undefined}>
       {b.opts.map(([label, pct], i) => (
         <Pressable
           key={label}
@@ -340,7 +346,7 @@ function Cards({ b }: { b: Extract<Block, { t: 'cards' }> }) {
   const [top, setTop] = useState(0);
   const n = b.items.length;
   return (
-    <Obj title={b.title} tag={`${n} CARDS`} hint={t('blocks.cardsHint')}>
+    <Obj title={b.title} tag={t('fig.cards', { n })} hint={t('blocks.cardsHint')}>
       <View style={{ height: 136, marginTop: 8 }}>
         {b.items.map((it, i) => {
           const depth = (i - top + n) % n;
@@ -390,7 +396,7 @@ function Calc({ b }: { b: Extract<Block, { t: 'calc' }> }) {
           ? t('blocks.calcNote.rice', { d: num(CALC.rice.diff) })
           : t('blocks.calcNote.fx', { rate: CALC.fx.rate, alt: CALC.fx.alt, alt2: out.sub ?? '' });
   return (
-    <Obj title={b.title} tag="CALC">
+    <Obj title={b.title} tag={t('fig.calc')}>
       <View style={s.calcRow}>
         <Text style={s.osub}>{b.label}</Text>
         <Text style={s.calcV}>
@@ -438,7 +444,7 @@ function Swap({ b }: { b: Extract<Block, { t: 'swap' }> }) {
   const [amt, setAmt] = useState(b.amt);
   const usd = amt / b.rate;
   return (
-    <Obj title={b.title} tag="SWAP">
+    <Obj title={b.title} tag={t('fig.swap')}>
       <View style={s.swapBox}>
         <Text style={s.osub}>{t('blocks.swapFrom')}</Text>
         <Text style={s.big}>¥{num(amt)}</Text>
@@ -477,7 +483,7 @@ function ICompare({ b }: { b: Extract<Block, { t: 'icompare' }> }) {
       )
       .join(' ');
   return (
-    <Obj title={b.title} tag="COMPARE" hint={b.note}>
+    <Obj title={b.title} tag={t('fig.compare')} hint={b.note}>
       <Svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`} style={{ marginTop: 10 }}>
         <Polyline
           points={pts(b.a.pts)}
@@ -517,7 +523,7 @@ function Heat({ b }: { b: Extract<Block, { t: 'heat' }> }) {
   const openMenu = useContext(MenuCtx);
   const fmt = (v: number) => `${b.pre ?? ''}${num(v, b.dec ?? 0)}${b.unit ?? ''}`;
   return (
-    <Obj title={b.title} tag="HEAT">
+    <Obj title={b.title} tag={t('fig.heat')}>
       <View style={s.heatRow}>
         <View style={{ width: 74 }} />
         {b.cols.map((c) => (
@@ -577,7 +583,7 @@ function FigImage({ src, title }: { src: number; title: string }) {
 function Accordion({ b }: { b: Extract<Block, { t: 'accordion' }> }) {
   const [on, setOn] = useState(b.items.length - 1);
   return (
-    <Obj title={b.title} tag="TIMELINE">
+    <Obj title={b.title} tag={t('fig.timeline')}>
       <View style={{ flexDirection: 'row', gap: 6, marginTop: 10 }}>
         {b.items.map((it, i) => (
           <Pressable
@@ -594,7 +600,7 @@ function Accordion({ b }: { b: Extract<Block, { t: 'accordion' }> }) {
         {refImage(`sq${b.items[on].img}`) ? (
           <Image source={refImage(`sq${b.items[on].img}`)} style={s.accImg} contentFit="cover" />
         ) : null}
-        <Text style={s.cmpT}>{b.items[on].x}</Text>
+        <PhraseText style={s.cmpT} text={b.items[on].x} tail />
       </Animated.View>
     </Obj>
   );
@@ -604,12 +610,8 @@ function Accordion({ b }: { b: Extract<Block, { t: 'accordion' }> }) {
 function QA({ q, a }: { q: string; a: string }) {
   return (
     <View style={s.qa}>
-      <Text style={s.qaQ} maxFontSizeMultiplier={type.body.max}>
-        {q}
-      </Text>
-      <Text style={s.p} maxFontSizeMultiplier={type.body.max}>
-        {a}
-      </Text>
+      <PhraseText style={s.qaQ} maxFontSizeMultiplier={type.body.max} text={q} />
+      <PhraseText style={s.p} maxFontSizeMultiplier={type.body.max} text={a} tail />
     </View>
   );
 }
@@ -622,7 +624,7 @@ function Glossary({ items }: { items: [string, string][] }) {
         <Text key={term} style={s.p} maxFontSizeMultiplier={type.body.max}>
           <Text style={s.glT}>{term}</Text>
           {'　'}
-          {desc}
+          {noOrphan(desc)}
         </Text>
       ))}
     </View>
@@ -643,11 +645,7 @@ function Paragraph({ x }: { x: string }) {
       />
     );
   }
-  return (
-    <Text style={s.p} maxFontSizeMultiplier={type.body.max}>
-      {x}
-    </Text>
-  );
+  return <PhraseText style={s.p} maxFontSizeMultiplier={type.body.max} text={x} tail />;
 }
 
 function VideoBlock({ b }: { b: Extract<Block, { t: 'video' }> }) {
@@ -669,11 +667,7 @@ function VideoBlock({ b }: { b: Extract<Block, { t: 'video' }> }) {
       <View style={s.play}>
         <Icon name="play" size={22} color={colors.white} />
       </View>
-      {refImage(`th${b.img}`) ? null : (
-        <Text style={s.videoT} numberOfLines={2}>
-          {b.title}
-        </Text>
-      )}
+      {refImage(`th${b.img}`) ? null : <PhraseText style={s.videoT} numberOfLines={2} text={b.title} />}
       <View style={s.len}>
         <Icon name="play" size={10} color={colors.youtube} />
         <Text style={s.lenT}>{t('blocks.video', { len: b.len })}</Text>
@@ -687,11 +681,7 @@ export function BlockView({ b }: { b: Block }) {
     case 'p':
       return <Paragraph x={b.x} />;
     case 'h':
-      return (
-        <Text style={s.h} accessibilityRole="header" maxFontSizeMultiplier={type.headline.max}>
-          {b.x}
-        </Text>
-      );
+      return <PhraseText style={s.h} accessibilityRole="header" maxFontSizeMultiplier={type.headline.max} text={b.x} />;
     case 'video':
       return <VideoBlock b={b} />;
     case 'fig': {
@@ -706,8 +696,10 @@ export function BlockView({ b }: { b: Block }) {
     }
     case 'count':
       return (
-        <Obj title={b.label} tag="KEY NUMBER">
+        <Obj title={b.label} tag={t('fig.number')}>
           <View style={s.bigRow}>
+            {/* 上がった・下がったの数字には、向きの矢印も付ける */}
+            {b.pre === '+' || b.pre === '−' ? <Trend up={b.pre === '+'} size={22} /> : null}
             <Big text={`${b.pre ?? ''}${num(b.value, b.dec)}`} size={34} />
             <Text style={s.unit}>{b.suf}</Text>
           </View>
@@ -775,7 +767,7 @@ const s = StyleSheet.create({
   },
   ohd: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
   ohdT: { color: colors.text, fontSize: 14, lineHeight: 20, fontWeight: '600', flex: 1 },
-  otag: { color: colors.faint, fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 1.4 },
+  otag: { color: colors.faint, fontSize: 10.5, fontWeight: '600' },
   osub: { color: colors.faint, fontSize: 11.5, lineHeight: 17, marginTop: 4 },
   hint: { color: 'rgba(242,242,243,0.45)', fontSize: 11, marginTop: 10 },
   plB: { borderRadius: 6, borderWidth: 0, backgroundColor: blockColors.slab },
@@ -786,7 +778,8 @@ const s = StyleSheet.create({
   bigRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 10 },
   big: { color: colors.text, fontFamily: fonts.monoBold, fontSize: 28, lineHeight: 34, letterSpacing: -0.5 },
   unit: { color: colors.faint, fontSize: 13 },
-  chg: { fontFamily: fonts.mono, fontSize: 12, marginTop: 4 },
+  chgRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
+  chg: { fontFamily: fonts.mono, fontSize: 12 },
   seg: {
     flexDirection: 'row',
     gap: 4,

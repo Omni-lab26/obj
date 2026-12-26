@@ -7,6 +7,7 @@ import {
   deletePost,
   getArticle,
   getComments,
+  getVoices,
   getLocal,
   isPostLiked,
   isSaved,
@@ -20,6 +21,7 @@ import type { Article, UserPost } from '@/lib/data/types';
 import { ago, countComments, kfmt, readingMinutes } from '@/lib/format';
 import { copy } from '@/lib/copy';
 import { postUrl } from '@/constants/links';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { colors, fonts, radius, space, type } from '@theme';
 
@@ -28,7 +30,7 @@ import { onSave } from './FeedCards';
 import { confirm, openMenu, openPerson, openShare, requireLogin, safetyRows } from './flows';
 import { Icon } from './Icon';
 import { Poster } from './Poster';
-import { VoteMark } from './shapes/Controls';
+import { PlainVote, VoteMark } from './shapes/Controls';
 import { toast } from './Toast';
 import { pressable } from './ui';
 
@@ -143,14 +145,7 @@ export function PostCard({ p, full, onGone }: { p: UserPost; full?: boolean; onG
             })
           }
           style={styles.act}>
-          {blocks ? (
-            <VoteMark on={liked} n={ups} />
-          ) : (
-            <>
-              <Icon name={liked ? 'upFilled' : 'up'} size={15} color={liked ? colors.accent : colors.faint} />
-              <Text style={[styles.actT, liked && { color: colors.accent }]}>{ups}</Text>
-            </>
-          )}
+          {blocks ? <VoteMark on={liked} n={ups} /> : <PlainVote on={liked} n={String(ups)} size={15} />}
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -194,9 +189,7 @@ export function QuoteCard({ a, width }: { a: Article; width?: number }) {
         <Text style={styles.linkD} numberOfLines={1}>
           {t('post.quote')} · {a.tm}
         </Text>
-        <Text style={styles.linkT} numberOfLines={2}>
-          {a.title}
-        </Text>
+        <PhraseText style={styles.linkT} numberOfLines={2} text={a.title} />
       </View>
     </Pressable>
   );
@@ -218,16 +211,19 @@ export function ArticleRow({
         <Text style={styles.arD}>
           {a.when.split(' · ')[0]} · {a.tag}
         </Text>
-        <Text style={styles.arT} numberOfLines={3} maxFontSizeMultiplier={type.headline.max}>
-          {video ? video[0] : a.type === 'note' ? (a.text ?? a.title) : a.title}
-        </Text>
+        <PhraseText
+          style={styles.arT}
+          numberOfLines={3}
+          maxFontSizeMultiplier={type.headline.max}
+          text={video ? video[0] : a.type === 'note' ? (a.text ?? a.title) : a.title}
+        />
         <View style={styles.arM}>
           <View style={styles.arK}>
             {video ? <Icon name="play" size={9} color={colors.text} /> : null}
             <Text style={styles.arKT}>{video ? video[1] : t('genre.min', { n: readingMinutes(a) })}</Text>
           </View>
           <Icon name="talk" size={13} color={colors.faint} />
-          <Text style={styles.arC}>{kfmt(a.c)}</Text>
+          <Text style={styles.arC}>{kfmt(getVoices(a.id).n)}</Text>
           {isSaved(a.id) ? <Icon name="saved" size={13} color={colors.accent} /> : null}
         </View>
       </View>

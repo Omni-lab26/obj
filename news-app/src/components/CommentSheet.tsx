@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import {
   BackHandler,
   Keyboard,
@@ -22,12 +22,22 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { useBlocks } from '@/hooks/useLook';
-import { getComments, getCommentSort, isLiked, setCommentSort, useDataVersion } from '@/lib/data';
+import {
+  countNew,
+  getComments,
+  getCommentSort,
+  getSeen,
+  isLiked,
+  isNewSince,
+  markSeen,
+  setCommentSort,
+  useDataVersion,
+} from '@/lib/data';
 import { countComments, sortComments } from '@/lib/format';
 import { t } from '@/i18n';
 import { colors, motion, radius } from '@theme';
 
-import { CommentItem, Composer, type Editing, type ReplyTo } from './Comments';
+import { CommentItem, Composer, type Editing, type ReplyTo, type ViewRef } from './Comments';
 import { requireLogin } from './flows';
 import { Icon } from './Icon';
 import { SlabButton } from './shapes/Controls';
@@ -74,12 +84,33 @@ export function CommentSheet({
   const [fresh, setFresh] = useState<number>();
   const [mine, setMine] = useState<number[]>([]); // いま書いたコメントは、並び順にかかわらず上に出す
   const closeBtn = useRef<React.ComponentRef<typeof View>>(null);
+  const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const inside = useRef<ViewRef>(null);
+  // 前に見た時刻は、開いたときの値で止めておく（読んでいる途中で線が動かないように）
+  const [since, setSince] = useState<number>();
+  const [was, setWas] = useState(false);
+  if (was !== visible) {
+    setWas(visible);
+    if (visible) setSince(getSeen(articleId));
+  }
+  useEffect(() => {
+    if (!visible) return;
+    return () => markSeen(articleId);
+  }, [visible, articleId]);
   const full = useSharedValue(0);
   const drag = useSharedValue(0);
   const all = getComments(articleId);
   const sorted = sortComments(all, sort, (c) => isLiked(c.id));
   const list = [...sorted.filter((c) => mine.includes(c.id)), ...sorted.filter((c) => !mine.includes(c.id))];
   const total = countComments(all);
+  const news = countNew(articleId, since);
+  // 新しい順では、前に読んだ所の手前に線を引く（全部が新しい・新しい声がないときは引かない）
+  const seenAt = sort === 'new' && news ? list.findIndex((c) => !mine.includes(c.id) && !isNewSince(c, since)) : -1;
+  /** いま書いた声が画面の外なら、見える所まで動かす */
+  const reveal = (el: ViewRef) => {
+    if (inside.current)
+      el.measureLayout(inside.current, (_x, y) => scroller.current?.scrollTo({ y: Math.max(0, y - 90) }));
+  };
   const halfH = Math.round(height * 0.66);
   const fullH = Math.round(height * 0.92);
 
@@ -221,21 +252,41 @@ export function CommentSheet({
                 </View>
               </GestureDetector>
               <ScrollView
+                ref={scroller}
                 style={{ flex: 1 }}
-                contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
+                contentContainerStyle={{ paddingBottom: 120 }}
                 keyboardShouldPersistTaps="handled">
-                {list.length ? null : <Text style={styles.none}>{t('post.none')}</Text>}
-                {list.map((c) => (
-                  <CommentItem
-                    key={c.id}
-                    topic={articleId}
-                    c={c}
-                    onReply={compose}
-                    onEdit={(e) => compose(null, e)}
-                    replying={replyTo?.id}
-                    fresh={fresh}
-                  />
-                ))}
+                <View ref={inside} collapsable={false} style={{ paddingHorizontal: 16 }}>
+                  {list.length ? null : <Text style={styles.none}>{t('post.none')}</Text>}
+                  {news && sort === 'top' ? (
+                    <Pressable accessibilityRole="button" onPress={() => setCommentSort('new')} style={styles.news}>
+                      <View style={styles.newsDot} />
+                      <Text style={styles.newsT}>{t('comments.since', { n: news })}</Text>
+                      <Icon name="next" size={13} color={colors.accent} />
+                    </Pressable>
+                  ) : null}
+                  {list.map((c, i) => (
+                    <Fragment key={c.id}>
+                      {i === seenAt && i > 0 ? (
+                        <View style={styles.seen} accessible accessibilityLabel={t('comments.before')}>
+                          <View style={styles.seenL} />
+                          <Text style={styles.seenT}>{t('comments.before')}</Text>
+                          <View style={styles.seenL} />
+                        </View>
+                      ) : null}
+                      <CommentItem
+                        topic={articleId}
+                        c={c}
+                        onReply={compose}
+                        onEdit={(e) => compose(null, e)}
+                        replying={replyTo?.id}
+                        fresh={fresh}
+                        onArrive={reveal}
+                        since={since}
+                      />
+                    </Fragment>
+                  ))}
+                </View>
               </ScrollView>
               {isWriting ? (
                 <Composer
@@ -281,6 +332,12 @@ export function CommentSheet({
 }
 
 const styles = StyleSheet.create({
+  news: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, alignSelf: 'flex-start' },
+  newsDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.accent },
+  newsT: { color: colors.accent, fontSize: 12.5, fontWeight: '700' },
+  seen: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16, marginBottom: 4 },
+  seenL: { flex: 1, height: 1, backgroundColor: colors.accent, opacity: 0.5 },
+  seenT: { color: colors.accent, fontSize: 11.5, fontWeight: '600' },
   scrim: { backgroundColor: colors.scrim, zIndex: 40 },
   sheet: {
     position: 'absolute',

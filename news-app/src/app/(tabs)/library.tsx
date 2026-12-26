@@ -12,6 +12,7 @@ import { StatusFade } from '@/components/StatusFade';
 import { Btn, Sec } from '@/components/ui';
 import { useShrinkOnScroll } from '@/hooks/useTabBar';
 import { getArticle, getFeed, getGenres, getVideos, isSaved, useDataVersion } from '@/lib/data';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { colors, feedback, fonts, space } from '@theme';
 
@@ -48,9 +49,7 @@ export default function Library() {
               <Poster a={a} img={`sq${a.img}`} />
               <View style={{ padding: 10 }}>
                 <Text style={styles.small}>{a.when.split(' · ')[0]}</Text>
-                <Text style={styles.bigT} numberOfLines={2}>
-                  {a.title}
-                </Text>
+                <PhraseText style={styles.bigT} numberOfLines={2} text={a.title} />
               </View>
             </Pressable>
           ))}
@@ -74,9 +73,7 @@ export default function Library() {
                   </View>
                   <Text style={styles.len}>{len}</Text>
                 </View>
-                <Text style={styles.cellT} numberOfLines={2}>
-                  {title}
-                </Text>
+                <PhraseText style={styles.cellT} numberOfLines={2} text={title} />
               </Pressable>
             ) : null;
           })}
@@ -88,9 +85,7 @@ export default function Library() {
           {saved.map((a) => (
             <Pressable key={a.id} style={pressedStyle(styles.cell)} onPress={() => open(a.id)}>
               <Poster a={a} img={`th${a.img}`} aspect={16 / 10} compact style={{ borderRadius: 12 }} />
-              <Text style={styles.cellT} numberOfLines={2}>
-                {a.title}
-              </Text>
+              <PhraseText style={styles.cellT} numberOfLines={2} text={a.title} />
             </Pressable>
           ))}
         </View>

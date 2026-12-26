@@ -15,6 +15,7 @@ import Svg, { Path } from 'react-native-svg';
 import { blockColors, colors, fonts, motion } from '@theme';
 
 import type { IconName } from '../Icon';
+import { Icon } from '../Icon';
 import { BlockIcon } from './BlockIcon';
 
 // 着せ替え「つみき」の操作の部品。文字の面と丸を、細いすき間でつなぐ
@@ -121,8 +122,8 @@ export function JoinedChips<T extends string>({
   );
 }
 
-/** ▲。木と実の形。押すと実が跳ねて、数字が入れかわる */
-export function VoteMark({ on, n, size = 17 }: { on: boolean; n: string; size?: number }) {
+/** ▲を押したときの動き：印が小さく跳ね、数字が下から入れかわる（標準とつみきで同じ） */
+function useVoteMotion(on: boolean, size: number) {
   const y = useSharedValue(0);
   const reduce = useReducedMotion();
   const [was, setWas] = useState(on);
@@ -139,6 +140,30 @@ export function VoteMark({ on, n, size = 17 }: { on: boolean; n: string; size?: 
     before.current = on;
   }, [on, reduce, size, y]);
   const jump = useAnimatedStyle(() => ({ transform: [{ translateY: y.get() }] }));
+  return { jump, entering: moved && !reduce ? FadeInDown.duration(motion.number) : undefined };
+}
+
+/** 標準の▲ */
+export function PlainVote({ on, n, size = 13 }: { on: boolean; n: string; size?: number }) {
+  const { jump, entering } = useVoteMotion(on, size * 0.55);
+  return (
+    <View style={styles.plainVote}>
+      <Animated.View style={jump}>
+        <Icon name={on ? 'upFilled' : 'up'} size={size} color={on ? colors.accent : colors.muted} />
+      </Animated.View>
+      <Animated.Text
+        key={n}
+        entering={entering}
+        style={[styles.plainVoteT, on && { color: colors.accent, fontFamily: fonts.monoBold }]}>
+        {n}
+      </Animated.Text>
+    </View>
+  );
+}
+
+/** つみきの▲。木と実の形。押すと実が跳ねる */
+export function VoteMark({ on, n, size = 17 }: { on: boolean; n: string; size?: number }) {
+  const { jump, entering } = useVoteMotion(on, size);
   const r = size / 8;
   const c = on ? blockColors.cream : colors.muted;
   return (
@@ -164,7 +189,7 @@ export function VoteMark({ on, n, size = 17 }: { on: boolean; n: string; size?: 
       </View>
       <Animated.Text
         key={n}
-        entering={moved && !reduce ? FadeInDown.duration(motion.number) : undefined}
+        entering={entering}
         style={[styles.voteT, on && { color: blockColors.cream, fontFamily: fonts.monoBold }]}>
         {n}
       </Animated.Text>
@@ -182,6 +207,8 @@ export function Ball({ size, color, children }: { size: number; color: string; c
 }
 
 const styles = StyleSheet.create({
+  plainVote: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  plainVoteT: { color: colors.muted, fontSize: 11.5, fontFamily: fonts.mono },
   slab: { flexDirection: 'row', alignItems: 'center', gap: GAP },
   words: {
     justifyContent: 'center',

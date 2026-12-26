@@ -21,12 +21,13 @@ export const useTabBar = () => {
 };
 
 /** 下にスクロールで小さく、上にスクロールで元に戻す */
-export function useShrinkOnScroll() {
+export function useShrinkOnScroll(at?: SharedValue<number>) {
   const { mini } = useTabBar();
   const last = useSharedValue(0);
   return useAnimatedScrollHandler({
     onScroll: (e) => {
       const y = e.contentOffset.y;
+      at?.set(y); // 位置を使う画面だけが渡す
       const dy = y - last.get();
       if (y < scrollRules.topZone) mini.set(0);
       else if (dy > scrollRules.downStep) mini.set(1);

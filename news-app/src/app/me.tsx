@@ -21,6 +21,7 @@ import {
   ME,
   roomIcon,
   useLocal,
+  mostTalked,
 } from '@/lib/data';
 import { t } from '@/i18n';
 import { colors, fonts, radius, space } from '@theme';
@@ -132,9 +133,9 @@ function Saved() {
   const { saved } = useLocal();
   const [by, setBy] = useState<(typeof SORTS)[number]>('Saved');
   const at = (id: string) => saved.indexOf(id);
-  const list = getFeed().filter((a) => saved.includes(a.id));
+  const kept = getFeed().filter((a) => saved.includes(a.id));
+  const list = by === 'Hot' ? mostTalked(kept) : kept;
   if (by === 'Saved') list.sort((a, b) => at(b.id) - at(a.id));
-  if (by === 'Hot') list.sort((a, b) => b.c - a.c);
   const posts = [...saved].reverse().flatMap((id) => getPost(id) ?? []);
   if (!list.length && !posts.length) return <Empty icon="save" title={t('library.savedEmpty')} />;
   return (

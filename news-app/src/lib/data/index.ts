@@ -7,7 +7,7 @@ import demo from './demo.json';
 import { setLang } from '../../i18n';
 import { arrangeFeed, hasMuted, topComment, type CommentSort } from '../format';
 import { DEFAULT_LOCAL, flip, LOCAL_KEY, readLocal, writeLocal, type Local, type Me } from '../local';
-import { GROUP_PEOPLE, INVITES, ME, NEXT, PEOPLE, POSTERS } from './sample';
+import { GROUP_PEOPLE, INVITES, ME, NEXT, PEOPLE, POSTERS, SEEN } from './sample';
 import type { Article, Comment, Genre, Message, Notice, Room, UserPost } from './types';
 
 export { ICON_COUNT, INVITE_PEOPLE, ME } from './sample';
@@ -209,6 +209,45 @@ export const getTopVoice = (id: string): Comment | undefined => {
     getComments(id).filter((c) => !c.gone && visible(c.who, c.t)),
     (c) => isLiked(c.id)
   );
+};
+
+/** 記事の声の数と、もらった▲の合計。どの画面でもこの数を出す（一覧と開いた先で数が食い違わないように） */
+export const getVoices = (id: string): { n: number; up: number } => {
+  let n = 0;
+  let up = 0;
+  walk(getComments(id), (c) => {
+    n++;
+    up += c.up + (isLiked(c.id) ? 1 : 0);
+  });
+  return { n, up };
+};
+/** 声の多い順（同じなら元の並び＝新しい順） */
+export const mostTalked = (list: Article[]): Article[] =>
+  list
+    .map((a) => ({ a, n: getVoices(a.id).n }))
+    .sort((x, y) => y.n - x.n)
+    .map((x) => x.a);
+
+const START = Date.now(); // 見本の「○分前」は、アプリを開いた時刻から数える
+/** 議論を前に見た時刻。はじめての記事では undefined（線を出さない） */
+export const getSeen = (id: string): number | undefined =>
+  local.seen[id] ?? (SEEN[id] === undefined ? undefined : START - SEEN[id] * 60000);
+export const isNewSince = (c: Comment, since: number | undefined): boolean =>
+  since !== undefined && !c.gone && c.who !== ME && START - c.min * 60000 > since;
+export const countNew = (id: string, since: number | undefined): number => {
+  let n = 0;
+  walk(getComments(id), (c) => isNewSince(c, since) && n++);
+  return n;
+};
+/** 議論を見終わった時刻を残す（新しい 200 件ぶんだけ） */
+export const markSeen = (id: string) => {
+  const rest = Object.entries(local.seen).filter(([k]) => k !== id);
+  keep({ seen: Object.fromEntries([...rest, [id, Date.now()] as const].slice(-200)) });
+};
+/** 最新の配信を確かめる。サーバーにつないだら、ここで取りに行く */
+export const refreshFeed = async () => {
+  await new Promise((r) => setTimeout(r, 900));
+  emit();
 };
 
 export const isSaved = (id: string) => local.saved.includes(id);

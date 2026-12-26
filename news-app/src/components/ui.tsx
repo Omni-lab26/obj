@@ -20,6 +20,7 @@ import { t } from '@/i18n';
 import { blockColors, colors, feedback, motion, radius, space } from '@theme';
 
 import { Icon, type IconName } from './Icon';
+import { PhraseText } from './PhraseText';
 import { JoinedChips, SlabButton } from './shapes/Controls';
 
 // 画面のあちこちで使う小さな部品。どれも「標準」と「つみき」の両方の形を持つ
@@ -457,8 +458,8 @@ export function Empty({
           <Icon name={icon} size={26} color={colors.muted} />
         </View>
       ) : null}
-      <Text style={styles.emptyT}>{head}</Text>
-      {rest ? <Text style={styles.emptyS}>{rest}</Text> : null}
+      <PhraseText style={styles.emptyT} text={head} />
+      {rest ? <PhraseText style={styles.emptyS} text={rest} tail /> : null}
       {action && onAction ? (
         <Btn label={action} onPress={onAction} style={{ marginTop: 14, alignSelf: 'stretch' }} />
       ) : null}

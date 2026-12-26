@@ -1,11 +1,14 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
+import { useRef, type RefObject } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useBlocks } from '@/hooks/useLook';
-import { getTopVoice, isSaved, toggleSave, useDataVersion, videoLen } from '@/lib/data';
+import { getTopVoice, getVoices, isSaved, toggleSave, useDataVersion, videoLen } from '@/lib/data';
 import type { Article } from '@/lib/data/types';
-import { kfmt, kindOf, readingMinutes } from '@/lib/format';
+import { kfmt, kindOf, labOf, readingMinutes } from '@/lib/format';
+import { openGrowing } from '@/lib/grow';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { colors, feedback, fonts, radius, space, type } from '@theme';
 
@@ -23,6 +26,7 @@ const KIND_STYLE = {
   deep: { bg: 'rgba(155,123,255,0.2)', fg: colors.deepSoft, line: colors.deep },
 } as const;
 
+type ViewRef = React.ComponentRef<typeof View>;
 type CardProps = { a: Article; small?: boolean };
 
 const STRIPE = 3;
@@ -84,12 +88,13 @@ function TopVoice({ a }: { a: Article }) {
 }
 
 /** 2本目からの絵：右に小さく置き、題名を主役にする */
-function SmallThumb({ a, img, label }: { a: Article; img: string; label?: string }) {
+function SmallThumb({ a, img, label, at }: { a: Article; img: string; label?: string; at: RefObject<ViewRef | null> }) {
   return (
     <Pressable
+      ref={at}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      onPress={() => open(a.id)}
+      onPress={() => openGrowing(a.id, at)}
       style={(st) => [styles.small, pressed(st)]}>
       <Poster a={a} img={img} mini />
       {label ? (
@@ -106,15 +111,16 @@ function Acts({ a, go, onGo }: { a: Article; go: string; onGo: () => void }) {
   useDataVersion();
   const blocks = useBlocks();
   const saved = isSaved(a.id);
+  const v = getVoices(a.id);
   return (
     <View style={styles.acts}>
-      <View style={styles.act} accessible accessibilityLabel={t('home.reactions', { n: a.r })}>
+      <View style={styles.act} accessible accessibilityLabel={t('home.reactions', { n: v.up })}>
         <Icon name="up" size={15} color={colors.faint} strokeWidth={1.9} />
-        <Text style={styles.actT}>{kfmt(a.r)}</Text>
+        <Text style={styles.actT}>{kfmt(v.up)}</Text>
       </View>
-      <View style={styles.act} accessible accessibilityLabel={t('home.voices', { n: a.c })}>
+      <View style={styles.act} accessible accessibilityLabel={t('home.voices', { n: v.n })}>
         <Icon name="talk" size={15} color={colors.faint} strokeWidth={1.9} />
-        <Text style={styles.actT}>{kfmt(a.c)}</Text>
+        <Text style={styles.actT}>{kfmt(v.n)}</Text>
       </View>
       <Pressable
         accessibilityRole="button"
@@ -142,18 +148,17 @@ function Acts({ a, go, onGo }: { a: Article; go: string; onGo: () => void }) {
 }
 
 export function SlotCard({ a, small }: CardProps) {
+  const at = useRef<ViewRef>(null); // 押した絵の場所から記事が広がる
   const k = kindOf(a);
   const len = videoLen(a);
   const words = (
     <>
       <View style={[styles.lab, small && styles.labSmall]}>
-        <Text style={styles.labT}>{(a.lab ?? '').toUpperCase()}</Text>
+        <Text style={styles.labT}>{labOf(a)}</Text>
         <Text style={styles.tag}>{a.tag}</Text>
       </View>
-      <Pressable accessibilityRole="link" onPress={() => open(a.id)} style={pressed}>
-        <Text style={styles.title} maxFontSizeMultiplier={type.headline.max}>
-          {a.title}
-        </Text>
+      <Pressable accessibilityRole="link" onPress={() => openGrowing(a.id, at)} style={pressed}>
+        <PhraseText style={styles.title} maxFontSizeMultiplier={type.headline.max} text={a.title} />
       </Pressable>
     </>
   );
@@ -164,7 +169,7 @@ export function SlotCard({ a, small }: CardProps) {
         <By a={a} />
         <View style={styles.row}>
           <View style={styles.words}>{words}</View>
-          <SmallThumb a={a} img={`sq${a.img}`} label={len} />
+          <SmallThumb a={a} img={`sq${a.img}`} label={len} at={at} />
         </View>
         <TopVoice a={a} />
         <Acts a={a} go={t('home.peek')} onGo={() => open(a.id, true)} />
@@ -176,9 +181,10 @@ export function SlotCard({ a, small }: CardProps) {
       <By a={a} />
       {/* 読み上げでは題名だけを記事へのリンクにする（同じ題名を2回読ませない） */}
       <Pressable
+        ref={at}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        onPress={() => open(a.id)}
+        onPress={() => openGrowing(a.id, at)}
         style={(st) => [styles.thumb, pressed(st)]}>
         <Poster a={a} img={`sq${a.img}`} noLab={k === 'breaking'} noCode={!!len} />
         {len ? (
@@ -209,9 +215,7 @@ export function NoteCard({ a }: { a: Article }) {
       <By a={a} />
       <Pressable accessibilityRole="button" onPress={() => open(a.id, true)} style={(st) => [styles.note, pressed(st)]}>
         <Text style={styles.q}>“</Text>
-        <Text style={styles.noteT} maxFontSizeMultiplier={type.body.max}>
-          {a.text}
-        </Text>
+        <PhraseText style={styles.noteT} maxFontSizeMultiplier={type.body.max} text={a.text ?? ''} tail />
       </Pressable>
       <Text style={[styles.tag, { marginTop: 10 }]}>{a.tag}</Text>
       <TopVoice a={a} />
@@ -221,6 +225,7 @@ export function NoteCard({ a }: { a: Article }) {
 }
 
 export function DeepCard({ a, small }: CardProps) {
+  const at = useRef<ViewRef>(null);
   const min = t('article.readMin', { n: readingMinutes(a) });
   if (small)
     return (
@@ -230,16 +235,14 @@ export function DeepCard({ a, small }: CardProps) {
         <View style={styles.row}>
           <View style={styles.words}>
             <Text style={styles.deepMin}>{min}</Text>
-            <Pressable accessibilityRole="link" onPress={() => open(a.id)} style={pressed}>
-              <Text style={styles.title} maxFontSizeMultiplier={type.headline.max}>
-                {a.title}
-              </Text>
+            <Pressable accessibilityRole="link" onPress={() => openGrowing(a.id, at)} style={pressed}>
+              <PhraseText style={styles.title} maxFontSizeMultiplier={type.headline.max} text={a.title} />
             </Pressable>
           </View>
-          <SmallThumb a={a} img={`th${a.img}`} />
+          <SmallThumb a={a} img={`th${a.img}`} at={at} />
         </View>
         <TopVoice a={a} />
-        <Acts a={a} go={t('home.read')} onGo={() => open(a.id)} />
+        <Acts a={a} go={t('home.read')} onGo={() => openGrowing(a.id, at)} />
       </View>
     );
   return (
@@ -247,9 +250,10 @@ export function DeepCard({ a, small }: CardProps) {
       <Stripe color={colors.deep} />
       <By a={a} />
       <Pressable
+        ref={at}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        onPress={() => open(a.id)}
+        onPress={() => openGrowing(a.id, at)}
         style={(st) => [styles.thumb, pressed(st)]}>
         <Poster a={a} img={`th${a.img}`} aspect={16 / 9} compact noCode />
         <View style={styles.band}>
@@ -258,12 +262,12 @@ export function DeepCard({ a, small }: CardProps) {
           </Text>
         </View>
       </Pressable>
-      <Pressable accessibilityRole="link" onPress={() => open(a.id)} style={pressed}>
-        <Text style={styles.title}>{a.title}</Text>
-        {a.lead ? <Text style={styles.lead}>{a.lead}</Text> : null}
+      <Pressable accessibilityRole="link" onPress={() => openGrowing(a.id, at)} style={pressed}>
+        <PhraseText style={styles.title} text={a.title} />
+        {a.lead ? <PhraseText style={styles.lead} text={a.lead} tail /> : null}
       </Pressable>
       <TopVoice a={a} />
-      <Acts a={a} go={t('home.read')} onGo={() => open(a.id)} />
+      <Acts a={a} go={t('home.read')} onGo={() => openGrowing(a.id, at)} />
     </View>
   );
 }
@@ -338,7 +342,7 @@ const styles = StyleSheet.create({
   },
   bandT: { color: colors.white, fontSize: 11, fontWeight: '700' },
   lab: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 },
-  labT: { color: colors.faint, fontFamily: fonts.monoBold, fontSize: 10.5, letterSpacing: 1.2 },
+  labT: { color: colors.faint, fontSize: 11, fontWeight: '700' },
   tag: { color: colors.tag, fontSize: 11, fontWeight: '600' },
   title: {
     color: colors.text,

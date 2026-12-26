@@ -14,6 +14,7 @@ import { Chips, Empty, Header, MiniBtn, pressable, RoundBtn } from '@/components
 import { NoticeKinds } from '@/components/settings/Choices';
 import { getArticle, getNotices, getRoom, markNoticesRead, roomIcon, useLocal } from '@/lib/data';
 import type { Notice } from '@/lib/data/types';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { blockColors, colors, radius, space } from '@theme';
 
@@ -100,12 +101,8 @@ function Item({ n, unread }: { n: Notice; unread: boolean }) {
       style={pressable([styles.row, unread && styles.unread])}>
       <Lead n={n} />
       <View style={{ flex: 1 }}>
-        <Text style={styles.t}>{n.text}</Text>
-        {n.q ? (
-          <Text style={styles.q} numberOfLines={2}>
-            {n.q}
-          </Text>
-        ) : null}
+        <PhraseText style={styles.t} text={n.text} />
+        {n.q ? <PhraseText style={styles.q} numberOfLines={2} text={n.q} tail /> : null}
         <Text style={styles.at}>{n.at}</Text>
       </View>
       {unread ? <View style={styles.dot} /> : null}

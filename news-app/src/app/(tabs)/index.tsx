@@ -1,9 +1,10 @@
 import { Redirect, router, useScrollToTop } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
+  useDerivedValue,
   useReducedMotion,
   useSharedValue,
   withRepeat,
@@ -14,14 +15,26 @@ import { Face } from '@/components/Face';
 import { FeedCard } from '@/components/FeedCards';
 import { GenreAsk } from '@/components/flows';
 import { Icon } from '@/components/Icon';
-import { Mark } from '@/components/Mark';
+import { LiveMark } from '@/components/LiveMark';
 import { NextUp } from '@/components/NextUp';
 import { Page } from '@/components/Page';
+import { toast } from '@/components/Toast';
 import { TopBar, useTopInset } from '@/components/TopBar';
 import { Btn, Chips } from '@/components/ui';
 import { useShrinkOnScroll } from '@/hooks/useTabBar';
-import { getHomeFeed, getLocal, hasUnreadNotices, ME, setLocal, useLocal } from '@/lib/data';
+import {
+  getHomeFeed,
+  getLocal,
+  getVoices,
+  hasUnreadNotices,
+  ME,
+  mostTalked,
+  refreshFeed,
+  setLocal,
+  useLocal,
+} from '@/lib/data';
 import { kindOf } from '@/lib/format';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { colors, feedback, space } from '@theme';
 
@@ -30,13 +43,25 @@ const CHIPS: Chip[] = ['latest', 'slot', 'breaking', 'note', 'deep', 'hot'];
 const chipLabel = (c: Chip) => (c === 'latest' ? t('chips.latest') : c === 'hot' ? t('chips.hot') : t(`kind.${c}`));
 
 let counted = false;
+const PULL = 90; // ここまで引くと、棒が入れかわりきる
 
 export default function Home() {
   const { me, welcomed, opens } = useLocal();
   const top = useTopInset();
   const ref = useRef<React.ComponentRef<typeof Animated.ScrollView>>(null);
   useScrollToTop(ref);
-  const onScroll = useShrinkOnScroll();
+  const y = useSharedValue(0);
+  const onScroll = useShrinkOnScroll(y);
+  // 引いて更新。引いた分だけ、上のロゴの棒が伸び縮みする
+  const pull = useDerivedValue(() => Math.min(1, Math.max(0, -y.get() / PULL)));
+  const [busy, setBusy] = useState(false);
+  const refresh = async () => {
+    if (busy) return;
+    setBusy(true);
+    await refreshFeed();
+    setBusy(false);
+    toast(t('home.fresh'));
+  };
   const [chip, setChip] = useState<Chip>('latest');
   const [brkClosed, setBrkClosed] = useState(false);
   // ホームを開いた回数は、起動ごとに1回だけ数える
@@ -52,11 +77,11 @@ export default function Home() {
   const list = (() => {
     // 初めて来た人には、いま議論がいちばん多い配信を先頭に見せる
     if (chip === 'latest' && !me && opens <= 1) {
-      const hot = [...feed].sort((a, b) => b.c - a.c)[0];
+      const hot = mostTalked(feed)[0];
       return [hot, ...feed.filter((a) => a !== hot)].slice(0, 8);
     }
     if (chip === 'latest') return feed.slice(0, 8);
-    if (chip === 'hot') return [...feed].sort((a, b) => b.c - a.c).slice(0, 5);
+    if (chip === 'hot') return mostTalked(feed).slice(0, 5);
     return feed.filter((a) => kindOf(a) === chip).slice(0, 8);
   })();
 
@@ -70,6 +95,19 @@ export default function Home() {
       <Animated.ScrollView
         ref={ref}
         onScroll={onScroll}
+        refreshControl={
+          Platform.OS === 'web' ? undefined : (
+            // iPhone では標準のくるくるを出さず、ロゴの棒だけで見せる。Android は標準の丸をオレンジにする
+            <RefreshControl
+              refreshing={busy}
+              onRefresh={refresh}
+              tintColor="transparent"
+              colors={[colors.accent]}
+              progressBackgroundColor={colors.surface}
+              progressViewOffset={top}
+            />
+          )
+        }
         scrollEventThrottle={16}
         contentContainerStyle={{ paddingTop: top, paddingBottom: 130 }}
         showsVerticalScrollIndicator={false}>
@@ -84,10 +122,8 @@ export default function Home() {
                 <Text style={styles.brkK}>
                   {t('home.breaking')} · {breaking.tm}
                 </Text>
-                <Text style={styles.brkT} numberOfLines={2}>
-                  {breaking.title}
-                </Text>
-                <Text style={styles.brkS}>{t('home.talking', { n: breaking.c })}</Text>
+                <PhraseText style={styles.brkT} numberOfLines={2} text={breaking.title} />
+                <Text style={styles.brkS}>{t('home.talking', { n: getVoices(breaking.id).n })}</Text>
               </View>
               <Icon name="next" size={16} color={colors.muted} />
             </Pressable>
@@ -131,10 +167,19 @@ export default function Home() {
           style={({ pressed }) => [styles.me, pressed && styles.pressed]}>
           {me ? <Face who={ME} size={30} /> : <Icon name="user" size={17} />}
         </Pressable>
-        <View style={styles.wm}>
-          <Mark height={15} />
+        {/* ロゴを押すと、いちばん上へ戻って最新を確かめる */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Orchard。${t('home.refresh')}`}
+          hitSlop={10}
+          onPress={() => {
+            ref.current?.scrollTo({ y: 0, animated: true });
+            refresh();
+          }}
+          style={({ pressed }) => [styles.wm, pressed && styles.pressed]}>
+          <LiveMark height={15} pull={pull} busy={busy} />
           <Text style={styles.wmT}>Orchard</Text>
-        </View>
+        </Pressable>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={unread ? t('home.bellUnread') : t('notice.title')}

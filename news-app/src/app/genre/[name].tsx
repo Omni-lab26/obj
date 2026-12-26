@@ -23,8 +23,10 @@ import {
   toggleBell,
   toggleFollow,
   useLocal,
+  getVoices,
 } from '@/lib/data';
 import { refImage } from '@/lib/data/images';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { colors, space, type } from '@theme';
 
@@ -55,7 +57,7 @@ export default function GenreScreen() {
           a: arts.find((x) => x.id === id) ?? arts[0],
           v: [title, len] as [string, string],
         }))),
-  ].sort((x, y) => (by === 'hot' ? y.a.c - x.a.c : arts.indexOf(x.a) - arts.indexOf(y.a)));
+  ].sort((x, y) => (by === 'hot' ? getVoices(y.a.id).n - getVoices(x.a.id).n : arts.indexOf(x.a) - arts.indexOf(y.a)));
   const photo = !!refImage(`sq${g.img}`);
   const followed = follows.includes(name);
   const bell = bells.includes(name);
@@ -90,7 +92,7 @@ export default function GenreScreen() {
             {t('genre.articles', { n: arts.length })}
             {vids.length ? ` · ${t('genre.videos', { n: vids.length })}` : ''}
           </Text>
-          <Text style={styles.about}>{g.about}</Text>
+          <PhraseText style={styles.about} text={g.about ?? ''} tail />
           <View style={styles.acts}>
             <MiniBtn
               label={t(followed ? 'genre.following' : 'genre.follow')}

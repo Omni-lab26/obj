@@ -10,6 +10,35 @@ export const num = (n: number, dec = 0): string =>
 
 export const kindOf = (a: Article): PostKind => (a.type ? a.type : a.brk ? 'breaking' : 'slot');
 
+// 配信の種類の札。データは英語の決まった名前で持ち、画面では翻訳した言葉を出す
+const LABS = {
+  'Asia close': 'lab.asiaClose',
+  'BOJ decision': 'lab.boj',
+  Bonds: 'lab.bonds',
+  Breaking: 'lab.breaking',
+  'Central bank': 'lab.centralBank',
+  'Deep dive': 'lab.deep',
+  Earnings: 'lab.earnings',
+  Energy: 'lab.energy',
+  FX: 'lab.fx',
+  Equity: 'lab.equity',
+  Housing: 'lab.housing',
+  Macro: 'lab.macro',
+  Midday: 'lab.midday',
+  Policy: 'lab.policy',
+  Prices: 'lab.prices',
+  Tech: 'lab.tech',
+  'US close': 'lab.usClose',
+  'US pre-open': 'lab.usOpen',
+  Weekly: 'lab.weekly',
+  Work: 'lab.work',
+  World: 'lab.world',
+} as const;
+export const labOf = (a: Article): string => {
+  const k = LABS[a.lab as keyof typeof LABS];
+  return k ? t(k) : (a.lab ?? '');
+};
+
 // 読む時間（分）：本文と見出しの文字数 ÷ 500、最低2分
 export const readingMinutes = (a: Article): number => {
   if (a.read) return a.read;

@@ -2,6 +2,10 @@ import { arrangeFeed, hasMuted, NAME_MAX, sampleName } from './format';
 import { DEFAULT_LOCAL, flip, readLocal, writeLocal } from './local';
 
 describe('端末に残す値', () => {
+  it('議論を見た時刻は数字だけを読み、ないときは空で始める', () => {
+    expect(readLocal('{"seen":{"boj":123,"x":"y"}}').seen).toEqual({ boj: 123 });
+    expect(readLocal('{"v":1}').seen).toEqual({});
+  });
   it('ない・こわれている・知らない値は、はじめの値で補う', () => {
     expect(readLocal(null)).toEqual(DEFAULT_LOCAL);
     expect(readLocal('{だめ')).toEqual(DEFAULT_LOCAL);

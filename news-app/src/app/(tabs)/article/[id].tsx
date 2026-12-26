@@ -3,6 +3,7 @@ import { router, useFocusEffect, useLocalSearchParams, useNavigation, type Error
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, {
+  Easing,
   interpolate,
   useAnimatedRef,
   useAnimatedStyle,
@@ -18,6 +19,7 @@ import { BlockView, FigureCtx } from '@/components/blocks/Blocks';
 import { CommentSheet, type BarGeo } from '@/components/CommentSheet';
 import { onSave } from '@/components/FeedCards';
 import { openArticleMenu, openLang, openShare } from '@/components/flows';
+import { EdgeFade } from '@/components/EdgeFade';
 import { NextUp } from '@/components/NextUp';
 import { ErrorView } from '@/components/ErrorView';
 import { Glass } from '@/components/Glass';
@@ -41,6 +43,9 @@ import {
 } from '@/lib/data';
 import type { Article } from '@/lib/data/types';
 import { countComments, kindOf, readingMinutes, sortComments } from '@/lib/format';
+import { onGrow, peekFrom, type From } from '@/lib/grow';
+import { oneLine } from '@/lib/phrase';
+import { PhraseText } from '@/components/PhraseText';
 import { t } from '@/i18n';
 import { blockColors, colors, layout, motion, space, type } from '@theme';
 
@@ -71,10 +76,15 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
   useDataVersion();
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const { width, height } = useScreen();
+  const { width, height, side } = useScreen();
   const { mini, hidden } = useTabBar();
   const blocks = useBlocks();
-  const onScroll = useShrinkOnScroll();
+  const y = useSharedValue(0);
+  const onScroll = useShrinkOnScroll(y);
+  // 一覧で押した絵の場所から、表紙まで広げる（0＝一覧の絵の位置、1＝表紙）
+  const [first] = useState(() => peekFrom(a.id));
+  const from = useSharedValue<From | null>(first);
+  const grow = useSharedValue(first ? 0 : 1);
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const open = useSharedValue(0);
   const [sheet, setSheet] = useState(false);
@@ -113,6 +123,14 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
     );
   }, [hidden, open, reduce]);
 
+  useEffect(
+    () =>
+      onGrow(a.id, (f) => {
+        from.set(f);
+        grow.set(0);
+      }),
+    [a.id, from, grow]
+  );
   // 開いたときは、タブを全部出して一番上から。「議論をのぞく」から来たら、コメント欄も開く。
   // 検索など上に重なる画面から戻ったときは、読んでいた位置とコメント欄をそのままにする。
   useFocusEffect(
@@ -122,6 +140,8 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
       if (!backFromOverlay) {
         mini.set(0);
         scrollRef.current?.scrollTo({ y: 0, animated: false });
+        if (grow.get() < 1)
+          grow.set(reduce ? 1 : withTiming(1, { duration: motion.grow, easing: Easing.out(Easing.cubic) }));
         if (c === '1') autoOpen.current = setTimeout(openSheet, 380);
       }
       return () => {
@@ -135,12 +155,32 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
         setMenu(null);
         setSheetGen((g) => g + 1);
       };
-    }, [c, openSheet, navigation, mini, hidden, open, scrollRef])
+    }, [c, openSheet, navigation, mini, hidden, open, scrollRef, grow, reduce])
   );
 
   const k = kindOf(a);
   const total = countComments(getComments(a.id));
   const saved = isSaved(a.id);
+  const posterH = width / (k === 'deep' ? 4 / 3 : 1);
+  const poster = useAnimatedStyle(() => {
+    const p = grow.get();
+    const f = from.get();
+    if (!f || p >= 1) return { transform: [], borderRadius: 0, zIndex: 0 };
+    return {
+      transform: [
+        { translateX: (1 - p) * (f.x + f.w / 2 - (side + width / 2)) },
+        { translateY: (1 - p) * (f.y + f.h / 2 - posterH / 2) },
+        { scale: f.w / width + (1 - f.w / width) * p },
+      ],
+      borderRadius: (1 - p) * 30,
+      zIndex: 2,
+    };
+  });
+  const later = useAnimatedStyle(() => ({ opacity: interpolate(grow.get(), [0.45, 1], [0, 1], 'clamp') }));
+  // 上の端は、表紙が上へ抜けるころから本文を消す。下の端は、バーの高さに合わせて消す
+  const topFade = useAnimatedStyle(() => ({
+    opacity: interpolate(y.get(), [posterH * 0.45, posterH * 0.8], [0, 1], 'clamp'),
+  }));
 
   // みんなの声のバー：タブを全部出しているときはタブの上、小さいときは小さいタブと検索の丸の間
   const tabBottom = insets.bottom + layout.tabBarBottom;
@@ -158,6 +198,10 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
     height: layout.tabBarMini,
   };
 
+  const bottomFade = useAnimatedStyle(() => ({
+    height: interpolate(miniP.get(), [0, 1], [barFull.bottom + barFull.height, barMini.bottom + barMini.height]) + 44,
+  }));
+
   return (
     <FigureCtx.Provider value={setMenu}>
       <Page bg={colors.paper}>
@@ -170,94 +214,99 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 200 }}>
           {/* 記事の写真も、長押しでコメントに付けたり送ったりできる */}
-          <Pressable accessible={false} delayLongPress={450} onLongPress={() => setMenu(t('blocks.photo'))}>
-            <Poster
-              a={a}
-              img={k === 'deep' ? `th${a.img}` : `sq${a.img}`}
-              aspect={k === 'deep' ? 4 / 3 : 1}
-              padTop={insets.top + 64}
-            />
-            {/* サムネと地の境目は線を見せず、なめらかに黒へ */}
-            <LinearGradient
-              colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.35)', 'rgba(0,0,0,0.8)', colors.paper]}
-              locations={[0, 0.4, 0.75, 1]}
-              style={styles.fade}
-            />
-          </Pressable>
-          {a.brk || k === 'deep' ? (
-            <View style={[styles.strip, { backgroundColor: a.brk ? colors.alert : '#6A4FD6' }]}>
-              <Text style={styles.stripB}>{a.brk ? t('article.breakingBand') : t('article.deepBand')}</Text>
-              <Text style={styles.stripT} numberOfLines={1}>
-                {a.tm} · {t('home.talking', { n: a.c })}
-              </Text>
-            </View>
-          ) : null}
-          <View style={styles.head}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.title} maxFontSizeMultiplier={type.title.max}>
-                {a.title}
-              </Text>
-              <Text style={styles.when}>
-                {a.when} · {t('article.readMin', { n: readingMinutes(a) })}
-              </Text>
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t('article.save')}
-              onPress={() => onSave(a.id)}
-              style={[styles.round, saved && styles.roundOn, saved && blocks && styles.roundB]}>
-              <Icon name={saved ? 'saved' : 'save'} size={18} color={saved ? '#111' : colors.text} />
+          <Animated.View style={[styles.cover, poster]}>
+            <Pressable accessible={false} delayLongPress={450} onLongPress={() => setMenu(t('blocks.photo'))}>
+              <Poster
+                a={a}
+                img={k === 'deep' ? `th${a.img}` : `sq${a.img}`}
+                aspect={k === 'deep' ? 4 / 3 : 1}
+                padTop={insets.top + 64}
+              />
+              {/* サムネと地の境目は線を見せず、なめらかに黒へ */}
+              <Animated.View style={[styles.fade, later]}>
+                <LinearGradient
+                  colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.35)', 'rgba(0,0,0,0.8)', colors.paper]}
+                  locations={[0, 0.4, 0.75, 1]}
+                  style={StyleSheet.absoluteFill}
+                />
+              </Animated.View>
             </Pressable>
-          </View>
-
-          <View style={styles.body}>
-            {k === 'note' ? (
-              <View style={styles.noteBody}>
-                <Text style={styles.noteT}>{a.text}</Text>
+          </Animated.View>
+          <Animated.View style={later}>
+            {a.brk || k === 'deep' ? (
+              <View style={[styles.strip, { backgroundColor: a.brk ? colors.alert : '#6A4FD6' }]}>
+                <Text style={styles.stripB}>{a.brk ? t('article.breakingBand') : t('article.deepBand')}</Text>
+                <Text style={styles.stripT} numberOfLines={1}>
+                  {a.tm} · {t('home.talking', { n: total })}
+                </Text>
               </View>
             ) : null}
-            {(a.blocks ?? []).map((b, i) => (
-              <BlockView key={i} b={b} />
-            ))}
-            {/* 読み終わったところで、議論へ案内する */}
-            <View style={styles.end}>
-              <Text style={styles.endK}>{t('feed.readEnd')}</Text>
-              <Text style={styles.endT}>{t('feed.think')}</Text>
-              <Text style={styles.endS}>{total ? t('feed.thinkSub', { n: total }) : t('feed.thinkFirst')}</Text>
-              <Btn icon="talk" label={t('comments.title')} onPress={openSheet} style={{ marginTop: 12 }} />
+            <View style={styles.head}>
+              <View style={{ flex: 1 }}>
+                <PhraseText style={styles.title} maxFontSizeMultiplier={type.title.max} text={a.title} />
+                <Text style={styles.when}>
+                  {a.when} · {oneLine(t('article.readMin', { n: readingMinutes(a) }))}
+                </Text>
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('article.save')}
+                onPress={() => onSave(a.id)}
+                style={[styles.round, saved && styles.roundOn, saved && blocks && styles.roundB]}>
+                <Icon name={saved ? 'saved' : 'save'} size={18} color={saved ? '#111' : colors.text} />
+              </Pressable>
             </View>
-            <NextUp />
-            {k !== 'note' ? (
-              <View style={{ marginTop: 10 }}>
-                <Text style={styles.relH}>{t('article.related')}</Text>
-                {/* 横の並びは画面の端まで流す（本文の余白で途中が切れないように） */}
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  snapToInterval={192}
-                  decelerationRate="fast"
-                  style={{ marginHorizontal: -space.article }}
-                  contentContainerStyle={{ gap: 12, paddingHorizontal: space.article }}>
-                  {getRelated(a.id).map((r) => (
-                    <Pressable
-                      key={r.id}
-                      onPress={() => router.replace({ pathname: '/article/[id]', params: { id: r.id } })}
-                      style={styles.rel}>
-                      <Poster a={r} img={`sq${r.img}`} aspect={4 / 3} compact />
-                      <Text style={styles.relM} numberOfLines={1}>
-                        {r.tm} · {r.tag}
-                      </Text>
-                      <Text style={styles.relT} numberOfLines={3}>
-                        {r.title}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </ScrollView>
+
+            <View style={styles.body}>
+              {k === 'note' ? (
+                <View style={styles.noteBody}>
+                  <PhraseText style={styles.noteT} text={a.text ?? ''} tail />
+                </View>
+              ) : null}
+              {(a.blocks ?? []).map((b, i) => (
+                <BlockView key={i} b={b} />
+              ))}
+              {/* 読み終わったところで、議論へ案内する */}
+              <View style={styles.end}>
+                <Text style={styles.endK}>{t('feed.readEnd')}</Text>
+                <Text style={styles.endT}>{t('feed.think')}</Text>
+                <Text style={styles.endS}>{total ? t('feed.thinkSub', { n: total }) : t('feed.thinkFirst')}</Text>
+                <Btn icon="talk" label={t('comments.title')} onPress={openSheet} style={{ marginTop: 12 }} />
               </View>
-            ) : null}
-            <Text style={styles.sample}>{t('article.sample')}</Text>
-          </View>
+              <NextUp />
+              {k !== 'note' ? (
+                <View style={{ marginTop: 10 }}>
+                  <Text style={styles.relH}>{t('article.related')}</Text>
+                  {/* 横の並びは画面の端まで流す（本文の余白で途中が切れないように） */}
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    snapToInterval={192}
+                    decelerationRate="fast"
+                    style={{ marginHorizontal: -space.article }}
+                    contentContainerStyle={{ gap: 12, paddingHorizontal: space.article }}>
+                    {getRelated(a.id).map((r) => (
+                      <Pressable
+                        key={r.id}
+                        onPress={() => router.replace({ pathname: '/article/[id]', params: { id: r.id } })}
+                        style={styles.rel}>
+                        <Poster a={r} img={`sq${r.img}`} aspect={4 / 3} compact />
+                        <Text style={styles.relM} numberOfLines={1}>
+                          {r.tm} · {r.tag}
+                        </Text>
+                        <PhraseText style={styles.relT} numberOfLines={3} text={r.title} />
+                      </Pressable>
+                    ))}
+                  </ScrollView>
+                </View>
+              ) : null}
+              <Text style={styles.sample}>{t('article.sample')}</Text>
+            </View>
+          </Animated.View>
         </Animated.ScrollView>
+
+        <EdgeFade edge="top" style={[{ height: insets.top + 84 }, topFade]} />
+        <EdgeFade edge="bottom" style={bottomFade} />
 
         {/* 戻るボタンと右上のボタンは、スクロールしても動かさない */}
         <View
@@ -406,6 +455,7 @@ function VoiceBar({
 }
 
 const styles = StyleSheet.create({
+  cover: { overflow: 'hidden' },
   fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '45%' },
   strip: {
     flexDirection: 'row',

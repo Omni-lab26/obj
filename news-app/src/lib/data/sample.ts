@@ -25,3 +25,5 @@ export const NEXT: { title: string; when: string } | null = {
 };
 /** 選べるアイコンの数（見本の画像がないときは、名前と番号から決まる模様になる） */
 export const ICON_COUNT = 12;
+/** 前に議論を見たのが何分前か（「前に読んだ所」の線の見本。一度見た記事は、本当に見た時刻を使う） */
+export const SEEN: Record<string, number> = { boj: 11 };

@@ -12,6 +12,7 @@ export type Local = {
   asked: Record<AskKey, number>; // 同じことを聞いた回数（2回まで）
   saved: string[];
   votes: Record<string, number>;
+  seen: Record<string, number>; // 議論を最後に見た時刻（ミリ秒）。「前に読んだ所」の線に使う
   liked: string[]; // 'c:107' はコメント、'p:p1' は投稿
   follows: string[];
   bells: string[];
@@ -38,6 +39,7 @@ export const DEFAULT_LOCAL: Local = {
   asked: { notify: 0, role: 0, icon: 0, genres: 0 },
   saved: [],
   votes: {},
+  seen: {},
   liked: [],
   follows: [],
   bells: [],
@@ -86,8 +88,8 @@ export const readLocal = (raw: string | null): Local => {
     if (k === 'me') {
       const me = pick(v, EMPTY_ME);
       out.me = me.name.trim() ? me : null;
-    } else if (k === 'votes') {
-      out.votes = isObj(v) ? Object.fromEntries(Object.entries(v).filter(([, n]) => typeof n === 'number')) : {};
+    } else if (k === 'votes' || k === 'seen') {
+      out[k] = isObj(v) ? Object.fromEntries(Object.entries(v).filter(([, n]) => typeof n === 'number')) : {};
     } else if (Array.isArray(d)) out[k] = strings(v);
     else if (isObj(d)) out[k] = pick(v, d);
     else if (CHOICES[k]) out[k] = CHOICES[k]?.includes(v as string) ? v : d;
