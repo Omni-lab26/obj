@@ -1,7 +1,7 @@
 // 文字を格子の上の太い線と丸で組む。線の太さ .87、すき間 .13
 import { writeFileSync } from 'node:fs';
 export const W = 0.87;
-const rp = (P, r) => {
+export const rp = (P, r) => {
   let d = `M${P[0]}`;
   for (let i = 1; i < P.length - 1; i++) {
     const [a, b, c] = [P[i - 1], P[i], P[i + 1]];
