@@ -10,7 +10,10 @@ import {
   kindOf,
   linePoints,
   readingMinutes,
+  MAX_INDENT,
+  replyLabel,
   sortComments,
+  topComment,
   splitMarks,
 } from './format';
 
@@ -139,5 +142,20 @@ describe('calcOut', () => {
     const v = Number(calcOut('loan', 4000).main.replace(/[^\d]/g, ''));
     expect(v).toBeGreaterThan(4500);
     expect(v).toBeLessThan(5500);
+  });
+});
+
+describe('ホームの1行の声と、返信の字下げ', () => {
+  test('いちばん▲の多い声を選ぶ。返信は数えない。同じなら新しいほう', () => {
+    expect(topComment([c(1, 3, 10, [c(2, 99, 1)]), c(3, 8, 50), c(4, 8, 20)])?.id).toBe(4);
+    expect(topComment([])).toBeUndefined();
+  });
+  test('自分の▲も足して選ぶ', () => {
+    expect(topComment([c(1, 5, 10), c(2, 5, 5)], (x) => x.id === 1)?.id).toBe(1);
+  });
+  test('3段目からは、だれへの返信かを名前で示す。本文にもうあれば重ねない', () => {
+    expect(replyLabel(MAX_INDENT, 'Mia Chen', 'x')).toBeUndefined();
+    expect(replyLabel(MAX_INDENT + 1, 'Mia Chen', 'x')).toBe('@Mia Chen');
+    expect(replyLabel(MAX_INDENT + 1, 'Mia Chen', '@Mia Chen x')).toBeUndefined();
   });
 });

@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 
 import demo from './demo.json';
-import type { CommentSort } from '../format';
+import { topComment, type CommentSort } from '../format';
 import type { Article, Comment, Genre, Notice, Room, UserPost } from './types';
 
 const articles = (demo.articles as unknown as Article[]).map(withVideo);
@@ -108,6 +108,12 @@ export const getComments = (id: string): Comment[] =>
     C('Mia Chen', 'Interesting read. Volumes were light though.', 8, 44),
     C('y.okada', '個人的には来週のデータが本番', 3, 60),
   ]);
+
+/** ホームのカードに1行だけ出す、いちばん▲の多い声。議論がまだない記事では undefined */
+export const getTopVoice = (id: string): Comment | undefined => {
+  if (!(id in demo.discussions)) return undefined; // 仮の声（getComments の見本）は出さない
+  return topComment(getComments(id), (c) => isLiked(c.id));
+};
 
 export const isSaved = (id: string) => state.saved.has(id);
 export const voteOf = (pollId: string): number | undefined => state.votes[pollId];

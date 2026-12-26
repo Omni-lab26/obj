@@ -33,6 +33,19 @@ export const sortComments = (
     .map((c) => ({ ...c, kids: sortComments(c.kids, by, liked) }));
 };
 
+/** いちばん▲の多い声（返信は数えない）。▲が同じなら新しいほう */
+export const topComment = (list: Comment[], liked: (c: Comment) => boolean = () => false): Comment | undefined =>
+  sortComments(
+    [...list].sort((a, b) => a.min - b.min),
+    'top',
+    liked
+  )[0];
+
+/** コメントの字下げは2段まで。それより深い返信は同じ幅に並べ、だれへの返信かを名前で示す */
+export const MAX_INDENT = 2;
+export const replyLabel = (depth: number, parent: string | undefined, text: string): string | undefined =>
+  depth > MAX_INDENT && parent && !text.startsWith(`@${parent}`) ? `@${parent}` : undefined;
+
 // 検索：全角・半角や大文字・小文字の違いをならし、空白で区切った言葉がすべて入っている記事を返す。
 // 題名・タグ・ラベル・リード・ひとこと・本文（段落と見出し）を探す
 const fold = (s: string) => (typeof s.normalize === 'function' ? s.normalize('NFKC') : s).toLowerCase();

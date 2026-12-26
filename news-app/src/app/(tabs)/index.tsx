@@ -38,6 +38,9 @@ export default function Home() {
     return feed.filter((a) => kindOf(a) === chip).slice(0, 8);
   })();
 
+  // 絵を大きく見せるのは、絵のある最初の1本だけ
+  const lead = list.find((a) => a.type !== 'note')?.id;
+
   return (
     <Page>
       <Animated.ScrollView
@@ -91,7 +94,7 @@ export default function Home() {
         </ScrollView>
 
         {list.length ? (
-          list.map((a) => <FeedCard key={a.id} a={a} />)
+          list.map((a) => <FeedCard key={a.id} a={a} small={a.id !== lead} />)
         ) : (
           <Text style={styles.empty}>{t('home.empty')}</Text>
         )}

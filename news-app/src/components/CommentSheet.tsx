@@ -34,7 +34,7 @@ import {
   useDataVersion,
 } from '@/lib/data';
 import type { Comment } from '@/lib/data/types';
-import { ago, countComments, sortComments } from '@/lib/format';
+import { ago, countComments, MAX_INDENT, replyLabel, sortComments } from '@/lib/format';
 import { t } from '@/i18n';
 import { colors, fonts, motion, radius } from '@theme';
 
@@ -58,13 +58,13 @@ type Props = {
 
 type ReplyTo = { id: number; who: string };
 
-// 字下げは4段まで。それより深い返信は4段目と同じ位置に並べる（docs/screens.md）
-const MAX_INDENT = 4;
+type ItemProps = { c: Comment; depth: number; parent?: string; onReply: (to: ReplyTo) => void };
 
-function Item({ c, depth, onReply }: { c: Comment; depth: number; onReply: (to: ReplyTo) => void }) {
+function Item({ c, depth, parent, onReply }: ItemProps) {
   const liked = isLiked(c.id);
   const ups = c.up + (liked ? 1 : 0);
   const indent = depth > 0 && depth <= MAX_INDENT;
+  const to = replyLabel(depth, parent, c.t);
   return (
     <View style={indent ? styles.kidWrap : null}>
       <View style={styles.cm}>
@@ -75,7 +75,10 @@ function Item({ c, depth, onReply }: { c: Comment; depth: number; onReply: (to: 
             {ago(c.min)}
           </Text>
         </View>
-        <Text style={styles.cmT}>{c.t}</Text>
+        <Text style={styles.cmT}>
+          {to ? <Text style={styles.to}>{to} </Text> : null}
+          {c.t}
+        </Text>
         <View style={styles.cmF}>
           <Pressable
             accessibilityRole="button"
@@ -96,7 +99,7 @@ function Item({ c, depth, onReply }: { c: Comment; depth: number; onReply: (to: 
         </View>
       </View>
       {c.kids.map((k) => (
-        <Item key={k.id} c={k} depth={depth + 1} onReply={onReply} />
+        <Item key={k.id} c={k} depth={depth + 1} parent={c.who} onReply={onReply} />
       ))}
     </View>
   );
@@ -426,6 +429,7 @@ const styles = StyleSheet.create({
   who: { color: colors.text, fontSize: 12.5, fontWeight: '700' },
   meta: { color: colors.muted, fontSize: 11.5 },
   cmT: { color: colors.text, fontSize: 13.5, lineHeight: 21, marginTop: 3 },
+  to: { color: colors.link, fontWeight: '600' },
   cmF: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: -8 },
   // ▲と「返信する」は、見た目は小さいまま押せる高さを 44 にする
   act: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: 8 },

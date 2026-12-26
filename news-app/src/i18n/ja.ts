@@ -15,6 +15,7 @@ export const ja = {
     bellUnread: 'お知らせ（未読あり）',
     reactions: '反応 {n}',
     voices: '声 {n}',
+    topVoice: 'いちばん▲の多い声。{who}：{text}',
   },
   article: {
     readMin: '読む時間 {n}分',

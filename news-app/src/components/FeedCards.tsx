@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { isSaved, toggleSave, useDataVersion, videoLen } from '@/lib/data';
+import { getTopVoice, isSaved, toggleSave, useDataVersion, videoLen } from '@/lib/data';
 import type { Article } from '@/lib/data/types';
 import { kfmt, kindOf, readingMinutes } from '@/lib/format';
 import { t } from '@/i18n';
@@ -20,7 +20,10 @@ const KIND_STYLE = {
   deep: { bg: 'rgba(155,123,255,0.2)', fg: colors.deepSoft, line: colors.deep },
 } as const;
 
+type CardProps = { a: Article; small?: boolean };
+
 const STRIPE = 3;
+const SMALL = 104; // 一覧の小さな絵の一辺
 const pressed = ({ pressed: p }: { pressed: boolean }) => (p ? { opacity: feedback.pressedOpacity } : null);
 
 /** 速報・ひとこと・深掘りの左の色の線。幅を取らないように重ねて描く（中身の左端をほかのカードとそろえる） */
@@ -52,6 +55,45 @@ function By({ a }: { a: Article }) {
         <Text style={[styles.chipT, { color: KIND_STYLE[k].fg }]}>{t(`kind.${k}`)}</Text>
       </View>
     </View>
+  );
+}
+
+/** 議論の中身を1行だけ見せる：いちばん▲の多い声。押すと議論を開く */
+function TopVoice({ a }: { a: Article }) {
+  useDataVersion();
+  const c = getTopVoice(a.id);
+  if (!c) return null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('home.topVoice', { who: c.who, text: c.t })}
+      onPress={() => open(a.id, true)}
+      style={(st) => [styles.voice, pressed(st)]}>
+      <Text style={styles.voiceT} numberOfLines={1} maxFontSizeMultiplier={type.comment.max}>
+        <Text style={styles.voiceW}>{c.who}</Text>
+        {'  '}
+        {c.t}
+      </Text>
+    </Pressable>
+  );
+}
+
+/** 2本目からの絵：右に小さく置き、題名を主役にする */
+function SmallThumb({ a, img, label }: { a: Article; img: string; label?: string }) {
+  return (
+    <Pressable
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      onPress={() => open(a.id)}
+      style={(st) => [styles.small, pressed(st)]}>
+      <Poster a={a} img={img} mini />
+      {label ? (
+        <View style={styles.smallYt}>
+          <Icon name="play" size={8} color={colors.white} />
+          <Text style={styles.smallYtT}>{label}</Text>
+        </View>
+      ) : null}
+    </Pressable>
   );
 }
 
@@ -89,9 +131,35 @@ function Acts({ a, go, onGo }: { a: Article; go: string; onGo: () => void }) {
   );
 }
 
-export function SlotCard({ a }: { a: Article }) {
+export function SlotCard({ a, small }: CardProps) {
   const k = kindOf(a);
   const len = videoLen(a);
+  const words = (
+    <>
+      <View style={[styles.lab, small && styles.labSmall]}>
+        <Text style={styles.labT}>{(a.lab ?? '').toUpperCase()}</Text>
+        <Text style={styles.tag}>{a.tag}</Text>
+      </View>
+      <Pressable accessibilityRole="link" onPress={() => open(a.id)} style={pressed}>
+        <Text style={styles.title} maxFontSizeMultiplier={type.headline.max}>
+          {a.title}
+        </Text>
+      </Pressable>
+    </>
+  );
+  if (small)
+    return (
+      <View style={styles.item}>
+        <Stripe color={KIND_STYLE[k].line} />
+        <By a={a} />
+        <View style={styles.row}>
+          <View style={styles.words}>{words}</View>
+          <SmallThumb a={a} img={`sq${a.img}`} label={len} />
+        </View>
+        <TopVoice a={a} />
+        <Acts a={a} go={t('home.peek')} onGo={() => open(a.id, true)} />
+      </View>
+    );
   return (
     <View style={styles.item}>
       <Stripe color={KIND_STYLE[k].line} />
@@ -117,15 +185,8 @@ export function SlotCard({ a }: { a: Article }) {
           </View>
         ) : null}
       </Pressable>
-      <View style={styles.lab}>
-        <Text style={styles.labT}>{(a.lab ?? '').toUpperCase()}</Text>
-        <Text style={styles.tag}>{a.tag}</Text>
-      </View>
-      <Pressable accessibilityRole="link" onPress={() => open(a.id)} style={pressed}>
-        <Text style={styles.title} maxFontSizeMultiplier={type.headline.max}>
-          {a.title}
-        </Text>
-      </Pressable>
+      {words}
+      <TopVoice a={a} />
       <Acts a={a} go={t('home.peek')} onGo={() => open(a.id, true)} />
     </View>
   );
@@ -143,12 +204,34 @@ export function NoteCard({ a }: { a: Article }) {
         </Text>
       </Pressable>
       <Text style={[styles.tag, { marginTop: 10 }]}>{a.tag}</Text>
+      <TopVoice a={a} />
       <Acts a={a} go={t('home.talk')} onGo={() => open(a.id, true)} />
     </View>
   );
 }
 
-export function DeepCard({ a }: { a: Article }) {
+export function DeepCard({ a, small }: CardProps) {
+  const min = t('article.readMin', { n: readingMinutes(a) });
+  if (small)
+    return (
+      <View style={styles.item}>
+        <Stripe color={colors.deep} />
+        <By a={a} />
+        <View style={styles.row}>
+          <View style={styles.words}>
+            <Text style={styles.deepMin}>{min}</Text>
+            <Pressable accessibilityRole="link" onPress={() => open(a.id)} style={pressed}>
+              <Text style={styles.title} maxFontSizeMultiplier={type.headline.max}>
+                {a.title}
+              </Text>
+            </Pressable>
+          </View>
+          <SmallThumb a={a} img={`th${a.img}`} />
+        </View>
+        <TopVoice a={a} />
+        <Acts a={a} go={t('home.read')} onGo={() => open(a.id)} />
+      </View>
+    );
   return (
     <View style={styles.item}>
       <Stripe color={colors.deep} />
@@ -161,7 +244,7 @@ export function DeepCard({ a }: { a: Article }) {
         <Poster a={a} img={`th${a.img}`} aspect={16 / 9} compact />
         <View style={styles.band}>
           <Text style={styles.bandT}>
-            {t('kind.deep')} · {t('article.readMin', { n: readingMinutes(a) })}
+            {t('kind.deep')} · {min}
           </Text>
         </View>
       </Pressable>
@@ -169,14 +252,22 @@ export function DeepCard({ a }: { a: Article }) {
         <Text style={styles.title}>{a.title}</Text>
         {a.lead ? <Text style={styles.lead}>{a.lead}</Text> : null}
       </Pressable>
+      <TopVoice a={a} />
       <Acts a={a} go={t('home.read')} onGo={() => open(a.id)} />
     </View>
   );
 }
 
-export function FeedCard({ a }: { a: Article }) {
+/** small：絵を小さくして、1画面に入る本数を増やす（一覧の2本目から） */
+export function FeedCard({ a, small }: CardProps) {
   const k = kindOf(a);
-  return k === 'note' ? <NoteCard a={a} /> : k === 'deep' ? <DeepCard a={a} /> : <SlotCard a={a} />;
+  return k === 'note' ? (
+    <NoteCard a={a} />
+  ) : k === 'deep' ? (
+    <DeepCard a={a} small={small} />
+  ) : (
+    <SlotCard a={a} small={small} />
+  );
 }
 
 const styles = StyleSheet.create({
@@ -246,6 +337,35 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginTop: 6,
   },
+  row: { flexDirection: 'row', gap: 14, marginTop: 10 },
+  words: { flex: 1 },
+  labSmall: { marginTop: 0, flexWrap: 'wrap', rowGap: 2 },
+  deepMin: { color: colors.deepSoft, fontSize: 11, fontWeight: '600' },
+  small: { width: SMALL, height: SMALL, borderRadius: radius.thumbSm, overflow: 'hidden' },
+  smallYt: {
+    position: 'absolute',
+    left: 6,
+    bottom: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 999,
+    backgroundColor: 'rgba(12,12,14,0.72)',
+  },
+  smallYtT: { color: colors.white, fontFamily: fonts.mono, fontSize: 9.5 },
+  // 押せる高さを 44 にする
+  voice: {
+    minHeight: 44,
+    marginTop: 12,
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+    borderRadius: 12,
+    backgroundColor: colors.surface,
+  },
+  voiceT: { color: colors.textSoft, fontSize: 12.5, lineHeight: 19 },
+  voiceW: { color: colors.text, fontWeight: '700' },
   lead: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 4 },
   note: {
     marginTop: 12,

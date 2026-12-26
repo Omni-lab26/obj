@@ -42,6 +42,7 @@ export function Poster({
   style,
   aspect = 1,
   compact,
+  mini,
   padTop = 0,
   img,
 }: {
@@ -50,6 +51,7 @@ export function Poster({
   style?: StyleProp<ViewStyle>;
   aspect?: number;
   compact?: boolean;
+  mini?: boolean; // 一覧の小さな絵。大きな文字だけを残し、細かい字は出さない
   padTop?: number; // 上に重なるボタンの分だけ、上の文字を下げる
 }) {
   const [w, setW] = useState(0);
@@ -58,7 +60,7 @@ export function Poster({
   const word = posterWord(a);
   const code = `OR-1104-${(h % 4) + 1}`;
   const en = (a.lab ?? (a.type === 'deep' ? 'Deep dive' : 'Orchard')).toUpperCase();
-  const big = compact ? 0.55 : 1;
+  const big = compact || mini ? 0.55 : 1;
   // 大きな文字は、サムネの幅に1行で収まる大きさにする
   const fs = Math.max(14, Math.min(w * 0.3, (w * 0.84) / Math.max(1, word.length)));
   const P = PAL[tpl];
@@ -122,8 +124,14 @@ export function Poster({
         />
       )}
 
-      <View style={{ flex: 1, padding: '7%', paddingTop: padTop || '7%', justifyContent: 'space-between' }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      <View
+        style={{
+          flex: 1,
+          padding: '7%',
+          paddingTop: padTop || (mini ? '16%' : '7%'),
+          justifyContent: mini ? 'flex-start' : 'space-between',
+        }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', display: mini ? 'none' : 'flex' }}>
           <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{en}</Text>
           <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{a.tm}</Text>
         </View>
@@ -141,7 +149,7 @@ export function Poster({
             {word}
           </Text>
           <View style={{ height: 2, width: '28%', backgroundColor: P.accent, marginVertical: 8 * big }} />
-          <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{code}</Text>
+          {mini ? null : <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{code}</Text>}
         </View>
       </View>
     </View>

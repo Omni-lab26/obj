@@ -17,6 +17,7 @@ export const en: Dict = {
     bellUnread: 'Notifications (unread)',
     reactions: '{n} reactions',
     voices: '{n} voices',
+    topVoice: 'Top voice. {who}: {text}',
   },
   article: {
     readMin: '{n} min read',
