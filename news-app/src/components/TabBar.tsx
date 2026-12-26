@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet } from 'react-native';
 import Animated, {
   interpolate,
   useAnimatedReaction,
@@ -37,6 +37,8 @@ const TABS: {
 const isTabName = (n: string | undefined): n is TabName => TABS.some((x) => x.name === n);
 const GAP = 10;
 const PAD = 6;
+// 隠すときに下げる量。Web では画面の外へはみ出すとページごとずれるので、その場で薄く消す
+const DROP = Platform.OS === 'web' ? layout.tabBarBottom : 90;
 let lastSeen: TabName = 'index';
 const MINI_W = 58;
 
@@ -48,7 +50,7 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const { mini, hidden } = useTabBar();
   const p = useDerivedValue(() => withTiming(mini.get(), { duration: motion.tabShrink }));
   const h = useDerivedValue(() => withTiming(hidden.get(), { duration: motion.sheet }));
-  const hide = useAnimatedStyle(() => ({ opacity: 1 - h.get(), transform: [{ translateY: h.get() * 90 }] }));
+  const hide = useAnimatedStyle(() => ({ opacity: 1 - h.get(), transform: [{ translateY: h.get() * DROP }] }));
   // コメント欄で隠している間は、読み上げやキーボードの移動でも止まらないようにする
   const [away, setAway] = useState(false);
   useAnimatedReaction(
