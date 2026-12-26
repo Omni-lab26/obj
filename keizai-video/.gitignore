@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Raw narration before it is cut into lines, voice trials, Python caches
+public/talk/voice-*/_groups/
+public/talk/try-*/
+__pycache__/

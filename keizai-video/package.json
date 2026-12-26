@@ -1,0 +1,65 @@
+{
+  "name": "keizai-video",
+  "version": "1.0.0",
+  "description": "5分でわかる経済ニュース解説動画（Remotion）",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.542",
+    "@remotion/fonts": "4.0.542",
+    "@remotion/media": "4.0.542",
+    "@remotion/transitions": "4.0.542",
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.542",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.542",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.12.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "render": "remotion render NikkeiAiShock release/nikkei-ai-shock.mp4",
+    "thumbnail": "remotion still Thumbnail release/thumbnail.png",
+    "voice": "python scripts/tts.py",
+    "render:line": "remotion render DenkidaiLine out/denkidai-master.mp4",
+    "thumbnail:line": "remotion still LineThumbnail release/denkidai-line-thumbnail.png",
+    "voice:line": "python scripts/tts.py --script src/line/lines.json --out public/line/voice --manifest src/line/voice-manifest.json --voice jm_kumo --speed 1.0",
+    "encode:line": "ffmpeg -y -i out/denkidai-master.mp4 -c:v libx264 -preset medium -crf 27 -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 160k -movflags +faststart release/denkidai-line.mp4",
+    "render:route": "remotion render DenkidaiRoute out/denkidai-route-master.mp4",
+    "encode:route": "ffmpeg -y -i out/denkidai-route-master.mp4 -c:v libx264 -preset medium -crf 27 -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 160k -movflags +faststart release/denkidai-route.mp4",
+    "voice:route": "python scripts/tts_sbv2.py --script src/route/lines.json --out public/route/voice --manifest src/route/voice-manifest.json --voice jvnv-M1-jp --length 0.9",
+    "render:talk": "remotion render DenkidaiTalk out/denkidai-talk-master.mp4",
+    "encode:talk": "ffmpeg -y -i out/denkidai-talk-master.mp4 -c:v libx264 -preset medium -crf 27 -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 160k -movflags +faststart release/denkidai-talk.mp4",
+    "voice:talk": "python scripts/tts_voicevox.py --script src/talk/lines.json --out public/talk/voice --manifest src/talk/voice-manifest.json",
+    "maps:talk": "remotion still MapBaseUs public/talk/map-us.jpg --scale=3 --image-format=jpeg --jpeg-quality=92 && remotion still MapBasePacific public/talk/map-pacific.jpg --scale=1.5 --image-format=jpeg --jpeg-quality=92",
+    "review": "python scripts/review_checks.py",
+    "thumb:enyasu": "remotion still EnyasuThumbA release/enyasu-thumbnail.png",
+    "voice:enyasu": "python scripts/tts_voicevox.py --script src/talk/enyasu.lines.json --out public/talk/voice-enyasu --manifest src/talk/enyasu.voice-manifest.json",
+    "render:enyasu": "REMOTION_EPISODE=enyasu remotion render Talk out/enyasu-master.mp4",
+    "encode:enyasu": "ffmpeg -y -i out/enyasu-master.mp4 -c:v libx264 -preset medium -crf 27 -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 160k -movflags +faststart release/enyasu-talk.mp4",
+    "voice:talk:en": "python scripts/tts_en.py",
+    "render:talk:en": "REMOTION_LANG=en remotion render DenkidaiTalk out/denkidai-talk-en-master.mp4",
+    "encode:talk:en": "ffmpeg -y -i out/denkidai-talk-en-master.mp4 -c:v libx264 -preset medium -crf 27 -pix_fmt yuv420p -af volume=-1.5dB -c:a aac -b:a 160k -movflags +faststart release/denkidai-talk-en.mp4"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}
