@@ -5,6 +5,8 @@ export const motion = {
   morph: 460,
   reveal: 500,
   press: 120,
+  number: 180,
+  bounce: { damping: 11, stiffness: 320, mass: 0.7 }, // 着せ替えの丸が弾む動き
 } as const;
 
 // 押したときの見た目（押した瞬間に少し薄くして、反応したことを伝える）

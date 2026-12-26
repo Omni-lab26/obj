@@ -2,15 +2,18 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useBlocks } from '@/hooks/useLook';
 import { getTopVoice, isSaved, toggleSave, useDataVersion, videoLen } from '@/lib/data';
 import type { Article } from '@/lib/data/types';
 import { kfmt, kindOf, readingMinutes } from '@/lib/format';
 import { t } from '@/i18n';
 import { colors, feedback, fonts, radius, space, type } from '@theme';
 
+import { Face } from './Face';
 import { Icon } from './Icon';
 import { Mark } from './Mark';
 import { Poster } from './Poster';
+import { SlabButton } from './shapes/Controls';
 import { toast } from './Toast';
 
 const KIND_STYLE = {
@@ -61,6 +64,7 @@ function By({ a }: { a: Article }) {
 /** 議論の中身を1行だけ見せる：いちばん▲の多い声。押すと議論を開く */
 function TopVoice({ a }: { a: Article }) {
   useDataVersion();
+  const blocks = useBlocks();
   const c = getTopVoice(a.id);
   if (!c) return null;
   return (
@@ -68,8 +72,9 @@ function TopVoice({ a }: { a: Article }) {
       accessibilityRole="button"
       accessibilityLabel={t('home.topVoice', { who: c.who, text: c.t })}
       onPress={() => open(a.id, true)}
-      style={(st) => [styles.voice, pressed(st)]}>
-      <Text style={styles.voiceT} numberOfLines={1} maxFontSizeMultiplier={type.comment.max}>
+      style={(st) => [styles.voice, blocks && styles.voiceB, pressed(st)]}>
+      {blocks ? <Face who={c.who} size={24} /> : null}
+      <Text style={[styles.voiceT, blocks && { flex: 1 }]} numberOfLines={1} maxFontSizeMultiplier={type.comment.max}>
         <Text style={styles.voiceW}>{c.who}</Text>
         {'  '}
         {c.t}
@@ -99,6 +104,7 @@ function SmallThumb({ a, img, label }: { a: Article; img: string; label?: string
 
 function Acts({ a, go, onGo }: { a: Article; go: string; onGo: () => void }) {
   useDataVersion();
+  const blocks = useBlocks();
   const saved = isSaved(a.id);
   return (
     <View style={styles.acts}>
@@ -124,9 +130,13 @@ function Acts({ a, go, onGo }: { a: Article; go: string; onGo: () => void }) {
           strokeWidth={1.9}
         />
       </Pressable>
-      <Pressable accessibilityRole="button" onPress={onGo} style={(st) => [styles.go, pressed(st)]}>
-        <Text style={styles.goT}>{go}</Text>
-      </Pressable>
+      {blocks ? (
+        <SlabButton label={go} icon="next" size={34} tone="dark" onPress={onGo} style={{ marginLeft: 'auto' }} />
+      ) : (
+        <Pressable accessibilityRole="button" onPress={onGo} style={(st) => [styles.go, pressed(st)]}>
+          <Text style={styles.goT}>{go}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
@@ -364,6 +374,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: colors.surface,
   },
+  voiceB: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 10, borderRadius: 22 },
   voiceT: { color: colors.textSoft, fontSize: 12.5, lineHeight: 19 },
   voiceW: { color: colors.text, fontWeight: '700' },
   lead: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 4 },

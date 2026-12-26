@@ -5,14 +5,17 @@ import { Linking, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } fr
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
 
+import { useBlocks } from '@/hooks/useLook';
 import { useDataVersion, vote, voteOf } from '@/lib/data';
 import { refImage } from '@/lib/data/images';
 import type { Block } from '@/lib/data/types';
 import { CALC, calcOut, calcSnap, calcStep, linePoints, num, splitMarks } from '@/lib/format';
 import { t } from '@/i18n';
-import { chartColors, colors, fonts, space, type } from '@theme';
+import { blockColors, chartColors, colors, fonts, space, type } from '@theme';
 
 import { Icon } from '../Icon';
+import { JoinedChips } from '../shapes/Controls';
+import { Digits } from '../shapes/Lettering';
 import { toast } from '../Toast';
 
 // 記事の部品。図とグラフは色の付いた地を使わず、うすいガラスの面に置く（design.md）。
@@ -106,6 +109,18 @@ function useScrub(onPos: (x: number) => void, onEnd?: () => void) {
 
 function Seg({ items, value, onChange }: { items: string[]; value: string; onChange: (v: string) => void }) {
   const openMenu = useContext(MenuCtx);
+  const blocks = useBlocks();
+  if (blocks)
+    return (
+      <JoinedChips
+        fill
+        items={items.map((it) => ({ key: it, label: it }))}
+        value={value}
+        onChange={onChange}
+        onLongPress={openMenu}
+        style={{ marginTop: 8 }}
+      />
+    );
   return (
     <View style={s.seg}>
       {items.map((it) => (
@@ -126,6 +141,13 @@ function Seg({ items, value, onChange }: { items: string[]; value: string; onCha
       ))}
     </View>
   );
+}
+
+/** 図の大きな数字。着せ替えのときだけ文字絵の数字にする */
+function Big({ text, size = 28 }: { text: string; size?: number }) {
+  const blocks = useBlocks();
+  const plain = <Text style={[s.big, { fontSize: size, lineHeight: size + 6 }]}>{text}</Text>;
+  return blocks ? <Digits text={text} height={size} fallback={plain} /> : plain;
 }
 
 function LineChart({ b }: { b: Extract<Block, { t: 'line' }> }) {
@@ -155,7 +177,7 @@ function LineChart({ b }: { b: Extract<Block, { t: 'line' }> }) {
   return (
     <Obj title={b.title} tag="PULL" hint={t('blocks.lineHint')}>
       <View style={s.bigRow}>
-        <Text style={s.big}>{num(cur, b.dec)}</Text>
+        <Big text={num(cur, b.dec)} />
         <Text style={s.unit}>{b.unit}</Text>
       </View>
       <Text style={[s.chg, { color: ch >= 0 ? colors.ok : colors.accent }]}>
@@ -188,12 +210,12 @@ function Bars({ b }: { b: Extract<Block, { t: 'bars' }> }) {
       <View style={s.bigRow}>
         {showTotal ? (
           <>
-            <Text style={s.big}>
-              {num(
+            <Big
+              text={num(
                 vs.reduce((p, q) => p + q, 0),
                 b.dec ?? 0
               )}
-            </Text>
+            />
             <Text style={s.unit}>{b.unit}</Text>
           </>
         ) : null}
@@ -271,6 +293,7 @@ function Steps({ b }: { b: Extract<Block, { t: 'steps' }> }) {
 
 function Poll({ b }: { b: Extract<Block, { t: 'poll' }> }) {
   useDataVersion();
+  const blocks = useBlocks();
   const mine = voteOf(b.id);
   return (
     <Obj title={b.q} tag="VOTE" hint={mine === undefined ? t('blocks.pollAfter', { n: num(b.n) }) : undefined}>
@@ -285,15 +308,24 @@ function Poll({ b }: { b: Extract<Block, { t: 'poll' }> }) {
             vote(b.id, i);
             toast(t('blocks.pollThanks'));
           }}
-          style={[s.pl, mine === i && s.plMine]}>
+          style={[s.pl, mine === i && s.plMine, blocks && s.plB, blocks && mine === i && s.plMineB]}>
           {mine !== undefined ? (
             <Animated.View
               layout={LinearTransition.duration(600)}
-              style={[s.plFill, { width: `${pct}%` }, mine === i && s.plFillMine]}
+              style={[
+                s.plFill,
+                { width: `${pct}%` },
+                mine === i && s.plFillMine,
+                blocks && s.plFillB,
+                blocks && mine === i && s.plFillMineB,
+              ]}
             />
           ) : null}
-          <Text style={s.plT}>{label}</Text>
-          {mine !== undefined ? <Text style={s.plP}>{pct}%</Text> : null}
+          {blocks && mine === i ? <View style={s.plDot} /> : null}
+          <Text style={[s.plT, blocks && mine === i && { color: blockColors.ink }]}>{label}</Text>
+          {mine !== undefined ? (
+            <Text style={[s.plP, blocks && mine === i && { color: blockColors.ink }]}>{pct}%</Text>
+          ) : null}
         </Pressable>
       ))}
     </Obj>
@@ -672,10 +704,7 @@ export function BlockView({ b }: { b: Block }) {
       return (
         <Obj title={b.label} tag="KEY NUMBER">
           <View style={s.bigRow}>
-            <Text style={[s.big, { fontSize: 34, lineHeight: 40 }]}>
-              {b.pre ?? ''}
-              {num(b.value, b.dec)}
-            </Text>
+            <Big text={`${b.pre ?? ''}${num(b.value, b.dec)}`} size={34} />
             <Text style={s.unit}>{b.suf}</Text>
           </View>
           {b.sub ? <Text style={s.osub}>{b.sub}</Text> : null}
@@ -745,6 +774,11 @@ const s = StyleSheet.create({
   otag: { color: colors.faint, fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 1.4 },
   osub: { color: colors.faint, fontSize: 11.5, lineHeight: 17, marginTop: 4 },
   hint: { color: 'rgba(242,242,243,0.45)', fontSize: 11, marginTop: 10 },
+  plB: { borderRadius: 6, borderWidth: 0, backgroundColor: blockColors.slab },
+  plMineB: { borderRadius: 22, backgroundColor: '#8F8973' },
+  plFillB: { borderRadius: 0, backgroundColor: 'rgba(255,255,255,0.12)' },
+  plFillMineB: { backgroundColor: blockColors.cream },
+  plDot: { width: 10, height: 10, borderRadius: 5, marginRight: 8, backgroundColor: blockColors.dot },
   bigRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 10 },
   big: { color: colors.text, fontFamily: fonts.monoBold, fontSize: 28, lineHeight: 34, letterSpacing: -0.5 },
   unit: { color: colors.faint, fontSize: 13 },

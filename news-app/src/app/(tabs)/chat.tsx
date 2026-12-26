@@ -8,15 +8,20 @@ import { Face } from '@/components/Face';
 import { Page } from '@/components/Page';
 import { StatusFade } from '@/components/StatusFade';
 import { toast } from '@/components/Toast';
+import { JoinedChips } from '@/components/shapes/Controls';
+import { useBlocks } from '@/hooks/useLook';
 import { useShrinkOnScroll } from '@/hooks/useTabBar';
 import { getRooms } from '@/lib/data';
 import { ago } from '@/lib/format';
 import { t } from '@/i18n';
 import { colors, feedback, fonts, space } from '@theme';
 
+const KINDS = ['all', 'dm', 'group'] as const;
+
 // チャット。ページ左上の題名は出さない（オーナー指定）。上で「すべて・個人・グループ」を切りかえる。
 export default function Chat() {
   const insets = useSafeAreaInsets();
+  const blocks = useBlocks();
   const onScroll = useShrinkOnScroll();
   const ref = useRef<React.ComponentRef<typeof Animated.ScrollView>>(null);
   useScrollToTop(ref);
@@ -29,20 +34,29 @@ export default function Chat() {
         onScroll={onScroll}
         scrollEventThrottle={16}
         contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 130 }}>
-        <View style={styles.seg}>
-          {(['all', 'dm', 'group'] as const).map((k) => (
-            <Pressable
-              key={k}
-              accessibilityRole="button"
-              accessibilityState={{ selected: f === k }}
-              onPress={() => setF(k)}
-              style={styles.chipHit}>
-              <View style={[styles.chip, f === k && styles.chipOn]}>
-                <Text style={[styles.chipT, f === k && { color: '#111' }]}>{t(`chat.${k}`)}</Text>
-              </View>
-            </Pressable>
-          ))}
-        </View>
+        {blocks ? (
+          <JoinedChips
+            items={KINDS.map((k) => ({ key: k, label: t(`chat.${k}`) }))}
+            value={f}
+            onChange={setF}
+            style={{ paddingHorizontal: space.page }}
+          />
+        ) : (
+          <View style={styles.seg}>
+            {KINDS.map((k) => (
+              <Pressable
+                key={k}
+                accessibilityRole="button"
+                accessibilityState={{ selected: f === k }}
+                onPress={() => setF(k)}
+                style={styles.chipHit}>
+                <View style={[styles.chip, f === k && styles.chipOn]}>
+                  <Text style={[styles.chipT, f === k && { color: '#111' }]}>{t(`chat.${k}`)}</Text>
+                </View>
+              </Pressable>
+            ))}
+          </View>
+        )}
         {rooms.length ? null : <Text style={styles.empty}>{t('chat.empty')}</Text>}
         {rooms.map((r) => (
           <Pressable

@@ -127,6 +127,17 @@ export const ja = {
     noneHint: '言葉を短くするか、別の言い方で探してみてください',
     voices: '{n}件の声',
   },
+  settings: {
+    title: '設定',
+    look: '見た目',
+    lookHint: 'いつでも切りかえられます。記事やコメントの文字は変わりません',
+    standard: '標準',
+    standardSub: 'いつもの Orchard',
+    blocks: 'つみき',
+    blocksSub: '太い面と丸で組んだ、文字とボタン',
+    using: '使用中',
+    sampleTopic: '株式',
+  },
   common: {
     back: '戻る',
     more: 'その他',

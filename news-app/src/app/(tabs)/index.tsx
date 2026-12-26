@@ -8,8 +8,9 @@ import { FeedCard } from '@/components/FeedCards';
 import { Icon } from '@/components/Icon';
 import { Mark } from '@/components/Mark';
 import { Page } from '@/components/Page';
-import { toast } from '@/components/Toast';
 import { TopBar, useTopInset } from '@/components/TopBar';
+import { JoinedChips } from '@/components/shapes/Controls';
+import { useBlocks } from '@/hooks/useLook';
 import { useShrinkOnScroll } from '@/hooks/useTabBar';
 import { getFeed, hasUnreadNotices, useDataVersion } from '@/lib/data';
 import { kindOf } from '@/lib/format';
@@ -23,6 +24,7 @@ const chipLabel = (c: Chip) => (c === 'latest' ? t('chips.latest') : c === 'hot'
 export default function Home() {
   useDataVersion();
   const top = useTopInset();
+  const blocks = useBlocks();
   const ref = useRef<React.ComponentRef<typeof Animated.ScrollView>>(null);
   useScrollToTop(ref);
   const onScroll = useShrinkOnScroll();
@@ -78,20 +80,29 @@ export default function Home() {
           </View>
         ) : null}
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-          {CHIPS.map((c) => (
-            <Pressable
-              key={c}
-              accessibilityRole="button"
-              accessibilityState={{ selected: chip === c }}
-              onPress={() => setChip(c)}
-              style={styles.chipHit}>
-              <View style={[styles.chip, chip === c && styles.chipOn]}>
-                <Text style={[styles.chipT, chip === c && styles.chipTOn]}>{chipLabel(c)}</Text>
-              </View>
-            </Pressable>
-          ))}
-        </ScrollView>
+        {blocks ? (
+          <JoinedChips
+            items={CHIPS.map((c) => ({ key: c, label: chipLabel(c) }))}
+            value={chip}
+            onChange={setChip}
+            style={{ paddingHorizontal: space.page }}
+          />
+        ) : (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            {CHIPS.map((c) => (
+              <Pressable
+                key={c}
+                accessibilityRole="button"
+                accessibilityState={{ selected: chip === c }}
+                onPress={() => setChip(c)}
+                style={styles.chipHit}>
+                <View style={[styles.chip, chip === c && styles.chipOn]}>
+                  <Text style={[styles.chipT, chip === c && styles.chipTOn]}>{chipLabel(c)}</Text>
+                </View>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
 
         {list.length ? (
           list.map((a) => <FeedCard key={a.id} a={a} small={a.id !== lead} />)
@@ -101,12 +112,12 @@ export default function Home() {
       </Animated.ScrollView>
 
       <TopBar>
-        {/* プロフィールの画面はまだないので、押したら「次の段階で作ります」と伝える */}
+        {/* プロフィールの画面はまだないので、設定（見た目）を開く */}
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t('home.profile')}
+          accessibilityLabel={t('settings.title')}
           hitSlop={6}
-          onPress={() => toast(t('common.soon'))}
+          onPress={() => router.push('/settings')}
           style={({ pressed }) => [styles.me, pressed && styles.pressed]}>
           <Face who="あなた" size={30} />
         </Pressable>

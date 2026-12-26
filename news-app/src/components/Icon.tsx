@@ -1,6 +1,9 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-import { colors } from '@theme';
+import { useBlocks } from '@/hooks/useLook';
+import { blockColors, colors } from '@theme';
+
+import { BlockIcon } from './shapes/BlockIcon';
 
 // 線のアイコン（絵文字は使わない）
 export type IconName =
@@ -28,9 +31,16 @@ export type IconName =
   | 'link'
   | 'chevronUp';
 
-type Props = { name: IconName; size?: number; color?: string; strokeWidth?: number };
+type Props = { name: IconName; size?: number; color?: string; strokeWidth?: number; dot?: string }; // dot：着せ替えのときの丸の色
 
-export function Icon({ name, size = 22, color = colors.text, strokeWidth = 1.8 }: Props) {
+export function Icon({ name, size = 22, color = colors.text, strokeWidth = 1.8, dot }: Props) {
+  const blocks = useBlocks();
+  if (blocks) {
+    // 丸がオレンジになるのは、選んだ印（保存済み・▲を押した・今のタブ）だけ。ほかは面と同じ色
+    const on = name === 'saved' || name === 'upFilled';
+    const c = on && color === colors.accent ? blockColors.cream : color;
+    return <BlockIcon name={name} size={size} color={c} dot={dot ?? (on ? blockColors.dot : c)} />;
+  }
   const p = {
     stroke: color,
     strokeWidth,

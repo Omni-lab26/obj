@@ -23,6 +23,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { useBlocks } from '@/hooks/useLook';
 import {
   addComment,
   getComments,
@@ -36,9 +37,11 @@ import {
 import type { Comment } from '@/lib/data/types';
 import { ago, countComments, MAX_INDENT, replyLabel, sortComments } from '@/lib/format';
 import { t } from '@/i18n';
-import { colors, fonts, motion, radius } from '@theme';
+import { blockColors, colors, fonts, motion, radius } from '@theme';
 
+import { Face } from './Face';
 import { Icon } from './Icon';
+import { JoinedChips, SlabButton, VoteMark } from './shapes/Controls';
 import { toast } from './Toast';
 
 export type BarGeo = { left: number; right: number; bottom: number; height: number };
@@ -58,17 +61,24 @@ type Props = {
 
 type ReplyTo = { id: number; who: string };
 
-type ItemProps = { c: Comment; depth: number; parent?: string; onReply: (to: ReplyTo) => void };
+const SORTS = ['top', 'new'] as const;
 
-function Item({ c, depth, parent, onReply }: ItemProps) {
+type ItemProps = { c: Comment; depth: number; parent?: string; onReply: (to: ReplyTo) => void; replying?: number };
+
+function Item({ c, depth, parent, onReply, replying }: ItemProps) {
+  const blocks = useBlocks();
+  const lit = replying === c.id;
   const liked = isLiked(c.id);
   const ups = c.up + (liked ? 1 : 0);
   const indent = depth > 0 && depth <= MAX_INDENT;
   const to = replyLabel(depth, parent, c.t);
   return (
-    <View style={indent ? styles.kidWrap : null}>
+    <View style={[indent && styles.kidWrap, indent && blocks && styles.kidB, indent && blocks && lit && styles.kidLit]}>
+      {/* 着せ替え：返信している相手の線を、オレンジの丸とともに光らせる */}
+      {indent && blocks ? <View style={[styles.knot, lit && { backgroundColor: colors.accent }]} /> : null}
       <View style={styles.cm}>
-        <View style={styles.cmH}>
+        <View style={[styles.cmH, blocks && styles.cmHB]}>
+          {blocks ? <Face who={c.who} size={22} /> : null}
           <Text style={styles.who}>{c.who}</Text>
           <Text style={styles.meta}>
             {roleOf(c.who) ? `${roleOf(c.who)} · ` : ''}
@@ -89,17 +99,23 @@ function Item({ c, depth, parent, onReply }: ItemProps) {
               toggleLike(c.id);
             }}
             style={styles.act}>
-            <Icon name={liked ? 'upFilled' : 'up'} size={13} color={liked ? colors.accent : colors.muted} />
-            <Text style={[styles.fT, liked && styles.fTOn]}>{ups}</Text>
+            {blocks ? (
+              <VoteMark on={liked} n={String(ups)} />
+            ) : (
+              <>
+                <Icon name={liked ? 'upFilled' : 'up'} size={13} color={liked ? colors.accent : colors.muted} />
+                <Text style={[styles.fT, liked && styles.fTOn]}>{ups}</Text>
+              </>
+            )}
           </Pressable>
           <Pressable accessibilityRole="button" onPress={() => onReply({ id: c.id, who: c.who })} style={styles.act}>
-            <Text style={styles.fT}>{t('comments.reply')}</Text>
+            <Text style={[styles.fT, lit && blocks && { color: colors.accent }]}>{t('comments.reply')}</Text>
           </Pressable>
           {c.kids.length ? <Text style={styles.fT}>{t('comments.replies', { n: countComments(c.kids) })}</Text> : null}
         </View>
       </View>
       {c.kids.map((k) => (
-        <Item key={k.id} c={k} depth={depth + 1} parent={c.who} onReply={onReply} />
+        <Item key={k.id} c={k} depth={depth + 1} parent={c.who} onReply={onReply} replying={replying} />
       ))}
     </View>
   );
@@ -118,6 +134,7 @@ export function CommentSheet({
   clearQuote,
 }: Props) {
   useDataVersion();
+  const blocks = useBlocks();
   const insets = useSafeAreaInsets();
   const sort = getCommentSort();
   const [writing, setWriting] = useState(false);
@@ -289,20 +306,29 @@ export function CommentSheet({
                       </View>
                     </Pressable>
                   </View>
-                  <View style={styles.sorts}>
-                    {(['top', 'new'] as const).map((k) => (
-                      <Pressable
-                        key={k}
-                        accessibilityRole="button"
-                        accessibilityState={{ selected: sort === k }}
-                        onPress={() => setCommentSort(k)}
-                        style={styles.chipHit}>
-                        <View style={[styles.chip, sort === k && styles.chipOn]}>
-                          <Text style={[styles.chipT, sort === k && styles.chipTOn]}>{t(`comments.${k}`)}</Text>
-                        </View>
-                      </Pressable>
-                    ))}
-                  </View>
+                  {blocks ? (
+                    <JoinedChips
+                      items={SORTS.map((k) => ({ key: k, label: t(`comments.${k}`) }))}
+                      value={sort}
+                      onChange={setCommentSort}
+                      style={{ paddingHorizontal: 16, paddingBottom: 4 }}
+                    />
+                  ) : (
+                    <View style={styles.sorts}>
+                      {SORTS.map((k) => (
+                        <Pressable
+                          key={k}
+                          accessibilityRole="button"
+                          accessibilityState={{ selected: sort === k }}
+                          onPress={() => setCommentSort(k)}
+                          style={styles.chipHit}>
+                          <View style={[styles.chip, sort === k && styles.chipOn]}>
+                            <Text style={[styles.chipT, sort === k && styles.chipTOn]}>{t(`comments.${k}`)}</Text>
+                          </View>
+                        </Pressable>
+                      ))}
+                    </View>
+                  )}
                 </View>
               </GestureDetector>
               <ScrollView
@@ -310,7 +336,7 @@ export function CommentSheet({
                 contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 120 }}
                 keyboardShouldPersistTaps="handled">
                 {list.map((c) => (
-                  <Item key={c.id} c={c} depth={0} onReply={startWriting} />
+                  <Item key={c.id} c={c} depth={0} onReply={startWriting} replying={replyTo?.id} />
                 ))}
               </ScrollView>
               {isWriting ? (
@@ -363,10 +389,18 @@ export function CommentSheet({
                       accessibilityLabel={t('comments.send')}
                       onPress={send}
                       style={styles.send}>
-                      <Icon name="send" size={17} color={colors.white} />
+                      <Icon name="send" size={17} color={blocks ? blockColors.ink : colors.white} />
                     </Pressable>
                   </View>
                 </View>
+              ) : blocks ? (
+                <SlabButton
+                  label={t('comments.write')}
+                  icon="pen"
+                  size={48}
+                  onPress={() => startWriting(null)}
+                  style={{ position: 'absolute', right: 16, bottom: insets.bottom + 18 }}
+                />
               ) : (
                 <Pressable
                   accessibilityRole="button"
@@ -424,6 +458,18 @@ const styles = StyleSheet.create({
   chipT: { color: '#D7D8DC', fontSize: 11.5, fontWeight: '600' },
   chipTOn: { color: '#111' },
   kidWrap: { marginLeft: 4, paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: colors.line },
+  kidB: { marginLeft: 10, paddingLeft: 14, borderLeftWidth: 4 },
+  kidLit: { borderLeftColor: colors.accent },
+  knot: {
+    position: 'absolute',
+    left: -8,
+    top: 14,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: colors.line,
+  },
+  cmHB: { alignItems: 'center' },
   cm: { paddingTop: 10 },
   cmH: { flexDirection: 'row', alignItems: 'baseline', gap: 6, flexWrap: 'wrap' },
   who: { color: colors.text, fontSize: 12.5, fontWeight: '700' },

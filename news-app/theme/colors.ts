@@ -36,3 +36,18 @@ export const chartColors = {
   accent: '#FF6A1A',
   grid: 'rgba(255,255,255,0.08)',
 } as const;
+
+// 着せ替え「つみき」の色（docs/design.md）。黒い地に、クリーム色の面とオレンジの丸
+export const blockColors = {
+  paper: '#050506',
+  slab: '#26272B',
+  bar: '#1C1D21',
+  cream: '#FFF3C9',
+  ink: '#111111', // クリームの面に乗せる字
+  dot: '#FF6A1A',
+  lime: '#C9E265',
+  blue: '#5B7BFF',
+  violet: '#B79BFF',
+  green: '#2FA36B',
+  peach: '#FF8A3D',
+} as const;

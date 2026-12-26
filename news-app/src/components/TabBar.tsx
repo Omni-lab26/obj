@@ -13,10 +13,11 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { useBlocks } from '@/hooks/useLook';
 import { useScreen } from '@/hooks/useScreen';
 import { useTabBar } from '@/hooks/useTabBar';
 import { t } from '@/i18n';
-import { colors, layout, motion } from '@theme';
+import { blockColors, colors, layout, motion } from '@theme';
 
 import { Glass } from './Glass';
 import { Icon, type IconName } from './Icon';
@@ -41,6 +42,7 @@ const MINI_W = 58;
 // 浮いたガラスのタブ。アイコンだけ（文字なし）。下にスクロールすると、今のタブと検索の丸だけの小さな形になる。
 export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const blocks = useBlocks();
   const { width, side } = useScreen();
   const { mini, hidden } = useTabBar();
   const p = useDerivedValue(() => withTiming(mini.get(), { duration: motion.tabShrink }));
@@ -117,8 +119,13 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                     if (inTab) navigateToTab(r.key);
                     else router.replace(tab.href);
                   }}
-                  style={[styles.tab, on && styles.tabOn]}>
-                  <Icon name={tab.icon} size={23} color={on ? colors.white : 'rgba(242,242,243,0.72)'} />
+                  style={[styles.tab, on && styles.tabOn, on && blocks && styles.tabOnB]}>
+                  <Icon
+                    name={tab.icon}
+                    size={23}
+                    color={on ? (blocks ? blockColors.ink : colors.white) : 'rgba(242,242,243,0.72)'}
+                    dot={on ? blockColors.dot : undefined}
+                  />
                 </Pressable>
               </Animated.View>
             );
@@ -146,6 +153,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', height: '100%' },
   tab: { height: 46, marginHorizontal: 4, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   tabOn: { backgroundColor: 'rgba(255,255,255,0.14)' },
+  tabOnB: { backgroundColor: blockColors.cream },
   searchWrap: { borderRadius: 999, overflow: 'hidden' },
   searchBtn: { flex: 1, alignItems: 'center', justifyContent: 'center' },
 });

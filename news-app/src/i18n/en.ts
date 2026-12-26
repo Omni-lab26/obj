@@ -129,6 +129,17 @@ export const en: Dict = {
     noneHint: 'Try a shorter or different word.',
     voices: '{n} voices',
   },
+  settings: {
+    title: 'Settings',
+    look: 'Appearance',
+    lookHint: 'Switch any time. Article and comment text stays the same',
+    standard: 'Standard',
+    standardSub: 'The Orchard you know',
+    blocks: 'Blocks',
+    blocksSub: 'Lettering and buttons built from bold shapes and dots',
+    using: 'In use',
+    sampleTopic: '株式',
+  },
   common: {
     back: 'Back',
     more: 'More',

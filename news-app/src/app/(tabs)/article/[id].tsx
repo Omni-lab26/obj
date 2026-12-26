@@ -23,13 +23,14 @@ import { Icon } from '@/components/Icon';
 import { Page } from '@/components/Page';
 import { Poster } from '@/components/Poster';
 import { toast } from '@/components/Toast';
+import { useBlocks } from '@/hooks/useLook';
 import { useScreen } from '@/hooks/useScreen';
 import { useShrinkOnScroll, useTabBar } from '@/hooks/useTabBar';
 import { getArticle, getComments, getRelated, isSaved, useDataVersion } from '@/lib/data';
 import type { Article } from '@/lib/data/types';
 import { countComments, kindOf, readingMinutes, sortComments } from '@/lib/format';
 import { t } from '@/i18n';
-import { colors, layout, motion, space, type } from '@theme';
+import { blockColors, colors, layout, motion, space, type } from '@theme';
 
 // 記事の中で思わぬエラーが起きたとき。下のタブは残したまま、ここだけ出し直せるようにする
 export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
@@ -60,6 +61,7 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
   const insets = useSafeAreaInsets();
   const { width, height } = useScreen();
   const { mini, hidden } = useTabBar();
+  const blocks = useBlocks();
   const onScroll = useShrinkOnScroll();
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const open = useSharedValue(0);
@@ -186,7 +188,7 @@ function ArticleBody({ a, c }: { a: Article; c?: string }) {
               accessibilityRole="button"
               accessibilityLabel={t('article.save')}
               onPress={() => onSave(a.id)}
-              style={[styles.round, saved && styles.roundOn]}>
+              style={[styles.round, saved && styles.roundOn, saved && blocks && styles.roundB]}>
               <Icon name={saved ? 'saved' : 'save'} size={18} color={saved ? '#111' : colors.text} />
             </Pressable>
           </View>
@@ -335,6 +337,7 @@ function VoiceBar({
   sheetOpen: boolean;
 }) {
   const { mini } = useTabBar();
+  const blocks = useBlocks();
   const { width } = useScreen();
   const p = useDerivedValue(() => withTiming(mini.get(), { duration: motion.tabShrink }));
   const geo = useAnimatedStyle(() => ({
@@ -370,8 +373,8 @@ function VoiceBar({
         ) : (
           <View style={{ flex: 1 }} />
         )}
-        <View style={styles.barUp}>
-          <Icon name="chevronUp" size={16} />
+        <View style={[styles.barUp, blocks && { backgroundColor: colors.accent }]}>
+          <Icon name="chevronUp" size={16} color={blocks ? blockColors.ink : undefined} />
         </View>
       </Pressable>
     </Animated.View>
@@ -406,6 +409,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   roundOn: { backgroundColor: colors.white, borderColor: colors.white },
+  roundB: { backgroundColor: blockColors.cream, borderColor: blockColors.cream },
   body: { paddingHorizontal: space.article, paddingTop: 18, gap: 16 },
   noteBody: {
     padding: 16,

@@ -3,13 +3,14 @@ import { GeistMono_600SemiBold } from '@expo-google-fonts/geist-mono/600SemiBold
 import { useFonts } from 'expo-font';
 import { DarkTheme, SplashScreen, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { ErrorView } from '@/components/ErrorView';
 import { Page } from '@/components/Page';
 import { ToastHost } from '@/components/Toast';
+import { loadPrefs } from '@/hooks/useLook';
 import { TabBarProvider } from '@/hooks/useTabBar';
 import { colors } from '@theme';
 
@@ -41,10 +42,15 @@ const theme = {
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ GeistMono_500Medium, GeistMono_600SemiBold });
+  // 選んだ見た目を読んでから出す（標準が一瞬見えて切りかわらないように）
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync().catch(() => {});
-  }, [loaded, error]);
-  if (!loaded && !error) return null;
+    loadPrefs().finally(() => setReady(true));
+  }, []);
+  useEffect(() => {
+    if (ready && (loaded || error)) SplashScreen.hideAsync().catch(() => {});
+  }, [ready, loaded, error]);
+  if (!ready || (!loaded && !error)) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -55,6 +61,7 @@ export default function RootLayout() {
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="search" options={{ animation: 'fade_from_bottom' }} />
+              <Stack.Screen name="settings" options={{ animation: 'fade' }} />
               <Stack.Screen name="notifications" options={{ animation: 'fade' }} />
             </Stack>
             <ToastHost />

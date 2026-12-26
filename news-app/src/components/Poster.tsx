@@ -2,9 +2,12 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { useBlocks } from '@/hooks/useLook';
 import { refImage } from '@/lib/data/images';
 import type { Article } from '@/lib/data/types';
-import { colors, fonts } from '@theme';
+import { blockColors, colors, fonts } from '@theme';
+
+import { Lettering } from './shapes/Lettering';
 
 // サムネ。見本の画像（assets/ref、手元だけ）があればそれを使い、なければ雑誌・ポスターの文字組みで自動で作る。
 // 型は4つ：紙面（paper）・計器（gauge）・光（light）・墨（ink）
@@ -54,6 +57,7 @@ export function Poster({
   mini?: boolean; // 一覧の小さな絵。大きな文字だけを残し、細かい字は出さない
   padTop?: number; // 上に重なるボタンの分だけ、上の文字を下げる
 }) {
+  const blocks = useBlocks();
   const [w, setW] = useState(0);
   const h = hash(a.id);
   const tpl = BY_TAG[a.tag.replace('#', '')] ?? TPLS[h % TPLS.length];
@@ -66,6 +70,30 @@ export function Poster({
   const P = PAL[tpl];
   const photo = refImage(img);
 
+  // 着せ替え「つみき」：黒い地に文字絵だけ。まだ描いていない話題は、太い字で出す
+  if (blocks) {
+    return (
+      <View
+        onLayout={(e) => setW(e.nativeEvent.layout.width)}
+        accessibilityLabel={word}
+        style={[{ aspectRatio: aspect, backgroundColor: blockColors.paper, overflow: 'hidden' }, style]}>
+        <View style={[styles.letters, padTop ? { top: padTop } : null]}>
+          <Lettering
+            topic={word}
+            bg={blockColors.paper}
+            fallback={
+              <View style={styles.plain}>
+                <View style={[styles.plainDot, { width: fs * 0.5, height: fs * 0.5, borderRadius: fs * 0.25 }]} />
+                <Text numberOfLines={1} style={[styles.plainT, { fontSize: fs * 0.88, lineHeight: fs * 1.2 }]}>
+                  {word}
+                </Text>
+              </View>
+            }
+          />
+        </View>
+      </View>
+    );
+  }
   if (photo) {
     return (
       <View style={[{ aspectRatio: aspect, backgroundColor: colors.surface, overflow: 'hidden' }, style]}>
@@ -163,4 +191,10 @@ const PAL: Record<Tpl, { bg: string; ink: string; ink2: string; sub: string; acc
   light: { bg: '#2A1A14', ink: '#FFE9DA', ink2: '#FF6A1A', sub: '#E0B9A2', accent: '#FFD25C' },
 };
 
-const styles = StyleSheet.create({ mono: { fontFamily: fonts.mono, letterSpacing: 1 } });
+const styles = StyleSheet.create({
+  mono: { fontFamily: fonts.mono, letterSpacing: 1 },
+  letters: { position: 'absolute', left: '13%', right: '13%', top: '20%', bottom: '20%' },
+  plain: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  plainDot: { backgroundColor: blockColors.dot, marginBottom: 4 },
+  plainT: { color: blockColors.cream, fontWeight: '900' },
+});
