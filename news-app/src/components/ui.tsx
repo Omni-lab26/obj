@@ -213,7 +213,7 @@ export function Chips<T extends string>({
       horizontal
       showsHorizontalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
-      style={{ flexGrow: 0 }}
+      style={{ flexGrow: 0, flexShrink: 0 }}
       contentContainerStyle={[styles.chips, style]}>
       {items.map((it) => (
         <Chip key={it.key} label={it.label} on={it.key === value} onPress={() => (tick(), onChange(it.key))} />
@@ -446,6 +446,10 @@ export function Empty({
   onAction?: () => void;
   icon?: IconName;
 }) {
+  // 2文あるときは、1文目だけを太くする
+  const cut = sub ? -1 : title.search(/[。.](?=\s?\S)/);
+  const head = cut < 0 ? title : title.slice(0, cut);
+  const rest = sub ?? (cut < 0 ? undefined : title.slice(cut + 1).trim());
   return (
     <View style={styles.empty}>
       {icon ? (
@@ -453,8 +457,8 @@ export function Empty({
           <Icon name={icon} size={26} color={colors.muted} />
         </View>
       ) : null}
-      <Text style={styles.emptyT}>{title}</Text>
-      {sub ? <Text style={styles.emptyS}>{sub}</Text> : null}
+      <Text style={styles.emptyT}>{head}</Text>
+      {rest ? <Text style={styles.emptyS}>{rest}</Text> : null}
       {action && onAction ? (
         <Btn label={action} onPress={onAction} style={{ marginTop: 14, alignSelf: 'stretch' }} />
       ) : null}
@@ -558,7 +562,7 @@ const styles = StyleSheet.create({
   secT: { color: colors.text, fontSize: 19, fontWeight: '700', flexShrink: 1 },
   secA: { minHeight: 44, justifyContent: 'center', paddingHorizontal: space.page },
   secAT: { color: colors.link, fontSize: 12.5, fontWeight: '600' },
-  groupH: { color: colors.muted, fontSize: 12, fontWeight: '700', marginBottom: 8, marginLeft: 4 },
+  groupH: { color: colors.muted, fontSize: 12, fontWeight: '700', marginBottom: 8 },
   group: { borderRadius: radius.card, overflow: 'hidden', backgroundColor: colors.surface },
   row: {
     minHeight: 52,

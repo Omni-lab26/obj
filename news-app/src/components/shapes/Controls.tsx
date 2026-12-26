@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
   label: { fontSize: 14, fontWeight: '800' },
   labelSm: { fontSize: 11.5, fontWeight: '700' },
   ball: { alignItems: 'center', justifyContent: 'center', backgroundColor: blockColors.dot },
-  noGrow: { flexGrow: 0 },
+  noGrow: { flexGrow: 0, flexShrink: 0 },
   chips: { flexDirection: 'row', gap: GAP },
   chipHit: { minHeight: 44, justifyContent: 'center' },
   chip: {

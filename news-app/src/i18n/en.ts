@@ -263,8 +263,8 @@ export const en: Dict = {
     start: 'Start',
     startSub: 'No sign-in needed to read',
     login: 'Sign in',
-    agreeA: ' By starting, you agree to the ',
-    agreeB: 'and',
+    agreeA: 'By starting, you agree to the ',
+    agreeB: ' and ',
     agreeC: '.',
   },
   me: {
@@ -470,7 +470,7 @@ export const en: Dict = {
   },
   lang: {
     title: 'Article language',
-    ja: 'Japanese',
+    ja: '日本語',
     en: 'English',
     soon: 'The English version is coming',
   },

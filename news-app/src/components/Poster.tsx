@@ -47,6 +47,8 @@ export function Poster({
   compact,
   mini,
   padTop = 0,
+  noLab,
+  noCode,
   img,
 }: {
   a: Article;
@@ -55,6 +57,8 @@ export function Poster({
   aspect?: number;
   compact?: boolean;
   mini?: boolean; // 一覧の小さな絵。大きな文字だけを残し、細かい字は出さない
+  noLab?: boolean; // 上の細かい字を出さない（札が重なるとき）
+  noCode?: boolean; // 下の番号を出さない（帯が重なるとき）
   padTop?: number; // 上に重なるボタンの分だけ、上の文字を下げる
 }) {
   const blocks = useBlocks();
@@ -160,7 +164,7 @@ export function Poster({
           justifyContent: mini ? 'flex-start' : 'space-between',
         }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', display: mini ? 'none' : 'flex' }}>
-          <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{en}</Text>
+          <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{noLab ? '' : en}</Text>
           <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{a.tm}</Text>
         </View>
         <View>
@@ -177,7 +181,13 @@ export function Poster({
             {word}
           </Text>
           <View style={{ height: 2, width: '28%', backgroundColor: P.accent, marginVertical: 8 * big }} />
-          {mini ? null : <Text style={[styles.mono, { color: P.sub, fontSize: 10 * big }]}>{code}</Text>}
+          {mini ? null : (
+            <Text
+              accessibilityElementsHidden
+              style={[styles.mono, { color: P.sub, fontSize: 10 * big }, noCode && { opacity: 0 }]}>
+              {code}
+            </Text>
+          )}
         </View>
       </View>
     </View>

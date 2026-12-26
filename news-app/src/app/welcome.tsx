@@ -17,6 +17,7 @@ import { Mark } from '@/components/Mark';
 import { Page } from '@/components/Page';
 import { Poster } from '@/components/Poster';
 import { Btn, Note, pressable } from '@/components/ui';
+import { useBlocks } from '@/hooks/useLook';
 import { useScreen } from '@/hooks/useScreen';
 import { getFeed, setLocal, useLocal } from '@/lib/data';
 import { t } from '@/i18n';
@@ -34,6 +35,7 @@ export default function Welcome() {
   const { lang } = useLocal();
   const insets = useSafeAreaInsets();
   const { width, height } = useScreen();
+  const blocks = useBlocks();
   const reduce = useReducedMotion();
   const p = useSharedValue(0);
   useEffect(() => {
@@ -52,7 +54,7 @@ export default function Welcome() {
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
         pointerEvents="none"
-        style={[styles.wall, { height: height * 0.62 }]}>
+        style={[styles.wall, { height: height * 0.56 }]}>
         {[0, 1, 2].map((c) => (
           <Animated.View key={c} style={[{ width: w, gap: GAP }, c === 1 ? down : up]}>
             {art
@@ -71,8 +73,8 @@ export default function Welcome() {
           </Animated.View>
         ))}
         <LinearGradient
-          colors={['rgba(17,18,20,0.35)', 'rgba(17,18,20,0.5)', colors.bg]}
-          locations={[0, 0.45, 0.96]}
+          colors={['rgba(17,18,20,0.45)', 'rgba(17,18,20,0.4)', colors.bg]}
+          locations={[0, 0.4, 0.92]}
           style={StyleSheet.absoluteFill}
         />
       </View>
@@ -106,7 +108,7 @@ export default function Welcome() {
             </Text>
           </View>
         ) : null}
-        <Btn label={t('welcome.start')} icon="next" onPress={start} style={{ marginTop: 18 }} />
+        <Btn label={t('welcome.start')} icon={blocks ? 'next' : undefined} onPress={start} style={{ marginTop: 18 }} />
         <Note style={styles.startS}>{t('welcome.startSub')}</Note>
         <Btn tone="soft" icon="user" label={t('welcome.login')} onPress={() => openLogin('plain', start)} />
         <Text style={styles.agree}>

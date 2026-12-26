@@ -24,6 +24,7 @@ import {
   toggleFollow,
   useLocal,
 } from '@/lib/data';
+import { refImage } from '@/lib/data/images';
 import { t } from '@/i18n';
 import { colors, space, type } from '@theme';
 
@@ -55,6 +56,7 @@ export default function GenreScreen() {
           v: [title, len] as [string, string],
         }))),
   ].sort((x, y) => (by === 'hot' ? y.a.c - x.a.c : arts.indexOf(x.a) - arts.indexOf(y.a)));
+  const photo = !!refImage(`sq${g.img}`);
   const followed = follows.includes(name);
   const bell = bells.includes(name);
   const off = hidden.includes(name);
@@ -64,10 +66,11 @@ export default function GenreScreen() {
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           <Poster
-            a={{ ...cover, tag: `#${g.name}` }}
+            a={{ ...cover, tag: `#${g.name}`, tm: '' }}
             img={`sq${g.img}`}
             aspect={1.12}
-            compact
+            noLab
+            noCode
             padTop={insets.top + 56}
           />
           <LinearGradient
@@ -76,8 +79,11 @@ export default function GenreScreen() {
             style={styles.fade}
           />
         </View>
-        <View style={styles.head}>
-          <Text style={styles.name} accessibilityRole="header" maxFontSizeMultiplier={type.display.max}>
+        <View style={[styles.head, !photo && { marginTop: 0 }]}>
+          <Text
+            style={photo ? styles.name : styles.nameOff}
+            accessibilityRole="header"
+            maxFontSizeMultiplier={type.display.max}>
             {g.name}
           </Text>
           <Text style={styles.count}>
@@ -146,9 +152,11 @@ export default function GenreScreen() {
 }
 
 const styles = StyleSheet.create({
-  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '60%' },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '34%' },
   head: { paddingHorizontal: space.page, marginTop: -44, paddingBottom: 8 },
   name: { color: colors.text, fontSize: 30, lineHeight: 38, fontWeight: '800' },
+  // 表紙に大きく名前が出ているときは、同じ字をくり返さない（読み上げには残す）
+  nameOff: { position: 'absolute', width: 1, height: 1, opacity: 0 },
   count: { color: colors.muted, fontSize: 12.5, marginTop: 4 },
   about: { color: colors.textSoft, fontSize: 14, lineHeight: 22, marginTop: 10 },
   acts: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },

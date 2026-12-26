@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import Animated, {
   interpolate,
@@ -37,6 +37,7 @@ const TABS: {
 const isTabName = (n: string | undefined): n is TabName => TABS.some((x) => x.name === n);
 const GAP = 10;
 const PAD = 6;
+let lastSeen: TabName = 'index';
 const MINI_W = 58;
 
 // 浮いたガラスのタブ。アイコンだけ（文字なし）。下にスクロールすると、今のタブと検索の丸だけの小さな形になる。
@@ -60,8 +61,12 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const current = state.routes[state.index]?.name;
   const inTab = isTabName(current);
   // 記事を読んでいる間は、記事を開く前にいたタブを今のタブとして見せる
-  const [lastTab, setLastTab] = useState<TabName>(inTab ? current : 'index');
+  const [lastTab, setLastTab] = useState<TabName>(inTab ? current : lastSeen);
   if (inTab && current !== lastTab) setLastTab(current);
+  // ジャンルなどの上に重ねて開いた記事でも、元のタブを覚えておく
+  useEffect(() => {
+    if (inTab) lastSeen = current;
+  }, [inTab, current]);
   const activeName: TabName = inTab ? current : lastTab;
   const activeIdx = Math.max(
     0,

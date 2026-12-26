@@ -180,7 +180,7 @@ export function SlotCard({ a, small }: CardProps) {
         importantForAccessibility="no-hide-descendants"
         onPress={() => open(a.id)}
         style={(st) => [styles.thumb, pressed(st)]}>
-        <Poster a={a} img={`sq${a.img}`} />
+        <Poster a={a} img={`sq${a.img}`} noLab={k === 'breaking'} noCode={!!len} />
         {len ? (
           <View style={styles.yt}>
             <Icon name="play" size={11} color={colors.white} />
@@ -251,7 +251,7 @@ export function DeepCard({ a, small }: CardProps) {
         importantForAccessibility="no-hide-descendants"
         onPress={() => open(a.id)}
         style={(st) => [styles.thumb, pressed(st)]}>
-        <Poster a={a} img={`th${a.img}`} aspect={16 / 9} compact />
+        <Poster a={a} img={`th${a.img}`} aspect={16 / 9} compact noCode />
         <View style={styles.band}>
           <Text style={styles.bandT}>
             {t('kind.deep')} · {min}

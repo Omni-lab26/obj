@@ -3,6 +3,8 @@
 //   node scripts/shot.mjs                  … ホーム（/）を撮る
 //   node scripts/shot.mjs / /explore       … 複数のルートを撮る
 //   node scripts/shot.mjs --build /        … 先に `expo export --platform web` を実行してから撮る
+//   SHOT_LOOK=blocks node scripts/shot.mjs / … 着せ替え「つみき」で撮る
+//   SHOT_GUEST=1 / SHOT_FIRST=1            … ログイン前／初めて開いた状態で撮る（ふだんはログイン済み）
 //   SHOT_WIDTHS=320,393,440,768 node scripts/shot.mjs /
 //
 // 出力：.artifacts/shots/<ルート>-<幅>.png
@@ -93,6 +95,24 @@ try {
         window.addEventListener('deviceorientation', stop, true);
         window.addEventListener('devicemotion', stop, true);
       });
+      // はじめて開くと「ようこそ」に移るので、見たことにしておく。SHOT_GUEST=1 でログイン前、SHOT_FIRST=1 で初めての状態
+      if (!process.env.SHOT_FIRST) {
+        await context.addInitScript(
+          ({ guest, look }) => {
+            const me = {
+              name: 'kei',
+              role: '銀行',
+              showRole: true,
+              bio: '朝にニュースを読むのが日課です',
+              icon: 4,
+              via: 'apple',
+            };
+            localStorage.setItem('app.local', JSON.stringify({ v: 1, welcomed: true, ...(guest ? {} : { me }) }));
+            if (look) localStorage.setItem('app.prefs', JSON.stringify({ v: 1, look }));
+          },
+          { guest: !!process.env.SHOT_GUEST, look: process.env.SHOT_LOOK }
+        );
+      }
       const page = await context.newPage();
       page.on('console', (msg) => {
         if (msg.type() === 'error') {

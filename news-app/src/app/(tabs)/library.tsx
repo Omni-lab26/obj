@@ -133,7 +133,9 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(12,12,14,0.66)',
+    backgroundColor: colors.accent,
+    borderWidth: 3, // 絵の文字と混ざらないように、地の色でふちを取る
+    borderColor: colors.bg,
   },
   len: {
     position: 'absolute',

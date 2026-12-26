@@ -21,6 +21,7 @@ import type { Comment } from '@/lib/data/types';
 import { ago, countComments, hasMuted, MAX_INDENT, replyLabel } from '@/lib/format';
 import { copy } from '@/lib/copy';
 import { t } from '@/i18n';
+import { noOutline } from '@/lib/noOutline';
 import { blockColors, colors, fonts } from '@theme';
 
 import { Face } from './Face';
@@ -354,6 +355,7 @@ const styles = StyleSheet.create({
   quoteT: { color: colors.text, fontSize: 12, flex: 1 },
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   input: {
+    ...noOutline,
     flex: 1,
     minHeight: 42,
     maxHeight: 120,

@@ -105,7 +105,8 @@ function Frame({ d, step, gone }: { d: SheetDef; step: number; gone: (k: number)
   }, [dismiss]);
   // キーボードで操作している人のために、開いたら閉じるボタンへ移る
   useEffect(() => {
-    if (Platform.OS === 'web') setTimeout(() => (closeBtn.current as unknown as HTMLElement | null)?.focus?.(), 60);
+    if (Platform.OS === 'web')
+      setTimeout(() => (closeBtn.current as unknown as HTMLElement | null)?.focus?.({ preventScroll: true }), 60);
   }, []);
 
   const pan = Gesture.Pan()

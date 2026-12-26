@@ -28,6 +28,7 @@ import {
 } from '@/lib/data';
 import { searchArticles } from '@/lib/format';
 import { t } from '@/i18n';
+import { noOutline } from '@/lib/noOutline';
 import { colors, space } from '@theme';
 
 type Kind = 'everything' | 'kArticle' | 'kVideo' | 'kPerson' | 'kGroup' | 'kComment';
@@ -257,7 +258,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     backgroundColor: colors.surface2,
   },
-  input: { flex: 1, minWidth: 0, color: colors.text, fontSize: 15 },
+  input: { ...noOutline, flex: 1, minWidth: 0, color: colors.text, fontSize: 15 },
   recent: { flexDirection: 'row', alignItems: 'center', paddingLeft: space.page, paddingRight: 8 },
   recentIn: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 11, minHeight: 44 },
   recentT: { flex: 1, color: colors.text, fontSize: 14 },

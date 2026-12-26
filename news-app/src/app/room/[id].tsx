@@ -16,6 +16,7 @@ import { deleteMessage, getArticle, getPost, getRoom, nameOf, readRoom, sendMess
 import type { Message, Room } from '@/lib/data/types';
 import { copy } from '@/lib/copy';
 import { t } from '@/i18n';
+import { noOutline } from '@/lib/noOutline';
 import { blockColors, colors, space, type } from '@theme';
 
 export default function RoomScreen() {
@@ -209,6 +210,7 @@ const styles = StyleSheet.create({
     borderTopColor: colors.hairline,
   },
   input: {
+    ...noOutline,
     flex: 1,
     minHeight: 42,
     maxHeight: 120,
